@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12101a">
+<meta name="description" content="퇴근 후 마음을 정리하는 철학 한 줄, 앱테크 체크리스트와 수익 기록. 갓생 일기장 | WINSOME STUDIO">
+<title>윈썸 갓생 허브 — 오늘의 철학 한 줄 &amp; 퇴근 후 앱테크</title>
+<meta property="og:title" content="윈썸 갓생 허브 — 오늘의 철학 한 줄 &amp; 퇴근 후 앱테크">
+<meta property="og:description" content="하루 한 장 철학 카드와 퇴근 후 앱테크 체크리스트·수익 기록. 갓생 일기장 | WINSOME STUDIO.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsjlb1-cloud.github.io/hub/">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/hub/preview.png">
+<link rel="canonical" href="https://dlsjlb1-cloud.github.io/hub/">
+<style>
+  :root{
+    --bg:#12101a;
+    --bg-2:#191622;
+    --card:#1d1a27;
+    --card-2:#241f31;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.16);
+    --ink:#f1ece4;
+    --ink-2:#c9c2d6;
+    --ink-3:#8e879c;
+    --gold:#e8c37a;
+    --gold-deep:#c9a45c;
+    --lav:#b9a6ff;
+    --mint:#8fd7c0;
+    --danger:#e58b8b;
+    --radius:22px;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.9);
+    --font: "Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕","Noto Sans CJK KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif: "Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--font);
+    background:
+      radial-gradient(120% 60% at 12% -8%, rgba(185,166,255,.16), transparent 60%),
+      radial-gradient(90% 50% at 92% 4%, rgba(232,195,122,.12), transparent 62%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.55;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .app{max-width:480px; margin:0 auto; padding:22px 18px calc(96px + env(safe-area-inset-bottom));}
+
+  /* ── header ── */
+  header{padding:4px 2px 18px}
+  .brand{display:flex; align-items:center; gap:8px; font-size:11.5px; letter-spacing:.14em; color:var(--gold); text-transform:uppercase}
+  .brand .dot{width:5px;height:5px;border-radius:50%;background:var(--gold); box-shadow:0 0 10px rgba(232,195,122,.8)}
+  h1{font-size:23px; line-height:1.3; margin:10px 0 6px; font-weight:800; letter-spacing:-.03em}
+  h1 span{color:var(--gold)}
+  .today{font-size:13px; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .today b{color:var(--ink-2); font-weight:600}
+
+  /* ── screens ── */
+  .screen{display:none; animation:fade .32s ease both}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:6px 2px 12px}
+  .section-head h2{font-size:15px; margin:0; font-weight:700; letter-spacing:-.02em}
+  .section-head .meta{font-size:12px; color:var(--ink-3)}
+
+  /* ── philosophy card ── */
+  .card-wrap{perspective:1400px}
+  .card-inner{
+    display:grid;
+    transform-style:preserve-3d;
+    transition:transform .62s cubic-bezier(.4,.05,.2,1);
+    border-radius:26px;
+    box-shadow:var(--shadow);
+  }
+  .card-inner.flipped{transform:rotateY(180deg)}
+  .face{
+    grid-area:1/1;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    border-radius:26px;
+    padding:26px 24px 24px;
+    border:1px solid var(--line-strong);
+    background:
+      radial-gradient(85% 70% at 100% 0%, rgba(232,195,122,.16), transparent 62%),
+      linear-gradient(160deg,#241f31 0%,#1a1724 60%,#171420 100%);
+    min-height:318px;
+    display:flex; flex-direction:column;
+    position:relative;
+    overflow:hidden;
+  }
+  .face::after{
+    content:""; position:absolute; inset:9px; border-radius:19px;
+    border:1px solid rgba(255,255,255,.055); pointer-events:none;
+  }
+  .face.back{
+    transform:rotateY(180deg);
+    background:
+      radial-gradient(85% 70% at 0% 0%, rgba(185,166,255,.2), transparent 62%),
+      linear-gradient(160deg,#221d31 0%,#1a1724 60%,#171420 100%);
+  }
+  .face .label{font-size:11px; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:7px}
+  .face.back .label{color:var(--lav)}
+  .quote{
+    font-family:var(--serif);
+    font-size:clamp(19px,5.4vw,23px);
+    line-height:1.68;
+    font-weight:400;
+    margin:auto 0;
+    color:#f6f1e7;
+    letter-spacing:-.01em;
+  }
+  .quote .q{color:var(--gold); opacity:.75}
+  .byline{margin-top:auto; padding-top:0; font-size:12.5px; color:var(--ink-3); line-height:1.5}
+  .byline b{color:var(--ink-2); font-weight:600}
+  .hint{font-size:11px; color:var(--ink-3); opacity:.8; margin-top:11px; text-align:right}
+  .mid{margin:auto 0}
+  .practice{
+    font-size:clamp(17px,4.6vw,19.5px);
+    line-height:1.66;
+    font-weight:600;
+    margin:0;
+    color:#f6f1e7;
+  }
+  .practice-lead{font-size:12.5px; color:var(--lav); margin:0 0 12px; letter-spacing:.02em}
+  .card-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .card-actions .full{grid-column:1 / -1}
+
+  /* ── buttons ── */
+  button{font-family:inherit; font-size:15px; border:0; cursor:pointer; color:var(--ink); background:none}
+  .btn{
+    min-height:50px; border-radius:16px; padding:0 16px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:650; letter-spacing:-.02em;
+    border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.05);
+    transition:transform .12s ease, background .16s ease, border-color .16s ease;
+  }
+  .btn:active{transform:scale(.975)}
+  .btn-primary{
+    background:linear-gradient(140deg,#f2d79c,#e0b56b);
+    color:#241a08; border-color:transparent;
+    box-shadow:0 12px 26px -14px rgba(232,195,122,.9);
+  }
+  .btn-ghost{background:rgba(255,255,255,.04)}
+  .btn-sm{min-height:42px; font-size:13.5px; border-radius:13px; padding:0 13px}
+  .btn:focus-visible, .check:focus-visible, .link-card a:focus-visible, input:focus-visible, .nav-btn:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+  }
+  .icon{font-size:16px; line-height:1}
+
+  /* ── checklist ── */
+  .panel{
+    background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 15px;
+  }
+  .streak-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+  .streak{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--gold); background:rgba(232,195,122,.1); border:1px solid rgba(232,195,122,.24); padding:6px 11px; border-radius:999px}
+  .streak.off{color:var(--ink-3); background:rgba(255,255,255,.05); border-color:var(--line)}
+  .progress-wrap{flex:1; min-width:0}
+  .progress-text{font-size:12px; color:var(--ink-3); margin-bottom:7px; display:flex; justify-content:space-between}
+  .progress-text b{color:var(--ink-2)}
+  .bar{height:7px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden}
+  .bar > i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#c9a45c,#f2d79c); transition:width .45s cubic-bezier(.3,.8,.3,1)}
+  .list{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .item{display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:15px; background:rgba(255,255,255,.035); border:1px solid transparent; transition:background .18s ease, border-color .18s ease}
+  .item.done{background:rgba(143,215,192,.09); border-color:rgba(143,215,192,.22)}
+  .check{
+    flex:0 0 auto; width:26px; height:26px; border-radius:9px;
+    border:1.5px solid var(--line-strong); background:rgba(0,0,0,.2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; color:transparent; transition:all .18s ease; padding:0;
+  }
+  .item.done .check{background:var(--mint); border-color:var(--mint); color:#0f2620}
+  .item-name{flex:1; font-size:14.5px; line-height:1.4; min-width:0}
+  .item.done .item-name{color:var(--ink-3); text-decoration:line-through; text-decoration-color:rgba(255,255,255,.3)}
+  .del{flex:0 0 auto; width:30px; height:30px; border-radius:9px; color:var(--ink-3); font-size:17px; display:flex; align-items:center; justify-content:center; opacity:.55}
+  .del:hover{opacity:1; color:var(--danger); background:rgba(229,139,139,.1)}
+  .empty{font-size:13px; color:var(--ink-3); padding:8px 2px}
+  .add-row{display:flex; gap:8px; margin-top:12px}
+  .add-row input{flex:1}
+  input[type="text"], input[type="number"]{
+    width:100%; min-height:46px; border-radius:13px; padding:0 13px;
+    background:rgba(0,0,0,.28); border:1px solid var(--line-strong);
+    color:var(--ink); font-family:inherit; font-size:15px;
+  }
+  input::placeholder{color:#6f6880}
+  .add-row .btn-sm{flex:0 0 auto; min-width:66px}
+  .mini-tip{font-size:12px; color:var(--ink-3); margin:10px 2px 0; line-height:1.6}
+
+  /* ── money ── */
+  .money{margin-top:16px}
+  .money-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+  .money-title h3{font-size:14.5px; margin:0; font-weight:700}
+  .amount-row{display:flex; gap:8px}
+  .amount-input{position:relative; flex:1}
+  .amount-input input{padding-right:38px; font-size:17px; font-weight:700; letter-spacing:.01em}
+  .amount-input .won{position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--ink-3); pointer-events:none}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+  .chip{font-size:12.5px; padding:7px 11px; border-radius:999px; background:rgba(255,255,255,.055); border:1px solid var(--line); color:var(--ink-2); font-weight:600}
+  .chip:active{background:rgba(232,195,122,.16)}
+  .total-card{
+    margin-top:16px; border-radius:18px; padding:16px;
+    background:radial-gradient(90% 120% at 100% 0%, rgba(232,195,122,.16), transparent 60%), rgba(255,255,255,.04);
+    border:1px solid rgba(232,195,122,.2);
+  }
+  .total-label{font-size:12px; color:var(--gold); letter-spacing:.04em}
+  .total-value{font-size:30px; font-weight:800; letter-spacing:-.03em; margin:4px 0 2px; font-variant-numeric:tabular-nums}
+  .total-value small{font-size:15px; font-weight:600; color:var(--ink-2); margin-left:3px}
+  .stats{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--ink-3); margin-top:6px}
+  .stats b{color:var(--ink-2); font-weight:600}
+  .chart{margin-top:16px; display:flex; align-items:flex-end; gap:5px; height:88px; padding:0 1px}
+  .col{flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:5px; height:100%}
+  .col .stem{width:100%; max-width:16px; border-radius:6px 6px 3px 3px; background:linear-gradient(180deg,rgba(232,195,122,.85),rgba(232,195,122,.28)); min-height:3px; transition:height .4s ease}
+  .col.zero .stem{background:rgba(255,255,255,.1)}
+  .col.today .stem{background:linear-gradient(180deg,#fbe3b0,#e0b56b); box-shadow:0 0 14px -4px rgba(232,195,122,.9)}
+  .col .d{font-size:10px; color:var(--ink-3)}
+  .col.today .d{color:var(--gold); font-weight:700}
+  .chart-note{font-size:11.5px; color:var(--ink-3); margin-top:8px; display:flex; justify-content:space-between; gap:8px}
+  .copy-line{margin-top:14px; text-align:center}
+  .copy-line button{font-size:12.5px; color:var(--ink-3); text-decoration:underline; text-underline-offset:3px; padding:8px}
+
+  /* ── links ── */
+  .lead{font-size:13.5px; color:var(--ink-2); margin:0 2px 14px; line-height:1.65}
+  .link-card{
+    display:block; text-decoration:none; color:inherit;
+    border-radius:20px; padding:16px;
+    background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.022));
+    border:1px solid var(--line);
+    margin-bottom:11px;
+    transition:transform .14s ease, border-color .18s ease;
+  }
+  .link-card:active{transform:scale(.985)}
+  .link-top{display:flex; align-items:center; gap:11px}
+  .link-emoji{width:40px; height:40px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:20px; background:rgba(255,255,255,.06); border:1px solid var(--line); flex:0 0 auto}
+  .link-name{font-size:15px; font-weight:700; letter-spacing:-.02em}
+  .link-sub{font-size:12px; color:var(--ink-3); margin-top:2px}
+  .link-desc{font-size:13px; color:var(--ink-2); line-height:1.6; margin:11px 0 0}
+  .link-go{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; font-size:12.5px; color:var(--gold); font-weight:650}
+  .link-go .arrow{font-size:14px}
+  .badge{display:inline-block; font-size:10.5px; padding:3px 7px; border-radius:6px; background:rgba(232,195,122,.14); color:var(--gold); border:1px solid rgba(232,195,122,.26); margin-left:6px; vertical-align:1px; font-weight:700}
+  .badge.lav{background:rgba(185,166,255,.14); color:var(--lav); border-color:rgba(185,166,255,.3)}
+  .disclosure{font-size:11.5px; color:var(--ink-3); line-height:1.7; margin:14px 2px 0; padding:12px 13px; border-radius:14px; background:rgba(255,255,255,.03); border:1px dashed var(--line-strong)}
+
+  /* ── footer + nav ── */
+  .credit{text-align:center; font-size:11.5px; color:#6a6379; margin:26px 0 4px; line-height:1.7}
+  .credit b{color:var(--ink-3); font-weight:600}
+  nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(18,16,26,.86);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border-top:1px solid var(--line);
+  }
+  .nav-inner{max-width:480px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+  .nav-btn{
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    padding:7px 4px; border-radius:14px; color:var(--ink-3);
+    font-size:11px; font-weight:650; letter-spacing:-.01em;
+    transition:color .16s ease, background .16s ease;
+  }
+  .nav-btn .icon{font-size:19px; opacity:.75; transition:opacity .16s ease, transform .16s ease}
+  .nav-btn.active{color:var(--gold); background:rgba(232,195,122,.09)}
+  .nav-btn.active .icon{opacity:1; transform:translateY(-1px)}
+
+  /* ── toast ── */
+  .toast{
+    position:fixed; left:50%; bottom:calc(82px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+    background:#f2ede3; color:#201b15; font-size:13px; font-weight:650;
+    padding:11px 17px; border-radius:14px; box-shadow:0 14px 30px -12px rgba(0,0,0,.7);
+    opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; z-index:60; max-width:88%; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.001s !important}
+  }
+  @media (max-width:360px){
+    .app{padding-left:14px; padding-right:14px}
+    .face{padding:22px 19px; min-height:300px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="dot"></span>갓생 일기장 · WINSOME STUDIO</div>
+    <h1>윈썸 갓생 허브<span>.</span></h1>
+    <p class="today"><b id="dateLabel">11월 26일 목요일</b><span>·</span><span>퇴근 후 10분 루틴</span></p>
+  </header>
+
+  <main>
+    <!-- ───── 1. 철학 한 줄 ───── -->
+    <section class="screen active" id="screen-quote" aria-labelledby="tab-quote">
+      <div class="section-head">
+        <h2>오늘의 철학 한 줄</h2>
+        <span class="meta" id="quoteIndex">1 / 24</span>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-inner" id="cardInner">
+          <div class="face front" id="faceFront">
+            <div class="label">📜 오늘의 문장</div>
+            <p class="quote" id="quoteText"><span class="q">“</span>우리를 괴롭히는 것은 사건 자체가 아니라, 그 사건에 대한 우리의 생각이다.<span class="q">”</span></p>
+            <div class="byline"><b id="quoteAuthor">에픽테토스</b> · <span id="quoteSource">《엔키리디온》</span></div>
+            <span class="hint">카드를 눌러 실천 질문 보기 ↻</span>
+          </div>
+          <div class="face back" id="faceBack">
+            <div class="label">🌙 오늘의 실천</div>
+            <div class="mid">
+              <p class="practice-lead">오늘 딱 한 번이면 충분해요</p>
+              <p class="practice" id="practiceText">지금 마음에 걸리는 일을 '사실'과 '내 생각' 두 칸으로 나눠 적어보세요.</p>
+            </div>
+            <div class="byline">— <b id="backAuthor">에픽테토스</b>의 문장에서</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-primary full" id="copyQuote" type="button"><span class="icon">📋</span>오늘 문구 복사</button>
+        <button class="btn btn-ghost" id="newQuote" type="button"><span class="icon">🎲</span>새 카드 뽑기</button>
+        <button class="btn btn-ghost" id="flipCard" type="button"><span class="icon">🔄</span>카드 뒤집기</button>
+      </div>
+
+      <p class="mini-tip">마음에 드는 문장은 복사해서 스레드·인스타에 그대로 붙여 넣어 보세요. 채널 안내와 해시태그까지 함께 복사돼요.</p>
+      <p class="credit">갓생 일기장 | <b>WINSOME STUDIO</b> (@winsome_vlog)</p>
+    </section>
+
+    <!-- ───── 2. 앱테크 ───── -->
+    <section class="screen" id="screen-money" aria-labelledby="tab-money">
+      <div class="section-head">
+        <h2>퇴근 후 앱테크</h2>
+        <span class="meta" id="routineMeta">오늘 0 / 4</span>
+      </div>
+
+      <div class="panel">
+        <div class="streak-row">
+          <div class="streak off" id="streakChip"><span>🔥</span><span id="streakText">연속 0일</span></div>
+          <div class="progress-wrap">
+            <div class="progress-text"><span>오늘의 루틴</span><span><b id="progressCount">0/4</b></span></div>
+            <div class="bar"><i id="progressBar"></i></div>
+          </div>
+        </div>
+
+        <ul class="list" id="routineList" aria-label="오늘의 앱테크 체크리스트"></ul>
+
+        <form class="add-row" id="addForm" autocomplete="off">
+          <input type="text" id="addInput" placeholder="루틴 추가 (예: 네이버페이 출석)" maxlength="30" aria-label="새 루틴 이름">
+          <button class="btn btn-sm btn-ghost" type="submit">추가</button>
+        </form>
+        <p class="mini-tip">날짜가 바뀌면 체크가 자동으로 새로 시작돼요. 항목은 ×로 지우고 다시 추가할 수 있어요.</p>
+      </div>
+
+      <div class="panel money">
+        <div class="money-title">
+          <h3>오늘 모은 금액</h3>
+          <span class="meta" id="todaySaved" style="font-size:12px;color:var(--ink-3)"></span>
+        </div>
+        <div class="amount-row">
+          <div class="amount-input">
+            <input type="number" id="amountInput" inputmode="numeric" min="0" max="10000000" step="10" placeholder="0" aria-label="오늘 모은 금액(원)">
+            <span class="won">원</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="saveAmount" type="button" style="min-width:74px">저장</button>
+        </div>
+        <div class="chips" id="chips" aria-label="빠른 금액 추가">
+          <button class="chip" type="button" data-add="100">+100</button>
+          <button class="chip" type="button" data-add="500">+500</button>
+          <button class="chip" type="button" data-add="1000">+1,000</button>
+          <button class="chip" type="button" data-add="3000">+3,000</button>
+        </div>
+
+        <div class="total-card">
+          <div class="total-label" id="monthLabel">2026년 11월 누적</div>
+          <div class="total-value"><span id="monthTotal">0</span><small>원</small></div>
+          <div class="stats">
+            <span>기록한 날 <b id="daysCount">0일</b></span>
+            <span>하루 평균 <b id="dayAvg">0원</b></span>
+            <span>최고 <b id="bestDay">0원</b></span>
+          </div>
+          <div class="chart" id="chart" aria-hidden="true"></div>
+          <div class="chart-note"><span>최근 14일</span><span id="chartSum">합계 0원</span></div>
+          <div class="copy-line"><button type="button" id="copyRecord">오늘 기록 복사</button></div>
+        </div>
+      </div>
+
+      <p class="credit">갓생 일기장 | <b>WINSOME STUDIO</b> (@winsome_vlog)</p>
+    </section>
+
+    <!-- ───── 3. 혜택·채널 ───── -->
+    <section class="screen" id="screen-links" aria-labelledby="tab-links">
+      <div class="section-head">
+        <h2>추천 혜택 &amp; 윈썸 채널</h2>
+      </div>
+      <p class="lead">윈썸이 직접 쓰고 있는 앱테크와 도구예요. 링크는 모두 새 창에서 열려요.</p>
+
+      <a class="link-card" href="https://lite.tiktok.com/t/ZS9PHyM8cBdA6-Xukg2/" target="_blank" rel="noopener noreferrer">
+        <div class="link-top">
+          <div class="link-emoji">🎁</div>
+          <div>
+            <div class="link-name">틱톡 라이트 초대 혜택<span class="badge">추천</span></div>
+            <div class="link-sub">신규 가입 시 초대 혜택이 적용될 수 있어요</div>
+          </div>
+        </div>
+        <p class="link-desc">짧은 영상 보면서 소소하게 포인트를 모으는 앱테크. 퇴근 후 10분, 출석만 해도 시작이 돼요.</p>
+        <div class="link-go"><span>초대 링크 열기</span><span class="arrow">↗</span></div>
+      </a>
+
+      <a class="link-card" href="https://pickle.com/i/GCRF8LHYBFRW" target="_blank" rel="noopener noreferrer">
+        <div class="link-top">
+          <div class="link-emoji">🥒</div>
+          <div>
+            <div class="link-name">나만의 AI 비서 피클<span class="badge lav">초대</span></div>
+            <div class="link-sub">일정·글쓰기·검색을 대신해 주는 AI 비서</div>
+          </div>
+        </div>
+        <p class="link-desc">이 앱도 피클과 함께 만든 거예요. 블로그 글감 정리부터 하루 계획까지 맡겨 보세요.</p>
+        <div class="link-go"><span>피클 시작하기</span><span class="arrow">↗</span></div>
+      </a>
+
+      <a class="link-card" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener noreferrer">
+        <div class="link-top">
+          <div class="link-emoji">📔</div>
+          <div>
+            <div class="link-name">네이버 블로그 '갓생 일기장'</div>
+            <div class="link-sub">blog.naver.com/winsome95_</div>
+          </div>
+        </div>
+        <p class="link-desc">매일 한 줄 철학, 앱테크 기록, 마음 건강과 인식개선 이야기를 글로 씁니다.</p>
+        <div class="link-go"><span>블로그 보러 가기</span><span class="arrow">↗</span></div>
+      </a>
+
+      <a class="link-card" href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener noreferrer">
+        <div class="link-top">
+          <div class="link-emoji">🎬</div>
+          <div>
+            <div class="link-name">유튜브 @winsome_vlog</div>
+            <div class="link-sub">환경·동물·인문학 이야기를 영상으로</div>
+          </div>
+        </div>
+        <p class="link-desc">얼굴 없이 만드는 다큐형 짧은 영상. 구독해 두시면 새 편이 올라올 때 가장 먼저 보실 수 있어요.</p>
+        <div class="link-go"><span>채널 보러 가기</span><span class="arrow">↗</span></div>
+      </a>
+
+      <p class="disclosure">알려드려요 — 위 초대 링크로 가입하시면 윈썸에게도 작은 혜택이 돌아갈 수 있어요. 그래서 이 앱은 무료로 만들고 있어요. 부담 없이 둘러봐 주세요 🙂</p>
+      <p class="credit">갓생 일기장 | <b>WINSOME STUDIO</b> (@winsome_vlog)</p>
+    </section>
+  </main>
+</div>
+
+<nav aria-label="주요 화면">
+  <div class="nav-inner">
+    <button class="nav-btn active" id="tab-quote" data-tab="quote" type="button" aria-current="page"><span class="icon">📜</span>오늘의 한 줄</button>
+    <button class="nav-btn" id="tab-money" data-tab="money" type="button"><span class="icon">🪙</span>앱테크</button>
+    <button class="nav-btn" id="tab-links" data-tab="links" type="button"><span class="icon">🎁</span>혜택·채널</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="srLive" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════ 명언 데이터 (24개) ══════════ */
+  var QUOTES = [
+    { t: "우리를 괴롭히는 것은 사건 자체가 아니라, 그 사건에 대한 우리의 생각이다.", a: "에픽테토스", s: "《엔키리디온》",
+      p: "지금 마음에 걸리는 일을 '사실'과 '내 생각' 두 칸으로 나눠 적어보세요." },
+    { t: "어떤 것은 우리 힘 안에 있고, 어떤 것은 힘 밖에 있다. 그 둘을 구별하는 데서 평정이 시작된다.", a: "에픽테토스", s: "《엔키리디온》",
+      p: "오늘 애쓰고 있는 것 중 '내 힘 밖'인 것을 하나 골라 표시해 보세요." },
+    { t: "모든 일에는 두 개의 손잡이가 있다. 잡히는 쪽을 잡아라.", a: "에픽테토스", s: "《엔키리디온》",
+      p: "요즘 힘든 일 하나를 '내가 잡을 수 있는 손잡이'로 바꿔 적어보세요." },
+    { t: "자기 자신의 주인이 되지 못한 사람은 자유롭지 않다.", a: "에픽테토스", s: "《대화록》",
+      p: "오늘 나를 움직인 것이 내 뜻인지, 남의 눈치인지 한 번만 물어보세요." },
+    { t: "영혼은 생각의 색으로 물든다.", a: "마르쿠스 아우렐리우스", s: "《명상록》",
+      p: "오늘 머릿속에 가장 오래 머문 생각 한 줄을 적어보세요." },
+    { t: "행동을 가로막는 것이 오히려 행동의 길이 된다.", a: "마르쿠스 아우렐리우스", s: "《명상록》",
+      p: "오늘 막혔다고 느낀 일을 '길'로 바꾸려면 무엇이 필요할지 적어보세요." },
+    { t: "가장 좋은 복수는 그와 닮아지지 않는 것이다.", a: "마르쿠스 아우렐리우스", s: "《명상록》",
+      p: "오늘 서운했던 사람에게 닮아지고 싶지 않은 점 하나를 떠올려 보세요." },
+    { t: "아침이 힘들 때 떠올려라. 나는 사람으로서 해야 할 일을 하러 일어난다.", a: "마르쿠스 아우렐리우스", s: "《명상록》",
+      p: "내일 아침, 일어나서 가장 먼저 할 한 가지를 지금 정해두세요." },
+    { t: "마음속으로 들어가라. 그 안에 네게 필요한 근원이 있다.", a: "마르쿠스 아우렐리우스", s: "《명상록》",
+      p: "10분만 알림을 끄고, 지금 내 마음이 어떤지 가만히 들어보세요." },
+    { t: "삶을 준비하는 사이에 삶은 지나간다.", a: "세네카", s: "《루킬리우스에게 보내는 편지》",
+      p: "'나중에'로 미뤄둔 일 하나를 오늘 5분만 시작해 보세요." },
+    { t: "우리에게 주어진 시간은 짧은 것이 아니라, 우리가 많이 낭비하는 것이다.", a: "세네카", s: "《인생의 짧음에 대하여》",
+      p: "오늘 새어 나간 10분은 어디였는지 하나만 찾아보세요." },
+    { t: "우리는 상상 속에서 현실보다 더 자주 괴로워한다.", a: "세네카", s: "《루킬리우스에게 보내는 편지》",
+      p: "걱정하는 일이 실제로 일어날 확률을 0에서 100 사이로 적어보세요." },
+    { t: "마음을 바꿔야지, 장소를 바꿀 필요는 없다.", a: "세네카", s: "《루킬리우스에게 보내는 편지》",
+      p: "'환경 탓'이라고 생각한 일에서 내가 바꿀 수 있는 한 가지를 찾아보세요." },
+    { t: "성찰하지 않는 삶은 살 가치가 없다.", a: "소크라테스", s: "플라톤 《소크라테스의 변명》",
+      p: "오늘 하루를 한 문장으로 적고, 그 문장에 한 줄 답해 보세요." },
+    { t: "너 자신을 알라.", a: "소크라테스", s: "델포이 신전의 격언",
+      p: "요즘 나를 가장 자주 기쁘게 하는 것과 지치게 하는 것을 하나씩 적어보세요." },
+    { t: "우리는 정의로운 행동을 반복함으로써 정의로워진다.", a: "아리스토텔레스", s: "《니코마코스 윤리학》",
+      p: "되고 싶은 사람의 행동을 오늘 딱 한 번 따라 해보세요." },
+    { t: "같은 강물은 두 번 흐르지 않는다.", a: "헤라클레이토스", s: "단편",
+      p: "오늘 같은 날은 다시 오지 않는다면, 오늘 꼭 남기고 싶은 한 가지는 무엇인가요?" },
+    { t: "성격이 곧 운명이다.", a: "헤라클레이토스", s: "단편",
+      p: "내가 반복하는 작은 습관 하나를 오늘만 의식해 보세요." },
+    { t: "충분함을 모르는 사람에게는 아무것도 충분하지 않다.", a: "에피쿠로스", s: "《단편집》",
+      p: "오늘 '이 정도면 충분하다'고 말할 수 있는 것 하나를 정해보세요." },
+    { t: "지금 가진 것은 한때 간절히 바라던 것이다.", a: "에피쿠로스", s: "《바티칸 격언》",
+      p: "지금 곁에 있는 것 중 '한때 갖고 싶었던 것' 하나를 떠올려 보세요." },
+    { t: "정원과 책이 있다면 필요한 것은 다 가진 셈이다.", a: "키케로", s: "《바로에게 보내는 편지》",
+      p: "오늘 30분을 책이나 산책으로 채워보세요. 스크롤 대신요." },
+    { t: "천 리 길도 한 걸음에서 시작된다.", a: "노자", s: "《도덕경》",
+      p: "오늘 시작할 일의 '첫 한 걸음'만 아주 작게 정해보세요." },
+    { t: "남을 아는 사람은 지혜롭고, 자신을 아는 사람은 밝다.", a: "노자", s: "《도덕경》",
+      p: "오늘 나에 대해 새로 알게 된 것 한 가지를 적어보세요." },
+    { t: "아는 것을 안다 하고 모르는 것을 모른다 하는 것, 그것이 아는 것이다.", a: "공자", s: "《논어》",
+      p: "오늘 '모른다'고 말해도 괜찮은 것 하나를 정해두세요." }
+  ];
+
+  /* ══════════ 저장소 ══════════ */
+  var KEY = "winsomeHub.v1";
+  var lastRaw = null;
+  var DEFAULT_ROUTINES = [
+    { id: "cherry", name: "체리포인트 출석", icon: "🍒" },
+    { id: "yasi", name: "틱톡 야시장털기", icon: "🎪" },
+    { id: "money", name: "돈나무 물주기", icon: "🌳" },
+    { id: "ttlite", name: "틱톡 라이트 출석·시청", icon: "📱" }
+  ];
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function todayStr() { return ymd(new Date()); }
+  function addDays(str, delta) {
+    var p = str.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
+    d.setDate(d.getDate() + delta);
+    return ymd(d);
+  }
+  function won(n) { return (Math.round(n) || 0).toLocaleString("ko-KR"); }
+
+  var state = load();
+
+  function load() {
+    var base = { v: 1, routines: DEFAULT_ROUTINES.slice(), checks: {}, earnings: {}, quoteIdx: null, quoteDate: null, lastVisit: todayStr() };
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
+    if (!raw) return base;
+    lastRaw = raw;
+    var s;
+    try { s = JSON.parse(raw); } catch (e) { s = null; }
+    if (!s || typeof s !== "object" || Array.isArray(s)) {
+      // 읽지 못한 기록은 지우지 않고 따로 보관한다.
+      try { window.localStorage.setItem(KEY + ".bak", raw); } catch (e) {}
+      return base;
+    }
+    if (!Array.isArray(s.routines) || !s.routines.length) s.routines = DEFAULT_ROUTINES.slice();
+    if (!s.checks || typeof s.checks !== "object") s.checks = {};
+    if (!s.earnings || typeof s.earnings !== "object") s.earnings = {};
+    s.v = 1;
+    return s;
+  }
+
+  function save() {
+    try {
+      prune();
+      var j = JSON.stringify(state);
+      lastRaw = j;
+      window.localStorage.setItem(KEY, j);
+    } catch (e) { /* 저장 공간이 막혀도 화면은 계속 동작 */ }
+  }
+
+  // 화면을 여는 시점에는 바뀐 게 있을 때만 저장한다(저장된 기록을 덮어쓰지 않도록).
+  function saveIfChanged() {
+    try {
+      prune();
+      var j = JSON.stringify(state);
+      if (j !== lastRaw) {
+        lastRaw = j;
+        window.localStorage.setItem(KEY, j);
+      }
+    } catch (e) {}
+  }
+
+  function prune() {
+    var limit = addDays(todayStr(), -400);
+    Object.keys(state.checks).forEach(function (d) { if (d < limit) delete state.checks[d]; });
+    Object.keys(state.earnings).forEach(function (d) { if (d < limit) delete state.earnings[d]; });
+  }
+
+  /* ══════════ 공통 UI ══════════ */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    document.getElementById("srLive").textContent = msg;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2100);
+  }
+
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-2000px";
+      ta.style.left = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : "복사가 막혔어요. 문장을 길게 눌러 직접 복사해 주세요.");
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ══════════ 날짜 라벨 ══════════ */
+  var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+  function dateLabel() {
+    var d = new Date();
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DAYS[d.getDay()] + "요일";
+  }
+
+  /* ══════════ 탭 ══════════ */
+  var tabs = ["quote", "money", "links"];
+  function showTab(name) {
+    tabs.forEach(function (t) {
+      var scr = document.getElementById("screen-" + t);
+      var btn = document.getElementById("tab-" + t);
+      var on = t === name;
+      if (scr) scr.classList.toggle("active", on);
+      if (btn) {
+        btn.classList.toggle("active", on);
+        if (on) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      }
+    });
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(function (t) {
+    var btn = document.getElementById("tab-" + t);
+    if (btn) btn.addEventListener("click", function () { showTab(t); });
+  });
+
+  /* ══════════ 1. 철학 카드 ══════════ */
+  var cardInner = document.getElementById("cardInner");
+  var current = 0;
+
+  function dateSeed() {
+    var d = new Date();
+    var n = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    return Math.abs(n) % QUOTES.length;
+  }
+
+  function renderQuote(idx, flipReset) {
+    current = ((idx % QUOTES.length) + QUOTES.length) % QUOTES.length;
+    var q = QUOTES[current];
+    document.getElementById("quoteText").innerHTML = '<span class="q">“</span>' + esc(q.t) + '<span class="q">”</span>';
+    document.getElementById("quoteAuthor").textContent = q.a;
+    document.getElementById("quoteSource").textContent = q.s;
+    document.getElementById("practiceText").textContent = q.p;
+    document.getElementById("backAuthor").textContent = q.a;
+    document.getElementById("quoteIndex").textContent = (current + 1) + " / " + QUOTES.length;
+    if (flipReset) cardInner.classList.remove("flipped");
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function quoteShareText() {
+    var q = QUOTES[current];
+    return "📜 오늘의 철학 한 줄\n\n" +
+      "“" + q.t + "”\n" +
+      "— " + q.a + ", " + q.s + "\n\n" +
+      "🌙 오늘의 실천\n" + q.p + "\n\n" +
+      "매일 한 줄, 퇴근 후 마음 정리\n" +
+      "갓생 일기장 | WINSOME STUDIO (@winsome_vlog)\n" +
+      "#철학한줄 #마음챙김 #퇴근후루틴 #갓생일기장 #WINSOMESTUDIO";
+  }
+
+  document.getElementById("copyQuote").addEventListener("click", function () {
+    copyText(quoteShareText(), "오늘 문구를 복사했어요. 스레드에 붙여 넣어 보세요 ✨");
+  });
+  document.getElementById("newQuote").addEventListener("click", function () {
+    var next = current;
+    if (QUOTES.length > 1) {
+      var guard = 0;
+      while (next === current && guard < 30) { next = Math.floor(Math.random() * QUOTES.length); guard++; }
+    }
+    renderQuote(next, true);
+    state.quoteIdx = next;
+    state.quoteDate = todayStr();
+    save();
+    toast("새 문장을 뽑았어요");
+  });
+  cardInner.addEventListener("click", function () { cardInner.classList.toggle("flipped"); });
+  cardInner.setAttribute("tabindex", "0");
+  cardInner.setAttribute("role", "button");
+  cardInner.setAttribute("aria-label", "철학 카드 뒤집기");
+  cardInner.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cardInner.classList.toggle("flipped"); }
+  });
+  document.getElementById("flipCard").addEventListener("click", function () {
+    cardInner.classList.toggle("flipped");
+  });
+
+  /* ══════════ 2. 앱테크 ══════════ */
+  var listEl = document.getElementById("routineList");
+
+  function todayChecks() {
+    var t = todayStr();
+    if (!state.checks[t]) state.checks[t] = {};
+    return state.checks[t];
+  }
+
+  function streakCount() {
+    var total = state.routines.length;
+    var start = todayStr();
+    var chk = todayChecks();
+    var activeToday = Object.keys(chk).some(function (k) { return chk[k] && hasRoutine(k); });
+    if (!activeToday) start = addDays(start, -1); // 오늘 아직 안 했으면 어제부터 계산
+    var n = 0;
+    for (var i = 0; i < 400; i++) {
+      var d = addDays(start, -i);
+      var c = state.checks[d] || {};
+      var done = Object.keys(c).some(function (k) { return c[k] && hasRoutine(k); });
+      if (!done) break;
+      n++;
+    }
+    return n;
+  }
+  function hasRoutine(id) {
+    return state.routines.some(function (r) { return r.id === id; });
+  }
+
+  function renderRoutines() {
+    var chk = todayChecks();
+    var total = state.routines.length;
+    var done = state.routines.filter(function (r) { return chk[r.id]; }).length;
+
+    document.getElementById("progressCount").textContent = done + "/" + total;
+    document.getElementById("routineMeta").textContent = "오늘 " + done + " / " + total;
+    document.getElementById("progressBar").style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+
+    var st = streakCount();
+    var chip = document.getElementById("streakChip");
+    document.getElementById("streakText").textContent = "연속 " + st + "일";
+    chip.classList.toggle("off", st < 1);
+    chip.title = st > 0 ? "체크한 날이 " + st + "일 연속 이어지고 있어요" : "오늘 하나 체크하면 연속 기록이 시작돼요";
+
+    if (!state.routines.length) {
+      listEl.innerHTML = '<li class="empty">루틴이 없어요. 아래에서 하나 추가해 보세요.</li>';
+      return;
+    }
+    listEl.innerHTML = "";
+    state.routines.forEach(function (r) {
+      var li = document.createElement("li");
+      li.className = "item" + (chk[r.id] ? " done" : "");
+      li.setAttribute("data-id", r.id);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "check";
+      btn.setAttribute("role", "checkbox");
+      btn.setAttribute("aria-checked", chk[r.id] ? "true" : "false");
+      btn.setAttribute("aria-label", r.name + " 체크");
+      btn.textContent = "✓";
+
+      var nm = document.createElement("span");
+      nm.className = "item-name";
+      nm.textContent = (r.icon ? r.icon + " " : "") + r.name;
+
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "del";
+      del.setAttribute("aria-label", r.name + " 삭제");
+      del.textContent = "×";
+
+      btn.addEventListener("click", function () { toggleRoutine(r.id); });
+      del.addEventListener("click", function () { removeRoutine(r.id, r.name); });
+
+      li.appendChild(btn);
+      li.appendChild(nm);
+      li.appendChild(del);
+      listEl.appendChild(li);
+    });
+  }
+
+  function toggleRoutine(id) {
+    var chk = todayChecks();
+    var was = !!chk[id];
+    if (was) delete chk[id]; else chk[id] = true;
+    save();
+    renderRoutines();
+    var total = state.routines.length;
+    var done = state.routines.filter(function (r) { return todayChecks()[r.id]; }).length;
+    if (!was && total > 0 && done === total) { toast("오늘 루틴 완주! 🎉"); }
+    else if (!was) { toast("체크 완료"); }
+  }
+
+  function removeRoutine(id, name) {
+    var ok = window.confirm("'" + name + "' 항목을 지울까요? 지난 기록은 그대로 남아요.");
+    if (!ok) return;
+    state.routines = state.routines.filter(function (r) { return r.id !== id; });
+    delete todayChecks()[id];
+    save();
+    renderRoutines();
+    toast("항목을 지웠어요");
+  }
+
+  document.getElementById("addForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("addInput");
+    var name = (input.value || "").trim().replace(/\s+/g, " ");
+    if (!name) { toast("추가할 루틴 이름을 적어 주세요"); input.focus(); return; }
+    if (name.length > 30) name = name.slice(0, 30);
+    if (state.routines.some(function (r) { return r.name === name; })) { toast("이미 있는 항목이에요"); return; }
+    state.routines.push({ id: "r" + Date.now().toString(36), name: name, icon: "✳️" });
+    input.value = "";
+    save();
+    renderRoutines();
+    toast("'" + name + "' 추가했어요");
+  });
+
+  /* ── 수익 기록 ── */
+  var amountInput = document.getElementById("amountInput");
+
+  function todayAmount() { return state.earnings[todayStr()] || 0; }
+
+  function monthKey() {
+    var d = new Date();
+    return { y: d.getFullYear(), m: d.getMonth() + 1, prefix: d.getFullYear() + "-" + pad2(d.getMonth() + 1) };
+  }
+
+  function renderMoney() {
+    var mk = monthKey();
+    document.getElementById("monthLabel").textContent = mk.y + "년 " + mk.m + "월 누적";
+    var sum = 0, days = 0, best = 0;
+    Object.keys(state.earnings).forEach(function (d) {
+      if (d.indexOf(mk.prefix) === 0) {
+        var v = Number(state.earnings[d]) || 0;
+        if (v > 0) { sum += v; days++; if (v > best) best = v; }
+      }
+    });
+    document.getElementById("monthTotal").textContent = won(sum);
+    document.getElementById("daysCount").textContent = days + "일";
+    document.getElementById("dayAvg").textContent = won(days ? sum / days : 0) + "원";
+    document.getElementById("bestDay").textContent = won(best) + "원";
+
+    var t = todayAmount();
+    document.getElementById("todaySaved").textContent = t > 0 ? "오늘 " + won(t) + "원 기록됨" : "아직 기록 전";
+    if (document.activeElement !== amountInput) amountInput.value = t > 0 ? String(t) : "";
+
+    // 최근 14일 막대
+    var chart = document.getElementById("chart");
+    chart.innerHTML = "";
+    var vals = [], max = 1, sum14 = 0;
+    for (var i = 13; i >= 0; i--) {
+      var d = addDays(todayStr(), -i);
+      var v = Number(state.earnings[d]) || 0;
+      vals.push({ d: d, v: v });
+      if (v > max) max = v;
+      sum14 += v;
+    }
+    vals.forEach(function (o) {
+      var col = document.createElement("div");
+      col.className = "col" + (o.v === 0 ? " zero" : "") + (o.d === todayStr() ? " today" : "");
+      var stem = document.createElement("div");
+      stem.className = "stem";
+      stem.style.height = o.v > 0 ? Math.max(8, Math.round(o.v / max * 64)) + "px" : "7px";
+      var lab = document.createElement("div");
+      lab.className = "d";
+      lab.textContent = o.d.slice(8) | 0;
+      col.title = o.d + " · " + won(o.v) + "원";
+      col.appendChild(stem);
+      col.appendChild(lab);
+      chart.appendChild(col);
+    });
+    document.getElementById("chartSum").textContent = "합계 " + won(sum14) + "원";
+  }
+
+  function saveAmount() {
+    var raw = (amountInput.value || "").replace(/[^0-9]/g, "");
+    var v = raw ? Math.min(parseInt(raw, 10), 10000000) : 0;
+    if (v > 0) state.earnings[todayStr()] = v;
+    else delete state.earnings[todayStr()];
+    save();
+    renderMoney();
+    toast(v > 0 ? "오늘 " + won(v) + "원 기록했어요" : "오늘 기록을 지웠어요");
+  }
+
+  document.getElementById("saveAmount").addEventListener("click", saveAmount);
+  amountInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveAmount(); } });
+  document.getElementById("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-add]");
+    if (!b) return;
+    var add = parseInt(b.getAttribute("data-add"), 10) || 0;
+    var cur = parseInt((amountInput.value || "0").replace(/[^0-9]/g, ""), 10) || 0;
+    amountInput.value = String(Math.min(cur + add, 10000000));
+    saveAmount();
+  });
+
+  function recordShareText() {
+    var mk = monthKey();
+    var sum = 0, days = 0;
+    Object.keys(state.earnings).forEach(function (d) {
+      if (d.indexOf(mk.prefix) === 0) {
+        var v = Number(state.earnings[d]) || 0;
+        if (v > 0) { sum += v; days++; }
+      }
+    });
+    var chk = todayChecks();
+    var done = state.routines.filter(function (r) { return chk[r.id]; }).length;
+    var lines = "🪙 퇴근 후 앱테크 기록\n";
+    lines += dateLabel() + "\n";
+    lines += "오늘 모은 금액 " + won(todayAmount()) + "원\n";
+    lines += "루틴 " + done + "/" + state.routines.length + " 완료 · 연속 " + streakCount() + "일\n";
+    lines += mk.m + "월 누적 " + won(sum) + "원 (" + days + "일 기록)\n\n";
+    lines += "갓생 일기장 | WINSOME STUDIO (@winsome_vlog)";
+    return lines;
+  }
+  document.getElementById("copyRecord").addEventListener("click", function () {
+    copyText(recordShareText(), "오늘 기록을 복사했어요");
+  });
+
+  /* ══════════ 시작 ══════════ */
+  function boot() {
+    document.getElementById("dateLabel").textContent = dateLabel();
+    // 오늘 카드: 저장된 카드가 오늘 것이면 그대로, 아니면 날짜 기반
+    if (state.quoteDate === todayStr() && typeof state.quoteIdx === "number" && state.quoteIdx >= 0) {
+      renderQuote(state.quoteIdx, true);
+    } else {
+      renderQuote(dateSeed(), true);
+      state.quoteIdx = current;
+      state.quoteDate = todayStr();
+    }
+    state.lastVisit = todayStr();
+    saveIfChanged();
+    renderRoutines();
+    renderMoney();
+  }
+
+  // 자정이 지나 앱을 켜둔 경우 자동으로 새 날짜로 전환
+  setInterval(function () {
+    if (state.lastVisit !== todayStr()) {
+      document.getElementById("dateLabel").textContent = dateLabel();
+      state.quoteIdx = dateSeed();
+      state.quoteDate = todayStr();
+      state.lastVisit = todayStr();
+      save();
+      renderQuote(state.quoteIdx, true);
+      renderRoutines();
+      renderMoney();
+      toast("날짜가 바뀌었어요. 오늘의 루틴을 새로 시작해요 🌙");
+    }
+  }, 30000);
+
+  boot();
+})();
+</script>
+</body>
+</html>

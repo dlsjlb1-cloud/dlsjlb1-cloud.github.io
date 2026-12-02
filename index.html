@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12101a">
+<meta name="description" content="갓생 일기장 | WINSOME STUDIO가 만든 웹앱·게임 두 개. 작은 생명 지키기(도감 수집 미니게임)와 윈썸 갓생 허브(철학 한 줄·앱테크 기록).">
+<title>갓생 일기장 | WINSOME STUDIO — 웹앱 · 게임</title>
+<meta property="og:title" content="갓생 일기장 | WINSOME STUDIO — 웹앱 · 게임">
+<meta property="og:description" content="손으로 만든 웹앱 두 개. 멸종위기 동물 도감 미니게임과 퇴근 후 앱테크·철학 한 줄 허브.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsjlb1-cloud.github.io/">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/game/preview-start.png">
+<link rel="canonical" href="https://dlsjlb1-cloud.github.io/">
+<style>
+  :root{
+    --bg:#12101a; --bg-2:#191622;
+    --card:#1d1a27; --card-2:#241f31;
+    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+    --ink:#f1ece4; --ink-2:#c9c2d6; --ink-3:#8e879c;
+    --gold:#e8c37a; --gold-deep:#c9a45c; --lav:#b9a6ff; --mint:#8fd7c0;
+    --radius:22px; --shadow:0 18px 40px -22px rgba(0,0,0,.9);
+    --font:"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕","Noto Sans CJK KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font); color:var(--ink); min-height:100vh; line-height:1.55;
+    letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    background:
+      radial-gradient(120% 60% at 12% -8%, rgba(185,166,255,.16), transparent 60%),
+      radial-gradient(90% 50% at 92% 4%, rgba(232,195,122,.12), transparent 62%),
+      var(--bg);
+  }
+  .app{max-width:480px;margin:0 auto;padding:26px 18px 40px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+  .brand .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(232,195,122,.8)}
+  h1{font-size:25px;line-height:1.32;margin:14px 0 8px;font-weight:800;letter-spacing:-.03em}
+  h1 span{color:var(--gold)}
+  .lead{font-size:13.5px;color:var(--ink-2);margin:0 0 22px}
+  .grid{display:grid;gap:14px}
+  a.card{
+    display:block;text-decoration:none;color:inherit;position:relative;
+    background:linear-gradient(160deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 18px 18px;box-shadow:var(--shadow);
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  a.card:hover,a.card:focus-visible{transform:translateY(-2px);border-color:var(--line-strong);outline:none}
+  .card .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .card h2{font-size:19px;margin:8px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .card p{margin:0;font-size:13px;color:var(--ink-2)}
+  .card .go{margin-top:14px;font-size:12.5px;color:var(--gold);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+  .card.game{border-color:rgba(94,230,192,.22)}
+  .card.game .kicker{color:var(--mint)}
+  .card.game .go{color:var(--mint)}
+  .card.hub .kicker{color:var(--lav)}
+  .badge{
+    position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:700;
+    padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-3)
+  }
+  .note{
+    margin-top:22px;padding:15px 16px;border-radius:16px;border:1px dashed var(--line-strong);
+    font-size:12px;color:var(--ink-3);line-height:1.7
+  }
+  .note b{color:var(--ink-2);font-weight:600}
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+  footer .links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  footer a{
+    color:var(--ink-2);text-decoration:none;font-size:12px;padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.02)
+  }
+  footer a:hover{border-color:var(--line-strong);color:var(--ink)}
+  .copy{font-family:var(--serif);font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="brand"><span class="dot"></span>WINSOME STUDIO</div>
+  <h1>갓생 일기장이 만든<br><span>웹앱 두 개</span></h1>
+  <p class="lead">설치 없이 링크만 열면 바로 쓰는 앱입니다. 기록은 보는 사람의 브라우저에만 저장돼요.</p>
+
+  <div class="grid">
+    <a class="card game" href="./game/">
+      <span class="badge">게임</span>
+      <div class="kicker">1호작 · 1분 미니게임</div>
+      <h2>작은 생명 지키기</h2>
+      <p>바키타 돌고래 · 틸카요 · 한국표범의 실제 이야기를 도감으로 모으는 게임. 점수 100·300·500마다 이야기가 열립니다.</p>
+      <span class="go">게임 시작하기 →</span>
+    </a>
+
+    <a class="card hub" href="./hub/">
+      <span class="badge">앱</span>
+      <div class="kicker">2호작 · 매일 쓰는 허브</div>
+      <h2>윈썸 갓생 허브</h2>
+      <p>오늘의 철학 한 줄과 퇴근 후 앱테크 체크리스트, 수익 기록. 날짜가 바뀌면 자동으로 새 하루가 시작됩니다.</p>
+      <span class="go">허브 열기 →</span>
+    </a>
+  </div>
+
+  <div class="note">
+    <b>기록은 이 브라우저에만 남습니다.</b> 폰과 PC는 따로 쌓이고, 방문 기록을 지우면 함께 지워집니다.
+    폰에서는 브라우저 메뉴의 <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생겨요.
+  </div>
+
+  <footer>
+    <div class="links">
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://lite.tiktok.com/t/ZS9PHyM8cBdA6-Xukg2/" target="_blank" rel="noopener">틱톡 라이트</a>
+    </div>
+    <div class="copy">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</div>
+  </footer>
+</main>
+</body>
+</html>
