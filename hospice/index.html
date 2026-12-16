@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#19181D" media="(prefers-color-scheme: dark)">
+<meta name="description" content="호스피스·병동·외래, 요양병원, 주간보호센터와 실버타운에서 일하는 돌봄 근무자를 위한 마음 돌봄 수첩. 감정 온도 기록, 1분 회복, 교대·당직 리커버리 체크, 환자·가족 소망 메모, 면회·전화 안내, 프로그램 반응 메모, 위로의 대화 가이드.">
+<title>마음 돌봄 수첩 — 호스피스·의료인·돌봄 근무자</title>
+<meta property="og:title" content="마음 돌봄 수첩 — 호스피스·의료인·돌봄 근무자">
+<meta property="og:description" content="오늘도 누군가의 곁을 지킨 당신을 위한 1분 회복 수첩. 감정 온도, 교대 리커버리, 소망·면회·프로그램 메모, 위로의 대화 가이드.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsjlb1-cloud.github.io/hospice/">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/hospice/preview.png">
+<style>
+  /* ── 기본 · 색 ───────────────────────────── */
+  :root{
+    --bg:#F5F2EC;
+    --bg-2:#EFEBE3;
+    --glass:rgba(247,244,238,.86);
+    --card:#FDFCF8;
+    --card-2:#F7F3EC;
+    --ink:#2C2E36;
+    --ink-2:#575A66;
+    --ink-3:#8A8B96;
+    --line:#E6E0D6;
+    --line-2:#D6CEC1;
+    --sage:#6F8F7C;
+    --sage-deep:#4B6B58;
+    --sage-wash:#E8EFE9;
+    --on-sage:#FBFCF9;
+    --lav:#8B7FB2;
+    --lav-deep:#675B8F;
+    --lav-wash:#EDE9F5;
+    --sand:#B7996A;
+    --sand-deep:#8A6F45;
+    --sand-wash:#F4ECDE;
+    --rose:#A9716A;
+    --rose-wash:#F6E8E5;
+    --shadow:0 22px 44px -34px rgba(44,40,34,.6);
+    --r:22px;
+    --font:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:"Hahmlet","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
+    --hand:"Gaegu","Nanum Pen","Apple SD Gothic Neo","Malgun Gothic",cursive;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  [hidden]{display:none!important}
+  body{
+    margin:0;min-height:100vh;
+    font-family:var(--font);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    color:var(--ink);word-break:keep-all;overflow-wrap:break-word;
+    padding-bottom:calc(112px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 55% at 6% -12%, rgba(139,127,178,.13), transparent 62%),
+      radial-gradient(90% 46% at 100% 0%, rgba(111,143,124,.14), transparent 64%),
+      linear-gradient(180deg,#F8F5EF 0%, var(--bg) 42%, #F2EEE6 100%);
+    background-attachment:fixed;
+  }
+  img,svg{max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0}
+  a{color:var(--sage-deep)}
+  ::selection{background:var(--sage-wash)}
+  :focus-visible{outline:3px solid var(--sage);outline-offset:2px;border-radius:8px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+  .skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;text-decoration:none}
+  .skip:focus{top:12px}
+
+  /* ── 상단 ───────────────────────────── */
+  .top{
+    position:sticky;top:0;z-index:40;
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{
+    max-width:760px;margin:0 auto;padding:9px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{
+    width:36px;height:36px;flex:none;border-radius:12px;
+    display:grid;place-items:center;
+    background:linear-gradient(150deg,#7FA08B,#4B6B58);
+    box-shadow:0 6px 14px -8px rgba(75,107,88,.9);
+  }
+  .brand-mark svg{width:22px;height:22px}
+  .brand-tx{min-width:0}
+  .brand-tx b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-tx i{display:block;font-style:normal;font-size:10px;letter-spacing:.05em;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .date-chip{
+    flex:none;font-size:11.5px;font-weight:700;color:var(--ink-2);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;
+  }
+
+  /* ── 히어로 ───────────────────────────── */
+  .hero{padding:20px 0 4px}
+  .eyebrow{margin:0 0 12px;font-size:10px;font-weight:800;letter-spacing:.24em;color:var(--sage-deep);text-transform:uppercase}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;font-size:clamp(27px,7.6vw,40px);
+    line-height:1.36;letter-spacing:-.035em;margin:0 0 11px;color:var(--ink);
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--sage-deep);padding:0 2px;
+    background:linear-gradient(180deg,transparent 62%,var(--sage-wash) 62%,var(--sage-wash) 94%,transparent 94%);
+  }
+  .hero .lead{margin:0;font-size:13.2px;line-height:1.75;color:var(--ink-2);max-width:31em}
+  .places{margin:12px 0 0;font-size:10.8px;line-height:1.7;color:var(--ink-3);letter-spacing:.01em}
+  .hero-art{margin-top:12px;opacity:.85}
+  .hero-art svg{display:block;width:100%;height:38px}
+
+  /* ── 고지 ───────────────────────────── */
+  .notice{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--sand-wash);border:1px solid rgba(183,153,106,.32);
+    border-radius:16px;padding:11px 13px;margin:14px 0 16px;
+    color:var(--sand-deep);font-size:11.8px;line-height:1.7;
+  }
+  .notice svg{flex:none;width:17px;height:17px;margin-top:2px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .notice p{margin:0}
+  .notice b{font-weight:800}
+
+  /* ── 카드 ───────────────────────────── */
+  .view{display:flex;flex-direction:column;gap:14px;animation:fade .32s ease both}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:18px 16px;box-shadow:var(--shadow);scroll-margin-top:74px;
+  }
+  .card h2{
+    font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.02em;
+    margin:0;display:flex;align-items:center;gap:7px;line-height:1.45;
+  }
+  .card h2::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--sage);margin-top:1px}
+  .chead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .chead h2{margin:0}
+  .day-chip{flex:none;font-size:11px;font-weight:700;color:var(--ink-3);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sub{margin:7px 0 15px;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+  .sub b{color:var(--ink-2);font-weight:700}
+
+  /* ── 감정 온도계 ───────────────────────────── */
+  .gauge{margin:4px 0 2px}
+  .gauge-track{
+    position:relative;height:8px;border-radius:999px;
+    background:linear-gradient(90deg,var(--sage),var(--sand) 38%,var(--lav) 66%,var(--rose));
+    opacity:.9;
+  }
+  .gauge-mark{
+    position:absolute;top:50%;left:50%;width:18px;height:18px;margin-left:-9px;margin-top:-9px;
+    border-radius:50%;background:var(--card);border:3px solid var(--line-2);
+    box-shadow:0 3px 9px rgba(40,34,26,.22);opacity:.45;
+    transition:left .45s cubic-bezier(.34,1.4,.5,1),border-color .3s,opacity .3s;
+  }
+  .gauge-ends{display:flex;justify-content:space-between;margin-top:9px;font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+  .mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+  .mood{
+    display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0;
+    padding:12px 12px 11px;border-radius:15px;border:1px solid var(--line);
+    background:var(--card-2);cursor:pointer;transition:background .18s,border-color .18s,transform .18s;
+  }
+  .mood .mrow{display:flex;align-items:center;gap:7px}
+  .mood .mdot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--m);box-shadow:0 0 0 3px var(--mw)}
+  .mood b{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+  .mood .h{font-size:11px;line-height:1.5;color:var(--ink-3)}
+  .mood[aria-pressed="true"]{border-color:var(--m);background:var(--mw);box-shadow:inset 0 0 0 1px var(--m)}
+  .mood[aria-pressed="true"] .h{color:var(--ink-2)}
+  .mood[aria-pressed="true"] b{color:var(--ink)}
+  .mood-msg{
+    margin:14px 0 0;padding:12px 14px;border-radius:14px;
+    background:var(--card-2);border-left:3px solid var(--m,var(--sage));
+    font-size:12.8px;line-height:1.75;color:var(--ink-2);animation:fade .3s ease both;
+  }
+
+  /* ── 손글씨 메모 ───────────────────────────── */
+  .hand{
+    display:block;width:100%;min-height:126px;resize:vertical;
+    font-family:var(--hand);font-size:19px;line-height:32px;letter-spacing:0;
+    color:var(--ink);border:0;border-radius:10px;padding:0 10px;
+    background:repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px);
+    -webkit-appearance:none;appearance:none;
+  }
+  .hand::placeholder{color:var(--ink-3);font-size:17px;opacity:.85}
+  .hand:focus{outline:2px solid var(--sage);outline-offset:3px;background-color:var(--card-2)}
+  .memo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  .save-note{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .save-note.ok{color:var(--sage-deep);font-weight:700}
+  .save-note.err{color:var(--rose);font-weight:700}
+  .counter{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+  /* ── 7일 온도 ───────────────────────────── */
+  .week{display:flex;justify-content:space-between;gap:6px;margin:4px 0 4px}
+  .wday{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px}
+  .wbar{width:100%;max-width:30px;height:58px;border-radius:9px;background:var(--card-2);border:1px dashed var(--line-2);position:relative;overflow:hidden}
+  .wbar i{position:absolute;left:0;right:0;bottom:0;border-radius:9px;transition:height .4s ease}
+  .wday b{font-size:10.5px;font-weight:600;color:var(--ink-3)}
+  .wday.today b{color:var(--sage-deep);font-weight:800}
+  .wday.today .wbar{box-shadow:0 0 0 2px var(--sage-wash);border-style:solid}
+  .week-sum{margin:12px 0 0;font-size:12px;line-height:1.7;color:var(--ink-3)}
+  .week-sum b{color:var(--ink-2)}
+
+  /* ── 1분 호흡 ───────────────────────────── */
+  .breath{position:relative;width:min(212px,60vw);aspect-ratio:1;margin:10px auto 4px;display:grid;place-items:center}
+  .breath .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .breath .ring circle{fill:none;stroke-width:1.6}
+  .breath .ring .bg{stroke:var(--line)}
+  .breath .ring .fg{stroke:var(--sage);stroke-linecap:round;opacity:.85;transition:stroke-dashoffset .12s linear}
+  .breath .orb{
+    position:absolute;width:62%;height:62%;border-radius:50%;
+    background:radial-gradient(circle at 42% 34%, rgba(111,143,124,.22), rgba(111,143,124,0) 70%),var(--card);
+    border:1px solid var(--line);
+    box-shadow:0 12px 30px -22px rgba(75,107,88,.65);
+    transition:transform 4s cubic-bezier(.4,0,.6,1);
+  }
+  .breath .core{position:relative;text-align:center;display:flex;flex-direction:column;gap:1px;z-index:2}
+  .breath .core #breathTime{font-family:var(--serif);font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .breath .core #breathPhase{font-size:11.5px;color:var(--ink-3);letter-spacing:.03em}
+  .breath.is-in .orb{transform:scale(1.09);transition-duration:4s}
+  .breath.is-hold .orb{transform:scale(1.09);transition-duration:.5s}
+  .breath.is-out .orb{transform:scale(.93);transition-duration:6s}
+  .breath-hint{margin:2px 0 0;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.65}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+  .breath-count{margin:12px 0 0;text-align:center;font-size:11.5px;color:var(--ink-3)}
+
+  /* ── 버튼 · 칩 ───────────────────────────── */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:12px 18px;border-radius:999px;border:1px solid transparent;
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+    transition:transform .15s,background .18s,border-color .18s,color .18s;
+    line-height:1.3;
+  }
+  .btn.primary{background:var(--sage-deep);color:var(--on-sage);box-shadow:0 10px 22px -14px rgba(60,90,72,.9)}
+  .btn.primary:hover{transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2)}
+  .btn.ghost:hover{border-color:var(--sage);color:var(--sage-deep)}
+  .btn.danger{background:var(--rose-wash);border-color:var(--rose);color:var(--rose);font-weight:800}
+  .btn.sm{padding:8px 13px;font-size:12.5px}
+  .btn:disabled{opacity:.5;cursor:default;transform:none}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    padding:9px 13px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card-2);color:var(--ink-2);font-size:12.5px;font-weight:700;
+    cursor:pointer;line-height:1.35;transition:.16s;
+  }
+  .chip:hover{border-color:var(--line-2)}
+  .chip.on{background:var(--sage-wash);border-color:var(--sage);color:var(--sage-deep)}
+  .chip.sm{padding:6px 10px;font-size:11.5px;font-weight:600}
+  .chip[aria-pressed="true"]{background:var(--sage-wash);border-color:var(--sage);color:var(--sage-deep)}
+
+  /* ── 교대 리커버리 ───────────────────────────── */
+  .field{margin-top:17px}
+  .field:first-of-type{margin-top:0}
+  .field > .label, .label{display:block;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ink-3);margin-bottom:8px}
+  .label .req{font-size:10px;font-weight:800;color:var(--rose);background:var(--rose-wash);border-radius:5px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+  .water{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+  .cup{
+    width:25px;height:33px;padding:0;flex:none;
+    border:1.5px solid var(--line-2);border-radius:5px 5px 9px 9px;
+    background:var(--card-2);position:relative;overflow:hidden;cursor:pointer;transition:.18s;
+  }
+  .cup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#A8CBD5,#7FA9B8);transition:height .25s ease}
+  .cup.on{border-color:#7FA9B8}
+  .cup.on::after{height:74%}
+  .water-note{font-size:11px;color:var(--ink-3);margin-left:4px;font-variant-numeric:tabular-nums}
+  .rx{margin-top:18px;padding:14px;border-radius:16px;background:var(--sage-wash);border:1px solid rgba(111,143,124,.26)}
+  .rx-label{display:block;font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--sage-deep);text-transform:uppercase}
+  .rx ul{margin:8px 0 0;padding-left:15px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+  .rx li+li{margin-top:3px}
+
+  /* ── 1분 루틴 ───────────────────────────── */
+  .rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .rtn{
+    display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
+    padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card-2);
+    cursor:pointer;transition:.18s;
+  }
+  .rtn .chk{
+    width:20px;height:20px;flex:none;border-radius:50%;margin-top:1px;
+    border:1.5px solid var(--line-2);display:grid;place-items:center;
+    color:var(--on-sage);transition:.18s;
+  }
+  .rtn .chk svg{width:12px;height:12px;opacity:0;transition:.18s}
+  .rtn.on{background:var(--sage-wash);border-color:rgba(111,143,124,.55)}
+  .rtn.on .chk{background:var(--sage-deep);border-color:var(--sage-deep)}
+  .rtn.on .chk svg{opacity:1}
+  .rtn .rtxt{min-width:0}
+  .rtn b{display:block;font-size:13.5px;font-weight:700;line-height:1.45}
+  .rtn small{display:block;font-size:11.5px;line-height:1.6;color:var(--ink-3);margin-top:2px}
+  .rtn .tag{display:inline-block;font-size:10px;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-top:6px;background:var(--card)}
+  .rtn.on .tag{background:transparent}
+
+  /* ── 메모 탭 ───────────────────────────── */
+  .seg{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+    padding:4px;background:var(--card-2);border:1px solid var(--line);border-radius:15px;
+  }
+  .seg button{
+    padding:10px 3px;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--ink-3);
+    cursor:pointer;line-height:1.35;letter-spacing:-.02em;transition:.18s;border:0;background:transparent;
+  }
+  .seg button[aria-selected="true"]{background:var(--card);color:var(--sage-deep);box-shadow:0 1px 5px rgba(50,44,36,.09)}
+  .inp{
+    display:block;width:100%;padding:12px 13px;border-radius:13px;
+    border:1px solid var(--line);background:var(--card-2);color:var(--ink);
+    font-family:inherit;font-size:14px;line-height:1.6;letter-spacing:-.01em;
+    -webkit-appearance:none;appearance:none;
+  }
+  .inp::placeholder{color:var(--ink-3);font-size:12.8px}
+  .inp:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-wash);background:var(--card)}
+  .inp.ta{min-height:82px;resize:vertical;line-height:1.7}
+  .hint{margin:7px 0 0;font-size:11px;line-height:1.6;color:var(--ink-3)}
+  .alias-row{display:flex;gap:8px}
+  .alias-row .inp{min-width:0}
+  .alias-row .btn{flex:none}
+  .alias-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .alias-chips .hint{margin:0}
+  .form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+  .form-btns{display:flex;gap:7px}
+  .confirm{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px;padding:11px 12px;
+    border-radius:12px;background:var(--rose-wash);border:1px solid rgba(169,113,106,.32);
+    font-size:12px;color:var(--ink-2);
+  }
+  .confirm span{flex:1 1 100%;font-weight:800;color:var(--rose)}
+  .summary{margin-top:16px;padding:14px;border-radius:15px;background:var(--card-2);border:1px dashed var(--line-2)}
+  .summary .s-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+  .summary ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;font-size:12.8px;line-height:1.65;color:var(--ink-2)}
+  .summary li{display:flex;gap:7px}
+  .summary li b{flex:none;width:38px;color:var(--ink-3);font-weight:700;font-size:12px}
+  .summary .empty-line{font-size:12px;color:var(--ink-3);line-height:1.7;margin:9px 0 0}
+  .copy{border:1px solid var(--line-2);background:var(--card);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;color:var(--ink-2);cursor:pointer;letter-spacing:.01em}
+  .copy:hover{border-color:var(--sage);color:var(--sage-deep)}
+  .acc{border:1px solid var(--line);border-radius:14px;background:var(--card-2);padding:0 13px;margin-top:8px}
+  .acc summary{list-style:none;cursor:pointer;padding:12px 0;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary::after{content:"+";font-size:15px;color:var(--ink-3);font-weight:400;line-height:1}
+  .acc[open] summary::after{content:"–"}
+  .acc-body{padding:0 0 13px;font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+  .acc-body p{margin:0 0 8px}
+  .acc-body p:last-child{margin-bottom:0}
+
+  /* ── 대화 가이드 ───────────────────────────── */
+  .quote{background:linear-gradient(150deg,var(--lav-wash),var(--card) 72%);border-color:rgba(139,127,178,.26)}
+  .q-label{display:block;font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--lav-deep);text-transform:uppercase}
+  .quote blockquote{margin:10px 0 14px;font-family:var(--serif);font-size:18px;line-height:1.72;letter-spacing:-.02em;color:var(--ink)}
+  .quote .btn{margin-top:2px}
+  .talk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .talk-list > li{border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:var(--card-2)}
+  .avoid{display:flex;gap:8px;margin:0;font-size:12.8px;line-height:1.65;color:var(--ink-2)}
+  .avoid .x{flex:none;width:18px;height:18px;border-radius:50%;background:var(--rose-wash);color:var(--rose);display:grid;place-items:center;font-size:9px;font-weight:800;margin-top:2px}
+  .reveal{
+    margin-top:10px;padding:0;border:0;border-bottom:1px dashed currentColor;background:transparent;
+    color:var(--sage-deep);font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;gap:4px;align-items:center;line-height:1.6;
+  }
+  .warm{margin-top:11px;padding:12px 13px;border-radius:13px;background:var(--sage-wash);animation:fade .28s ease both}
+  .warm p{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.72;color:var(--ink);letter-spacing:-.01em}
+  .warm-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:10.5px;color:var(--ink-3)}
+  .tips{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:13px}
+  .tips li{display:flex;gap:11px;font-size:12.8px;line-height:1.75;color:var(--ink-2)}
+  .tips .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--sage-deep);margin-top:1px}
+  .tips b{display:block;font-size:13.3px;color:var(--ink);font-weight:700;margin-bottom:2px}
+  .pro{background:linear-gradient(135deg,var(--lav-wash),var(--sage-wash));border-color:rgba(139,127,178,.3)}
+  .pro .pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--lav-deep);border:1px solid rgba(139,127,178,.45);border-radius:999px;padding:3px 10px;margin-bottom:11px}
+  .pro ul{list-style:none;margin:13px 0 16px;padding:0;display:grid;gap:8px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+  .pro li{display:flex;gap:8px}
+  .pro li::before{content:"✓";flex:none;color:var(--sage-deep);font-weight:800}
+  .pro .procta{display:flex;flex-wrap:wrap;gap:8px}
+  .pro .fine{margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.65}
+
+  /* ── 하단 ───────────────────────────── */
+  .foot{margin-top:26px;padding:22px 0 6px;border-top:1px solid var(--line);text-align:center}
+  .flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;font-size:11.5px}
+  .flinks a{color:var(--ink-2);text-decoration:none;padding:4px 9px;border-radius:8px}
+  .flinks a:hover{background:var(--card-2);color:var(--sage-deep)}
+  .flinks .sep{color:var(--line-2);font-size:9px}
+  .fcopy{margin:12px 0 0;font-size:10.8px;line-height:1.75;color:var(--ink-3)}
+  .fcopy b{color:var(--ink-2);font-weight:700}
+
+  /* ── 하단 탭 ───────────────────────────── */
+  .tabbar{
+    position:fixed;z-index:50;left:50%;transform:translateX(-50%);
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:min(560px,calc(100% - 20px));
+    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:7px;
+    background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    border:1px solid var(--line);border-radius:20px;
+    box-shadow:0 20px 44px -22px rgba(34,28,20,.45);
+  }
+  .tab{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:7px 2px 6px;border-radius:14px;color:var(--ink-3);
+    font-size:10.5px;font-weight:700;letter-spacing:-.02em;cursor:pointer;
+    transition:background .18s,color .18s;min-width:0;
+  }
+  .tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tab[aria-selected="true"]{background:var(--sage-wash);color:var(--sage-deep)}
+  .toast{
+    position:fixed;z-index:60;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));
+    transform:translate(-50%,10px);opacity:0;pointer-events:none;
+    background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;
+    padding:10px 17px;border-radius:999px;max-width:calc(100% - 32px);text-align:center;
+    transition:opacity .22s,transform .22s;box-shadow:0 12px 30px -14px rgba(0,0,0,.5);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  /* ── 넓은 화면 ───────────────────────────── */
+  @media (min-width:720px){
+    .top-in,.wrap{max-width:880px}
+    .hero{padding-top:30px}
+    .hero h1{font-size:clamp(34px,4.4vw,42px)}
+    .hero .lead{font-size:14.2px}
+    .card{padding:22px 24px}
+    .mood-grid{grid-template-columns:repeat(4,1fr)}
+    .breath{width:260px}
+    .tabbar{width:520px}
+    .hero-art svg{height:50px}
+    body{padding-bottom:calc(126px + env(safe-area-inset-bottom))}
+  }
+  @media (hover:hover){
+    .mood:hover{transform:translateY(-1px);border-color:var(--line-2)}
+    .rtn:hover{border-color:var(--line-2)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#19181D;--bg-2:#1E1D23;--glass:rgba(25,24,29,.85);
+      --card:#232229;--card-2:#2A2931;
+      --ink:#EDE9E2;--ink-2:#C3BEB5;--ink-3:#948F87;
+      --line:#36343C;--line-2:#45424C;
+      --sage:#93B7A2;--sage-deep:#AFD0BC;--sage-wash:#26322B;--on-sage:#16211B;
+      --lav:#B7ABD9;--lav-deep:#CFC5E8;--lav-wash:#2B2637;
+      --sand:#D2B487;--sand-deep:#E4C99E;--sand-wash:#332C22;
+      --rose:#D5A39B;--rose-wash:#372826;
+      --shadow:0 22px 44px -30px rgba(0,0,0,.9);
+    }
+    body{background:
+      radial-gradient(120% 55% at 6% -12%, rgba(183,171,217,.10), transparent 62%),
+      radial-gradient(90% 46% at 100% 0%, rgba(147,183,162,.10), transparent 64%),
+      linear-gradient(180deg,#1D1C22 0%, var(--bg) 45%, #1B1A20 100%);
+    }
+    .brand-mark{background:linear-gradient(150deg,#7FA08B,#3C5A48)}
+    .hand{background:repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px)}
+    .notice{border-color:rgba(210,180,135,.22)}
+    .cup::after{background:linear-gradient(180deg,#7FA6B4,#5F8794)}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20.5V9.5"/>
+          <path d="M12 12.6C12 9.1 9.2 6.3 5.7 6.3c0 3.5 2.8 6.3 6.3 6.3Z" fill="#fff" fill-opacity=".92" stroke="none"/>
+          <path d="M12 12.6c0-3 2.4-5.4 5.4-5.4 0 3-2.4 5.4-5.4 5.4Z" fill="#fff" fill-opacity=".72" stroke="none"/>
+        </svg>
+      </span>
+      <span class="brand-tx">
+        <b>마음 돌봄 수첩</b>
+        <i>호스피스 · 의료인 · 돌봄 근무자</i>
+      </span>
+    </div>
+    <span class="date-chip" id="dateChip">12.16 (수)</span>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <section class="hero" id="hero">
+    <p class="eyebrow">WINSOME STUDIO</p>
+    <h1>오늘도 누군가의<br><em>곁을 지켰습니다</em></h1>
+    <p class="lead">호스피스·병동·외래, 요양병원과 주간보호·실버타운에서 하루를 버틴 당신의 마음을 위한 작은 수첩.</p>
+    <p class="places">호스피스 · 병동·외래 · 요양병원 · 주간보호 · 실버타운</p>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 620 70" preserveAspectRatio="none">
+        <path d="M0 58C70 40 132 53 202 56S332 30 412 42 542 58 620 46" fill="none" stroke="var(--sage)" stroke-width="1.2" opacity=".5"/>
+        <path d="M0 67C82 55 152 63 232 65S362 47 452 57 562 67 620 59" fill="none" stroke="var(--sage)" stroke-width="1" opacity=".26"/>
+        <path d="M462 24c3-4 6.5-4 8.5 0 2-4 5.5-4 8.5 0" fill="none" stroke="var(--sage-deep)" stroke-width="1.3" opacity=".45" stroke-linecap="round"/>
+        <path d="M502 18c2.2-3 4.8-3 6.3 0 1.5-3 4.1-3 6.3 0" fill="none" stroke="var(--sage-deep)" stroke-width="1.1" opacity=".32" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="notice" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l7 3v5c0 4.3-2.9 7.8-7 9-4.1-1.2-7-4.7-7-9v-5l7-3z"/><path d="M9 12l2.2 2.2L15.4 10"/></svg>
+    <p><b>이 수첩은 의무기록·의료 처방 도구가 아닙니다.</b> 성명·병록번호 등 개인 식별 정보는 입력하지 마세요. 적은 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+  </div>
+
+  <!-- ── 1. 마음 ───────────────────────────── -->
+  <section class="view" id="view-mind" role="tabpanel" aria-labelledby="tab-mind">
+
+    <div class="card">
+      <div class="chead">
+        <h2>지금 마음 온도</h2>
+        <span class="day-chip" id="moodDay">12월 16일 수요일</span>
+      </div>
+      <p class="sub">교대를 마치고, 잠깐 숨을 고르며 지금의 마음을 짚어 봐요. 정답은 없습니다.</p>
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-track"><span class="gauge-mark" id="gaugeMark"></span></div>
+        <div class="gauge-ends"><span>가벼움</span><span>무거움</span></div>
+      </div>
+      <div class="mood-grid" id="moodGrid" role="group" aria-label="지금 마음 온도 고르기"></div>
+      <p class="mood-msg" id="moodMsg" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2>오늘 내가 지켜낸 작은 순간</h2>
+      <p class="sub">손을 잡아 드린 일, 웃음을 건넨 일, 끝까지 곁에 있은 일. 아주 작아도 괜찮아요.</p>
+      <label class="sr-only" for="memo">오늘 내가 지켜낸 작은 순간</label>
+      <textarea id="memo" class="hand" rows="4" maxlength="400" placeholder="예) 302호 어르신이 '고맙다'고 하실 때 같이 웃었다"></textarea>
+      <div class="memo-foot">
+        <span class="save-note" id="memoStatus">자동으로 저장돼요</span>
+        <span class="counter" id="memoCount">0 / 400</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <h2>최근 7일 마음 온도</h2>
+        <span class="day-chip">이 브라우저에만</span>
+      </div>
+      <div class="week" id="week"></div>
+      <p class="empty" id="weekEmpty" style="margin:12px 0 0;font-size:12px;color:var(--ink-3)">아직 기록이 없어요. 오늘 마음부터 남겨 보세요.</p>
+      <p class="week-sum" id="weekSum"></p>
+    </div>
+
+    <details class="acc">
+      <summary>기록 관리</summary>
+      <div class="acc-body">
+        <p>모든 기록은 이 브라우저에만 저장됩니다. 병동 공용 PC처럼 함께 쓰는 기기라면 사용 후 지워 주세요.</p>
+        <button type="button" class="btn ghost sm" id="resetBtn">이 브라우저의 기록 모두 지우기</button>
+        <div class="confirm" id="resetConfirm" hidden>
+          <span>감정·메모·돌봄 메모가 모두 지워집니다. 되돌릴 수 없어요.</span>
+          <button type="button" class="btn danger sm" id="resetYes">모두 지우기</button>
+          <button type="button" class="btn ghost sm" id="resetNo">취소</button>
+        </div>
+      </div>
+    </details>
+
+  </section>
+
+  <!-- ── 2. 회복 ───────────────────────────── -->
+  <section class="view" id="view-recover" role="tabpanel" aria-labelledby="tab-recover" hidden>
+
+    <div class="card">
+      <h2>1분 호흡 · 마음 내려놓기</h2>
+      <p class="sub">들이쉬기 4초 · 멈춤 2초 · 내쉬기 6초. 병실 문을 나선 뒤, 혹은 들어가기 전 1분이면 충분해요.</p>
+      <div class="breath" id="breath">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="bg" cx="50" cy="50" r="46"></circle>
+          <circle class="fg" id="ringFg" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <span class="orb" aria-hidden="true"></span>
+        <div class="core">
+          <span id="breathTime">1:00</span>
+          <span id="breathPhase">준비되면 시작</span>
+        </div>
+      </div>
+      <p class="breath-hint" id="breathHint">숨을 억지로 깊게 들이지 않아도 괜찮아요. 내쉬는 숨만 조금 길게.</p>
+      <div class="row">
+        <button type="button" class="btn primary" id="breathStart">1분 시작</button>
+        <button type="button" class="btn ghost" id="breathReset">처음으로</button>
+      </div>
+      <p class="breath-count" id="breathCount">오늘 0번, 마음을 쉬게 했어요</p>
+    </div>
+
+    <div class="card">
+      <h2>교대·당직 리커버리 체크</h2>
+      <p class="sub">데이·이브닝·나이트, 24시간 당직까지. 요양병원·주간보호 근무자도 같은 방식으로 남겨 보세요.</p>
+      <div class="field">
+        <span class="label">오늘 근무</span>
+        <div class="chips" id="shiftChips" role="group" aria-label="오늘 근무"></div>
+      </div>
+      <div class="field">
+        <span class="label">교대 후 잠</span>
+        <div class="chips" id="sleepChips" role="group" aria-label="교대 후 잠"></div>
+      </div>
+      <div class="field">
+        <span class="label">오늘 마신 물</span>
+        <div class="water" id="water" role="group" aria-label="오늘 마신 물"></div>
+        <p class="hint" id="waterNote">0 / 8컵</p>
+      </div>
+      <div class="field">
+        <span class="label">근무 중 마음</span>
+        <div class="chips" id="workChips" role="group" aria-label="근무 중 마음"></div>
+      </div>
+      <div class="rx">
+        <span class="rx-label">오늘의 회복 처방</span>
+        <ul id="rxText"></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>바쁜 병동에서 1분 회복 루틴</h2>
+      <p class="sub">외래 대기, 병동 복도, 엘리베이터 앞, 배식 뒤. 손이 닿는 곳에서 1분만 골라 보세요.</p>
+      <ul class="rlist" id="routineList"></ul>
+      <p class="breath-count" id="routineNote">오늘 하나만 골라 해 보세요</p>
+    </div>
+
+  </section>
+
+  <!-- ── 3. 돌봄 메모 ───────────────────────────── -->
+  <section class="view" id="view-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+
+    <div class="seg" role="tablist" aria-label="돌봄 메모 종류">
+      <button type="button" role="tab" id="ntab-wish" data-note="wish" aria-selected="true" aria-controls="note-wish">소망 메모</button>
+      <button type="button" role="tab" id="ntab-visit" data-note="visit" aria-selected="false" aria-controls="note-visit">면회·전화</button>
+      <button type="button" role="tab" id="ntab-prog" data-note="prog" aria-selected="false" aria-controls="note-prog">프로그램</button>
+    </div>
+
+    <!-- 소망 메모 -->
+    <div class="card" id="note-wish" role="tabpanel" aria-labelledby="ntab-wish">
+      <h2>환자·가족 소망 메모</h2>
+      <p class="sub">이름·병록번호 대신 <b>호실 별칭</b>으로 적어 주세요. 좋아하시는 것과 남기고 싶은 말을 그대로 담아 둡니다.</p>
+      <form id="wishForm" autocomplete="off">
+        <div class="field">
+          <label class="label" for="wishAlias">호실·어르신 별칭 <span class="req">필수</span></label>
+          <input class="inp" id="wishAlias" maxlength="24" placeholder="예) 302호 라일락">
+          <p class="hint">실명·병록번호·연락처는 적지 않아요. 별칭과 기억만.</p>
+          <div class="alias-chips" id="wishChips"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="wishMusic">좋아하시는 음악</label>
+          <input class="inp" id="wishMusic" maxlength="80" placeholder="예) 트로트, '동백 아가씨'">
+        </div>
+        <div class="field">
+          <span class="label">좋아하시는 계절</span>
+          <div class="chips" id="wishSeason" role="group" aria-label="좋아하시는 계절"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="wishMemory">기억에 남은 이야기</label>
+          <textarea class="inp ta" id="wishMemory" rows="3" maxlength="400" placeholder="고향, 자녀, 일하시던 시절… 들으신 그대로"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="wishMessage">가족에게 전하고 싶은 한마디</label>
+          <textarea class="inp ta" id="wishMessage" rows="3" maxlength="400" placeholder="말씀하신 그대로 적어 두면, 전할 때 흔들리지 않아요"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="wishTeam">다학제 팀과 나눌 것</label>
+          <textarea class="inp ta" id="wishTeam" rows="2" maxlength="300" placeholder="예) 사회복지사님께 가족 면담 같이 부탁드리기"></textarea>
+        </div>
+        <div class="form-foot">
+          <span class="save-note" id="wishStatus">저장은 이 브라우저에만</span>
+          <div class="form-btns">
+            <button type="button" class="btn ghost sm" id="wishDelete" hidden>지우기</button>
+            <button type="submit" class="btn primary">메모 저장</button>
+          </div>
+        </div>
+        <div class="confirm" id="wishConfirm" hidden>
+          <span>이 소망 메모를 지울까요?</span>
+          <button type="button" class="btn danger sm" id="wishDelYes">지우기</button>
+          <button type="button" class="btn ghost sm" id="wishDelNo">취소</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 면회·전화 -->
+    <div class="card" id="note-visit" role="tabpanel" aria-labelledby="ntab-visit" hidden>
+      <h2>보호자 면회·전화 안내 메모</h2>
+      <p class="sub">요양병원·장기 입원 환경에서 오늘의 컨디션을 한눈에 정리해 전합니다. 개인 식별 정보는 적지 않아요.</p>
+      <form id="visitForm" autocomplete="off">
+        <div class="field">
+          <label class="label" for="visitAlias">호실·어르신 별칭 <span class="req">필수</span></label>
+          <input class="inp" id="visitAlias" maxlength="24" placeholder="예) 5층 502호 은행나무">
+          <div class="alias-chips" id="visitChips"></div>
+        </div>
+        <div class="field">
+          <span class="label">오늘 식사</span>
+          <div class="chips" id="visitMeal" role="group" aria-label="오늘 식사"></div>
+        </div>
+        <div class="field">
+          <span class="label">오늘 수면</span>
+          <div class="chips" id="visitSleep" role="group" aria-label="오늘 수면"></div>
+        </div>
+        <div class="field">
+          <span class="label">오늘 활력</span>
+          <div class="chips" id="visitEnergy" role="group" aria-label="오늘 활력"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="visitExtra">참고로 전할 것</label>
+          <textarea class="inp ta" id="visitExtra" rows="2" maxlength="200" placeholder="예) 물리치료 후 잠깐 어지럼증이 있어 쉬게 하셨어요"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="visitGuide">면회·전화 안내</label>
+          <textarea class="inp ta" id="visitGuide" rows="2" maxlength="200" placeholder="예) 면회는 평일 오후 2~4시, 전화는 오전 10시 이후가 편하세요"></textarea>
+        </div>
+        <div class="summary">
+          <div class="s-label">보호자께 전할 요약 <button type="button" class="copy" id="visitCopy">복사</button></div>
+          <ul id="visitSummary"></ul>
+        </div>
+        <div class="form-foot">
+          <span class="save-note" id="visitStatus">저장은 이 브라우저에만</span>
+          <div class="form-btns">
+            <button type="button" class="btn ghost sm" id="visitDelete" hidden>지우기</button>
+            <button type="submit" class="btn primary">메모 저장</button>
+          </div>
+        </div>
+        <div class="confirm" id="visitConfirm" hidden>
+          <span>이 안내 메모를 지울까요?</span>
+          <button type="button" class="btn danger sm" id="visitDelYes">지우기</button>
+          <button type="button" class="btn ghost sm" id="visitDelNo">취소</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 프로그램 -->
+    <div class="card" id="note-prog" role="tabpanel" aria-labelledby="ntab-prog" hidden>
+      <h2>어르신 프로그램 참여 반응 메모</h2>
+      <p class="sub">주간보호센터·실버타운에서 오늘의 여가 활동과 반응을 남깁니다. 다음 회기와 보호자 안내에 그대로 이어져요.</p>
+      <form id="progForm" autocomplete="off">
+        <div class="field">
+          <label class="label" for="progAlias">어르신 별칭 <span class="req">필수</span></label>
+          <input class="inp" id="progAlias" maxlength="24" placeholder="예) 3조 해바라기">
+          <div class="alias-chips" id="progChips"></div>
+        </div>
+        <div class="field">
+          <span class="label">오늘 함께한 활동</span>
+          <div class="chips" id="progActivity" role="group" aria-label="오늘 함께한 활동"></div>
+          <input class="inp" id="progActText" maxlength="40" placeholder="다른 활동이 있었다면 적어 주세요" style="margin-top:8px">
+        </div>
+        <div class="field">
+          <span class="label">참여 반응</span>
+          <div class="chips" id="progReaction" role="group" aria-label="참여 반응"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="progNote">관찰한 한 줄</label>
+          <textarea class="inp ta" id="progNote" rows="2" maxlength="200" placeholder="예) 노래를 따라 부르시며 손뼉을 치셨어요"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="progNext">다음에 시도할 것</label>
+          <input class="inp" id="progNext" maxlength="100" placeholder="예) 다음엔 옛 노래를 더 넣어 보기">
+        </div>
+        <div class="field">
+          <label class="label" for="progFamily">보호자께 전할 한마디</label>
+          <div class="alias-row">
+            <input class="inp" id="progFamily" maxlength="160" placeholder="오늘 활동 반응을 한 줄로">
+            <button type="button" class="btn ghost sm" id="progSuggest">문장 만들기</button>
+          </div>
+        </div>
+        <div class="form-foot">
+          <span class="save-note" id="progStatus">저장은 이 브라우저에만</span>
+          <div class="form-btns">
+            <button type="button" class="btn ghost sm" id="progDelete" hidden>지우기</button>
+            <button type="submit" class="btn primary">메모 저장</button>
+          </div>
+        </div>
+        <div class="confirm" id="progConfirm" hidden>
+          <span>이 프로그램 메모를 지울까요?</span>
+          <button type="button" class="btn danger sm" id="progDelYes">지우기</button>
+          <button type="button" class="btn ghost sm" id="progDelNo">취소</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>이렇게 전하면 좋아요</h2>
+      <p class="sub">팀과 보호자 사이에서 말이 오갈 때, 사실과 마음을 함께 놓는 방법.</p>
+      <details class="acc">
+        <summary>간호·의료진에게 인계할 때</summary>
+        <div class="acc-body"><p>환자 상태와 함께 <b>“가족이 지금 가장 궁금해하는 것”</b>을 한 줄 붙여 주세요. 다음 근무자의 20분이 줄어듭니다.</p><p>처방·진단은 반드시 의료진의 말로 옮기고, 메모에는 ‘확인 필요’를 적어 두세요.</p></div>
+      </details>
+      <details class="acc">
+        <summary>사회복지사·요양보호사와 나눌 때</summary>
+        <div class="acc-body"><p>소망·경제·가족 갈등은 의료보다 먼저 이야기될 때가 많아요. 소망 메모의 한 줄을 그대로 전하면 대화가 짧아집니다.</p><p>식사·수면·화장실 같은 생활 기록이 곧 컨디션 요약이에요. 관찰한 시간을 함께 적어 두면 보호자 설명이 쉬워집니다.</p></div>
+      </details>
+      <details class="acc">
+        <summary>보호자께 면회·전화로 전할 때</summary>
+        <div class="acc-body"><p>전화를 받으면 <b>식사·수면·활력 세 가지</b>를 먼저 말해 주세요. 궁금증의 대부분이 여기서 풀립니다.</p><p>“안심하세요”보다 구체적인 사실 하나가 더 위로가 됩니다. 나쁜 소식은 사실 → 지금의 계획 → 다음 연락 순서로.</p><p>면회 시간과 전화 가능 시간을 말로 안내하고, 메모에는 이름·연락처 대신 호실 별칭만 남깁니다.</p></div>
+      </details>
+      <details class="acc">
+        <summary>자원봉사·가족에게 부탁할 때</summary>
+        <div class="acc-body"><p>“무엇을 해 드릴까요”보다 <b>“지금 10분만 곁에 계셔 주세요”</b>처럼 구체적으로 부탁해 보세요. 부탁이 분명할수록 부담이 줄어듭니다.</p></div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- ── 4. 대화 ───────────────────────────── -->
+  <section class="view" id="view-talk" role="tabpanel" aria-labelledby="tab-talk" hidden>
+
+    <div class="card quote">
+      <span class="q-label">오늘의 한마디</span>
+      <blockquote id="quoteText">“지금 곁에 있다는 것만으로 충분한 순간이 있습니다.”</blockquote>
+      <button type="button" class="btn ghost sm" id="quoteNext">다른 한마디 보기</button>
+    </div>
+
+    <div class="card">
+      <h2>무슨 말을 해야 할지 막막할 때</h2>
+      <p class="sub">카드를 누르면 곁을 지켜 주는 한마디가 열려요. 정답이 아니라 함께 있는 시간입니다.</p>
+      <ul class="talk-list" id="talkList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>환자·보호자와의 20초 소통 팁</h2>
+      <p class="sub">바쁜 병동·외래에서도 지킬 수 있는 작은 약속들.</p>
+      <ul class="tips" id="tipsList">
+        <li><span class="n">1</span><span><b>첫 20초에 앉으세요</b>서서 말하면 대화가 3배 짧아집니다. 의자 하나가 시간을 만들어 줍니다.</span></li>
+        <li><span class="n">2</span><span><b>이름을 부르고 눈을 맞추세요</b>“어르신”보다 “○○님”이, 차트보다 얼굴이 먼저입니다.</span></li>
+        <li><span class="n">3</span><span><b>시간을 말로 약속하세요</b>“지금 3분만 드릴게요”는 기다림을 견디게 합니다.</span></li>
+        <li><span class="n">4</span><span><b>나쁜 소식 뒤엔 10초 침묵</b>바로 메우지 않아도 괜찮습니다. 침묵도 함께 있어 주는 방식입니다.</span></li>
+        <li><span class="n">5</span><span><b>가족에게 ‘오늘 할 수 있는 것 하나’를</b>“손을 잡아 주세요”처럼 작고 분명한 역할이 무력감을 줄여 줍니다.</span></li>
+        <li><span class="n">6</span><span><b>이해했는지 한 번만 확인하세요</b>“제가 이해한 게 맞는지 확인할게요”가 오해를 가장 많이 줄입니다.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>의료인 번아웃 셀프 케어</h2>
+      <p class="sub">환자를 돌보는 사람도 돌봄을 받아야 오래 일할 수 있어요.</p>
+      <ul class="tips">
+        <li><span class="n">✿</span><span><b>흔들렸다는 건 무감각해지지 않았다는 뜻</b>환자 앞에서 마음이 아팠다면, 그건 아직 마음이 있다는 신호입니다.</span></li>
+        <li><span class="n">✿</span><span><b>다 쏟은 날엔 남은 게 없는 게 당연해요</b>퇴근 후 1분을 먼저 나에게 돌려주세요. 회복 탭의 호흡이면 충분합니다.</span></li>
+        <li><span class="n">✿</span><span><b>경계를 말할 수 있어야 오래 갑니다</b>“제 담당이 아니라서요” 대신 “제가 확인해서 담당 선생님께 꼭 전하겠습니다”로.</span></li>
+        <li><span class="n">✿</span><span><b>하루 한 줄이면 충분해요</b>마음 탭에 오늘 지켜낸 순간 하나만 남겨 보세요. 그게 나를 붙잡아 줍니다.</span></li>
+      </ul>
+    </div>
+
+    <div class="card pro">
+      <span class="pill">PRO</span>
+      <h2>팀의 마음까지 돌보고 싶다면</h2>
+      <p class="sub" style="margin-top:8px">이 수첩은 무료로 계속 쓰실 수 있어요. 부서 단위로 함께 쓰고 싶을 때 PRO를 안내드립니다.</p>
+      <ul>
+        <li>기관용 팀 회복 워크숍 (60~90분)</li>
+        <li>인쇄용 돌봄 카드 — 병실·가족 대기실·직원실</li>
+        <li>부서별 소진 체크와 월간 회복 리포트</li>
+      </ul>
+      <div class="procta">
+        <a class="btn primary" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 문의</a>
+        <a class="btn ghost" href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">스레드로 문의</a>
+      </div>
+      <p class="fine">PRO는 기관 단위로 견적을 안내드려요. 무료 수첩 기능은 그대로 유지됩니다.</p>
+    </div>
+
+  </section>
+
+  <footer class="foot">
+    <nav class="flinks" aria-label="윈썸 스튜디오 채널">
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그</a><span class="sep">·</span>
+      <a href="https://www.instagram.com/winsome_vlog/" target="_blank" rel="noopener">인스타그램</a><span class="sep">·</span>
+      <a href="https://m.blog.naver.com/winsome95_" target="_blank" rel="noopener">네이버 클립</a><span class="sep">·</span>
+      <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">유튜브</a><span class="sep">·</span>
+      <a href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">스레드</a>
+    </nav>
+    <p class="fcopy"><b>© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</b><br>이 수첩은 의무기록·의료 처방 도구가 아니며, 기록은 이 브라우저에만 저장됩니다.<br>힘든 날이 길어지면 혼자 견디지 말고 동료·상담실에 꼭 말해 주세요.</p>
+  </footer>
+
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="수첩 갈래">
+  <button type="button" class="tab" id="tab-mind" data-tab="mind" role="tab" aria-selected="true" aria-controls="view-mind">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/></svg>
+    <span>마음</span>
+  </button>
+  <button type="button" class="tab" id="tab-recover" data-tab="recover" role="tab" aria-selected="false" aria-controls="view-recover">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M4 13h12.5a2.8 2.8 0 1 1-2.8 2.8"/><path d="M4 18h6"/></svg>
+    <span>회복</span>
+  </button>
+  <button type="button" class="tab" id="tab-notes" data-tab="notes" role="tab" aria-selected="false" aria-controls="view-notes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v4h4"/><path d="M9 13.5h7M9 17h4.5"/></svg>
+    <span>돌봄 메모</span>
+  </button>
+  <button type="button" class="tab" id="tab-talk" data-tab="talk" role="tab" aria-selected="false" aria-controls="view-talk">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>대화</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── 도우미 ───────────────────────────── */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+
+const NS = 'winsome.care.';
+const store = {
+  get(k, fallback){
+    try{ const raw = localStorage.getItem(NS + k); return raw ? JSON.parse(raw) : fallback; }
+    catch(e){ return fallback; }
+  },
+  set(k, v){
+    try{ localStorage.setItem(NS + k, JSON.stringify(v)); return true; }
+    catch(e){ return false; }
+  },
+  remove(k){ try{ localStorage.removeItem(NS + k); }catch(e){} },
+  keys(prefix){
+    const out = [];
+    try{
+      for(let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if(k && k.indexOf(NS + prefix) === 0) out.push(k.slice(NS.length));
+      }
+    }catch(e){}
+    return out;
+  },
+  clearAll(){
+    try{
+      const del = [];
+      for(let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if(k && k.indexOf(NS) === 0) del.push(k);
+      }
+      del.forEach(k => localStorage.removeItem(k));
+    }catch(e){}
+  }
+};
+
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 1900);
+}
+
+function setStatus(el, text, kind){
+  el.textContent = text;
+  el.className = 'save-note' + (kind ? ' ' + kind : '');
+}
+
+/* ── 날짜 ───────────────────────────── */
+const WD = ['일','월','화','수','목','금','토'];
+function dayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function fmtChip(d){ return (d.getMonth()+1) + '.' + d.getDate() + ' (' + WD[d.getDay()] + ')'; }
+function fmtLong(d){ return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + WD[d.getDay()] + '요일'; }
+
+/* ── 하루 기록 ───────────────────────────── */
+function getDay(k){ return store.get('day.' + (k || dayKey()), {}) || {}; }
+function patchDay(patch){
+  const k = dayKey();
+  const next = Object.assign({}, getDay(k), patch);
+  store.set('day.' + k, next);
+  renderWeek();
+  renderRx();
+  return next;
+}
+
+/* ── 마음 온도 ───────────────────────────── */
+const MOODS = [
+  { id:'calm',  label:'평온',   hint:'숨이 고르게 쉬어져요',   color:'var(--sage)', wash:'var(--sage-wash)', bar:'var(--sage)', msg:'오늘의 평온을 오래 기억해 두세요. 이런 날이 다음 주를 버티게 합니다.' },
+  { id:'tired', label:'지침',   hint:'몸도 마음도 무거워요',   color:'var(--sand)', wash:'var(--sand-wash)', bar:'var(--sand)', msg:'지친 건 약함이 아니라 오래 애썼다는 증거예요. 오늘은 나에게도 다정하게.' },
+  { id:'sad',   label:'슬픔',   hint:'자꾸 마음이 가라앉아요', color:'var(--lav)',  wash:'var(--lav-wash)',  bar:'var(--lav)',  msg:'슬픔은 곁을 지켰다는 마음의 흔적이에요. 이름을 붙여 둔 것만으로 조금 가벼워집니다.' },
+  { id:'heavy', label:'무거움', hint:'설명하기 어려운 무게',   color:'var(--rose)', wash:'var(--rose-wash)', bar:'var(--rose)', msg:'그 무게를 혼자 들지 않아도 돼요. 오늘은 1분 회복부터, 아주 작게.' }
+];
+const moodGrid = $('#moodGrid'), moodMsg = $('#moodMsg'), gaugeMark = $('#gaugeMark');
+
+function renderMoodGrid(){
+  const cur = getDay().mood;
+  moodGrid.innerHTML = MOODS.map(m =>
+    '<button type="button" class="mood" data-mood="' + m.id + '" aria-pressed="' + (cur === m.id) + '" style="--m:' + m.color + ';--mw:' + m.wash + '">' +
+      '<span class="mrow"><i class="mdot" aria-hidden="true"></i><b>' + m.label + '</b></span>' +
+      '<span class="h">' + m.hint + '</span>' +
+    '</button>'
+  ).join('');
+}
+function refreshMood(){
+  renderMoodGrid();
+  const cur = getDay().mood;
+  const idx = MOODS.findIndex(m => m.id === cur);
+  if(idx >= 0){
+    const m = MOODS[idx];
+    gaugeMark.style.left = (6 + idx * 29.33) + '%';
+    gaugeMark.style.borderColor = m.color;
+    gaugeMark.style.opacity = '1';
+    moodMsg.hidden = false;
+    moodMsg.textContent = m.msg;
+    moodMsg.style.setProperty('--m', m.color);
+  } else {
+    gaugeMark.style.left = '50%';
+    gaugeMark.style.borderColor = 'var(--line-2)';
+    gaugeMark.style.opacity = '.45';
+    moodMsg.hidden = true;
+    moodMsg.textContent = '';
+  }
+}
+moodGrid.addEventListener('click', function(e){
+  const b = e.target.closest('[data-mood]');
+  if(!b) return;
+  const id = b.dataset.mood;
+  const same = getDay().mood === id;
+  patchDay({ mood: same ? null : id });
+  refreshMood();
+  toast(same ? '오늘 마음 기록을 지웠어요' : '마음 온도를 남겼어요');
+});
+
+/* ── 손글씨 메모 ───────────────────────────── */
+const memoEl = $('#memo'), memoStatus = $('#memoStatus'), memoCount = $('#memoCount');
+let memoTimer = null;
+function saveMemo(){
+  patchDay({ memo: memoEl.value });
+  setStatus(memoStatus, '수첩에 적어 두었어요', 'ok');
+}
+memoEl.addEventListener('input', function(){
+  memoCount.textContent = memoEl.value.length + ' / 400';
+  setStatus(memoStatus, '적는 중…', '');
+  clearTimeout(memoTimer);
+  memoTimer = setTimeout(saveMemo, 500);
+});
+memoEl.addEventListener('blur', function(){
+  clearTimeout(memoTimer);
+  saveMemo();
+});
+
+/* ── 7일 ───────────────────────────── */
+const weekEl = $('#week'), weekEmpty = $('#weekEmpty'), weekSum = $('#weekSum');
+function renderWeek(){
+  const base = new Date();
+  const cells = [];
+  for(let i = 6; i >= 0; i--){
+    cells.push(new Date(base.getFullYear(), base.getMonth(), base.getDate() - i));
+  }
+  let count = 0, memoDays = 0;
+  const tally = {};
+  weekEl.innerHTML = cells.map(function(d){
+    const rec = getDay(dayKey(d));
+    const m = MOODS.find(x => x.id === rec.mood);
+    if(m){ count++; tally[m.id] = (tally[m.id] || 0) + 1; }
+    if((rec.memo || '').trim()) memoDays++;
+    const isToday = dayKey(d) === dayKey();
+    const h = m ? [30, 55, 78, 96][MOODS.indexOf(m)] : 0;
+    return '<div class="wday' + (isToday ? ' today' : '') + '">' +
+      '<div class="wbar">' + (m ? '<i style="height:' + h + '%;background:' + m.bar + '"></i>' : '') + '</div>' +
+      '<b>' + WD[d.getDay()] + '</b></div>';
+  }).join('');
+  weekEmpty.hidden = count > 0;
+  if(count){
+    let top = null;
+    Object.keys(tally).forEach(function(k){ if(!top || tally[k] > tally[top]) top = k; });
+    const m = MOODS.find(x => x.id === top);
+    weekSum.innerHTML = '이번 주 <b>' + count + '일</b> 기록 · 가장 자주 머문 마음은 <b>' + (m ? m.label : '-') + '</b>' +
+      (memoDays ? ' · 지켜낸 순간을 남긴 날 <b>' + memoDays + '일</b>' : '');
+  } else {
+    weekSum.textContent = '';
+  }
+}
+
+/* ── 칩 그리기 ───────────────────────────── */
+function paintChips(box, items, isOn, onPick){
+  box.innerHTML = items.map(function(it){
+    const on = isOn(it);
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-id="' + it.id + '" aria-pressed="' + on + '">' + esc(it.label) + '</button>';
+  }).join('');
+  box.onclick = function(e){
+    const b = e.target.closest('[data-id]');
+    if(b) onPick(b.dataset.id);
+  };
+}
+
+/* ── 교대 리커버리 ───────────────────────────── */
+const SHIFTS = [
+  { id:'day', label:'데이' }, { id:'eve', label:'이브닝' }, { id:'night', label:'나이트' },
+  { id:'oncall', label:'당직' }, { id:'off', label:'휴무' }
+];
+const SLEEPS = [
+  { id:'none', label:'거의 못 잤어요', v:1 }, { id:'light', label:'얕게 잤어요', v:2 },
+  { id:'ok', label:'그럭저럭', v:3 }, { id:'good', label:'푹 잤어요', v:4 }
+];
+const WORKS = [
+  { id:'hard', label:'버텼어요', v:1 }, { id:'tough', label:'힘들었어요', v:2 },
+  { id:'fine', label:'괜찮았어요', v:3 }, { id:'ease', label:'마음이 편했어요', v:4 }
+];
+const shiftChips = $('#shiftChips'), sleepChips = $('#sleepChips'), workChips = $('#workChips');
+const waterEl = $('#water'), waterNote = $('#waterNote'), rxText = $('#rxText');
+
+function renderShift(){
+  const d = getDay();
+  paintChips(shiftChips, SHIFTS, it => d.shift === it.id, function(id){
+    patchDay({ shift: d.shift === id ? null : id });
+    renderShift();
+    toast('오늘 근무를 남겼어요');
+  });
+}
+function renderSleep(){
+  const d = getDay();
+  paintChips(sleepChips, SLEEPS, it => d.sleep === it.id, function(id){
+    patchDay({ sleep: d.sleep === id ? null : id });
+    renderSleep();
+    toast('잠 기록을 남겼어요');
+  });
+}
+function renderWork(){
+  const d = getDay();
+  paintChips(workChips, WORKS, it => d.work === it.id, function(id){
+    patchDay({ work: d.work === id ? null : id });
+    renderWork();
+    toast('근무 중 마음을 남겼어요');
+  });
+}
+function renderWater(){
+  const n = getDay().water || 0;
+  waterEl.innerHTML = Array.from({ length: 8 }, function(_, i){
+    return '<button type="button" class="cup' + (i < n ? ' on' : '') + '" data-cup="' + (i+1) + '" aria-label="물 ' + (i+1) + '컵" aria-pressed="' + (i < n) + '"></button>';
+  }).join('');
+  waterNote.textContent = n + ' / 8컵';
+}
+waterEl.addEventListener('click', function(e){
+  const b = e.target.closest('[data-cup]');
+  if(!b) return;
+  const i = Number(b.dataset.cup);
+  const n = getDay().water || 0;
+  patchDay({ water: i === n ? i - 1 : i });
+  renderWater();
+  toast('물 기록을 남겼어요');
+});
+function renderRx(){
+  const d = getDay();
+  const sleep = SLEEPS.find(s => s.id === d.sleep);
+  const work = WORKS.find(w => w.id === d.work);
+  const lines = [];
+  if(d.water != null && d.water < 4) lines.push('물이 부족해요. 커피보다 물 한 컵을 먼저 마셔 주세요.');
+  if(sleep && sleep.v <= 2) lines.push('잠이 얕았다면 퇴근 후 20분 낮잠을 오늘의 처방으로 허락해 주세요.');
+  if(work && work.v <= 2) lines.push('마음이 무거웠다면 퇴근 전 1분 호흡을 먼저. 기록은 그다음이에요.');
+  if(d.shift === 'night') lines.push('나이트 근무 뒤엔 햇빛 10분이 생체 리듬을 도와요.');
+  if(d.shift === 'off') lines.push('휴무엔 잘 쉬는 것도 근무의 일부예요. 오늘은 아무것도 계획하지 않아도 좋아요.');
+  if(d.water >= 6 && sleep && sleep.v >= 3 && work && work.v >= 3) lines.push('오늘 회복은 잘 되고 있어요. 이 상태를 내일도 이어 가요.');
+  if(!lines.length) lines.push('근무·잠·물·마음을 하나씩 남기면 오늘의 회복 처방이 만들어져요.');
+  rxText.innerHTML = lines.slice(0, 3).map(l => '<li>' + esc(l) + '</li>').join('');
+}
+
+/* ── 1분 회복 루틴 ───────────────────────────── */
+const ROUTINES = [
+  { id:'window',   title:'복도 끝 창밖 30초', desc:'가장 먼 곳을 바라보면 눈과 마음이 같이 쉬어요.', tag:'병동' },
+  { id:'wash',     title:'손 씻으며 세 번 숨', desc:'손 위생이 끝나기 전에 어깨를 한 번 내리고 숨을 세 번.', tag:'병동·외래' },
+  { id:'door',     title:'병실 문 앞 4초', desc:'손잡이를 잡고 숨 한 번. 들어가기 전에 나를 먼저 세워요.', tag:'병동' },
+  { id:'elev',     title:'엘리베이터 기다리며', desc:'발바닥이 바닥에 닿는 느낌만 세어 보세요.', tag:'외래' },
+  { id:'round',    title:'야간 순회 마치고 1분', desc:'간호사실 의자에 앉아 발목을 돌리고, 오늘 잘한 일 하나를 떠올려요.', tag:'요양병원' },
+  { id:'meal',     title:'배식 후 1분', desc:'식사 수발이 끝나면 창문을 열고 바깥 공기를 한 번 크게.', tag:'요양병원' },
+  { id:'program',  title:'프로그램 사이 1분', desc:'어르신들이 잠깐 쉬는 동안 손바닥을 비벼 눈 위에 올려요.', tag:'주간보호' },
+  { id:'commute',  title:'퇴근길 3분 정리', desc:'오늘 내가 할 수 있었던 것과 아닌 것을 하나씩 나눠요.', tag:'공통' }
+];
+const routineList = $('#routineList'), routineNote = $('#routineNote');
+function renderRoutines(){
+  const done = getDay().routines || [];
+  routineList.innerHTML = ROUTINES.map(function(r){
+    const on = done.indexOf(r.id) >= 0;
+    return '<li><button type="button" class="rtn' + (on ? ' on' : '') + '" data-r="' + r.id + '" aria-pressed="' + on + '">' +
+      '<span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>' +
+      '<span class="rtxt"><b>' + r.title + '</b><small>' + r.desc + '</small><span class="tag">' + r.tag + '</span></span>' +
+    '</button></li>';
+  }).join('');
+  routineNote.textContent = done.length ? '오늘 ' + done.length + '개의 1분을 나에게 주었어요' : '오늘 하나만 골라 해 보세요';
+}
+routineList.addEventListener('click', function(e){
+  const b = e.target.closest('[data-r]');
+  if(!b) return;
+  const id = b.dataset.r;
+  const done = (getDay().routines || []).slice();
+  const i = done.indexOf(id);
+  if(i >= 0) done.splice(i, 1); else done.push(id);
+  patchDay({ routines: done });
+  renderRoutines();
+  toast(i >= 0 ? '체크를 풀었어요' : '1분을 나에게 주었어요');
+});
+
+/* ── 1분 호흡 ───────────────────────────── */
+const breath = $('#breath'), ringFg = $('#ringFg'), breathTime = $('#breathTime'), breathPhase = $('#breathPhase');
+const breathStartBtn = $('#breathStart'), breathResetBtn = $('#breathReset'), breathCountEl = $('#breathCount'), breathHint = $('#breathHint');
+const RING_C = 2 * Math.PI * 46;
+const PHASES = [ { t:4, label:'들이쉬세요', cls:'is-in' }, { t:2, label:'잠시 멈추세요', cls:'is-hold' }, { t:6, label:'길게 내쉬세요', cls:'is-out' } ];
+const CYCLE = 12, TOTAL = 60, REST_HINT = '숨을 억지로 깊게 들이지 않아도 괜찮아요. 내쉬는 숨만 조금 길게.';
+let bElapsed = 0, bRunning = false, bLast = 0, bRaf = null;
+ringFg.style.strokeDasharray = String(RING_C);
+ringFg.style.strokeDashoffset = String(RING_C);
+ringFg.style.strokeDashoffset = '0';
+
+function renderBreathCount(){
+  const n = store.get('breath.' + dayKey(), 0) || 0;
+  breathCountEl.textContent = '오늘 ' + n + '번, 마음을 쉬게 했어요';
+}
+function bRender(){
+  const remain = Math.max(0, TOTAL - bElapsed);
+  const secs = Math.ceil(remain);
+  breathTime.textContent = Math.floor(secs / 60) + ':' + pad(secs % 60);
+  const pos = bElapsed % CYCLE;
+  let acc = 0, ph = PHASES[0];
+  for(let i = 0; i < PHASES.length; i++){
+    if(pos < acc + PHASES[i].t){ ph = PHASES[i]; break; }
+    acc += PHASES[i].t;
+  }
+  breath.classList.remove('is-in','is-hold','is-out');
+  if(bElapsed > 0 && bElapsed < TOTAL && bRunning) breath.classList.add(ph.cls);
+  if(bElapsed === 0){
+    breathPhase.textContent = '준비되면 시작';
+  } else if(bElapsed >= TOTAL){
+    breathPhase.textContent = '1분을 온전히 나에게';
+  } else if(bRunning){
+    breathPhase.textContent = ph.label;
+  } else {
+    breathPhase.textContent = '잠시 쉬어요';
+  }
+  ringFg.style.strokeDashoffset = String(RING_C * (1 - bElapsed / TOTAL));
+}
+function bLoop(now){
+  if(!bRunning) return;
+  const dt = (now - bLast) / 1000;
+  bLast = now;
+  bElapsed = Math.min(TOTAL, bElapsed + dt);
+  bRender();
+  if(bElapsed >= TOTAL){ bFinish(); return; }
+  bRaf = requestAnimationFrame(bLoop);
+}
+function bStart(){
+  if(bRunning){ bPause(); return; }
+  if(bElapsed >= TOTAL) bElapsed = 0;
+  bRunning = true;
+  bLast = performance.now();
+  breathStartBtn.textContent = '잠시 멈춤';
+  bRender();
+  bRaf = requestAnimationFrame(bLoop);
+}
+function bPause(){
+  bRunning = false;
+  cancelAnimationFrame(bRaf);
+  breathStartBtn.textContent = '이어서';
+  breath.classList.remove('is-in','is-hold','is-out');
+  bRender();
+  breathPhase.textContent = '잠시 쉬어요';
+}
+function bReset(){
+  bRunning = false;
+  cancelAnimationFrame(bRaf);
+  bElapsed = 0;
+  breathStartBtn.textContent = '1분 시작';
+  breath.classList.remove('is-in','is-hold','is-out');
+  bRender();
+  breathPhase.textContent = '준비되면 시작';
+  breathHint.textContent = REST_HINT;
+}
+function bFinish(){
+  bRunning = false;
+  cancelAnimationFrame(bRaf);
+  bElapsed = TOTAL;
+  breathStartBtn.textContent = '한 번 더';
+  breath.classList.remove('is-in','is-hold','is-out');
+  bRender();
+  const k = 'breath.' + dayKey();
+  const n = (store.get(k, 0) || 0) + 1;
+  store.set(k, n);
+  renderBreathCount();
+  breathHint.textContent = '1분을 온전히 나에게 주었어요. 이제 하던 일로 돌아가도 괜찮아요.';
+  toast('1분을 온전히 나에게 주었어요');
+}
+breathStartBtn.addEventListener('click', bStart);
+breathResetBtn.addEventListener('click', bReset);
+
+/* ── 메모 공통 ───────────────────────────── */
+const enc = s => encodeURIComponent(String(s).trim());
+const dec = s => { try{ return decodeURIComponent(s); }catch(e){ return s; } };
+function memoList(prefix){
+  return store.keys(prefix)
+    .map(k => store.get(k, null))
+    .filter(r => r && r.alias)
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+function renderAliasChips(box, prefix, current, onPick){
+  const list = memoList(prefix);
+  if(!list.length){
+    box.innerHTML = '<span class="hint">아직 저장된 메모가 없어요.</span>';
+    return;
+  }
+  box.innerHTML = list.map(function(r){
+    return '<button type="button" class="chip sm' + (r.alias === current ? ' on' : '') + '" data-alias="' + esc(r.alias) + '">' + esc(r.alias) + '</button>';
+  }).join('');
+  box.onclick = function(e){
+    const b = e.target.closest('[data-alias]');
+    if(b) onPick(b.dataset.alias);
+  };
+}
+
+/* ── 소망 메모 ───────────────────────────── */
+const WISH = 'wish.';
+const wishForm = $('#wishForm'), wishAlias = $('#wishAlias'), wishMusic = $('#wishMusic'), wishSeasonEl = $('#wishSeason');
+const wishMemory = $('#wishMemory'), wishMessage = $('#wishMessage'), wishTeam = $('#wishTeam');
+const wishStatus = $('#wishStatus'), wishChips = $('#wishChips'), wishDelete = $('#wishDelete'), wishConfirm = $('#wishConfirm');
+const SEASONS = ['봄','여름','가을','겨울'];
+let wishCurrent = null, wishSeasonVal = '';
+
+function renderWishSeason(){
+  paintChips(wishSeasonEl, SEASONS.map(s => ({ id:s, label:s })), it => it.id === wishSeasonVal, function(id){
+    wishSeasonVal = wishSeasonVal === id ? '' : id;
+    renderWishSeason();
+  });
+}
+function renderWishChips(){
+  renderAliasChips(wishChips, WISH, wishCurrent, loadWish);
+}
+function loadWish(alias){
+  const rec = store.get(WISH + enc(alias), null);
+  if(!rec) return;
+  wishAlias.value = rec.alias || alias;
+  wishMusic.value = rec.music || '';
+  wishSeasonVal = rec.season || '';
+  wishMemory.value = rec.memory || '';
+  wishMessage.value = rec.message || '';
+  wishTeam.value = rec.team || '';
+  wishCurrent = rec.alias || alias;
+  wishDelete.hidden = false;
+  wishConfirm.hidden = true;
+  renderWishSeason();
+  renderWishChips();
+  setStatus(wishStatus, '불러왔어요 · 고친 뒤 저장하세요', 'ok');
+  wishForm.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function resetWish(){
+  wishAlias.value = ''; wishMusic.value = ''; wishSeasonVal = '';
+  wishMemory.value = ''; wishMessage.value = ''; wishTeam.value = '';
+  wishCurrent = null;
+  wishDelete.hidden = true;
+  wishConfirm.hidden = true;
+  renderWishSeason();
+  renderWishChips();
+  setStatus(wishStatus, '저장은 이 브라우저에만', '');
+}
+wishAlias.addEventListener('input', function(){
+  if(wishAlias.value.trim() !== wishCurrent) wishDelete.hidden = true;
+});
+wishForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const alias = wishAlias.value.trim();
+  if(!alias){
+    setStatus(wishStatus, '호실 별칭을 먼저 적어 주세요', 'err');
+    wishAlias.focus();
+    return;
+  }
+  const rec = {
+    alias: alias, music: wishMusic.value.trim(), season: wishSeasonVal,
+    memory: wishMemory.value.trim(), message: wishMessage.value.trim(),
+    team: wishTeam.value.trim(), ts: Date.now()
+  };
+  store.set(WISH + enc(alias), rec);
+  wishCurrent = alias;
+  wishDelete.hidden = false;
+  renderWishChips();
+  setStatus(wishStatus, '저장했어요', 'ok');
+  toast('소망 메모를 저장했어요');
+});
+wishDelete.addEventListener('click', function(){ wishConfirm.hidden = false; });
+$('#wishDelNo').addEventListener('click', function(){ wishConfirm.hidden = true; });
+$('#wishDelYes').addEventListener('click', function(){
+  if(wishCurrent) store.remove(WISH + enc(wishCurrent));
+  resetWish();
+  toast('소망 메모를 지웠어요');
+});
+
+/* ── 면회·전화 ───────────────────────────── */
+const VISIT = 'visit.';
+const visitForm = $('#visitForm'), visitAlias = $('#visitAlias'), visitExtra = $('#visitExtra'), visitGuide = $('#visitGuide');
+const visitMealEl = $('#visitMeal'), visitSleepEl = $('#visitSleep'), visitEnergyEl = $('#visitEnergy');
+const visitSummary = $('#visitSummary'), visitStatus = $('#visitStatus'), visitChips = $('#visitChips');
+const visitDelete = $('#visitDelete'), visitConfirm = $('#visitConfirm');
+const MEALS = [
+  { id:'good', label:'잘 드셨어요', text:'잘 드셨습니다' },
+  { id:'half', label:'절반 정도', text:'절반 정도 드셨습니다' },
+  { id:'low', label:'거의 못 드셨어요', text:'거의 못 드셨습니다' }
+];
+const VSLEEPS = [
+  { id:'good', label:'푹 주무셨어요', text:'푹 주무셨습니다' },
+  { id:'short', label:'짧게 주무셨어요', text:'짧게 주무셨습니다' },
+  { id:'restless', label:'자주 뒤척이셨어요', text:'자주 뒤척이셨습니다' }
+];
+const ENERGIES = [
+  { id:'good', label:'활력이 좋으셨어요', text:'활력이 좋으셨습니다' },
+  { id:'same', label:'평소와 같아요', text:'평소와 같았습니다' },
+  { id:'low', label:'많이 처져 계세요', text:'많이 처져 계셨습니다' }
+];
+let visitCurrent = null;
+let visitVals = { meal:'', sleep:'', energy:'' };
+
+function visitSummaryLines(){
+  const lines = [];
+  const meal = MEALS.find(x => x.id === visitVals.meal);
+  const sleep = VSLEEPS.find(x => x.id === visitVals.sleep);
+  const energy = ENERGIES.find(x => x.id === visitVals.energy);
+  if(meal) lines.push({ k:'식사', v: meal.text });
+  if(sleep) lines.push({ k:'수면', v: sleep.text });
+  if(energy) lines.push({ k:'활력', v: energy.text });
+  if(visitExtra.value.trim()) lines.push({ k:'참고', v: visitExtra.value.trim() });
+  if(visitGuide.value.trim()) lines.push({ k:'안내', v: visitGuide.value.trim() });
+  return lines;
+}
+function renderVisitSummary(){
+  const lines = visitSummaryLines();
+  if(!lines.length){
+    visitSummary.innerHTML = '<li class="empty-line">식사·수면·활력을 고르면 보호자께 전할 문장이 만들어져요.</li>';
+    return;
+  }
+  visitSummary.innerHTML = lines.map(l => '<li><b>' + l.k + '</b><span>' + esc(l.v) + '</span></li>').join('');
+}
+function renderVisitChips(){
+  paintChips(visitMealEl, MEALS, it => visitVals.meal === it.id, function(id){
+    visitVals.meal = visitVals.meal === id ? '' : id;
+    renderVisitChips(); renderVisitSummary();
+  });
+  paintChips(visitSleepEl, VSLEEPS, it => visitVals.sleep === it.id, function(id){
+    visitVals.sleep = visitVals.sleep === id ? '' : id;
+    renderVisitChips(); renderVisitSummary();
+  });
+  paintChips(visitEnergyEl, ENERGIES, it => visitVals.energy === it.id, function(id){
+    visitVals.energy = visitVals.energy === id ? '' : id;
+    renderVisitChips(); renderVisitSummary();
+  });
+  renderAliasChips(visitChips, VISIT, visitCurrent, loadVisit);
+}
+function loadVisit(alias){
+  const rec = store.get(VISIT + enc(alias), null);
+  if(!rec) return;
+  visitAlias.value = rec.alias || alias;
+  visitVals = { meal: rec.meal || '', sleep: rec.sleep || '', energy: rec.energy || '' };
+  visitExtra.value = rec.extra || '';
+  visitGuide.value = rec.guide || '';
+  visitCurrent = rec.alias || alias;
+  visitDelete.hidden = false;
+  visitConfirm.hidden = true;
+  renderVisitChips();
+  renderVisitSummary();
+  setStatus(visitStatus, '불러왔어요 · 고친 뒤 저장하세요', 'ok');
+  visitForm.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function resetVisit(){
+  visitAlias.value = ''; visitExtra.value = ''; visitGuide.value = '';
+  visitVals = { meal:'', sleep:'', energy:'' };
+  visitCurrent = null;
+  visitDelete.hidden = true;
+  visitConfirm.hidden = true;
+  renderVisitChips();
+  renderVisitSummary();
+  setStatus(visitStatus, '저장은 이 브라우저에만', '');
+}
+visitAlias.addEventListener('input', function(){
+  if(visitAlias.value.trim() !== visitCurrent) visitDelete.hidden = true;
+});
+visitExtra.addEventListener('input', renderVisitSummary);
+visitGuide.addEventListener('input', renderVisitSummary);
+visitForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const alias = visitAlias.value.trim();
+  if(!alias){
+    setStatus(visitStatus, '호실 별칭을 먼저 적어 주세요', 'err');
+    visitAlias.focus();
+    return;
+  }
+  if(!visitVals.meal && !visitVals.sleep && !visitVals.energy && !visitExtra.value.trim()){
+    setStatus(visitStatus, '식사·수면·활력 중 하나는 남겨 주세요', 'err');
+    return;
+  }
+  store.set(VISIT + enc(alias), {
+    alias: alias, meal: visitVals.meal, sleep: visitVals.sleep, energy: visitVals.energy,
+    extra: visitExtra.value.trim(), guide: visitGuide.value.trim(), ts: Date.now()
+  });
+  visitCurrent = alias;
+  visitDelete.hidden = false;
+  renderVisitChips();
+  setStatus(visitStatus, '저장했어요', 'ok');
+  toast('면회·전화 메모를 저장했어요');
+});
+visitDelete.addEventListener('click', function(){ visitConfirm.hidden = false; });
+$('#visitDelNo').addEventListener('click', function(){ visitConfirm.hidden = true; });
+$('#visitDelYes').addEventListener('click', function(){
+  if(visitCurrent) store.remove(VISIT + enc(visitCurrent));
+  resetVisit();
+  toast('면회 메모를 지웠어요');
+});
+
+/* ── 프로그램 반응 ───────────────────────────── */
+const PROG = 'prog.';
+const progForm = $('#progForm'), progAlias = $('#progAlias'), progActText = $('#progActText');
+const progActivityEl = $('#progActivity'), progReactionEl = $('#progReaction');
+const progNote = $('#progNote'), progNext = $('#progNext'), progFamily = $('#progFamily');
+const progStatus = $('#progStatus'), progChips = $('#progChips'), progDelete = $('#progDelete'), progConfirm = $('#progConfirm');
+const ACTIVITIES = ['체조','노래','미술','산책','회상','게임','원예','요리'].map(a => ({ id:a, label:a }));
+const REACTIONS = [
+  { id:'good', label:'좋아하셨어요' }, { id:'normal', label:'보통이었어요' },
+  { id:'hard', label:'힘들어하셨어요' }, { id:'none', label:'관심이 없으셨어요' }
+];
+let progCurrent = null, progActs = [], progReactionVal = '';
+
+function renderProgChips(){
+  paintChips(progActivityEl, ACTIVITIES, it => progActs.indexOf(it.id) >= 0, function(id){
+    const i = progActs.indexOf(id);
+    if(i >= 0) progActs.splice(i, 1); else progActs.push(id);
+    renderProgChips();
+  });
+  paintChips(progReactionEl, REACTIONS, it => progReactionVal === it.id, function(id){
+    progReactionVal = progReactionVal === id ? '' : id;
+    renderProgChips();
+  });
+  renderAliasChips(progChips, PROG, progCurrent, loadProg);
+}
+function loadProg(alias){
+  const rec = store.get(PROG + enc(alias), null);
+  if(!rec) return;
+  progAlias.value = rec.alias || alias;
+  progActs = Array.isArray(rec.activities) ? rec.activities.slice() : [];
+  progActText.value = rec.actText || '';
+  progReactionVal = rec.reaction || '';
+  progNote.value = rec.note || '';
+  progNext.value = rec.next || '';
+  progFamily.value = rec.family || '';
+  progCurrent = rec.alias || alias;
+  progDelete.hidden = false;
+  progConfirm.hidden = true;
+  renderProgChips();
+  setStatus(progStatus, '불러왔어요 · 고친 뒤 저장하세요', 'ok');
+  progForm.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function resetProg(){
+  progAlias.value = ''; progActText.value = ''; progNote.value = ''; progNext.value = ''; progFamily.value = '';
+  progActs = []; progReactionVal = ''; progCurrent = null;
+  progDelete.hidden = true;
+  progConfirm.hidden = true;
+  renderProgChips();
+  setStatus(progStatus, '저장은 이 브라우저에만', '');
+}
+progAlias.addEventListener('input', function(){
+  if(progAlias.value.trim() !== progCurrent) progDelete.hidden = true;
+});
+progForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const alias = progAlias.value.trim();
+  if(!alias){
+    setStatus(progStatus, '어르신 별칭을 먼저 적어 주세요', 'err');
+    progAlias.focus();
+    return;
+  }
+  store.set(PROG + enc(alias), {
+    alias: alias, activities: progActs.slice(), actText: progActText.value.trim(),
+    reaction: progReactionVal, note: progNote.value.trim(), next: progNext.value.trim(),
+    family: progFamily.value.trim(), ts: Date.now()
+  });
+  progCurrent = alias;
+  progDelete.hidden = false;
+  renderProgChips();
+  setStatus(progStatus, '저장했어요', 'ok');
+  toast('프로그램 메모를 저장했어요');
+});
+progDelete.addEventListener('click', function(){ progConfirm.hidden = false; });
+$('#progDelNo').addEventListener('click', function(){ progConfirm.hidden = true; });
+$('#progDelYes').addEventListener('click', function(){
+  if(progCurrent) store.remove(PROG + enc(progCurrent));
+  resetProg();
+  toast('프로그램 메모를 지웠어요');
+});
+$('#progSuggest').addEventListener('click', function(){
+  const acts = progActs.slice();
+  if(progActText.value.trim()) acts.push(progActText.value.trim());
+  const a = acts.length ? acts.join('·') : '오늘 활동';
+  const map = {
+    good: '오늘 ' + a + ' 활동에 웃으시며 참여하셨어요.',
+    normal: '오늘 ' + a + ' 활동에 참여하셨어요. 무리하지 않게 함께했어요.',
+    hard: '오늘은 ' + a + ' 활동이 조금 힘드셔서 짧게 참여하셨어요.',
+    none: '오늘은 ' + a + ' 활동보다 조용히 쉬는 시간을 가지셨어요.'
+  };
+  progFamily.value = map[progReactionVal] || ('오늘 ' + a + ' 활동에 참여하셨어요.');
+  progFamily.focus();
+  toast('보호자께 전할 문장을 만들었어요');
+});
+
+/* ── 복사 ───────────────────────────── */
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    return true;
+  }catch(e){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }catch(e2){ return false; }
+  }
+}
+document.addEventListener('click', async function(e){
+  const b = e.target.closest('[data-copy]');
+  if(!b) return;
+  const ok = await copyText(b.dataset.copy);
+  toast(ok ? '복사했어요' : '복사가 안 되면 길게 눌러 선택해 주세요');
+});
+$('#visitCopy').addEventListener('click', async function(){
+  const lines = visitSummaryLines();
+  if(!lines.length){ toast('식사·수면·활력을 먼저 골라 주세요'); return; }
+  const alias = visitAlias.value.trim();
+  const text = (alias ? '[' + alias + ']\n' : '') + lines.map(l => '· ' + l.k + ': ' + l.v).join('\n');
+  const ok = await copyText(text);
+  toast(ok ? '보호자께 전할 요약을 복사했어요' : '복사가 안 되면 길게 눌러 선택해 주세요');
+});
+
+/* ── 위로의 대화 ───────────────────────────── */
+const TALKS = [
+  { avoid:'“힘내세요, 다 괜찮아질 거예요.”', warm:'“지금 많이 힘드시죠. 제가 곁에 있겠습니다.”' },
+  { avoid:'“뭐라고 말해야 할지 모르겠네요.”', warm:'“마땅한 말이 떠오르지 않아서요. 잠깐 여기 앉아 있어도 될까요?”' },
+  { avoid:'“다른 분들은 잘 이겨내시던데요.”', warm:'“그분의 속도대로 가셔도 괜찮습니다. 기다릴게요.”' },
+  { avoid:'“수술하면 다 나으니까 너무 걱정 마세요.”', warm:'“치료에 대한 건 선생님께 자세히 여쭤보시고, 궁금한 건 제가 같이 정리해 드릴게요.”' },
+  { avoid:'“얼마나 남았다고 하던가요?”', warm:'“남은 시간을 어떻게 보내고 싶으신지 듣고 싶습니다.”' },
+  { avoid:'“효자·효녀 두셔서 좋겠네요.”', warm:'“곁을 지켜 주시는 마음이 참 따뜻하게 느껴집니다.”' },
+  { avoid:'“기적이 일어날 수도 있어요.”', warm:'“바라는 마음이 무엇인지 먼저 듣고 싶어요. 말씀해 주실 수 있을까요?”' },
+  { avoid:'“그건 제 담당이 아니라서요.”', warm:'“제가 확인해서 담당 선생님께 꼭 전하겠습니다. 언제 다시 말씀드리면 될까요?”' }
+];
+const talkList = $('#talkList');
+talkList.innerHTML = TALKS.map(function(t, i){
+  return '<li>' +
+    '<p class="avoid"><span class="x" aria-hidden="true">✕</span><span>' + esc(t.avoid) + '</span></p>' +
+    '<button type="button" class="reveal" data-reveal="' + i + '" aria-expanded="false" aria-controls="warm-' + i + '">곁을 지키는 한마디 보기</button>' +
+    '<div class="warm" id="warm-' + i + '" hidden>' +
+      '<p>' + esc(t.warm) + '</p>' +
+      '<div class="warm-foot"><span>이렇게 말해 보세요</span><button type="button" class="copy" data-copy="' + esc(t.warm) + '">복사</button></div>' +
+    '</div>' +
+  '</li>';
+}).join('');
+talkList.addEventListener('click', function(e){
+  const b = e.target.closest('[data-reveal]');
+  if(!b) return;
+  const i = b.dataset.reveal;
+  const box = $('#warm-' + i);
+  const open = box.hidden;
+  box.hidden = !open;
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = open ? '한마디 접기' : '곁을 지키는 한마디 보기';
+});
+
+const QUOTES = [
+  '지금 곁에 있다는 것만으로 충분한 순간이 있습니다.',
+  '설명하지 못할 마음도 돌볼 수 있습니다.',
+  '오늘 버틴 하루를 내일의 나에게 부탁하지 마세요.',
+  '환자의 슬픔이 내 것과 같아질 필요는 없습니다. 다만 옆에 있어 주세요.',
+  '잘 돌본다는 건 완벽하게 하는 일이 아니라, 다시 돌아오는 일입니다.',
+  '쉬는 것도 근무의 일부입니다.',
+  '말이 아니라 곁이 위로가 되는 날이 있습니다.',
+  '무감각해지지 않았다는 건, 아직 마음이 있다는 뜻입니다.',
+  '하루의 끝에 한 줄만 남겨도 그 하루는 정리됩니다.',
+  '돌봄은 오래 쓰는 마음이라, 자주 채워야 합니다.'
+];
+const quoteText = $('#quoteText');
+let quoteIdx = Math.floor(Date.now() / 86400000) % QUOTES.length;
+function renderQuote(){ quoteText.textContent = '“' + QUOTES[quoteIdx] + '”'; }
+$('#quoteNext').addEventListener('click', function(){
+  quoteIdx = (quoteIdx + 1) % QUOTES.length;
+  renderQuote();
+});
+renderQuote();
+
+/* ── 탭 ───────────────────────────── */
+const tabs = $$('.tab');
+const views = { mind: $('#view-mind'), recover: $('#view-recover'), notes: $('#view-notes'), talk: $('#view-talk') };
+function setTab(id, scroll){
+  if(!views[id]) id = 'mind';
+  Object.keys(views).forEach(function(k){ views[k].hidden = k !== id; });
+  const hero = $('#hero');
+  if(hero) hero.hidden = id !== 'mind';
+  tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.tab === id)); });
+  if(id !== 'recover' && bRunning) bPause();
+  try{ sessionStorage.setItem('careTab', id); }catch(e){}
+  if(scroll) window.scrollTo({ top:0, behavior:'smooth' });
+}
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){ setTab(t.dataset.tab, true); });
+});
+$$('.tabbar').forEach(function(bar){
+  bar.addEventListener('keydown', function(e){
+    const idx = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    let next = -1;
+    if(e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+    if(e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+    if(next < 0) return;
+    e.preventDefault();
+    tabs[next].focus();
+    setTab(tabs[next].dataset.tab, false);
+  });
+});
+
+/* ── 돌봄 메모 Seg ───────────────────────────── */
+const noteSeg = $$('[data-note]');
+const notePanels = { wish: $('#note-wish'), visit: $('#note-visit'), prog: $('#note-prog') };
+function setNote(id){
+  if(!notePanels[id]) id = 'wish';
+  Object.keys(notePanels).forEach(function(k){ notePanels[k].hidden = k !== id; });
+  noteSeg.forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.note === id)); });
+  try{ sessionStorage.setItem('careNote', id); }catch(e){}
+}
+noteSeg.forEach(function(b){
+  b.addEventListener('click', function(){ setNote(b.dataset.note); });
+});
+
+/* ── 기록 전체 삭제 ───────────────────────────── */
+const resetConfirm = $('#resetConfirm');
+$('#resetBtn').addEventListener('click', function(){ resetConfirm.hidden = false; });
+$('#resetNo').addEventListener('click', function(){ resetConfirm.hidden = true; });
+$('#resetYes').addEventListener('click', function(){
+  store.clearAll();
+  location.reload();
+});
+
+/* ── 시작 ───────────────────────────── */
+function init(){
+  const now = new Date();
+  $('#dateChip').textContent = fmtChip(now);
+  $('#moodDay').textContent = fmtLong(now);
+  memoEl.value = getDay().memo || '';
+  memoCount.textContent = memoEl.value.length + ' / 400';
+  refreshMood();
+  renderWeek();
+  renderBreathCount();
+  renderShift();
+  renderSleep();
+  renderWork();
+  renderWater();
+  renderRx();
+  renderRoutines();
+  renderWishSeason();
+  renderWishChips();
+  renderVisitChips();
+  renderVisitSummary();
+  renderProgChips();
+  let savedTab = 'mind';
+  try{ savedTab = sessionStorage.getItem('careTab') || 'mind'; }catch(e){}
+  setTab(savedTab, false);
+  let savedNote = 'wish';
+  try{ savedNote = sessionStorage.getItem('careNote') || 'wish'; }catch(e){}
+  setNote(savedNote);
+}
+init();
+
+})();
+</script>
+</body>
+</html>

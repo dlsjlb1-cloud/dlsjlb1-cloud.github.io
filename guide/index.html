@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3ebdc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="경계선 지능인과 가족·동료를 위한 사회생활 실수 &amp; 대처 가이드. 직장·대화·돈·약속에서 헷갈리기 쉬운 상황, 바로 쓰는 대처 문구, 체크리스트, O/X 연습 퀴즈를 무료로.">
+<meta name="robots" content="index,follow">
+<title>경계선 지능인 사회생활 가이드 · 실수 &amp; 대처 수첩</title>
+<meta property="og:title" content="경계선 지능인 사회생활 가이드 · 실수 &amp; 대처 수첩">
+<meta property="og:description" content="직장·대화·돈·약속에서 헷갈리기 쉬운 상황과 바로 쓰는 말, 체크리스트, O/X 연습 퀴즈.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsjlb1-cloud.github.io/guide/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/guide/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a9762c'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf6' font-family='sans-serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f3ebdc; --paper-2:#fbf5e9; --card:#fffdf6; --note:#fbf0cf;
+  --ink:#2b2620; --ink-2:#5c5448; --ink-3:#8b8172;
+  --line:#e2d5bf; --line-2:#cdbda2;
+  --gold:#a9762c; --on-cat:#fffdf6;
+  --right:#2f6a4a; --right-bg:#e9f4ec; --right-line:#8fbfa2;
+  --wrong:#7d332a; --wrong-bg:#fbece8; --wrong-line:#cf9287;
+  --shadow:0 12px 24px -20px rgba(66,48,20,.7);
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --serif:"Hahmlet","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  --hand:"Gaegu","Nanum Pen","Nanum Brush Script",cursive;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#15130f; --paper-2:#1d1a14; --card:#211d16; --note:#2b2416;
+    --ink:#f2ead9; --ink-2:#c3b8a4; --ink-3:#918777;
+    --line:#332d23; --line-2:#473e30;
+    --gold:#d9ad63; --on-cat:#14120e;
+    --right:#a7d6bb; --right-bg:rgba(110,180,140,.14); --right-line:#4f7f63;
+    --wrong:#e9a89c; --wrong-bg:rgba(200,110,95,.16); --wrong-line:#8a4a3f;
+    --shadow:0 12px 24px -18px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
+  font-size:15px;line-height:1.65;letter-spacing:-.012em;
+  word-break:keep-all;overflow-wrap:break-word;
+  background-image:repeating-linear-gradient(to bottom,rgba(120,98,62,.05) 0 1px,transparent 1px 30px);
+  -webkit-tap-highlight-color:transparent;
+}
+@media (prefers-color-scheme: dark){
+  body{background-image:repeating-linear-gradient(to bottom,rgba(255,255,255,.028) 0 1px,transparent 1px 30px)}
+}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:24px 18px calc(44px + env(safe-area-inset-bottom))}
+
+/* ---------- hero ---------- */
+.top{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+.top .mark{width:22px;height:22px;color:var(--gold);flex:0 0 auto}
+.top b{color:var(--ink-2);font-weight:700;letter-spacing:.08em}
+.top .no{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700}
+h1{
+  font-family:var(--serif);font-weight:600;font-size:clamp(27px,7.6vw,39px);
+  line-height:1.34;letter-spacing:-.025em;margin:16px 0 10px;
+}
+h1 em{font-style:normal;color:var(--gold);border-bottom:2px solid rgba(169,118,44,.28);padding-bottom:1px}
+.lead{margin:0;color:var(--ink-2);font-size:14.5px;max-width:34em}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:16px 0 0;font-size:12px;color:var(--ink-3)}
+.stats span{display:inline-flex;align-items:center;gap:5px}
+.stats b{color:var(--ink-2);font-weight:700;font-variant-numeric:tabular-nums}
+
+.sticky{
+  position:relative;margin:22px 2px 8px;padding:17px 16px 15px;
+  background:var(--note);border:1px solid var(--line-2);border-radius:6px;
+  font-family:var(--hand);font-size:19px;line-height:1.5;color:#4a3a22;
+  transform:rotate(-.7deg);box-shadow:0 10px 20px -16px rgba(70,50,20,.9);
+}
+@media (prefers-color-scheme: dark){ .sticky{color:#e9d6a9} .sticky::before{background:linear-gradient(180deg,rgba(190,170,130,.22),rgba(160,140,100,.16))} }
+.sticky::before{
+  content:"";position:absolute;top:-9px;left:50%;width:78px;height:18px;
+  transform:translateX(-50%) rotate(-1.6deg);
+  background:linear-gradient(180deg,rgba(226,212,180,.55),rgba(206,188,150,.38));
+  border-radius:2px;box-shadow:0 1px 2px rgba(80,60,25,.15);
+}
+.sticky p{margin:0}
+.sticky .sign{display:block;margin-top:6px;font-size:15px;color:#8a7444;text-align:right}
+@media (prefers-color-scheme: dark){ .sticky .sign{color:#b39a63} }
+
+.how{margin:18px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 15px}
+.how h2{margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:var(--ink-3);font-weight:700}
+.how ol{margin:0;padding-left:0;list-style:none;display:grid;gap:5px}
+.how li{display:flex;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.how li i{font-style:normal;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:30;margin:18px -18px 0;padding:10px 18px 9px;
+  background:var(--paper);border-bottom:1px solid var(--line);}
+.search{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line-2);
+  border-radius:13px;padding:9px 11px;box-shadow:var(--shadow)}
+.search svg{color:var(--ink-3);flex:0 0 auto}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:2px 0}
+.search input::placeholder{color:var(--ink-3);font-size:14px}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--gold)}
+.search .clear{border:0;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;padding:4px 2px;cursor:pointer;display:none}
+.search.has-q .clear{display:block}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:9px 0 1px;min-width:0}
+.tab{min-width:0;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  border-radius:999px;padding:6px 2px;font-size:12px;letter-spacing:-.04em;font-weight:700;
+  cursor:pointer;transition:.16s;white-space:nowrap;text-align:center}
+@media (max-width:359px){
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:6px 12px;font-size:13px}
+}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper-2)}
+.tab[data-cat="work"][aria-selected="true"]{background:#3f6b5e;border-color:#3f6b5e;color:#fffdf6}
+.tab[data-cat="talk"][aria-selected="true"]{background:#a85a43;border-color:#a85a43;color:#fffdf6}
+.tab[data-cat="money"][aria-selected="true"]{background:#84652a;border-color:#84652a;color:#fffdf6}
+.tab[data-cat="daily"][aria-selected="true"]{background:#4f6188;border-color:#4f6188;color:#fffdf6}
+@media (prefers-color-scheme: dark){
+  .tab[data-cat="work"][aria-selected="true"]{background:#7fbc9f;color:#14120e}
+  .tab[data-cat="talk"][aria-selected="true"]{background:#e0906f;color:#14120e}
+  .tab[data-cat="money"][aria-selected="true"]{background:#d6b06a;color:#14120e}
+  .tab[data-cat="daily"][aria-selected="true"]{background:#9db0d8;color:#14120e}
+}
+.count{margin:6px 0 0;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink-2)}
+
+/* ---------- entries ---------- */
+.list{margin:14px 0 0;display:grid;gap:11px}
+.entry{--cat:#6b6b6b;position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.entry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cat);opacity:.85}
+.entry[data-cat="work"]{--cat:#3f6b5e}
+.entry[data-cat="talk"]{--cat:#a85a43}
+.entry[data-cat="money"]{--cat:#84652a}
+.entry[data-cat="daily"]{--cat:#4f6188}
+@media (prefers-color-scheme: dark){
+  .entry[data-cat="work"]{--cat:#7fbc9f}
+  .entry[data-cat="talk"]{--cat:#e0906f}
+  .entry[data-cat="money"]{--cat:#d6b06a}
+  .entry[data-cat="daily"]{--cat:#9db0d8}
+}
+.entry[hidden]{display:none}
+.entry summary{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 18px;cursor:pointer;list-style:none}
+.entry summary::-webkit-details-marker{display:none}
+.entry summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:14px}
+.sum-main{flex:1;min-width:0}
+.cat-name{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--cat)}
+.entry h3{margin:3px 0 0;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.022em}
+.prog{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);
+  border-radius:999px;padding:2px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.entry.done .prog{color:var(--right);border-color:var(--right-line);background:var(--right-bg)}
+.chev{flex:0 0 auto;color:var(--ink-3);display:flex;transition:transform .2s ease}
+details[open] .chev{transform:rotate(180deg)}
+.body{padding:2px 16px 16px 18px;font-size:14.5px;color:var(--ink-2);animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.scene{font-family:var(--hand);font-size:17.5px;line-height:1.5;color:var(--ink);
+  background:var(--paper-2);border-left:3px solid var(--cat);border-radius:0 10px 10px 0;
+  padding:9px 12px;margin:0 0 4px}
+.block{margin-top:15px}
+.block h4{margin:0 0 7px;font-size:12px;letter-spacing:.06em;color:var(--ink-3);font-weight:800;
+  display:flex;align-items:center;gap:7px}
+.block h4 .num{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;
+  border-radius:50%;background:var(--cat);color:var(--on-cat);font-size:10.5px;font-weight:800;flex:0 0 auto}
+.block p{margin:0}
+.hint{margin-left:auto;font-weight:500;letter-spacing:0;color:var(--ink-3);font-size:11px}
+.phrase{display:flex;align-items:flex-start;gap:9px;background:var(--paper-2);border:1px dashed var(--line-2);
+  border-radius:11px;padding:9px 10px 9px 12px;margin-bottom:7px}
+.phrase-main{flex:1;min-width:0}
+.phrase-label{display:block;font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:.04em;margin-bottom:2px}
+.phrase-text{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.55;color:var(--ink)}
+.copy{flex:0 0 auto;border:1px solid var(--line-2);background:var(--card);border-radius:8px;
+  color:var(--ink-2);font-size:11.5px;font-weight:700;padding:6px 9px;cursor:pointer;transition:.16s;white-space:nowrap}
+.copy:hover{border-color:var(--gold);color:var(--gold)}
+.copy.copied{background:var(--right-bg);border-color:var(--right-line);color:var(--right)}
+.check{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line);
+  font-size:14px;color:var(--ink-2);cursor:pointer;line-height:1.55}
+.check:last-child{border-bottom:0;padding-bottom:2px}
+.check input{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:0 0 auto;margin:2px 0 0;
+  border:1.5px solid var(--line-2);border-radius:6px;background:var(--card);position:relative;cursor:pointer}
+.check input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.check input:checked{background:var(--cat);border-color:var(--cat)}
+.check input:checked::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;
+  border:solid var(--on-cat);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.check input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.empty{margin:26px 0 10px;text-align:center;color:var(--ink-3);font-size:14px;padding:26px 16px;
+  border:1px dashed var(--line-2);border-radius:14px;background:var(--card)}
+.empty b{display:block;color:var(--ink-2);font-size:15px;margin-bottom:4px}
+
+/* ---------- aside ---------- */
+.aside{margin:26px 0 0;padding:18px 16px;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,var(--paper-2),var(--card))}
+.aside h2{font-family:var(--serif);font-size:19px;margin:0 0 4px;font-weight:600;letter-spacing:-.02em}
+.aside .sub{margin:0 0 12px;font-size:12.5px;color:var(--ink-3)}
+.aside ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.aside li{display:flex;gap:9px;font-size:14px;color:var(--ink-2)}
+.aside li .b{color:var(--gold);font-weight:800;flex:0 0 auto}
+.aside li b{color:var(--ink)}
+.aside li p{margin:0}
+
+/* ---------- quiz ---------- */
+.quiz{margin:30px 0 0}
+.sec-head{display:flex;align-items:flex-end;gap:10px;margin-bottom:4px}
+.sec-head h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:0;letter-spacing:-.025em}
+.sec-head .tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold);
+  border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sec-sub{margin:0 0 14px;font-size:13px;color:var(--ink-2)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 15px 15px;
+  box-shadow:var(--shadow)}
+.qtop{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--ink-3)}
+.qtop .qcat{color:var(--gold)}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2);display:block;transition:.2s}
+.dots i.on{background:var(--gold);transform:scale(1.2)}
+.dots i.ok{background:var(--right-line)}
+.dots i.no{background:var(--wrong-line)}
+.scene-q{font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--ink);margin:11px 0 12px}
+.scene-q .ask{display:block;margin-top:8px;font-family:var(--font);font-size:12.5px;color:var(--ink-3);font-weight:700}
+.act{border-left:3px solid var(--gold);background:var(--paper-2);border-radius:0 10px 10px 0;padding:10px 12px;margin:0 0 15px}
+.act span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:2px}
+.act p{margin:0;font-size:14.5px;color:var(--ink);line-height:1.6}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.oxbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 13px;
+  border:1.5px solid var(--line-2);border-radius:14px;background:var(--paper-2);cursor:pointer;
+  color:var(--ink-2);transition:.16s}
+.oxbtn svg{width:52px;height:52px}
+.oxbtn .lbl{font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.oxbtn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.oxbtn[disabled]{cursor:default;transform:none}
+.oxbtn.right{border-color:var(--right-line);background:var(--right-bg);color:var(--right)}
+.oxbtn.wrong{border-color:var(--wrong-line);background:var(--wrong-bg);color:var(--wrong)}
+.oxbtn.dim{opacity:.5}
+.fb{margin-top:13px;border-top:1px dashed var(--line);padding-top:12px;animation:fade .2s ease}
+.fb[hidden]{display:none}
+.verdict{font-size:15px;font-weight:800;margin:0 0 9px;display:flex;align-items:center;gap:7px}
+.verdict.ok{color:var(--right)}
+.verdict.no{color:var(--wrong)}
+.verdict .ic{width:21px;height:21px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;line-height:1;background:var(--wrong);color:var(--card);flex:0 0 auto}
+.verdict.ok .ic{background:var(--right)}
+.verdict .ic span{color:inherit}
+.why{margin:0 0 10px;font-size:14px;color:var(--ink-2)}
+.why b,.better-lbl{font-size:11px;letter-spacing:.06em;color:var(--ink-3);font-weight:800;display:block;margin-bottom:3px}
+.better{background:var(--paper-2);border:1px dashed var(--line-2);border-radius:11px;padding:10px 11px;display:flex;gap:9px;align-items:flex-start}
+.better p{margin:0;flex:1;min-width:0;font-family:var(--serif);font-size:14.5px;line-height:1.55;color:var(--ink)}
+.btn-wide{display:block;width:100%;margin-top:13px;border:0;border-radius:12px;background:var(--ink);
+  color:var(--paper-2);font-size:14.5px;font-weight:800;padding:12px;cursor:pointer}
+.btn-wide:hover{opacity:.92}
+.result{text-align:center;padding:8px 4px 4px;animation:fade .25s ease}
+.result .big{font-family:var(--serif);font-size:40px;line-height:1.1;color:var(--ink);margin:2px 0 2px}
+.result .big b{color:var(--gold);font-size:52px}
+.result .of{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+.result .msg{font-size:14.5px;color:var(--ink-2);margin:0 auto 6px;max-width:24em}
+.result .best{font-size:12px;color:var(--ink-3);margin:0 0 6px}
+.result .again{border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:12px;
+  padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
+
+/* ---------- hub ---------- */
+.hub{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line-2)}
+.hub h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 6px;line-height:1.45;letter-spacing:-.02em}
+.hub h2 span{color:var(--gold)}
+.hub .hub-lead{margin:0 0 14px;font-size:13.5px;color:var(--ink-2)}
+.links{display:grid;gap:8px}
+@media (min-width:520px){.links{grid-template-columns:1fr 1fr}}
+.link{display:flex;align-items:center;gap:11px;text-decoration:none;background:var(--card);
+  border:1px solid var(--line);border-radius:13px;padding:11px 13px;transition:.16s;min-width:0}
+.link:hover{border-color:var(--gold);transform:translateY(-1px)}
+.link .ic2{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:12px;font-weight:800;letter-spacing:0}
+.link .txt{flex:1;min-width:0}
+.link .txt b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.link .txt span{display:block;font-size:11px;color:var(--ink-3);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link .arw{color:var(--ink-3);flex:0 0 auto;font-size:14px}
+.link.blog .ic2{background:#03c75a}
+.link.insta .ic2{background:#c13584}
+.link.threads .ic2{background:#111}
+@media (prefers-color-scheme: dark){.link.threads .ic2{background:#e9e4d8;color:#15130f}}
+.link.youtube .ic2{background:#e12b27}
+.link.clip .ic2{background:#3b6ef0}
+.note{margin-top:16px;font-size:12px;color:var(--ink-3);line-height:1.7;border:1px dashed var(--line-2);
+  border-radius:12px;padding:11px 13px}
+.note b{color:var(--ink-2)}
+footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-3)}
+footer .copy-line{font-family:var(--serif);font-size:12.5px;letter-spacing:.01em;margin:0}
+footer .made{margin:6px 0 0;font-size:11.5px}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:.22s ease;
+  background:var(--ink);color:var(--paper-2);font-size:13px;font-weight:600;padding:10px 16px;
+  border-radius:999px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:760px){
+  .wrap{padding-top:40px}
+  .body{font-size:15px}
+  .tabs{display:flex;gap:8px}
+  .tab{flex:0 0 auto;padding:7px 16px;font-size:13px;letter-spacing:-.02em}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  .toolbar,.ox,.btn-wide,.toast,.link .arw{display:none!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M15.4 8.6l-2.2 5.6-5.6 2.2 2.2-5.6z" fill="currentColor" opacity=".9"/>
+        <circle cx="12" cy="12" r="1.1" fill="var(--card)"/>
+      </svg>
+      <b>갓생 일기장 · WINSOME STUDIO</b>
+      <span class="no">GUIDE 02</span>
+    </div>
+    <h1>사회생활,<br><em>조금 덜 헷갈리게</em></h1>
+    <p class="lead">경계선 지능인과 곁에 있는 사람을 위한 <b>실수 &amp; 대처 수첩</b>입니다. 비난 대신, 왜 헷갈리기 쉬운지와 바로 쓸 수 있는 말을 담았습니다.</p>
+    <div class="stats">
+      <span>상황 <b>14</b>가지</span>
+      <span>바로 쓰는 말 <b>43</b>개</span>
+      <span>체크리스트 <b>59</b>개</span>
+      <span>연습 퀴즈 <b>10</b>문항</span>
+    </div>
+    <div class="sticky">
+      <p>“모르면 묻는 건<br>실력입니다.”</p>
+      <span class="sign">— 이 수첩이 연습하는 한 문장</span>
+    </div>
+    <div class="how">
+      <h2>이렇게 쓰세요</h2>
+      <ol>
+        <li><i>1</i><span>검색하거나 탭으로 지금 겪는 상황을 찾아요.</span></li>
+        <li><i>2</i><span>카드를 눌러 ‘왜 어려운지’와 ‘바로 쓰는 말’을 봐요.</span></li>
+        <li><i>3</i><span>체크리스트는 눌러 두면 이 기기에 저장돼요.</span></li>
+      </ol>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input id="search" type="search" inputmode="search" placeholder="상황·문구 검색 (예: 거절, 계약, 늦었을 때)" aria-label="상황이나 대처 문구 검색">
+      <button class="clear" id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="분야 선택">
+      <button class="tab" type="button" role="tab" data-cat="all" aria-selected="true">전체</button><button class="tab" type="button" role="tab" data-cat="work" aria-selected="false">직장·업무</button><button class="tab" type="button" role="tab" data-cat="talk" aria-selected="false">대화·관계</button><button class="tab" type="button" role="tab" data-cat="money" aria-selected="false">돈·계약</button><button class="tab" type="button" role="tab" data-cat="daily" aria-selected="false">일상·약속</button>
+    </div>
+    <p class="count" role="status">전체 <b>14</b>가지 중 <b id="countN">14</b>가지를 보고 있어요 · 체크 <b id="doneCount">0</b>/<b id="totalCount">59</b></p>
+  </div>
+
+  <main class="list" id="list">
+    
+<article class="entry" data-cat="work" id="w1">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">직장·업무</span>
+        <h3>“알아서 해 와”라는 말에 그 자리에서 멈출 때</h3>
+      </span>
+      <span class="prog" data-prog="w1">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">팀장: “그건 적당히 알아서 정리해서 내일까지 보내 줘.”</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>무엇을 어디까지 해야 하는지 몰라 그 자리에서 멈추거나, 반대로 혼자 해석해서 엉뚱한 결과물을 냅니다. “알아서”는 “알아서 판단하라”는 뜻이 아니라 “내가 다 말하지 않아도 되게 해 달라”는 뜻일 때가 많아서 더 헷갈립니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>두루뭉술한 말 속에서 ‘범위’와 ‘마감’을 골라내야 하는데, 이걸 머릿속에서 동시에 처리하는 일이 부담스럽습니다. 물어보면 무능해 보일까 봐 참는 사이에 시간이 지나갑니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">첫 대답</span><p class="phrase-text">네. 두 가지만 확인하고 시작할게요. 언제까지, 어느 정도 분량이면 될까요?</p></div><button class="copy" type="button" data-copy="네. 두 가지만 확인하고 시작할게요. 언제까지, 어느 정도 분량이면 될까요?" aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">기준이 필요할 때</span><p class="phrase-text">혹시 참고할 만한 예시 자료가 있을까요? 그 기준에 맞춰 보겠습니다.</p></div><button class="copy" type="button" data-copy="혹시 참고할 만한 예시 자료가 있을까요? 그 기준에 맞춰 보겠습니다." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">중간에 방향이 헷갈릴 때</span><p class="phrase-text">제가 이해한 대로 정리해 봤습니다. A와 B 중 어느 쪽에 가까울까요?</p></div><button class="copy" type="button" data-copy="제가 이해한 대로 정리해 봤습니다. A와 B 중 어느 쪽에 가까울까요?" aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.w1-1"><span>지시를 받으면 ‘무엇을 / 언제까지 / 어떤 형태로’ 세 가지를 적는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w1-2"><span>모르는 부분은 24시간 안에 한 번에 모아서 묻는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w1-3"><span>시작 전에 내가 이해한 내용을 한 줄로 확인받는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w1-4"><span>보내기 전에 요청과 어긋난 부분이 없는지 다시 읽는다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="work" id="w2">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">직장·업무</span>
+        <h3>보고 타이밍을 놓쳐 마감 직전에야 말할 때</h3>
+      </span>
+      <span class="prog" data-prog="w2">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">혼자 붙잡고 있다가 마감 하루 전에 “아직 안 됐어요?”라는 말을 듣습니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>막히면 묻는 대신 혼자 오래 붙잡고, 잘 되고 있다는 말도 못 합니다. 상사는 일이 어디까지 갔는지 모르고, 늦어질 때 함께 대비할 시간도 없어집니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>진행 상황을 ‘보고할 만한 것’으로 요약해 말하는 일 자체가 어렵고, 아직 결과가 없으면 말할 게 없다고 느끼기 쉽습니다. 하지만 상사에게 필요한 것은 결과보다 ‘지금 어디쯤인지’입니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">중간 보고</span><p class="phrase-text">진행 상황 공유드립니다. A는 끝났고 B에서 막혀서 오늘 안에 여쭤보려 했습니다.</p></div><button class="copy" type="button" data-copy="진행 상황 공유드립니다. A는 끝났고 B에서 막혀서 오늘 안에 여쭤보려 했습니다." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">시간이 걸릴 때</span><p class="phrase-text">지금 60% 정도 했고, 이대로면 수요일 오전에 마무리될 것 같습니다.</p></div><button class="copy" type="button" data-copy="지금 60% 정도 했고, 이대로면 수요일 오전에 마무리될 것 같습니다." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">판단이 필요할 때</span><p class="phrase-text">이 부분은 제가 판단해도 될까요? 아니면 확인받고 진행할까요?</p></div><button class="copy" type="button" data-copy="이 부분은 제가 판단해도 될까요? 아니면 확인받고 진행할까요?" aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.w2-1"><span>일을 받은 날 ‘중간 보고 날짜’를 정해 알림을 건다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w2-2"><span>30분 넘게 막히면 혼자 한 시간을 넘기지 않고 묻는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w2-3"><span>보고는 ‘끝난 것 / 하는 중 / 막힌 것’ 세 줄로 한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w2-4"><span>늦어질 것 같으면 늦어지기 전에 먼저 말한다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="work" id="w3">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">직장·업무</span>
+        <h3>일이 몰릴 때 우선순위를 못 정할 때</h3>
+      </span>
+      <span class="prog" data-prog="w3">5개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">세 가지 일을 동시에 받고, 눈에 보이는 것부터 하다가 제일 급한 것을 놓칩니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>일이 여러 개 겹치면 ‘지금 당장 손에 잡히는 것’부터 하게 됩니다. 그래서 마감이 가장 급한 일이 늦어지고, 중요한 일은 마지막에 허둥대며 하게 됩니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>여러 일의 마감과 중요도를 머릿속에서 비교해 순서를 정하는 일은 기억을 많이 씁니다. 눈앞의 일을 처리하는 동안 다른 일의 마감은 머릿속에서 밀려납니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">겹쳤을 때</span><p class="phrase-text">세 건이 겹쳤는데, 오늘 마감은 어느 건가요? 순서를 정해 주시면 그대로 하겠습니다.</p></div><button class="copy" type="button" data-copy="세 건이 겹쳤는데, 오늘 마감은 어느 건가요? 순서를 정해 주시면 그대로 하겠습니다." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">양이 많을 때</span><p class="phrase-text">제가 오늘 할 수 있는 양은 이 정도입니다. 나머지는 내일 오전에 드려도 될까요?</p></div><button class="copy" type="button" data-copy="제가 오늘 할 수 있는 양은 이 정도입니다. 나머지는 내일 오전에 드려도 될까요?" aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">우선순위 확인</span><p class="phrase-text">이 일과 저 일 중 먼저 해야 할 것을 알려 주시면 그것부터 하겠습니다.</p></div><button class="copy" type="button" data-copy="이 일과 저 일 중 먼저 해야 할 것을 알려 주시면 그것부터 하겠습니다." aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.w3-1"><span>받은 일은 전부 ‘마감일’과 함께 한 곳에 적는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w3-2"><span>아침에 오늘 할 일 세 개만 골라 순서를 정한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w3-3"><span>마감이 가까운 일은 눈에 보이는 곳에 붙여 둔다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w3-4"><span>일이 겹치면 혼자 정하지 말고 순서를 한 번 확인한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w3-5"><span>끝난 일은 목록에서 지운다 (쌓이면 더 헷갈린다)</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="work" id="w4">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">직장·업무</span>
+        <h3>회의에서 갑자기 “어떻게 생각해요?”를 들었을 때</h3>
+      </span>
+      <span class="prog" data-prog="w4">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">회의 중 “어떻게 생각하세요?”라는 말에 머리가 하얘지고 “네… 잘 모르겠습니다”만 나옵니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>즉석에서 의견을 만들어야 한다고 생각해 당황하고, 결국 아무 말도 못 하거나 앞사람 말을 그대로 따라 합니다. 끝나고 나서 “준비한 말이 있었는데” 하고 아쉬워합니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>생각을 정리하는 데는 시간이 필요한데 회의는 그 시간을 주지 않습니다. 말하면서 동시에 생각을 정리하는 방식이 익숙하지 않으면, 순서를 잡는 사이에 차례가 지나가 버립니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">바로 말해야 할 때</span><p class="phrase-text">정리해서 말씀드리면, 지금 방식은 좋고 확인할 부분이 하나 있습니다.</p></div><button class="copy" type="button" data-copy="정리해서 말씀드리면, 지금 방식은 좋고 확인할 부분이 하나 있습니다." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">이해를 확인할 때</span><p class="phrase-text">제가 이해한 게 맞는지 먼저 확인하고 싶습니다. 이렇게 이해하면 될까요?</p></div><button class="copy" type="button" data-copy="제가 이해한 게 맞는지 먼저 확인하고 싶습니다. 이렇게 이해하면 될까요?" aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">시간이 필요할 때</span><p class="phrase-text">생각을 조금 정리해서 회의 후에 글로 공유드려도 될까요?</p></div><button class="copy" type="button" data-copy="생각을 조금 정리해서 회의 후에 글로 공유드려도 될까요?" aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.w4-1"><span>회의 전에 ‘오늘은 한 가지는 말한다’를 정해 간다 (확인 질문도 좋다)</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w4-2"><span>메모지에 ‘확인 / 걱정 / 제안’ 세 칸을 만들어 적는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w4-3"><span>말할 때는 ‘결론 → 이유 → 부탁’ 순서로 한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.w4-4"><span>회의 후 30분 안에 정리한 메시지를 보낸다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="talk" id="t1">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">대화·관계</span>
+        <h3>말이 끝나기 전에 끼어들거나 하려던 말을 잊을 때</h3>
+      </span>
+      <span class="prog" data-prog="t1">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">대화 중 상대가 말을 마치기 전에 내가 먼저 말을 시작해 분위기가 굳습니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>상대가 말을 마칠 때까지 기다리는 동안 하려던 말이 사라질까 봐 불안해서 말이 끝나기 전에 끼어들게 됩니다. 또는 내 차례가 왔을 때 “아까 뭐라고 하려 했는데” 하며 멈춥니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>기억해야 할 말을 붙잡으면서 동시에 상대 말을 듣는 것은 머릿속에서 두 가지 일을 같이 하는 것입니다. 급해지면 붙잡는 쪽이 이겨서 끼어들게 됩니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">말을 잡아 둘 때</span><p class="phrase-text">잠깐, 하려던 말이 있어서 메모해 둘게요. 계속 말씀하세요.</p></div><button class="copy" type="button" data-copy="잠깐, 하려던 말이 있어서 메모해 둘게요. 계속 말씀하세요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">끼어들었을 때</span><p class="phrase-text">죄송해요, 말 끊으려던 건 아니고 중요한 말이라 적어 두려고요.</p></div><button class="copy" type="button" data-copy="죄송해요, 말 끊으려던 건 아니고 중요한 말이라 적어 두려고요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">못 들었을 때</span><p class="phrase-text">조금 전에 하신 말씀 중에 한 부분만 다시 말씀해 주실 수 있나요?</p></div><button class="copy" type="button" data-copy="조금 전에 하신 말씀 중에 한 부분만 다시 말씀해 주실 수 있나요?" aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.t1-1"><span>하려던 말은 입 밖에 내기 전에 메모지나 폰 메모에 한 줄 적는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t1-2"><span>상대가 숨을 고를 때까지 기다렸다가 말한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t1-3"><span>통화는 조용한 곳에서, 메모할 것을 옆에 두고 한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t1-4"><span>대화가 끝나기 전에 확인할 것을 그 자리에서 묻는다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="talk" id="t2">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">대화·관계</span>
+        <h3>농담·비꼼을 그대로 받아들일 때</h3>
+      </span>
+      <span class="prog" data-prog="t2">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">“오늘 진짜 대단하시네요”라는 말이 칭찬인지 비꼼인지 몰라 웃지도 못합니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>말투와 표정, 앞뒤 상황을 함께 봐야 하는 말을 문자 그대로 받아들여, 칭찬으로 들었다가 나중에 이상했던 것을 깨닫습니다. 반대로 농담을 진지하게 받아 분위기가 어색해지기도 합니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>비꼼과 농담은 억양·표정·관계 같은 맥락을 함께 읽어야 합니다. 말의 내용만으로 판단하면 뜻이 반대로 잡기 쉽습니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">가볍게 확인</span><p class="phrase-text">농담이죠? 저는 진짜로 받아들일 뻔했어요.</p></div><button class="copy" type="button" data-copy="농담이죠? 저는 진짜로 받아들일 뻔했어요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">뜻을 묻기</span><p class="phrase-text">방금 그 말, 칭찬으로 들으면 되는 건가요? 확인하고 싶어서요.</p></div><button class="copy" type="button" data-copy="방금 그 말, 칭찬으로 들으면 되는 건가요? 확인하고 싶어서요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">미리 말해 두기</span><p class="phrase-text">저는 눈치가 조금 느린 편이라, 불편한 게 있으면 직접 말해 주시면 좋겠습니다.</p></div><button class="copy" type="button" data-copy="저는 눈치가 조금 느린 편이라, 불편한 게 있으면 직접 말해 주시면 좋겠습니다." aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.t2-1"><span>확신이 없으면 “농담이죠?”라고 가볍게 한 번 확인한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t2-2"><span>표정·목소리·앞뒤 대화를 함께 본다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t2-3"><span>헷갈린 말은 그날 안에 믿을 만한 사람에게 물어본다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t2-4"><span>나를 계속 깎아내리는 말은 농담으로 넘기지 않는다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="talk" id="t3">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">대화·관계</span>
+        <h3>“다음에 밥 먹자”가 약속인지 인사인지 모를 때</h3>
+      </span>
+      <span class="prog" data-prog="t3">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">“다음에 한번 봐요”라는 말에 “언제요?”라고 물었더니 상대가 어색해합니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>인사치레로 하는 “다음에 봐요”를 진짜 약속으로 받아들여 날짜를 잡으려 하거나, 반대로 진짜 초대였는데 흘려버려 기회를 놓칩니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>“다음에”는 약속일 수도 인사일 수도 있어 말만으로는 구분이 안 됩니다. 상황과 관계를 함께 봐야 하는데, 그 판단이 어려우면 한쪽으로 단정하게 됩니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">부담 없이 답할 때</span><p class="phrase-text">좋아요. 시간 되실 때 편하게 연락 주세요. 저는 주말이 편해요.</p></div><button class="copy" type="button" data-copy="좋아요. 시간 되실 때 편하게 연락 주세요. 저는 주말이 편해요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">내 마음을 말할 때</span><p class="phrase-text">저는 진짜 보고 싶어서 그런 건데, 부담되시면 편하게 말씀해 주세요.</p></div><button class="copy" type="button" data-copy="저는 진짜 보고 싶어서 그런 건데, 부담되시면 편하게 말씀해 주세요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">내가 잡고 싶을 때</span><p class="phrase-text">이번엔 제가 날짜를 여쭤봐도 될까요? 다음 주 화요일이나 목요일 어떠세요?</p></div><button class="copy" type="button" data-copy="이번엔 제가 날짜를 여쭤봐도 될까요? 다음 주 화요일이나 목요일 어떠세요?" aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.t3-1"><span>상대가 날짜나 장소를 먼저 말하는지 본다 (진짜 약속일 가능성이 높다)</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t3-2"><span>내가 원하면 구체적인 날짜를 하나 제안한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t3-3"><span>잡힌 약속은 그 자리에서 폰 일정에 넣는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t3-4"><span>인사치레였어도 “언제든 연락 주세요”로 기분 좋게 마무리한다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="talk" id="t4">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">대화·관계</span>
+        <h3>부탁을 거절하지 못해 떠안을 때</h3>
+      </span>
+      <span class="prog" data-prog="t4">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">바쁜데 “이것만 좀 해 줄래?”라는 말에 “네”라고 하고 나서 후회합니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>거절하면 미움받을 것 같아 일단 “네”라고 합니다. 그러고 나서 내 일이 밀리거나, 하기 싫은 약속이 쌓여 지치게 됩니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>거절하는 말은 상대의 기분을 상하게 할 수 있다는 부담이 커서, 순간적으로 “네”가 먼저 나옵니다. 대신 쓸 문장을 미리 준비해 두면 훨씬 쉬워집니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">지금은 어려울 때</span><p class="phrase-text">지금은 어려워요. 대신 내일 오전이면 도와드릴 수 있어요.</p></div><button class="copy" type="button" data-copy="지금은 어려워요. 대신 내일 오전이면 도와드릴 수 있어요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">범위를 정할 때</span><p class="phrase-text">제가 할 수 있는 건 여기까지예요. 나머지는 다른 분께 부탁드려도 될까요?</p></div><button class="copy" type="button" data-copy="제가 할 수 있는 건 여기까지예요. 나머지는 다른 분께 부탁드려도 될까요?" aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">분명히 거절할 때</span><p class="phrase-text">도와드리고 싶은데 이번엔 시간이 안 됩니다. 미안해요.</p></div><button class="copy" type="button" data-copy="도와드리고 싶은데 이번엔 시간이 안 됩니다. 미안해요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">바로 답하지 않을 때</span><p class="phrase-text">확인해 보고 오늘 저녁까지 알려드려도 될까요?</p></div><button class="copy" type="button" data-copy="확인해 보고 오늘 저녁까지 알려드려도 될까요?" aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.t4-1"><span>바로 대답하지 않고 “확인해 보고 알려드릴게요”를 먼저 쓴다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t4-2"><span>거절 문구 세 개를 미리 익혀 둔다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t4-3"><span>내 일정을 먼저 확인한 뒤 대답한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.t4-4"><span>거절한 뒤에는 이유를 길게 설명하지 않는다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="money" id="m1">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">돈·계약</span>
+        <h3>계약서·약관을 읽지 않고 서명할 때</h3>
+      </span>
+      <span class="prog" data-prog="m1">5개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">휴대폰 요금제를 바꾸면서 “여기 서명만 하세요”라는 말에 그대로 사인합니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>글자가 많고 어려워 핵심을 확인하지 못한 채 서명합니다. 나중에 위약금·자동 결제·해지 조건을 모른 채 돈이 빠져나가고 나서야 알게 됩니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>계약서는 한 문장 안에 조건이 여러 개 들어 있어, 읽으면서 ‘나에게 어떤 일이 생기는지’로 바꾸는 과정이 필요합니다. 그 변환이 어려우면 읽어도 남는 것이 없습니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">서명 전 확인</span><p class="phrase-text">서명 전에 세 가지만 확인하고 싶습니다. 총 얼마인지, 언제 빠져나가는지, 해지는 어떻게 하는지요.</p></div><button class="copy" type="button" data-copy="서명 전에 세 가지만 확인하고 싶습니다. 총 얼마인지, 언제 빠져나가는지, 해지는 어떻게 하는지요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">이해를 확인</span><p class="phrase-text">이 조항을 제가 이해한 대로 말씀드려도 될까요? 맞는지 봐 주세요.</p></div><button class="copy" type="button" data-copy="이 조항을 제가 이해한 대로 말씀드려도 될까요? 맞는지 봐 주세요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">집에서 볼 때</span><p class="phrase-text">사본을 하나 받아 갈 수 있을까요? 집에서 한 번 더 보고 결정하고 싶습니다.</p></div><button class="copy" type="button" data-copy="사본을 하나 받아 갈 수 있을까요? 집에서 한 번 더 보고 결정하고 싶습니다." aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.m1-1"><span>서명 전 ‘총액 / 결제일 / 해지 방법 / 기간’ 네 가지를 적는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m1-2"><span>같은 자리에서 서명하지 않고 사본을 받아 하루 두고 본다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m1-3"><span>모르는 단어는 그 자리에서 뜻을 묻는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m1-4"><span>무료·할인이라고 하면 ‘언제부터 얼마가 되는지’를 묻는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m1-5"><span>계약서 사진을 찍어 한 폴더에 모아 둔다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="money" id="m2">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">돈·계약</span>
+        <h3>무료 체험·정기 결제를 끊지 못할 때</h3>
+      </span>
+      <span class="prog" data-prog="m2">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">“30일 무료 체험”을 눌렀는데 한 달 뒤 결제 문자가 옵니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>무료라고 해서 시작했지만 무료 기간이 끝나면 자동으로 결제된다는 것을 놓칩니다. 전화로 오는 권유도 끊지 못해 필요 없는 서비스에 가입합니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>판매 말은 빠르고 친절하게 이어져서, 그 사이에 ‘내가 지금 무엇에 동의하는지’를 정리할 틈이 없습니다. 거절 문장이 준비돼 있지 않으면 전화를 끊는 것도 어렵습니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">전화 권유를 끊을 때</span><p class="phrase-text">지금은 가입하지 않겠습니다. 필요하면 제가 다시 연락드릴게요.</p></div><button class="copy" type="button" data-copy="지금은 가입하지 않겠습니다. 필요하면 제가 다시 연락드릴게요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">조건을 확인할 때</span><p class="phrase-text">무료 기간이 끝나면 자동 결제되는지, 해지는 어디서 하는지 먼저 알려 주세요.</p></div><button class="copy" type="button" data-copy="무료 기간이 끝나면 자동 결제되는지, 해지는 어디서 하는지 먼저 알려 주세요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">바로 결정하지 않을 때</span><p class="phrase-text">통화 내용을 문자로 받아 보고 결정하겠습니다.</p></div><button class="copy" type="button" data-copy="통화 내용을 문자로 받아 보고 결정하겠습니다." aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.m2-1"><span>무료 체험은 시작한 날 ‘해지 예정일’을 폰 알림으로 건다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m2-2"><span>카드·휴대폰 결제 알림을 켜 둔다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m2-3"><span>정기 결제 목록을 한 달에 한 번 확인한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m2-4"><span>모르는 번호의 권유 전화는 받지 않아도 된다는 것을 기억한다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="money" id="m3">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">돈·계약</span>
+        <h3>돈을 빌려주거나 나눠 낼 때</h3>
+      </span>
+      <span class="prog" data-prog="m3">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">친구가 “이번 달만 빌려줘”라고 해서 보내 줬는데, 언제 갚는지는 말하지 않았습니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>관계가 상할까 봐 금액과 날짜를 묻지 않고 보냅니다. 갚을 날이 지나도 말을 못 꺼내고, 여럿이 먹은 자리에서도 얼마를 내야 하는지 헷갈립니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>돈 이야기는 ‘예의’와 ‘정확함’이 부딪히는 주제라 정확하게 말하는 것이 무례하게 느껴집니다. 또 여럿이 나눠 낼 때의 계산은 머릿속에서 하면 실수가 생깁니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">빌려줄 때</span><p class="phrase-text">얼마가 필요해? 언제쯤 갚을 수 있는지 날짜만 정해 두자.</p></div><button class="copy" type="button" data-copy="얼마가 필요해? 언제쯤 갚을 수 있는지 날짜만 정해 두자." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">기록을 남길 때</span><p class="phrase-text">잊어버릴 수 있으니 날짜를 메시지로 보내 줄래? 나도 그날 알림을 걸어 둘게.</p></div><button class="copy" type="button" data-copy="잊어버릴 수 있으니 날짜를 메시지로 보내 줄래? 나도 그날 알림을 걸어 둘게." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">나눠 낼 때</span><p class="phrase-text">우리 N분의 1이야. 계산은 내가 앱으로 해서 보내 줄게.</p></div><button class="copy" type="button" data-copy="우리 N분의 1이야. 계산은 내가 앱으로 해서 보내 줄게." aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.m3-1"><span>빌려줄 때는 금액과 날짜를 메시지로 남긴다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m3-2"><span>돌려받을 날 알림을 건다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m3-3"><span>여럿이 먹은 자리는 계산 앱이나 메모로 나눈다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.m3-4"><span>감당하기 어려운 금액은 빌려주지 않는다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="daily" id="d1">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">일상·약속</span>
+        <h3>이동 시간을 계산하지 못해 늦을 때</h3>
+      </span>
+      <span class="prog" data-prog="d1">5개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">2시 약속인데 1시 40분에 집을 나서서 20분 늦습니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>약속 시간만 기억하고 ‘집에서 나서는 시간’을 계산하지 않습니다. 처음 가는 곳이면 더 늦어지고, 늦었다는 말을 못 해 상대를 기다리게 합니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>이동 시간·준비 시간·환승 같은 여러 시간을 더하는 계산이 순간적으로 어렵습니다. “지금 나가면 되겠지”라는 느낌이 실제 시간을 대신합니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">늦어질 때</span><p class="phrase-text">지금 출발하면 15분 늦을 것 같아요. 미안합니다. 먼저 들어가 계세요.</p></div><button class="copy" type="button" data-copy="지금 출발하면 15분 늦을 것 같아요. 미안합니다. 먼저 들어가 계세요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">미리 말할 때</span><p class="phrase-text">제가 길을 잘 몰라서 10분 일찍 도착하려고 합니다.</p></div><button class="copy" type="button" data-copy="제가 길을 잘 몰라서 10분 일찍 도착하려고 합니다." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">길을 찾을 때</span><p class="phrase-text">혹시 근처에 눈에 띄는 건물이 있을까요? 찾기 쉽게요.</p></div><button class="copy" type="button" data-copy="혹시 근처에 눈에 띄는 건물이 있을까요? 찾기 쉽게요." aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.d1-1"><span>약속을 잡으면 그 자리에서 지도 앱으로 이동 시간을 검색한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d1-2"><span>출발 시간 = 약속 시간 − 이동 시간 − 여유 15분</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d1-3"><span>출발 30분 전 알림을 건다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d1-4"><span>처음 가는 곳은 10분 일찍 도착하는 것을 목표로 한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d1-5"><span>늦어질 것 같으면 바로 연락한다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="daily" id="d2">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">일상·약속</span>
+        <h3>예약을 잊거나 취소 연락을 못 할 때</h3>
+      </span>
+      <span class="prog" data-prog="d2">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">병원 예약을 해 두고 깜빡했다가 다음 예약까지 두 달을 기다립니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>예약을 기억에만 두고 달력에 넣지 않습니다. 사정이 생겨 못 가게 되어도 취소 연락을 못 해 노쇼가 됩니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>예약은 ‘미래의 나’와 하는 약속이라 지금 기억만으로는 남지 않습니다. 취소 전화는 미안한 마음 때문에 더 미루게 됩니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">미리 알릴 때</span><p class="phrase-text">예약 시간에 못 갈 것 같아 미리 연락드립니다. 다음 가능한 날짜를 알려 주세요.</p></div><button class="copy" type="button" data-copy="예약 시간에 못 갈 것 같아 미리 연락드립니다. 다음 가능한 날짜를 알려 주세요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">알림을 부탁할 때</span><p class="phrase-text">혹시 하루 전에 알림 문자를 받을 수 있을까요?</p></div><button class="copy" type="button" data-copy="혹시 하루 전에 알림 문자를 받을 수 있을까요?" aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">날짜를 바꿀 때</span><p class="phrase-text">예약을 다른 날로 바꾸고 싶습니다. 이번 주 금요일은 어려울까요?</p></div><button class="copy" type="button" data-copy="예약을 다른 날로 바꾸고 싶습니다. 이번 주 금요일은 어려울까요?" aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.d2-1"><span>예약은 그 자리에서 달력에 넣고 알림을 건다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d2-2"><span>예약 문자나 카드를 캡처해 한 폴더에 모은다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d2-3"><span>하루 전에 일정과 준비물을 확인한다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d2-4"><span>못 가게 되면 최소 하루 전에는 취소 연락을 한다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="entry" data-cat="daily" id="d3">
+  <details>
+    <summary>
+      <span class="sum-main">
+        <span class="cat-name">일상·약속</span>
+        <h3>병원·관공서에서 준비물이 빠지거나 설명을 못 알아들었을 때</h3>
+      </span>
+      <span class="prog" data-prog="d3">4개</span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="body">
+      <p class="scene">접수 창구에서 “무슨 일로 오셨어요?”라는 말에 준비물이 빠진 것을 압니다.</p>
+      <div class="block">
+        <h4><span class="num">1</span>흔한 실수</h4>
+        <p>무엇을 준비해야 하는지 미리 확인하지 않고 가서 창구에서 다시 와야 합니다. 설명을 듣고도 무슨 말인지 몰라 고개만 끄덕이다 나옵니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">2</span>왜 어려울까</h4>
+        <p>안내문에는 조건과 예외가 섞여 있어 내 경우에 해당하는지 가려내기 어렵습니다. 창구에서는 사람이 기다리고 있어 다시 묻기가 부담스럽습니다.</p>
+      </div>
+      <div class="block">
+        <h4><span class="num">3</span>바로 쓰는 말 <span class="hint">눌러서 복사</span></h4>
+        <div class="phrase"><div class="phrase-main"><span class="phrase-label">준비물을 물을 때</span><p class="phrase-text">처음이라 잘 몰라서요. 오늘 가져와야 하는 서류를 하나씩 알려 주시겠어요?</p></div><button class="copy" type="button" data-copy="처음이라 잘 몰라서요. 오늘 가져와야 하는 서류를 하나씩 알려 주시겠어요?" aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">이해를 확인할 때</span><p class="phrase-text">방금 설명을 제가 이해한 대로 말씀드려도 될까요? 틀린 부분을 알려 주세요.</p></div><button class="copy" type="button" data-copy="방금 설명을 제가 이해한 대로 말씀드려도 될까요? 틀린 부분을 알려 주세요." aria-label="이 문구 복사">복사</button></div><div class="phrase"><div class="phrase-main"><span class="phrase-label">적어 갈 때</span><p class="phrase-text">적어 갈 수 있게 종이에 간단히 적어 주실 수 있나요?</p></div><button class="copy" type="button" data-copy="적어 갈 수 있게 종이에 간단히 적어 주실 수 있나요?" aria-label="이 문구 복사">복사</button></div>
+      </div>
+      <div class="block">
+        <h4><span class="num">4</span>체크리스트 <span class="hint">누르면 저장돼요</span></h4>
+        <label class="check"><input type="checkbox" data-key="bsg.check.d3-1"><span>방문 전 전화나 홈페이지로 준비물을 확인해 적어 둔다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d3-2"><span>신분증·도장·통장 사본처럼 자주 쓰는 것을 한 파일에 모은다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d3-3"><span>안내받은 내용은 그 자리에서 적고, 못 적었으면 한 번 더 묻는다</span></label><label class="check"><input type="checkbox" data-key="bsg.check.d3-4"><span>이해가 안 되면 “다시 한 번만 설명해 주세요”라고 말한다</span></label>
+      </div>
+    </div>
+  </details>
+</article>
+  </main>
+  <p class="empty" id="empty" hidden><b>찾는 상황이 없어요</b>다른 낱말로 검색하거나 ‘전체’ 탭으로 돌아가 보세요.</p>
+
+  <aside class="aside">
+    <h2>곁에 있는 사람을 위한 네 줄</h2>
+    <p class="sub">가족·동료가 조금만 바꿔도 훨씬 편해집니다.</p>
+    <ul>
+      <li><span class="b">01</span><p><b>말은 한 번에 하나씩.</b> “이것도 하고 저것도 하고”를 붙여 말하면 순서가 사라집니다. 한 문장에 한 가지만 부탁해 주세요.</p></li>
+      <li><span class="b">02</span><p><b>확인 질문은 협업입니다.</b> “이해했어요?”보다 “어디까지 이해했는지 말해 볼래요?”가 훨씬 정확합니다.</p></li>
+      <li><span class="b">03</span><p><b>결과보다 과정을 짚어 주세요.</b> “잘했네”보다 “먼저 물어봐 줘서 고마워”가 다음 행동을 만듭니다.</p></li>
+      <li><span class="b">04</span><p><b>비난 대신 다음을 함께 정하세요.</b> “왜 또 이랬어”보다 “다음엔 어떻게 하면 좋을까”가 오래 갑니다.</p></li>
+    </ul>
+  </aside>
+
+  <section class="quiz" id="quiz">
+    <div class="sec-head">
+      <h2>연습 퀴즈</h2>
+      <span class="tag">O/X · 10문항</span>
+    </div>
+    <p class="sec-sub">이런 상황에서 이렇게 해도 괜찮을까요? O와 X 중 하나를 눌러 보세요. 바로 해설과 대처 문구가 나옵니다.</p>
+    <div class="qcard" id="quizBody"></div>
+  </section>
+
+  <section class="hub" id="channels">
+    <h2>윈썸의 인식개선 이야기 <span>&amp; 블로그/인스타툰 더 보기</span></h2>
+    <p class="hub-lead">이런 이야기와 살아가며 익힌 팁을 블로그·인스타툰·클립으로 계속 올리고 있어요. 편한 곳에서 만나요.</p>
+    <div class="links">
+      <a class="link blog" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">
+        <span class="ic2">N</span>
+        <span class="txt"><b>네이버 블로그</b><span>갓생 일기장 · 인식개선 글과 정보</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="link insta" href="https://www.instagram.com/winsome_vlog/" target="_blank" rel="noopener">
+        <span class="ic2">IG</span>
+        <span class="txt"><b>인스타그램</b><span>@winsome_vlog · 인스타툰</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="link threads" href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">
+        <span class="ic2">@</span>
+        <span class="txt"><b>스레드</b><span>@winsome_vlog · 짧은 생각</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="link youtube" href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">
+        <span class="ic2">▶</span>
+        <span class="txt"><b>유튜브</b><span>@winsome_vlog · 브이로그</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="link clip" href="https://m.blog.naver.com/winsome95_" target="_blank" rel="noopener">
+        <span class="ic2">CLIP</span>
+        <span class="txt"><b>네이버 클립</b><span>짧은 영상으로 만나기</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="note">
+      <b>함께 알아 두세요.</b> 경계선 지능은 흔히 지능지수 71~84 부근으로 설명되지만, 지능지수 하나로 사람을 규정할 수는 없습니다. 어디에서 얼마나 도움이 필요한지는 사람마다 다릅니다. 이 안내서는 흔히 겪는 사회생활 상황을 정리한 일반 자료이며 진단이나 치료를 대신하지 않고, 여기에 적힌 것이 전부도 아닙니다. 체크 표시와 퀴즈 기록은 보신 브라우저에만 저장되고 서버로 보내지 않습니다. 혼자 감당하기 어렵다면 가까운 사람이나 상담 전문가에게 이야기해 보세요.
+    </div>
+    <footer>
+      <p class="copy-line">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</p>
+      <p class="made">만든 곳 · 갓생 일기장 | WINSOME STUDIO · 무료로 쓰실 수 있어요.</p>
+    </footer>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="max-width:720px;margin:16px auto;padding:0 18px;color:#5c5448;font-size:14px">검색·체크리스트·퀴즈를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 카드의 내용은 그대로 읽으실 수 있습니다.</p></noscript>
+<script>
+var BEST = ["완벽해요. 이 문장들만 기억해도 훨씬 편해집니다. 카드에서 내 상황의 문구를 하나 저장해 두세요.", "좋아요. 거의 다 왔어요. 틀린 문제의 ‘대신 이렇게’만 한 번 더 읽어 보세요.", "절반을 넘었어요. 이 수첩은 외우는 책이 아니라 필요할 때 펴 보는 책입니다.", "괜찮아요. 오늘은 틀린 문제 하나만 골라, 대처 문구를 소리 내어 읽어 보세요."];
+
+(function(){
+  "use strict";
+  var $ = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+  var lsGet=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};
+  var lsSet=function(k,v){try{if(v===null){localStorage.removeItem(k);}else{localStorage.setItem(k,v);}}catch(e){}};
+
+  /* ---------- toast ---------- */
+  var toastEl=$("#toast"), toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove("show");},1900);
+  }
+
+  /* ---------- copy ---------- */
+  function legacyCopy(text){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ok=document.execCommand("copy");}catch(e){ok=false;}
+    document.body.removeChild(ta); return ok;
+  }
+  document.addEventListener("click",function(ev){
+    var btn=ev.target.closest(".copy"); if(!btn) return;
+    var text=btn.getAttribute("data-copy")||"";
+    var done=function(){
+      var old=btn.textContent; btn.textContent="복사됨 ✓"; btn.classList.add("copied");
+      toast("복사했어요. 붙여넣기 해 보세요.");
+      setTimeout(function(){btn.textContent=old; btn.classList.remove("copied");},1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){
+        if(legacyCopy(text)) done(); else toast("복사가 안 됐어요. 문구를 길게 눌러 선택해 주세요.");
+      });
+    }else{
+      if(legacyCopy(text)) done(); else toast("복사가 안 됐어요. 문구를 길게 눌러 선택해 주세요.");
+    }
+  });
+
+  /* ---------- checklists ---------- */
+  var inputs=$$(".check input[data-key]");
+  inputs.forEach(function(inp){
+    if(lsGet(inp.getAttribute("data-key"))==="1") inp.checked=true;
+  });
+  function cardProgress(entry){
+    var all=$$(".check input[data-key]",entry);
+    var on=all.filter(function(i){return i.checked;}).length;
+    var p=$(".prog",entry);
+    if(p) p.textContent = (on===all.length && all.length) ? "완료 ✓" : on+"/"+all.length;
+    entry.classList.toggle("done", on===all.length && all.length>0);
+    return {on:on,total:all.length};
+  }
+  function updateAll(){
+    var done=0;
+    $$(".entry").forEach(function(en){done+=cardProgress(en).on;});
+    var d=$("#doneCount"); if(d) d.textContent=done;
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener("change",function(){
+      var k=inp.getAttribute("data-key");
+      lsSet(k, inp.checked ? "1" : null);
+      updateAll();
+    });
+  });
+  updateAll();
+
+  /* ---------- filter + search ---------- */
+  var state={cat:"all", tokens:[]};
+  var cards=$$(".entry");
+  cards.forEach(function(c){ c.__search=(c.textContent||"").toLowerCase().replace(/\s+/g,""); });
+  var empty=$("#empty"), countEl=$("#count"), countN=$("#countN"), countTotal=$("#countTotal");
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){
+      var okCat = state.cat==="all" || c.getAttribute("data-cat")===state.cat;
+      var okQ = state.tokens.length===0 || state.tokens.every(function(t){return c.__search.indexOf(t)>-1;});
+      var show = okCat && okQ;
+      c.hidden = !show;
+      if(show){
+        shown++;
+        if(state.tokens.length) c.querySelector("details").open=true;
+      }
+    });
+    if(countN) countN.textContent=shown;
+    if(countEl) countEl.setAttribute("data-shown",shown);
+    empty.hidden = shown>0;
+  }
+  $$(".tab").forEach(function(t){
+    t.addEventListener("click",function(){
+      $$(".tab").forEach(function(o){o.setAttribute("aria-selected","false");});
+      t.setAttribute("aria-selected","true");
+      state.cat=t.getAttribute("data-cat");
+      apply();
+    });
+    t.addEventListener("keydown",function(ev){
+      if(ev.key!=="ArrowRight"&&ev.key!=="ArrowLeft") return;
+      ev.preventDefault();
+      var tabs=$$(".tab"), i=tabs.indexOf(t);
+      var next=tabs[(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length];
+      next.focus(); next.click();
+    });
+  });
+  var search=$("#search"), searchBox=$("#searchBox"), clearBtn=$("#clearSearch");
+  function onSearch(){
+    var q=(search.value||"").trim().toLowerCase();
+    state.tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    searchBox.classList.toggle("has-q", !!q);
+    apply();
+  }
+  search.addEventListener("input",onSearch);
+  clearBtn.addEventListener("click",function(){search.value="";onSearch();search.focus();});
+
+  /* ---------- quiz (O/X) ---------- */
+  var QUIZ = [{"cat": "직장·업무", "scene": "회의 중 팀장이 “그 자료는 적당히 정리해서 내일까지 줘”라고 했습니다.", "act": "“네” 하고 나와서, 내 판단대로 만들어 내일 보낸다.", "answer": false, "why": "‘적당히’의 기준은 사람마다 다릅니다. 범위를 확인하지 않으면 열심히 만든 자료를 다시 만들어야 할 수 있습니다.", "better": "“네. 두 가지만 확인할게요. 분량은 어느 정도면 될까요? 참고할 자료가 있을까요?”"}, {"cat": "직장·업무", "scene": "맡은 일이 막혔습니다.", "act": "혼자 세 시간 붙잡고 있다가, 마감 직전에 처음으로 “막혔습니다”라고 말한다.", "answer": false, "why": "상사에게 필요한 것은 완료 소식만이 아니라 지금 어디쯤인지입니다. 늦게 알리면 함께 대비할 시간이 사라집니다.", "better": "“A는 끝났고 B에서 막혔습니다. 이 부분만 확인해 주시면 오늘 안에 마무리하겠습니다.”"}, {"cat": "직장·업무", "scene": "일이 세 개나 동시에 들어왔습니다.", "act": "손에 잡히는 것부터 처리하고, 마감이 급한 일은 마지막에 한다.", "answer": false, "why": "눈에 보이는 일부터 하면 정작 마감이 급한 일을 놓칩니다. 순서를 확인하는 한마디가 야근을 줄입니다.", "better": "“세 건이 겹쳤는데 오늘 마감은 어느 건가요? 순서를 정해 주시면 그대로 하겠습니다.”"}, {"cat": "대화·관계", "scene": "오랜만에 만난 지인이 “다음에 우리끼리 한번 먹어요”라고 합니다.", "act": "“좋아요. 시간 되실 때 편하게 연락 주세요. 저는 주말이 편해요”라고 답한다.", "answer": true, "why": "인사치레일 수도 있는 말에 부담을 주지 않으면서, 진짜 약속이었다면 상대가 날짜를 잡을 수 있게 문을 열어 둔 대답입니다.", "better": "이대로도 좋아요. 내가 잡고 싶다면 “이번엔 제가 날짜를 여쭤봐도 될까요?”를 한 줄 더하면 됩니다."}, {"cat": "대화·관계", "scene": "바쁜데 동료가 “이것만 좀 도와줄래?”라고 합니다.", "act": "거절하면 미움받을까 봐 일단 “네”라고 하고, 내 일은 밤에 한다.", "answer": false, "why": "떠안은 일이 쌓이면 내 일이 밀리고 결국 둘 다 어려워집니다. 거절은 관계를 끊는 말이 아니라 시간을 정확히 말하는 일입니다.", "better": "“지금은 어려워요. 대신 내일 오전이면 도와드릴 수 있어요.”"}, {"cat": "대화·관계", "scene": "대화 중 하려던 말이 떠올랐습니다.", "act": "상대 말이 끝나기 전에 바로 말을 시작한다.", "answer": false, "why": "끼어들면 상대는 말을 존중받지 못했다고 느낍니다. 하려던 말은 기억보다 메모가 더 정확합니다.", "better": "“잠깐, 하려던 말이 있어서 메모해 둘게요. 계속 말씀하세요.”"}, {"cat": "돈·계약", "scene": "휴대폰 요금제를 바꾸러 왔는데 직원이 “여기 서명만 하세요”라고 합니다.", "act": "총액·결제일·해지 방법을 확인하고, 사본을 받아 하루 두고 본 뒤 결정한다.", "answer": true, "why": "계약서 전체를 다 이해하려 하면 지칩니다. 네 가지만 확인해도 대부분의 손해를 막을 수 있고, 사본을 받으면 집에서 천천히 볼 수 있습니다.", "better": "이대로 좋아요. 확인할 때는 “총 얼마인지, 언제 빠져나가는지, 해지는 어떻게 하는지” 세 가지만 물어보세요."}, {"cat": "돈·계약", "scene": "친구가 “이번 달만 돈 좀 빌려줄 수 있어?”라고 합니다.", "act": "관계가 상할까 봐 금액과 날짜를 묻지 않고 바로 보낸다.", "answer": false, "why": "날짜를 정하지 않으면 갚을 때도, 물어볼 때도 서로가 불편해집니다. 조건을 정하는 것이 오히려 관계를 지킵니다.", "better": "“얼마 필요해? 언제 갚을 수 있는지 날짜만 정해 두자.”"}, {"cat": "일상·약속", "scene": "처음 가는 곳에 오후 두 시 약속이 있습니다.", "act": "지도 앱으로 이동 시간을 확인하고, 여유 15분을 두고 출발 알림을 건다.", "answer": true, "why": "출발 시간을 미리 정해 두면 당일에 계산할 것이 없습니다. 처음 가는 곳은 길을 찾는 시간까지 생각해야 합니다.", "better": "이대로 좋아요. 출발 시간은 ‘약속 시간 − 이동 시간 − 여유 15분’으로 정하면 됩니다."}, {"cat": "일상·약속", "scene": "병원 예약을 해 두었는데, 그날 사정이 생겨 못 가게 되었습니다.", "act": "연락 없이 그냥 가지 않는다.", "answer": false, "why": "노쇼는 다음 예약을 어렵게 만들고, 기다린 사람에게 피해가 갑니다. 미리 말하는 것이 가장 예의입니다.", "better": "“예약 시간에 못 갈 것 같아 미리 연락드립니다. 다음 가능한 날짜를 알려 주세요.”"}];
+  var qi=0, score=0, answered=false, results=[];
+  var qWrap=$("#quizBody");
+  var bestKey="bsg.quiz.best";
+  var best=parseInt(lsGet(bestKey)||"0",10)||0;
+
+  function dots(){
+    return QUIZ.map(function(q,i){
+      var cls="";
+      if(results[i]===true) cls="ok"; else if(results[i]===false) cls="no";
+      else if(i===qi) cls="on";
+      return '<i class="'+cls+'"></i>';
+    }).join("");
+  }
+  function renderQuestion(){
+    answered=false;
+    var q=QUIZ[qi];
+    qWrap.innerHTML =
+      '<div class="qtop"><span class="qcat">'+q.cat+'</span><span>·</span><span>'+(qi+1)+' / '+QUIZ.length+'</span>'
+      + '<span class="dots">'+dots()+'</span></div>'
+      + '<p class="scene-q">'+q.scene+'<span class="ask">이렇게 행동해도 괜찮을까요?</span></p>'
+      + '<div class="act"><span>이렇게 한다면</span><p>'+q.act+'</p></div>'
+      + '<div class="ox">'
+      + '<button class="oxbtn" type="button" data-v="1" aria-label="괜찮아요, O">'
+      + '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="4"/></svg>'
+      + '<span class="lbl">괜찮아요</span></button>'
+      + '<button class="oxbtn" type="button" data-v="0" aria-label="그건 아니에요, X">'
+      + '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M13 13l18 18M31 13L13 31" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'
+      + '<span class="lbl">그건 아니에요</span></button>'
+      + '</div>'
+      + '<div class="fb" id="fb" hidden aria-live="polite"></div>';
+  }
+  function answer(choice){
+    if(answered) return;
+    answered=true;
+    var q=QUIZ[qi];
+    var correct=(choice===q.answer);
+    if(correct) score++;
+    results[qi]=correct;
+    var btns=$$(".oxbtn",qWrap);
+    btns.forEach(function(b){
+      var v=b.getAttribute("data-v")==="1";
+      b.disabled=true;
+      if(v===q.answer) b.classList.add("right");
+      else if(v===choice) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    var fb=$("#fb",qWrap);
+    fb.innerHTML =
+      '<p class="verdict '+(correct?"ok":"no")+'"><span class="ic"><span>'+(correct?"✓":"!")+'</span></span>'
+      + (correct?"정답이에요":"아쉬워요, 이건 조심하는 게 좋아요")+'</p>'
+      + '<div class="why"><b>왜 그럴까요</b>'+q.why+'</div>'
+      + '<div class="better"><div style="flex:1;min-width:0"><span class="better-lbl">대신 이렇게 해 보세요</span><p>'+q.better+'</p></div>'
+      + '<button class="copy" type="button" data-copy="'+q.better.replace(/"/g,"&quot;")+'">복사</button></div>'
+      + '<button class="btn-wide" type="button" id="qnext">'+(qi===QUIZ.length-1?"결과 보기":"다음 상황")+'</button>';
+    fb.hidden=false;
+    var dotsEl=$(".dots",qWrap);
+    if(dotsEl) dotsEl.innerHTML=dots();
+    var nb=$("#qnext",qWrap);
+    nb.focus({preventScroll:true});
+    nb.addEventListener("click",function(){
+      if(qi===QUIZ.length-1){ showResult(); }
+      else { qi++; renderQuestion(); var top=$("#quiz").getBoundingClientRect().top; window.scrollTo({top:window.scrollY+top-132,behavior:"smooth"}); }
+    });
+  }
+  function showResult(){
+    if(score>best){best=score; lsSet(bestKey,String(best));}
+    var msg = score>=9 ? BEST[0] : score>=7 ? BEST[1] : score>=5 ? BEST[2] : BEST[3];
+    qWrap.innerHTML =
+      '<div class="result">'
+      + '<p class="qtop" style="justify-content:center">연습 퀴즈 결과</p>'
+      + '<p class="big"><b>'+score+'</b> / '+QUIZ.length+'</p>'
+      + '<p class="of">맞힌 개수</p>'
+      + '<p class="msg">'+msg+'</p>'
+      + '<p class="best">지금까지 최고 기록 '+best+' / '+QUIZ.length+'</p>'
+      + '<button class="again" type="button" id="again">다시 풀기</button>'
+      + '</div>';
+    $("#again",qWrap).addEventListener("click",function(){qi=0;score=0;results=[];renderQuestion();});
+  }
+  qWrap.addEventListener("click",function(ev){
+    var b=ev.target.closest(".oxbtn");
+    if(!b || answered) return;
+    answer(b.getAttribute("data-v")==="1");
+  });
+  renderQuestion();
+
+  /* small helper: 남은 체크 현황 문구 */
+  var total=$$(".check input[data-key]").length;
+  var tEl=$("#totalCount"); if(tEl) tEl.textContent=total;
+})();
+
+</script>
+</body>
+</html>

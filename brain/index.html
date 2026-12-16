@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F1DE">
+<meta name="description" content="주간보호센터에서 어르신과 함께 쓰는 치매예방 인지훈련 웹앱. 오늘 날짜·요일 맞히기, 그림 짝 맞추기, 시장 보기 암산, 옛 속담 잇기 네 가지 훈련과 오늘의 도장.">
+<title>인지 튼튼 교실 — 어르신 치매예방 인지훈련</title>
+<meta property="og:title" content="인지 튼튼 교실 — 어르신 치매예방 인지훈련">
+<meta property="og:description" content="큰 글씨·큰 버튼으로 하는 네 가지 두뇌 운동. 날짜·요일, 그림 짝, 생활 계산, 옛 속담.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/brain/preview.png">
+<style>
+  :root{
+    --paper:#F8F1DE;
+    --paper-2:#FFFCF1;
+    --card:#FFFDF6;
+    --ink:#1D2A44;
+    --ink-2:#4C5870;
+    --ink-3:#5F6A7C;
+    --green:#2F6B4E;
+    --green-deep:#22503A;
+    --green-wash:#E6F0E4;
+    --gold:#8F5A1B;
+    --gold-wash:#FBEFD8;
+    --seal:#AE4438;
+    --seal-wash:#F9E7E2;
+    --line:#E4D8BC;
+    --line-2:#D3C3A0;
+    --r-lg:26px;
+    --r-md:18px;
+    --r-sm:12px;
+    --shadow:0 14px 34px -24px rgba(63,47,20,.65);
+    --font:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    font-family:var(--font);
+    font-size:18px;
+    line-height:1.6;
+    color:var(--ink);
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    background:
+      radial-gradient(1100px 520px at 50% -160px, #FFF9E8 0%, rgba(255,249,232,0) 70%),
+      repeating-linear-gradient(0deg, rgba(29,42,68,.022) 0 1px, transparent 1px 5px),
+      var(--paper);
+    min-height:100vh;
+  }
+  img,svg{max-width:100%}
+  button{font-family:inherit}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  :focus-visible{outline:4px solid #2F6B4E;outline-offset:3px}
+
+  /* ── 상단 ───────────────────────────── */
+  .top{
+    position:sticky; top:0; z-index:20;
+    background:rgba(248,241,222,.94);
+    border-bottom:1px solid var(--line);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+  }
+  .top-inner{
+    max-width:580px; margin:0 auto; padding:9px 16px 6px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  html[data-wide] .top-inner{max-width:1080px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{
+    width:40px;height:40px;flex:none;border-radius:13px;
+    background:linear-gradient(150deg,#3A7A58,#255640);
+    color:#FFF8E4;display:grid;place-items:center;font-size:21px;
+    box-shadow:0 6px 14px -8px rgba(34,80,58,.9);
+  }
+  .brand-text{
+    display:flex;flex-direction:column;line-height:1.18;
+    font-weight:800;font-size:1.06rem;letter-spacing:-.025em;
+  }
+  .brand-text small{font-weight:700;font-size:.6rem;letter-spacing:.16em;color:var(--ink-3);margin-top:2px}
+  .home-btn{
+    flex:none; min-height:46px; padding:8px 15px; border-radius:999px;
+    border:1.5px solid var(--line-2); background:#FFFDF6; color:var(--ink);
+    font-size:.92rem; font-weight:800; cursor:pointer;
+  }
+  .home-btn:active{transform:translateY(1px)}
+  .top-credit{
+    max-width:580px; margin:0 auto; padding:0 16px 7px;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    font-size:.63rem; letter-spacing:.02em; color:var(--ink-3);
+  }
+  .top-credit .tc-text{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .top-links{display:none; gap:13px; flex:none}
+  .top-links a{
+    color:var(--ink-3); text-decoration:none; font-size:.66rem; font-weight:700;
+    white-space:nowrap;
+  }
+  .top-links a:hover,.top-links a:focus-visible{color:var(--green-deep); text-decoration:underline}
+  @media (min-width:760px){ .top-links{display:flex} }
+  html[data-wide] .top-credit{max-width:1080px}
+
+  /* ── 기본 틀 ────────────────────────── */
+  .wrap{
+    flex:1 0 auto; width:100%;
+    max-width:580px; margin:0 auto;
+    padding:16px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  html[data-wide] .wrap{max-width:1080px}
+  .screen:focus{outline:none}
+  @media (min-width:1100px){
+    #screen-orient,#screen-memory,#screen-calc,#screen-proverbs{max-width:900px;margin:0 auto}
+  }
+  .screen[hidden]{display:none !important}
+
+  /* ── 홈 히어로 ──────────────────────── */
+  .home-top{display:grid;gap:14px}
+  @media (min-width:760px){
+    .home-top{grid-template-columns:1.1fr .9fr;align-items:stretch;gap:18px}
+  }
+  .hero{
+    position:relative; overflow:hidden;
+    border:1px solid var(--line); border-radius:var(--r-lg);
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(255,255,255,.9), rgba(255,255,255,0) 62%),
+      linear-gradient(155deg,#FFFCF0 0%,#F6ECd3 100%);
+    padding:clamp(20px,3.2vw,34px);
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:""; position:absolute; right:-54px; bottom:-70px; width:210px; height:210px;
+    border-radius:50%; background:radial-gradient(circle,rgba(47,107,78,.14),rgba(47,107,78,0) 70%);
+    pointer-events:none;
+  }
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.8rem; font-weight:800; letter-spacing:.1em; color:var(--gold);
+    margin:0 0 10px;
+  }
+  .kicker::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+  .hero h1{
+    margin:0 0 14px;
+    font-size:clamp(1.95rem,3.4vw + 1rem,3rem);
+    line-height:1.22; letter-spacing:-.04em; font-weight:800;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(transparent 62%, #F2D186 62%, #F2D186 92%, transparent 92%);
+    padding:0 2px;
+  }
+  .hero-date{
+    display:flex; align-items:center; flex-wrap:wrap; gap:9px 11px;
+    margin:0; font-size:1.04rem; font-weight:800; color:var(--ink);
+  }
+  .cal-ico{
+    --cw:36px;
+    display:inline-flex; flex-direction:column; overflow:hidden; flex:none;
+    width:var(--cw); border-radius:calc(var(--cw) * .22);
+    border:1px solid #C9B78F; background:#FFFDF6; text-align:center;
+    line-height:1; box-shadow:0 2px 0 rgba(63,47,20,.08);
+  }
+  .cal-ico.sm{--cw:34px}
+  .cal-ico.md{--cw:40px}
+  .cal-ico.lg{--cw:42px}
+  .cal-ico .cal-m{
+    display:block; background:#B0453A; color:#FFF7E4;
+    font-size:calc(var(--cw) * .25); font-weight:800; letter-spacing:-.02em;
+    padding:calc(var(--cw) * .08) 0 calc(var(--cw) * .06);
+  }
+  .cal-ico .cal-d{
+    display:block; color:var(--ink); font-weight:800;
+    font-size:calc(var(--cw) * .48); letter-spacing:-.04em;
+    padding:calc(var(--cw) * .05) 0 calc(var(--cw) * .08);
+  }
+  .hero-season{
+    font-size:.8rem; font-weight:800; padding:4px 11px; border-radius:999px;
+    background:var(--gold-wash); color:#7A5118; border:1px solid #E7CFA3;
+  }
+  .hero-sub{margin:12px 0 0; font-size:1rem; color:var(--ink-2); line-height:1.55}
+  .hero-today{
+    margin:14px 0 0; padding-top:12px; border-top:1px dashed var(--line-2);
+    font-size:.85rem; color:var(--ink-2);
+  }
+
+  /* ── 오늘의 도장 ────────────────────── */
+  .stamp-card{
+    border:1px solid var(--line); border-radius:var(--r-lg);
+    background:var(--card); padding:18px 16px 14px;
+    box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .stamp-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    margin-bottom:12px;
+  }
+  .stamp-head h2{margin:0; font-size:1.08rem; font-weight:800; letter-spacing:-.02em}
+  .stamp-count{font-size:.92rem; font-weight:800; color:var(--green-deep)}
+  .stamp-list{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:6px;
+  }
+  .stamp{display:flex; flex-direction:column; align-items:center; gap:7px; min-width:0}
+  .stamp-slot{
+    width:100%; max-width:74px; aspect-ratio:1/1; border-radius:50%;
+    border:2px dashed var(--line-2); background:#FFFDF7;
+    display:grid; place-items:center; color:var(--ink-3);
+  }
+  .slot-emoji{font-size:1.45rem; opacity:.55; line-height:1}
+  .stamp.on .stamp-slot{
+    border:3px solid var(--seal); background:var(--seal-wash);
+    box-shadow:0 0 0 4px rgba(174,68,56,.07);
+  }
+  .stamp.on .stamp-slot .seal{display:block}
+  .seal{
+    display:block; color:var(--seal); font-weight:800; font-size:.68rem;
+    line-height:1.18; letter-spacing:-.03em; transform:rotate(-7deg); text-align:center;
+  }
+  .stamp-name{
+    font-size:.8rem; font-weight:700; color:var(--ink-2);
+    text-align:center; line-height:1.25;
+  }
+  .stamp.on .stamp-name{color:var(--green-deep)}
+  .stamp.fresh .stamp-slot{animation:stampIn .6s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes stampIn{
+    0%{transform:scale(1.42) rotate(-11deg);opacity:0}
+    60%{transform:scale(.97) rotate(-3deg);opacity:1}
+    100%{transform:scale(1) rotate(0)}
+  }
+  .stamp-track{
+    height:9px; margin:14px 0 0; border-radius:999px; background:#F0E5CB; overflow:hidden;
+  }
+  .stamp-track span{
+    display:block; height:100%; width:0; border-radius:999px;
+    background:linear-gradient(90deg,#3A7A58,#2A5540);
+    transition:width .5s ease;
+  }
+  .next-up{
+    display:flex; flex-direction:column; gap:1px; width:100%;
+    margin-top:12px; padding:11px 14px; border-radius:14px;
+    border:1.5px dashed #DEC08A; background:var(--gold-wash); color:#6B4714;
+    font:inherit; text-align:left; cursor:pointer;
+  }
+  .next-up[hidden]{display:none}
+  .next-up .nu-label{font-size:.78rem; font-weight:800; letter-spacing:.02em; opacity:.85}
+  .next-up .nu-name{font-size:1.05rem; font-weight:800; color:var(--ink)}
+  .next-up .nu-name::after{content:" →"; color:var(--gold)}
+  .next-up:hover,.next-up:focus-visible{border-color:var(--gold); background:#FDF3DC}
+  @media (min-width:1000px){
+    .stamp-slot{max-width:92px}
+    .stamp-name{font-size:.86rem}
+  }
+  .stamp-foot{margin-top:auto; padding-top:12px}
+  .stamp-msg{
+    margin:0; font-size:.9rem; line-height:1.55; color:var(--ink-2); font-weight:600;
+  }
+  .stamp-msg b{color:var(--green-deep)}
+  .stamp-msg .days{display:block; color:var(--ink-3); font-weight:600; margin-top:4px}
+  .text-btn{
+    margin-top:8px; padding:6px 2px; border:0; background:none;
+    color:var(--ink-3); font-size:.76rem; font-weight:700; text-decoration:underline;
+    text-underline-offset:3px; cursor:pointer; min-height:34px;
+  }
+  .text-btn.armed{color:var(--seal)}
+
+  /* ── 훈련 메뉴 ──────────────────────── */
+  .menu-head{
+    display:flex; flex-direction:column; align-items:flex-start;
+    gap:2px; margin:20px 2px 0;
+  }
+  .menu-head h2{margin:0; font-size:1.12rem; font-weight:800; letter-spacing:-.02em}
+  .menu-head p{margin:0; font-size:.86rem; color:var(--ink-2); font-weight:600}
+  .menu-grid{display:grid; gap:12px; margin-top:11px}
+  @media (min-width:700px){ .menu-grid{grid-template-columns:1fr 1fr; gap:16px} }
+  .menu-card{
+    display:flex; align-items:center; gap:14px; width:100%;
+    text-align:left; padding:15px 16px; min-height:108px;
+    border:1.5px solid var(--line); border-radius:var(--r-md);
+    background:var(--card); color:var(--ink); cursor:pointer;
+    box-shadow:var(--shadow);
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .menu-card:hover,.menu-card:focus-visible{
+    border-color:var(--green); transform:translateY(-2px);
+    box-shadow:0 18px 34px -26px rgba(34,80,58,.9);
+  }
+  .menu-card:active{transform:translateY(0)}
+  .menu-emoji{
+    width:60px;height:60px;flex:none;border-radius:17px;
+    background:linear-gradient(150deg,#FDF3DC,#F7E7C6);
+    border:1px solid #EBD8B2;
+    display:grid;place-items:center;font-size:1.85rem;line-height:1;
+  }
+  .menu-body{min-width:0; flex:1}
+  .menu-body h3{margin:0 0 3px; font-size:1.2rem; font-weight:800; letter-spacing:-.025em}
+  .menu-body p{margin:0; font-size:1rem; color:var(--ink-2); line-height:1.45}
+  .menu-meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .chip{
+    font-size:.76rem; font-weight:800; padding:3px 9px; border-radius:999px;
+    background:#F2E8D1; color:var(--ink-2); white-space:nowrap;
+  }
+  .chip.done{background:var(--green-wash); color:var(--green-deep)}
+  .menu-arrow{flex:none; color:var(--ink-3); font-size:1.35rem; line-height:1}
+
+  .teacher-note{
+    margin-top:14px; padding:14px 16px; border-radius:var(--r-md);
+    border:1.5px dashed var(--line-2); background:rgba(255,253,246,.6);
+    font-size:.9rem; color:var(--ink-2); line-height:1.6;
+  }
+  .teacher-note b{color:var(--ink); font-weight:800}
+
+  /* ── 활동 공통 ──────────────────────── */
+  .act-head{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin:6px 0 13px;
+  }
+  .act-id{display:flex; align-items:center; gap:10px; flex:1; min-width:150px}
+  .act-id .a-emoji{
+    width:46px;height:46px;flex:none;border-radius:14px;background:var(--gold-wash);
+    border:1px solid #EAD5AE; display:grid; place-items:center; font-size:1.4rem;
+  }
+  .act-id .a-emoji.plain{background:none;border:0;border-radius:0;width:auto;height:auto}
+  .act-id h2{margin:0; font-size:1.16rem; font-weight:800; letter-spacing:-.025em; line-height:1.3}
+  .act-id p{margin:1px 0 0; font-size:.88rem; color:var(--ink-2); font-weight:600}
+  .step-pill{
+    flex:none; margin-left:auto; padding:7px 13px; border-radius:999px;
+    background:#F2E8D1; color:var(--ink-2); font-size:.88rem; font-weight:800;
+  }
+
+  .quiz-body{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r-lg); padding:clamp(17px,3vw,30px);
+    box-shadow:var(--shadow);
+  }
+  .q-label{
+    margin:0 0 8px; font-size:.78rem; font-weight:800;
+    letter-spacing:.07em; color:var(--gold);
+  }
+  .q-text{
+    margin:0 0 18px; font-weight:800; letter-spacing:-.03em;
+    font-size:clamp(1.38rem,2.3vw + .75rem,2rem); line-height:1.42;
+  }
+  .q-text b{color:var(--green-deep)}
+  .q-text .blank{
+    display:inline-block; min-width:2em; padding:0 .1em;
+    border-bottom:4px dashed var(--gold); color:var(--gold);
+    text-align:center; line-height:1.2;
+  }
+
+  .options{display:grid; gap:10px}
+  @media (min-width:680px){
+    .options{grid-template-columns:1fr 1fr}
+    .options.seven{grid-template-columns:repeat(4,1fr)}
+  }
+  .opt{
+    display:flex; align-items:center; gap:12px; width:100%;
+    min-height:74px; padding:13px 15px;
+    border:2px solid var(--line-2); border-radius:16px;
+    background:#FFFEF9; color:var(--ink); cursor:pointer;
+    font-size:clamp(1.02rem,.7vw + .9rem,1.26rem); font-weight:700;
+    text-align:left; line-height:1.35;
+    transition:border-color .15s ease, background .15s ease, transform .12s ease;
+  }
+  .opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--green); background:#FFFDF2}
+  .opt:active:not(:disabled){transform:scale(.995)}
+  .opt-mark{
+    width:34px;height:34px;flex:none;border-radius:50%;
+    background:#F2E8D1; color:var(--ink-2);
+    display:grid;place-items:center;font-size:.92rem;font-weight:800;
+  }
+  .opt-text{min-width:0}
+  .opt.correct{border-color:var(--green);background:var(--green-wash);color:var(--green-deep)}
+  .opt.correct .opt-mark{background:var(--green);color:#fff}
+  .opt.wrong{border-color:#DCA89B;background:var(--seal-wash);color:#88382D;animation:shake .34s}
+  .opt:disabled{opacity:.58;cursor:default}
+  .opt.correct:disabled,.opt.wrong:disabled{opacity:1}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-5px)}
+    45%{transform:translateX(5px)}
+    70%{transform:translateX(-3px)}
+  }
+
+  .feedback{
+    margin-top:15px; padding:14px 16px; border-radius:16px;
+    display:flex; align-items:flex-start; gap:12px;
+    font-size:1.04rem; font-weight:800; line-height:1.5;
+    animation:fadeUp .25s ease both;
+  }
+  .feedback[hidden]{display:none}
+  .feedback .fb-emoji{font-size:1.65rem; line-height:1.15; flex:none}
+  .feedback .fb-sub{
+    display:block; margin-top:4px; font-size:1rem; font-weight:600; line-height:1.55;
+    color:inherit; opacity:.88;
+  }
+  .feedback.good{background:var(--green-wash);border:2px solid #A6CBB0;color:var(--green-deep)}
+  .feedback.soft{background:var(--gold-wash);border:2px dashed #DEC08A;color:#754E17}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .act-foot{margin-top:16px; display:flex; gap:10px; flex-wrap:wrap}
+  .big-btn{
+    min-height:66px; padding:14px 24px; border:0; border-radius:16px;
+    background:linear-gradient(160deg,#357456,#265A42); color:#FFFCF0;
+    font-size:1.12rem; font-weight:800; cursor:pointer;
+    box-shadow:0 14px 24px -18px rgba(34,80,58,.95);
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .big-btn:hover{filter:brightness(1.06)}
+  .big-btn:active{transform:translateY(1px)}
+  .big-btn.grow{flex:1 1 220px}
+  .big-btn.ghost{
+    background:#FFFDF6; color:var(--ink); border:2px solid var(--line-2); box-shadow:none;
+  }
+  .next-btn[hidden]{display:none}
+
+  /* ── 결과 ───────────────────────────── */
+  .result-area{margin-top:16px}
+  .result-area[hidden]{display:none}
+  .result-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r-lg); padding:clamp(20px,3.4vw,34px);
+    text-align:center; box-shadow:var(--shadow);
+    animation:fadeUp .3s ease both;
+  }
+  .result-emoji{font-size:3rem; line-height:1}
+  .result-card h3{
+    margin:8px 0 6px; font-size:1.55rem; font-weight:800; letter-spacing:-.03em; line-height:1.32;
+  }
+  .result-score{
+    font-size:2rem; font-weight:800; color:var(--green-deep); letter-spacing:-.03em;
+    margin:2px 0 8px;
+  }
+  .result-msg{margin:0; font-size:1rem; color:var(--ink-2); line-height:1.6; font-weight:600}
+  .result-msg b{color:var(--green-deep)}
+  .result-actions{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:18px;
+  }
+  .result-actions .big-btn{flex:1 1 190px}
+
+  /* ── 오늘 날짜 카드 ─────────────────── */
+  .date-card{
+    background:
+      radial-gradient(120% 80% at 50% 0%, #FFFDF6, rgba(255,253,246,0) 70%),
+      linear-gradient(180deg,#FFFCF1,#F6EDD7);
+    border:2px solid var(--line-2); border-radius:22px;
+    padding:clamp(18px,3vw,28px); margin:0 0 16px; text-align:center;
+  }
+  .dc-top{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    font-size:.95rem; font-weight:800; color:var(--ink-2);
+  }
+  .dc-top .dc-year{letter-spacing:.04em}
+  .dc-season{
+    font-size:.78rem; padding:3px 10px; border-radius:999px;
+    background:var(--gold-wash); color:#7A5118; border:1px solid #E7CFA3;
+  }
+  .dc-main{
+    display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap;
+    gap:6px 12px; margin:6px 0 8px;
+  }
+  .dc-month{font-size:clamp(1.6rem,4vw,2.2rem); font-weight:800; color:var(--ink-2)}
+  .dc-day{
+    font-size:clamp(3.2rem,10vw,4.6rem); font-weight:800; line-height:1.05;
+    color:var(--ink); letter-spacing:-.05em;
+  }
+  .dc-week{font-size:clamp(1.4rem,3.6vw,1.9rem); font-weight:800; color:var(--green-deep)}
+  .dc-read{
+    margin:10px 0 0; padding-top:12px; border-top:1px dashed var(--line-2);
+    font-size:1rem; font-weight:700; color:var(--ink-2); line-height:1.55;
+  }
+
+  /* ── 기억력: 난이도 고르기 ──────────── */
+  .mem-start{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r-lg); padding:clamp(18px,3vw,30px); box-shadow:var(--shadow);
+  }
+  .mem-start .lead{
+    margin:0 0 4px; font-size:1.12rem; font-weight:800; line-height:1.5;
+  }
+  .mem-start .sub{margin:0 0 16px; font-size:1rem; color:var(--ink-2)}
+  .mem-choices{display:grid; gap:11px}
+  @media (min-width:680px){ .mem-choices{grid-template-columns:1fr 1fr} }
+  .mem-pick{
+    display:flex; align-items:center; gap:13px; text-align:left;
+    min-height:92px; padding:14px 16px;
+    border:2px solid var(--line-2); border-radius:18px; background:#FFFEF9;
+    color:var(--ink); cursor:pointer; width:100%;
+  }
+  .mem-pick:hover,.mem-pick:focus-visible{border-color:var(--green); background:#FFFDF2}
+  .mem-pick .mp-emoji{font-size:2rem; line-height:1; flex:none}
+  .mem-pick .mp-body{display:flex; flex-direction:column; gap:2px; min-width:0}
+  .mem-pick strong{font-size:1.15rem; font-weight:800}
+  .mem-pick span.mp-sub{font-size:.92rem; color:var(--ink-2); font-weight:600}
+
+  .mem-play[hidden],.mem-start[hidden]{display:none}
+  .mem-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    flex-wrap:wrap; margin:0 0 10px; font-size:1rem; font-weight:800; color:var(--ink-2);
+  }
+  .mem-bar .mem-progress{color:var(--green-deep)}
+  .board{display:grid; gap:9px}
+  .board[data-pairs="4"]{grid-template-columns:repeat(2,1fr)}
+  .board[data-pairs="6"]{grid-template-columns:repeat(3,1fr)}
+  @media (min-width:640px){
+    .board[data-pairs="4"],.board[data-pairs="6"]{grid-template-columns:repeat(4,1fr);gap:12px}
+  }
+  .mcard{
+    position:relative; aspect-ratio:1/1; padding:0; border:0; background:transparent;
+    cursor:pointer; perspective:900px; font:inherit;
+  }
+  .mcard:disabled{cursor:default}
+  .mcard-inner{
+    position:absolute; inset:0; transform-style:preserve-3d;
+    transition:transform .42s cubic-bezier(.4,.08,.2,1);
+  }
+  .mcard.flipped .mcard-inner{transform:rotateY(180deg)}
+  .mcard-face{
+    position:absolute; inset:0; border-radius:16px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px; padding:6px; overflow:hidden;
+    -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  }
+  .mcard-back{
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 8px, rgba(255,255,255,0) 8px 16px),
+      linear-gradient(150deg,#3C7057,#2A5540);
+    border:2px solid #244C38; color:#F6EBCF;
+  }
+  .mcard-back::after{
+    content:"?"; font-size:clamp(1.8rem,6vw,2.6rem); font-weight:800; line-height:1;
+    opacity:.9;
+  }
+  .mcard-front{
+    background:#FFFDF6; border:2px solid var(--line-2);
+    transform:rotateY(180deg);
+  }
+  .mc-emoji{font-size:clamp(2rem,7vw,3.1rem); line-height:1.05}
+  .mc-name{
+    font-size:clamp(.82rem,2.5vw,1.05rem); font-weight:800; color:var(--ink);
+    letter-spacing:-.02em; text-align:center; line-height:1.2;
+  }
+  .mcard.matched .mcard-front{
+    border-color:var(--green); background:var(--green-wash);
+    box-shadow:inset 0 0 0 3px rgba(47,107,78,.1);
+  }
+  .mcard.matched{animation:matchPop .42s ease}
+  @keyframes matchPop{
+    0%{transform:scale(1)}
+    45%{transform:scale(1.05)}
+    100%{transform:scale(1)}
+  }
+  .mcard.matched .mc-name{color:var(--green-deep)}
+
+  /* ── 토스트 ─────────────────────────── */
+  .toast{
+    position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translate(-50%,18px); z-index:60;
+    background:var(--green-deep); color:#FFF9E8;
+    padding:13px 20px; border-radius:999px;
+    font-size:.98rem; font-weight:800; line-height:1.4; text-align:center;
+    box-shadow:0 18px 34px -18px rgba(20,40,30,.85);
+    opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease;
+    width:max-content; max-width:calc(100vw - 32px);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* ── 하단 ───────────────────────────── */
+  .site-foot{
+    width:100%;
+    border-top:1px solid var(--line);
+    margin-top:22px; padding:18px 0 calc(24px + env(safe-area-inset-bottom));
+    max-width:580px; margin-left:auto; margin-right:auto; padding-left:16px; padding-right:16px;
+  }
+  html[data-wide] .site-foot{max-width:1080px}
+  .foot-links{display:flex; flex-wrap:wrap; gap:7px}
+  .foot-links a{
+    display:inline-flex; align-items:center; gap:6px;
+    min-height:44px; padding:9px 14px; border-radius:999px;
+    border:1.5px solid var(--line-2); background:#FFFDF6;
+    color:var(--ink-2); font-size:.9rem; font-weight:700; text-decoration:none;
+  }
+  .foot-links a:hover,.foot-links a:focus-visible{border-color:var(--green); color:var(--green-deep)}
+  .foot-note{
+    margin:12px 0 0; font-size:.82rem; color:var(--ink-2); font-weight:600; line-height:1.55;
+  }
+  .copy{
+    margin:8px 0 0; font-size:.74rem; color:var(--ink-3); line-height:1.6;
+  }
+  .copy b{color:var(--ink-2)}
+
+  @media (max-width:400px){
+    .stamp-list{gap:4px}
+    .stamp-name{font-size:.72rem}
+    .menu-emoji{width:52px;height:52px;font-size:1.65rem;border-radius:15px}
+    .menu-body h3{font-size:1.12rem}
+    .step-pill{font-size:.8rem;padding:6px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🌿</span>
+      <span class="brand-text">인지 튼튼 교실<small>WINSOME STUDIO</small></span>
+    </div>
+    <button type="button" class="home-btn" id="homeBtn" hidden>⌂ 처음으로</button>
+  </div>
+  <div class="top-credit">
+    <span class="tc-text">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</span>
+    <nav class="top-links" aria-label="채널 바로가기">
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener noreferrer">블로그</a>
+      <a href="https://www.instagram.com/winsome_vlog" target="_blank" rel="noopener noreferrer">인스타그램</a>
+      <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener noreferrer">유튜브</a>
+      <a href="https://clip.naver.com/@winsome_vlog" target="_blank" rel="noopener noreferrer">네이버 클립</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ═══ 홈 ═══ -->
+  <section class="screen" id="screen-home" tabindex="-1" aria-labelledby="homeTitle">
+    <div class="home-top">
+      <div class="hero">
+        <p class="kicker">오늘의 두뇌 운동</p>
+        <h1 id="homeTitle">오늘도 함께<br>머리를 <em>말랑말랑</em></h1>
+        <p class="hero-date">
+          <span class="cal-ico" aria-hidden="true"><span class="cal-m">12월</span><span class="cal-d">16</span></span>
+          <span id="heroDate">오늘 날짜를 확인하고 있어요</span>
+          <span class="hero-season" id="heroSeason">계절</span>
+        </p>
+        <p class="hero-sub">큰 글씨로 천천히, 어르신과 선생님이 함께하는 인지훈련입니다.</p>
+        <p class="hero-today" id="heroToday">오늘의 훈련을 하나씩 골라 보세요.</p>
+      </div>
+
+      <div class="stamp-card" aria-labelledby="stampTitle">
+        <div class="stamp-head">
+          <h2 id="stampTitle">오늘의 도장</h2>
+          <span class="stamp-count" id="stampCount">0 / 4</span>
+        </div>
+        <ul class="stamp-list" id="stampList"></ul>
+        <div class="stamp-track" aria-hidden="true"><span id="stampFill"></span></div>
+        <button type="button" class="next-up" id="nextUp" hidden>
+          <span class="nu-label">다음 훈련 이어서 하기</span>
+          <span class="nu-name" id="nextUpName">오늘 날짜·요일</span>
+        </button>
+        <div class="stamp-foot">
+          <p class="stamp-msg" id="stampMsg">네 가지 훈련을 마치면 도장이 모두 찍혀요.</p>
+          <button type="button" class="text-btn" id="resetToday">선생님용 · 오늘 도장 지우기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-head">
+      <h2>오늘의 네 가지 훈련</h2>
+      <p>어르신과 함께 하나씩 골라 보세요.</p>
+    </div>
+
+    <div class="menu-grid">
+      <button type="button" class="menu-card" data-go="orient">
+        <span class="menu-emoji" aria-hidden="true"><span class="cal-ico md"><span class="cal-m">12월</span><span class="cal-d">16</span></span></span>
+        <span class="menu-body">
+          <h3>오늘 날짜·요일</h3>
+          <p>오늘은 며칠, 무슨 요일일까요? 지남력 훈련</p>
+          <span class="menu-meta">
+            <span class="chip">5문제</span>
+            <span class="chip done" data-done="orient" hidden>오늘 완료</span>
+          </span>
+        </span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button type="button" class="menu-card" data-go="memory">
+        <span class="menu-emoji" aria-hidden="true">🃏</span>
+        <span class="menu-body">
+          <h3>그림 짝 맞추기</h3>
+          <p>꽃·과일·동물 그림 두 장을 짝지어요. 기억력 훈련</p>
+          <span class="menu-meta">
+            <span class="chip">4쌍 · 6쌍</span>
+            <span class="chip done" data-done="memory" hidden>오늘 완료</span>
+          </span>
+        </span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button type="button" class="menu-card" data-go="calc">
+        <span class="menu-emoji" aria-hidden="true">🛒</span>
+        <span class="menu-body">
+          <h3>시장 보기 계산</h3>
+          <p>장보기에서 쓰는 더하기와 거스름돈. 계산력 훈련</p>
+          <span class="menu-meta">
+            <span class="chip">10문제</span>
+            <span class="chip done" data-done="calc" hidden>오늘 완료</span>
+          </span>
+        </span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button type="button" class="menu-card" data-go="proverbs">
+        <span class="menu-emoji" aria-hidden="true">💬</span>
+        <span class="menu-body">
+          <h3>옛날 속담 잇기</h3>
+          <p>정겨운 속담의 빈칸을 채워요. 언어·회상 훈련</p>
+          <span class="menu-meta">
+            <span class="chip">10문제</span>
+            <span class="chip done" data-done="proverbs" hidden>오늘 완료</span>
+          </span>
+        </span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <p class="teacher-note">
+      <b>선생님께</b> — 문제를 큰 소리로 읽어 드리고, 어르신이 고르실 때까지 기다려 주세요.
+      틀려도 괜찮다고 말해 드리면 더 편안하게 하십니다. 도장은 이 기기의 브라우저에만 저장돼요.
+    </p>
+  </section>
+
+  <!-- ═══ 지남력 ═══ -->
+  <section class="screen" id="screen-orient" tabindex="-1" aria-labelledby="orientTitle" hidden>
+    <div class="act-head">
+      <div class="act-id">
+        <span class="a-emoji plain" aria-hidden="true"><span class="cal-ico lg"><span class="cal-m">12월</span><span class="cal-d">16</span></span></span>
+        <div>
+          <h2 id="orientTitle">오늘 날짜·요일</h2>
+          <p>지남력 훈련 · 다섯 문제</p>
+        </div>
+      </div>
+      <span class="step-pill">1 / 5</span>
+    </div>
+
+    <div class="quiz-area">
+      <div class="quiz-body">
+        <p class="q-label">지남력 훈련 · 1번째 문제</p>
+        <h3 class="q-text"></h3>
+        <div class="options"></div>
+        <div class="feedback" role="status" aria-live="polite" hidden></div>
+        <div class="act-foot">
+          <button type="button" class="big-btn grow next-btn" hidden>다음 문제 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-area" hidden>
+      <div class="result-card">
+        <div class="date-card">
+          <div class="dc-top">
+            <span class="dc-year">2026년</span>
+            <span class="dc-season">❄️ 겨울</span>
+          </div>
+          <div class="dc-main">
+            <span class="dc-month">12월</span>
+            <span class="dc-day">16일</span>
+            <span class="dc-week">수요일</span>
+          </div>
+          <p class="dc-read">오늘은 2026년 12월 16일 수요일, 겨울이에요.</p>
+        </div>
+        <div class="result-emoji" aria-hidden="true">🎉</div>
+        <h3>오늘 날짜를 잘 알고 계시네요!</h3>
+        <p class="result-score">5 / 5</p>
+        <p class="result-msg">다섯 문제를 모두 마쳤어요. 오늘의 도장을 확인해 보세요.</p>
+        <div class="result-actions">
+          <button type="button" class="big-btn ghost" data-again="orient">한 번 더 하기</button>
+          <button type="button" class="big-btn" data-go="home">처음으로</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 기억력 ═══ -->
+  <section class="screen" id="screen-memory" tabindex="-1" aria-labelledby="memoryTitle" hidden>
+    <div class="act-head">
+      <div class="act-id">
+        <span class="a-emoji" aria-hidden="true">🃏</span>
+        <div>
+          <h2 id="memoryTitle">그림 짝 맞추기</h2>
+          <p>기억력 훈련 · 같은 그림 두 장 찾기</p>
+        </div>
+      </div>
+      <span class="step-pill" id="memStep">0 / 6</span>
+    </div>
+
+    <div class="mem-start" id="memStart">
+      <p class="lead">어떤 그림을 찾아볼까요?</p>
+      <p class="sub">카드를 한 장씩 뒤집어 같은 그림 두 장을 찾으면 됩니다. 많이 틀려도 괜찮아요.</p>
+      <div class="mem-choices">
+        <button type="button" class="mem-pick" data-pairs="4">
+          <span class="mp-emoji" aria-hidden="true">🌷</span>
+          <span class="mp-body">
+            <strong>쉬움 · 네 쌍</strong>
+            <span class="mp-sub">카드 8장, 천천히 시작해요</span>
+          </span>
+        </button>
+        <button type="button" class="mem-pick" data-pairs="6">
+          <span class="mp-emoji" aria-hidden="true">🍇</span>
+          <span class="mp-body">
+            <strong>보통 · 여섯 쌍</strong>
+            <span class="mp-sub">카드 12장, 조금 더 도전해요</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mem-play" id="memPlay" hidden>
+      <div class="mem-bar">
+        <span class="mem-progress" id="memProgress" aria-live="polite">찾은 짝 0 / 6</span>
+        <span id="memMoves">뒤집은 횟수 0번</span>
+      </div>
+      <div class="board" id="memBoard" data-pairs="6"></div>
+      <div class="feedback" id="memFb" role="status" aria-live="polite" hidden></div>
+      <div class="result-area" id="memResult" hidden>
+        <div class="result-card">
+          <div class="result-emoji" aria-hidden="true">🎉</div>
+          <h3 id="memResultTitle">짝을 모두 찾았어요!</h3>
+          <p class="result-score" id="memResultScore">6쌍 완성</p>
+          <p class="result-msg">하나하나 기억해 내시는 모습이 참 좋았어요. 오늘의 도장을 확인해 보세요.</p>
+          <div class="result-actions">
+            <button type="button" class="big-btn ghost" id="memAgain">한 번 더 하기</button>
+            <button type="button" class="big-btn" data-go="home">처음으로</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 계산력 ═══ -->
+  <section class="screen" id="screen-calc" tabindex="-1" aria-labelledby="calcTitle" hidden>
+    <div class="act-head">
+      <div class="act-id">
+        <span class="a-emoji" aria-hidden="true">🛒</span>
+        <div>
+          <h2 id="calcTitle">시장 보기 계산</h2>
+          <p>계산력 훈련 · 열 문제</p>
+        </div>
+      </div>
+      <span class="step-pill">1 / 10</span>
+    </div>
+
+    <div class="quiz-area">
+      <div class="quiz-body">
+        <p class="q-label">계산력 훈련 · 1번째 문제</p>
+        <h3 class="q-text"></h3>
+        <div class="options"></div>
+        <div class="feedback" role="status" aria-live="polite" hidden></div>
+        <div class="act-foot">
+          <button type="button" class="big-btn grow next-btn" hidden>다음 문제 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-area" hidden>
+      <div class="result-card">
+        <div class="result-emoji" aria-hidden="true">🧺</div>
+        <h3>장보기 계산을 끝까지 하셨어요!</h3>
+        <p class="result-score">8 / 10</p>
+        <p class="result-msg">한 문제씩 천천히 풀어 보셨어요. 오늘의 도장을 확인해 보세요.</p>
+        <div class="result-actions">
+          <button type="button" class="big-btn ghost" data-again="calc">한 번 더 하기</button>
+          <button type="button" class="big-btn" data-go="home">처음으로</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 언어·회상 ═══ -->
+  <section class="screen" id="screen-proverbs" tabindex="-1" aria-labelledby="proverbTitle" hidden>
+    <div class="act-head">
+      <div class="act-id">
+        <span class="a-emoji" aria-hidden="true">💬</span>
+        <div>
+          <h2 id="proverbTitle">옛날 속담 잇기</h2>
+          <p>언어·회상 훈련 · 열 문제</p>
+        </div>
+      </div>
+      <span class="step-pill">1 / 10</span>
+    </div>
+
+    <div class="quiz-area">
+      <div class="quiz-body">
+        <p class="q-label">언어·회상 훈련 · 1번째 문제</p>
+        <h3 class="q-text"></h3>
+        <div class="options"></div>
+        <div class="feedback" role="status" aria-live="polite" hidden></div>
+        <div class="act-foot">
+          <button type="button" class="big-btn grow next-btn" hidden>다음 문제 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-area" hidden>
+      <div class="result-card">
+        <div class="result-emoji" aria-hidden="true">📖</div>
+        <h3>속담 열 개를 끝까지 보셨어요!</h3>
+        <p class="result-score">9 / 10</p>
+        <p class="result-msg">옛말이 하나씩 떠오르셨나요? 오늘의 도장을 확인해 보세요.</p>
+        <div class="result-actions">
+          <button type="button" class="big-btn ghost" data-again="proverbs">한 번 더 하기</button>
+          <button type="button" class="big-btn" data-go="home">처음으로</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-links">
+    <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener noreferrer">📔 네이버 블로그</a>
+    <a href="https://www.instagram.com/winsome_vlog" target="_blank" rel="noopener noreferrer">📷 인스타그램</a>
+    <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener noreferrer">🎬 유튜브</a>
+    <a href="https://clip.naver.com/@winsome_vlog" target="_blank" rel="noopener noreferrer">✂️ 네이버 클립</a>
+  </div>
+  <p class="foot-note">이 앱은 의료 진단이나 치료가 아니라, 어르신과 함께 즐기는 두뇌 놀이 활동입니다.</p>
+  <p class="copy">© 갓생 일기장 | <b>WINSOME STUDIO</b> (@winsome_vlog)<br>만든 이: 윈썸 · 인지훈련 기록은 이 기기의 브라우저에만 저장됩니다.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:580px;margin:16px auto;padding:16px;background:#FFFDF6;border:1px solid #D3C3A0;border-radius:16px">
+    이 앱은 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.
+  </p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 작은 도구들 ─────────────────────────── */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var WEEK = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  var PRAISE = ['참 잘하셨어요!', '딱 맞혔어요!', '정확해요, 훌륭하세요', '역시 어르신이세요!', '맞았어요! 참 좋아요'];
+  var PRAISE_EMOJI = ['👏', '🌟', '👍', '🌷'];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function calTile(cls) {
+    var d = new Date();
+    return '<span class="cal-ico ' + (cls || '') + '">' +
+      '<span class="cal-m">' + (d.getMonth() + 1) + '월</span>' +
+      '<span class="cal-d">' + d.getDate() + '</span>' +
+      '</span>';
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function uniq(arr) {
+    return arr.filter(function (v, i) { return arr.indexOf(v) === i; });
+  }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+  function mod12(n) { return ((n - 1 + 12) % 12) + 1; }
+  function seasonOf(m) {
+    if (m >= 3 && m <= 5) return { name: '봄', emoji: '🌸' };
+    if (m >= 6 && m <= 8) return { name: '여름', emoji: '☀️' };
+    if (m >= 9 && m <= 11) return { name: '가을', emoji: '🍂' };
+    return { name: '겨울', emoji: '❄️' };
+  }
+
+  /* ── 저장 (오늘의 도장) ──────────────────── */
+  var STORE_KEY = 'winsome-cognitive-v1';
+
+  function baseStore() {
+    return { date: dateKey(), stamps: {}, days: [] };
+  }
+  var storageBroken = false;
+
+  function loadStore() {
+    var base = baseStore();
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return base;
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return base;
+      base.stamps = (data.stamps && typeof data.stamps === 'object') ? data.stamps : {};
+      base.days = Array.isArray(data.days) ? data.days : [];
+      if (data.date !== dateKey()) {
+        base.date = dateKey();
+        base.stamps = {};
+      } else {
+        base.date = data.date;
+      }
+      return base;
+    } catch (e) {
+      storageBroken = true;
+      return base;
+    }
+  }
+  function saveStore() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      storageBroken = false;
+    } catch (e) {
+      storageBroken = true; /* 저장이 막혀도 앱은 계속 동작하고, 화면에 알린다 */
+    }
+  }
+
+  var store = loadStore();
+
+  var STAMPS = [
+    { key: 'orient', emoji: '', label: '날짜·요일' },
+    { key: 'memory', emoji: '🃏', label: '그림 짝' },
+    { key: 'calc', emoji: '🛒', label: '생활 계산' },
+    { key: 'proverbs', emoji: '💬', label: '속담 잇기' }
+  ];
+
+  var STAMP_TITLES = {
+    orient: '오늘 날짜·요일',
+    memory: '그림 짝 맞추기',
+    calc: '시장 보기 계산',
+    proverbs: '옛날 속담 잇기'
+  };
+
+  function stampCount() {
+    return STAMPS.filter(function (s) { return !!store.stamps[s.key]; }).length;
+  }
+
+  function buildStampList() {
+    var ul = $('#stampList');
+    ul.innerHTML = STAMPS.map(function (s) {
+      var offIcon = (s.key === 'orient')
+        ? calTile('sm')
+        : '<span class="slot-emoji">' + s.emoji + '</span>';
+      return '<li class="stamp" data-stamp="' + s.key + '">' +
+        '<span class="stamp-slot" aria-hidden="true">' + offIcon + '</span>' +
+        '<span class="stamp-name">' + s.label + '</span>' +
+        '</li>';
+    }).join('');
+  }
+
+  function renderStamps() {
+    STAMPS.forEach(function (s) {
+      var li = $('#stampList [data-stamp="' + s.key + '"]');
+      if (!li) return;
+      var on = !!store.stamps[s.key];
+      li.classList.toggle('on', on);
+      var slot = li.querySelector('.stamp-slot');
+      if (on) {
+        slot.innerHTML = '<span class="seal">참 잘<br>했어요</span>';
+      } else if (s.key === 'orient') {
+        slot.innerHTML = calTile('sm');
+      } else {
+        slot.innerHTML = '<span class="slot-emoji">' + s.emoji + '</span>';
+      }
+      li.setAttribute('aria-label', s.label + (on ? ', 오늘 도장 받음' : ', 아직 하지 않음'));
+      var chip = document.querySelector('[data-done="' + s.key + '"]');
+      if (chip) chip.hidden = !on;
+    });
+    var n = stampCount();
+    $('#stampCount').textContent = n + ' / 4';
+    $('#stampFill').style.width = (n * 25) + '%';
+
+    var next = null;
+    for (var i = 0; i < STAMPS.length; i++) {
+      if (!store.stamps[STAMPS[i].key]) { next = STAMPS[i]; break; }
+    }
+    var nextBtn = $('#nextUp');
+    if (next) {
+      nextBtn.hidden = false;
+      nextBtn.setAttribute('data-next', next.key);
+      $('#nextUpName').textContent = (next.emoji ? next.emoji + ' ' : '') + STAMP_TITLES[next.key];
+    } else {
+      nextBtn.hidden = true;
+      nextBtn.removeAttribute('data-next');
+    }
+    var msg = $('#stampMsg');
+    var days = store.days.length;
+    var daysLine = days > 0 ? '<span class="days">지금까지 함께한 날 ' + days + '일</span>' : '';
+    if (storageBroken) {
+      daysLine += '<span class="days">이 브라우저에서는 도장이 저장되지 않아요. 방문 기록 차단을 풀면 저장됩니다.</span>';
+    }
+    if (n === 4) {
+      msg.innerHTML = '오늘 네 가지 훈련을 <b>모두 마쳤어요.</b> 참 잘하셨어요! 👏' + daysLine;
+    } else if (n > 0) {
+      msg.innerHTML = '좋아요! 남은 훈련은 <b>' + (4 - n) + '가지</b>예요.' + daysLine;
+    } else {
+      msg.innerHTML = '네 가지 훈련을 마치면 도장이 모두 찍혀요.' + daysLine;
+    }
+  }
+
+  function awardStamp(key) {
+    syncToday();
+    if (store.stamps[key]) return false;
+    store.stamps[key] = true;
+    if (stampCount() === STAMPS.length && store.days.indexOf(store.date) === -1) {
+      store.days.push(store.date);
+    }
+    saveStore();
+    renderStamps();
+    var li = $('#stampList [data-stamp="' + key + '"]');
+    if (li) {
+      li.classList.add('fresh');
+      setTimeout(function () { li.classList.remove('fresh'); }, 900);
+    }
+    toast('도장을 받았어요! 오늘 ' + stampCount() + ' / 4');
+    return true;
+  }
+
+  var toastTimer = null;
+  function toast(text) {
+    var el = $('#toast');
+    el.textContent = text;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+
+  function syncToday() {
+    var key = dateKey();
+    if (store.date !== key) {
+      store.date = key;
+      store.stamps = {};
+      saveStore();
+      renderStamps();
+      renderHeroDate();
+    }
+  }
+
+  /* ── 날짜 표시 ───────────────────────────── */
+  function renderCalTiles() {
+    var d = new Date();
+    var mText = (d.getMonth() + 1) + '월';
+    $$('.cal-m').forEach(function (el) { el.textContent = mText; });
+    $$('.cal-d').forEach(function (el) { el.textContent = String(d.getDate()); });
+  }
+
+  function renderHeroDate() {
+    var d = new Date();
+    var s = seasonOf(d.getMonth() + 1);
+    renderCalTiles();
+    $('#heroDate').textContent = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEK[d.getDay()];
+    $('#heroSeason').textContent = s.emoji + ' ' + s.name;
+    var h = d.getHours();
+    var hello = h < 11 ? '좋은 아침이에요' : (h < 17 ? '좋은 오후예요' : '좋은 저녁이에요');
+    $('#heroToday').textContent = hello + '. 오늘의 훈련을 하나씩 골라 보세요.';
+  }
+
+  /* ── 화면 이동 ───────────────────────────── */
+  var screenEls = {};
+  var currentScreen = 'home';
+
+  function show(name) {
+    currentScreen = name;
+    Object.keys(screenEls).forEach(function (k) {
+      screenEls[k].hidden = (k !== name);
+    });
+    $('#homeBtn').hidden = (name === 'home');
+    var target = screenEls[name];
+    if (target) {
+      target.focus({ preventScroll: true });
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }
+
+  /* ── 퀴즈 엔진 ───────────────────────────── */
+  var quizzes = {};
+
+  var QUIZ_META = {
+    orient: { sub: '지남력 훈련', title: '오늘 날짜·요일' },
+    calc: { sub: '계산력 훈련', title: '시장 보기 계산', emoji: '🛒' },
+    proverbs: { sub: '언어·회상 훈련', title: '옛날 속담 잇기', emoji: '💬' }
+  };
+
+  function startQuiz(kind, defs) {
+    quizzes[kind] = { defs: defs, i: 0, triesForQ: 0, first: 0, locked: false };
+    var scr = screenEls[kind];
+    scr.querySelector('.quiz-area').hidden = false;
+    scr.querySelector('.result-area').hidden = true;
+    show(kind);
+    renderQuestion(kind);
+  }
+
+  function renderQuestion(kind) {
+    var st = quizzes[kind];
+    var q = st.defs[st.i];
+    var scr = screenEls[kind];
+
+    scr.querySelector('.step-pill').textContent = (st.i + 1) + ' / ' + st.defs.length;
+    scr.querySelector('.q-label').textContent = QUIZ_META[kind].sub + ' · ' + (st.i + 1) + '번째 문제';
+    scr.querySelector('.q-text').innerHTML = q.text;
+
+    var box = scr.querySelector('.options');
+    var marks = ['가', '나', '다', '라', '마', '바', '사'];
+    box.innerHTML = q.options.map(function (opt, i) {
+      return '<button type="button" class="opt" data-idx="' + i + '">' +
+        '<span class="opt-mark" aria-hidden="true">' + marks[i] + '</span>' +
+        '<span class="opt-text">' + opt + '</span>' +
+        '</button>';
+    }).join('');
+    box.classList.toggle('seven', q.options.length >= 7);
+
+    var fb = scr.querySelector('.feedback');
+    fb.hidden = true;
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+
+    var next = scr.querySelector('.next-btn');
+    next.hidden = true;
+    next.textContent = (st.i === st.defs.length - 1) ? '결과 보기 →' : '다음 문제 →';
+
+    st.locked = false;
+    st.triesForQ = 0;
+
+    $$('.opt', box).forEach(function (btn) {
+      btn.addEventListener('click', function () { answer(kind, Number(btn.getAttribute('data-idx'))); });
+    });
+  }
+
+  function answer(kind, idx) {
+    var st = quizzes[kind];
+    if (!st || st.locked) return;
+    var q = st.defs[st.i];
+    var scr = screenEls[kind];
+    var opts = $$('.options .opt', scr);
+    var chosen = opts[idx];
+    if (!chosen) return;
+    var fb = scr.querySelector('.feedback');
+    var next = scr.querySelector('.next-btn');
+    var isRight = (q.options[idx] === q.answer);
+
+    if (isRight) {
+      st.locked = true;
+      chosen.classList.add('correct');
+      opts.forEach(function (b) { b.disabled = true; });
+      if (st.triesForQ === 0) st.first++;
+      fb.hidden = false;
+      fb.className = 'feedback good';
+      fb.innerHTML = '<span class="fb-emoji" aria-hidden="true">' + pick(PRAISE_EMOJI) + '</span>' +
+        '<span>' + pick(PRAISE) +
+        '<span class="fb-sub">' + (q.why || '') + '</span></span>';
+      next.hidden = false;
+      next.focus({ preventScroll: true });
+    } else {
+      st.triesForQ++;
+      chosen.classList.add('wrong');
+      chosen.disabled = true;
+      fb.hidden = false;
+      fb.className = 'feedback soft';
+      if (st.triesForQ >= 2) {
+        st.locked = true;
+        var correctIdx = q.options.indexOf(q.answer);
+        if (correctIdx > -1 && opts[correctIdx]) {
+          opts[correctIdx].classList.add('correct');
+        }
+        opts.forEach(function (b) { b.disabled = true; });
+        fb.innerHTML = '<span class="fb-emoji" aria-hidden="true">🌱</span>' +
+          '<span>같이 알아볼까요? 정답은 <b>' + q.answer + '</b>이에요.' +
+          '<span class="fb-sub">' + (q.why || '') + '</span></span>';
+        next.hidden = false;
+        next.focus({ preventScroll: true });
+      } else {
+        fb.innerHTML = '<span class="fb-emoji" aria-hidden="true">🌼</span>' +
+          '<span>다시 한번 천천히 골라 볼까요?' +
+          '<span class="fb-sub">' + (q.hint || '') + '</span></span>';
+      }
+    }
+    try { fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { fb.scrollIntoView(false); }
+  }
+
+  function nextQuestion(kind) {
+    var st = quizzes[kind];
+    if (!st) return;
+    st.i++;
+    if (st.i >= st.defs.length) finishQuiz(kind);
+    else renderQuestion(kind);
+  }
+
+  function resultMessage(kind, first, total) {
+    if (kind === 'orient') {
+      if (first === total) return '<b>다섯 문제를 모두 한 번에 맞히셨어요.</b> 오늘 날짜와 요일을 척척 알아내셨네요.';
+      return '다섯 문제를 끝까지 마치셨어요. 오늘 날짜를 다시 한 번 큰 소리로 읽어 보세요.';
+    }
+    if (kind === 'calc') {
+      if (first === total) return '<b>백점이에요!</b> 장보기 계산이 아주 정확하세요. 오늘의 도장을 확인해 보세요.';
+      if (first >= 8) return '아주 잘하셨어요! <b>' + first + '문제를 한 번에</b> 맞히셨습니다. 오늘의 도장을 확인해 보세요.';
+      if (first >= 5) return '끝까지 하신 것만으로도 잘하셨어요. <b>' + first + '문제를 한 번에</b> 맞히셨습니다.';
+      return '끝까지 해내신 게 제일 잘하신 거예요. 내일 또 천천히 함께해요. 🌷';
+    }
+    if (first === total) return '<b>속담 열 개를 모두 맞히셨어요!</b> 옛말이 그대로 기억에 남아 있으시네요.';
+    if (first >= 8) return '아주 잘하셨어요! <b>' + first + '문제를 한 번에</b> 맞히셨습니다.';
+    if (first >= 5) return '좋아요. <b>' + first + '문제를 한 번에</b> 맞히셨어요. 속담이 하나씩 떠오르셨나요?';
+    return '끝까지 보신 것만으로도 좋은 훈련이 되었어요. 내일 또 함께해요. 🌷';
+  }
+
+  function finishQuiz(kind) {
+    var st = quizzes[kind];
+    var scr = screenEls[kind];
+    scr.querySelector('.quiz-area').hidden = true;
+
+    var res = scr.querySelector('.result-area');
+    res.hidden = false;
+
+    var total = st.defs.length;
+    var first = st.first;
+    scr.querySelector('.result-score').textContent = first + ' / ' + total;
+    scr.querySelector('.result-msg').innerHTML = resultMessage(kind, first, total);
+
+    if (kind === 'orient') fillDateCard(scr);
+
+    awardStamp(kind);
+    try { res.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { res.scrollIntoView(); }
+  }
+
+  function fillDateCard(scr) {
+    var d = new Date();
+    var s = seasonOf(d.getMonth() + 1);
+    scr.querySelector('.dc-year').textContent = d.getFullYear() + '년';
+    scr.querySelector('.dc-season').textContent = s.emoji + ' ' + s.name;
+    scr.querySelector('.dc-month').textContent = (d.getMonth() + 1) + '월';
+    scr.querySelector('.dc-day').textContent = d.getDate() + '일';
+    scr.querySelector('.dc-week').textContent = WEEK[d.getDay()];
+    scr.querySelector('.dc-read').textContent = '오늘은 ' + d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' +
+      d.getDate() + '일 ' + WEEK[d.getDay()] + ', ' + s.name + '이에요.';
+  }
+
+  /* ── 지남력 문제 만들기 ──────────────────── */
+  function buildOrient() {
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = now.getMonth() + 1;
+    var d = now.getDate();
+    var w = now.getDay();
+    var season = seasonOf(m);
+    var qs = [];
+
+    /* 1. 연도 */
+    var yearNums = uniq([y, y - 1, y + 1, y - 2]);
+    qs.push({
+      text: '올해는 몇 년도일까요?',
+      options: shuffle(yearNums).map(function (n) { return n + '년'; }),
+      answer: y + '년',
+      why: '올해는 ' + y + '년이에요.',
+      hint: '달력이나 휴대폰 위쪽에 적힌 연도를 찾아보세요.'
+    });
+
+    /* 2. 월 */
+    var monthNums = uniq([m, mod12(m - 1), mod12(m + 1), mod12(m + 2)]);
+    qs.push({
+      text: '이번 달은 몇 월일까요?',
+      options: shuffle(monthNums).map(function (n) { return n + '월'; }),
+      answer: m + '월',
+      why: '이번 달은 ' + m + '월이에요.',
+      hint: '벽에 걸린 달력의 위쪽 큰 글씨를 찾아보세요.'
+    });
+
+    /* 3. 일 */
+    var dayNums = uniq([d, d - 1, d + 1, d + 2, d - 2, d + 3].filter(function (n) { return n >= 1 && n <= 31; }));
+    while (dayNums.length < 4) {
+      var cand = 1 + Math.floor(Math.random() * 31);
+      if (dayNums.indexOf(cand) === -1) dayNums.push(cand);
+    }
+    qs.push({
+      text: '오늘은 며칠일까요?',
+      options: shuffle(dayNums.slice(0, 4)).map(function (n) { return n + '일'; }),
+      answer: d + '일',
+      why: '오늘은 ' + m + '월 ' + d + '일이에요.',
+      hint: '이번 달 달력에서 동그라미가 쳐진 오늘 날짜를 찾아보세요.'
+    });
+
+    /* 4. 요일 */
+    qs.push({
+      text: '오늘은 무슨 요일일까요?',
+      options: WEEK.slice(),
+      answer: WEEK[w],
+      why: '오늘은 ' + WEEK[w] + '이에요.',
+      hint: '달력에서 오늘 날짜 위에 적힌 요일을 보세요.'
+    });
+
+    /* 5. 계절 */
+    qs.push({
+      text: '지금은 무슨 계절일까요?',
+      options: ['봄', '여름', '가을', '겨울'],
+      answer: season.name,
+      why: '지금은 ' + season.emoji + ' ' + season.name + '이에요. 3~5월은 봄, 6~8월은 여름, 9~11월은 가을, 12~2월은 겨울이에요.',
+      hint: '3~5월은 봄, 6~8월은 여름, 9~11월은 가을, 12~2월은 겨울이에요.'
+    });
+
+    return qs;
+  }
+
+  /* ── 계산 문제 ───────────────────────────── */
+  var CALC_RAW = [
+    {
+      q: '콩나물 <b>1,500원</b><br>두부 <b>2,000원</b><br>모두 얼마일까요?',
+      a: 3500, d: [2500, 3000, 4000],
+      why: '1,500원 + 2,000원 = 3,500원이에요.',
+      hint: '1,500원에서 2,000원을 더해 보세요.'
+    },
+    {
+      q: '사과 <b>1,000원</b>짜리 <b>3개</b><br>모두 얼마일까요?',
+      a: 3000, d: [2000, 3500, 4000],
+      why: '1,000원을 세 번 더하면 3,000원이에요.',
+      hint: '1,000원이 세 개면 얼마일까요?'
+    },
+    {
+      q: '<b>5,000원</b>을 내고<br><b>3,200원</b>어치를 샀어요.<br>거스름돈은 얼마일까요?',
+      a: 1800, d: [1200, 2200, 2800],
+      why: '5,000원 - 3,200원 = 1,800원이에요.',
+      hint: '5,000원에서 3,000원을 먼저 빼고, 200원을 더 빼 보세요.'
+    },
+    {
+      q: '시금치 <b>2,000원</b><br>달걀 <b>3,500원</b><br>모두 얼마일까요?',
+      a: 5500, d: [4500, 5000, 6000],
+      why: '2,000원 + 3,500원 = 5,500원이에요.',
+      hint: '2,000원에 3,000원을 더하고, 500원을 더해 보세요.'
+    },
+    {
+      q: '고구마 한 봉지 <b>4,000원</b><br><b>두 봉지</b>를 사면 얼마일까요?',
+      a: 8000, d: [6000, 7000, 9000],
+      why: '4,000원 + 4,000원 = 8,000원이에요.',
+      hint: '4,000원이 두 번이면 얼마일까요?'
+    },
+    {
+      q: '<b>10,000원</b>을 내고<br><b>7,500원</b>어치를 샀어요.<br>거스름돈은 얼마일까요?',
+      a: 2500, d: [1500, 2000, 3500],
+      why: '10,000원 - 7,500원 = 2,500원이에요.',
+      hint: '7,500원에 얼마를 더하면 10,000원이 될까요?'
+    },
+    {
+      q: '된장찌개 재료<br>애호박 <b>1,200원</b><br>두부 <b>2,000원</b><br>파 <b>800원</b><br>모두 얼마일까요?',
+      a: 4000, d: [3600, 3800, 4200],
+      why: '1,200원 + 2,000원 + 800원 = 4,000원이에요.',
+      hint: '1,200원과 800원을 먼저 더하면 2,000원이에요.'
+    },
+    {
+      q: '두부 <b>2,000원</b><br>계란 <b>3,000원</b><br><b>1,000원</b>을 깎아 주셨어요.<br>낼 돈은 얼마일까요?',
+      a: 4000, d: [4500, 5000, 5500],
+      why: '2,000원 + 3,000원 = 5,000원이고, 1,000원을 빼면 4,000원이에요.',
+      hint: '먼저 두 물건 값을 더하고, 할인한 1,000원을 빼 보세요.'
+    },
+    {
+      q: '<b>500원</b>짜리 동전이 <b>4개</b><br>모두 얼마일까요?',
+      a: 2000, d: [1500, 2500, 3000],
+      why: '500원을 네 번 더하면 2,000원이에요.',
+      hint: '500원, 1,000원, 1,500원, 2,000원 하고 세어 보세요.'
+    },
+    {
+      q: '<b>3,000원</b>짜리 물건 <b>두 개</b><br><b>1,000원</b>을 깎아 주셨어요.<br>낼 돈은 얼마일까요?',
+      a: 5000, d: [4000, 6000, 7000],
+      why: '3,000원 × 2 = 6,000원이고, 1,000원을 빼면 5,000원이에요.',
+      hint: '두 개 값을 먼저 구한 뒤 1,000원을 빼 보세요.'
+    }
+  ];
+
+  function buildCalc() {
+    return shuffle(CALC_RAW).map(function (item) {
+      var opts = shuffle([item.a].concat(item.d)).map(won);
+      return {
+        text: item.q,
+        options: opts,
+        answer: won(item.a),
+        why: item.why,
+        hint: item.hint
+      };
+    });
+  }
+
+  /* ── 속담 문제 ───────────────────────────── */
+  var PROVERB_RAW = [
+    {
+      q: '“가는 날이 <span class="blank" aria-label="빈칸">?</span>”',
+      a: '장날', d: ['잔칫날', '쉬는 날', '추석날'],
+      why: '‘가는 날이 장날’ — 하려던 일이 공교롭게도 다른 일과 겹칠 때 쓰는 말이에요.',
+      hint: '시장이 서는 날을 떠올려 보세요.'
+    },
+    {
+      q: '“티끌 모아 <span class="blank" aria-label="빈칸">?</span>”',
+      a: '태산', d: ['바다', '보물', '금덩이'],
+      why: '‘티끌 모아 태산’ — 작은 것도 모으면 크게 된다는 뜻이에요.',
+      hint: '아주 작은 먼지가 모여 큰 산이 된다고 해요.'
+    },
+    {
+      q: '“낮말은 새가 듣고 밤말은 <span class="blank" aria-label="빈칸">?</span>가 듣는다”',
+      a: '쥐', d: ['고양이', '강아지', '다람쥐'],
+      why: '‘낮말은 새가 듣고 밤말은 쥐가 듣는다’ — 말은 언제 어디로 퍼질지 모르니 조심하라는 뜻이에요.',
+      hint: '밤에 부엌을 드나드는 작은 동물이에요.'
+    },
+    {
+      q: '“원숭이도 <span class="blank" aria-label="빈칸">?</span>에서 떨어진다”',
+      a: '나무', d: ['지붕', '언덕', '바위'],
+      why: '‘원숭이도 나무에서 떨어진다’ — 아무리 익숙한 사람도 실수할 수 있다는 뜻이에요.',
+      hint: '원숭이가 잘 오르는 곳이에요.'
+    },
+    {
+      q: '“소 잃고 <span class="blank" aria-label="빈칸">?</span> 고친다”',
+      a: '외양간', d: ['창고', '부엌', '마당'],
+      why: '‘소 잃고 외양간 고친다’ — 일이 잘못된 뒤에야 뒤늦게 대비한다는 뜻이에요.',
+      hint: '소가 사는 집을 무엇이라고 할까요?'
+    },
+    {
+      q: '“<span class="blank" aria-label="빈칸">?</span> 밑이 어둡다”',
+      a: '등잔', d: ['달', '해', '촛불'],
+      why: '‘등잔 밑이 어둡다’ — 가까이에 있는 것이 오히려 찾기 어렵다는 뜻이에요.',
+      hint: '옛날에 기름을 넣어 불을 밝히던 물건이에요.'
+    },
+    {
+      q: '“발 없는 말이 <span class="blank" aria-label="빈칸">?</span> 간다”',
+      a: '천 리', d: ['만 리', '하늘', '마을'],
+      why: '‘발 없는 말이 천 리 간다’ — 말은 빠르게 퍼지니 조심하라는 뜻이에요.',
+      hint: '아주 먼 거리를 이르는 옛말이에요.'
+    },
+    {
+      q: '“우물 안 <span class="blank" aria-label="빈칸">?</span>”',
+      a: '개구리', d: ['물고기', '오리', '거북이'],
+      why: '‘우물 안 개구리’ — 세상 물정을 잘 모르는 사람을 이르는 말이에요.',
+      hint: '우물 안에서 울쩍울쩍 뛰는 동물이에요.'
+    },
+    {
+      q: '“세 살 버릇 <span class="blank" aria-label="빈칸">?</span>까지 간다”',
+      a: '여든', d: ['예순', '백', '마흔'],
+      why: '‘세 살 버릇 여든까지 간다’ — 어릴 때 든 버릇이 오래간다는 뜻이에요.',
+      hint: '아주 나이가 많을 때를 이르는 수예요.'
+    },
+    {
+      q: '“천 리 길도 <span class="blank" aria-label="빈칸">?</span>부터”',
+      a: '한 걸음', d: ['첫 마음', '한 달', '한 번'],
+      why: '‘천 리 길도 한 걸음부터’ — 큰일도 작은 시작에서 이루어진다는 뜻이에요.',
+      hint: '걸음을 세는 말이에요.'
+    }
+  ];
+
+  function buildProverbs() {
+    return shuffle(PROVERB_RAW).map(function (item) {
+      return {
+        text: item.q,
+        options: shuffle([item.a].concat(item.d)),
+        answer: item.a,
+        why: item.why,
+        hint: item.hint
+      };
+    });
+  }
+
+  /* ── 기억력 게임 ─────────────────────────── */
+  var MEMORY_POOL = [
+    { e: '🌷', n: '튤립' },
+    { e: '🌻', n: '해바라기' },
+    { e: '🍎', n: '사과' },
+    { e: '🍇', n: '포도' },
+    { e: '🍊', n: '귤' },
+    { e: '🐶', n: '강아지' },
+    { e: '🐱', n: '고양이' },
+    { e: '🐰', n: '토끼' },
+    { e: '🐟', n: '물고기' },
+    { e: '🧺', n: '바구니' },
+    { e: '🏺', n: '항아리' },
+    { e: '🥢', n: '젓가락' },
+    { e: '🥄', n: '숟가락' },
+    { e: '🎈', n: '풍선' },
+    { e: '☂️', n: '우산' },
+    { e: '🌽', n: '옥수수' }
+  ];
+
+  var mem = null;
+
+  function openMemory() {
+    mem = null;
+    $('#memStart').hidden = false;
+    $('#memPlay').hidden = true;
+    $('#memResult').hidden = true;
+    $('#memStep').textContent = '0 / 6';
+    show('memory');
+  }
+
+  function startMemory(pairs) {
+    pairs = pairs || 4;
+    var chosen = shuffle(MEMORY_POOL).slice(0, pairs);
+    var deck = [];
+    chosen.forEach(function (item, id) {
+      deck.push({ e: item.e, n: item.n, id: id });
+      deck.push({ e: item.e, n: item.n, id: id });
+    });
+    mem = { pairs: pairs, deck: shuffle(deck), open: [], matched: 0, moves: 0, locked: false };
+
+    $('#memStart').hidden = true;
+    $('#memPlay').hidden = false;
+    $('#memResult').hidden = true;
+
+    var board = $('#memBoard');
+    board.setAttribute('data-pairs', String(pairs));
+    board.innerHTML = mem.deck.map(function (c, i) {
+      return '<button type="button" class="mcard" data-i="' + i + '" aria-label="카드 ' + (i + 1) + ', 아직 뒤집지 않음">' +
+        '<span class="mcard-inner">' +
+        '<span class="mcard-face mcard-back" aria-hidden="true"></span>' +
+        '<span class="mcard-face mcard-front">' +
+        '<span class="mc-emoji" aria-hidden="true">' + c.e + '</span>' +
+        '<span class="mc-name">' + c.n + '</span>' +
+        '</span>' +
+        '</span>' +
+        '</button>';
+    }).join('');
+
+    var fb = $('#memFb');
+    fb.hidden = true;
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+    $('#memResultTitle').textContent = '짝을 모두 찾았어요!';
+    updateMemStatus();
+  }
+
+  function updateMemStatus() {
+    if (!mem) return;
+    $('#memProgress').textContent = '찾은 짝 ' + mem.matched + ' / ' + mem.pairs;
+    $('#memMoves').textContent = '뒤집은 횟수 ' + mem.moves + '번';
+    $('#memStep').textContent = mem.matched + ' / ' + mem.pairs;
+  }
+
+  function onMemoryClick(e) {
+    var btn = e.target.closest ? e.target.closest('.mcard') : null;
+    if (!btn || !mem || mem.locked) return;
+    if (btn.classList.contains('matched') || btn.classList.contains('flipped')) return;
+    flipCard(btn, Number(btn.getAttribute('data-i')));
+  }
+
+  function flipCard(btn, i) {
+    btn.classList.add('flipped');
+    btn.setAttribute('aria-label', '카드 ' + (i + 1) + ', ' + mem.deck[i].n);
+    mem.open.push(i);
+
+    if (mem.open.length === 2) {
+      mem.moves++;
+      var a = mem.open[0];
+      var b = mem.open[1];
+      var fb = $('#memFb');
+      var cardA = $('#memBoard [data-i="' + a + '"]');
+      var cardB = $('#memBoard [data-i="' + b + '"]');
+
+      if (mem.deck[a].id === mem.deck[b].id) {
+        mem.locked = true;
+        setTimeout(function () {
+          cardA.classList.add('matched');
+          cardB.classList.add('matched');
+          cardA.disabled = true;
+          cardB.disabled = true;
+          mem.matched++;
+          mem.open = [];
+          mem.locked = false;
+          fb.hidden = false;
+          fb.className = 'feedback good';
+          var remain = mem.pairs - mem.matched;
+          fb.innerHTML = '<span class="fb-emoji" aria-hidden="true">👏</span>' +
+            '<span>' + mem.deck[a].n + ' 짝을 찾았어요! 참 잘하셨어요.' +
+            '<span class="fb-sub">' + (remain > 0 ? '남은 짝은 ' + remain + '쌍이에요.' : '이제 모든 짝을 찾았어요! 🎉') + '</span></span>';
+          updateMemStatus();
+          if (mem.matched === mem.pairs) finishMemory();
+        }, 320);
+      } else {
+        mem.locked = true;
+        fb.hidden = false;
+        fb.className = 'feedback soft';
+        fb.innerHTML = '<span class="fb-emoji" aria-hidden="true">🌼</span>' +
+          '<span>다시 한번 천천히 골라 볼까요?<span class="fb-sub">카드를 잘 기억해 두셨다가 다시 찾아보세요.</span></span>';
+        setTimeout(function () {
+          [cardA, cardB].forEach(function (c) {
+            if (!c) return;
+            c.classList.remove('flipped');
+            c.setAttribute('aria-label', '카드, 아직 뒤집지 않음');
+          });
+          fb.hidden = true;
+          mem.open = [];
+          mem.locked = false;
+          updateMemStatus();
+        }, 1250);
+      }
+    }
+    updateMemStatus();
+  }
+
+  function finishMemory() {
+    var res = $('#memResult');
+    res.hidden = false;
+    $('#memResultScore').textContent = mem.moves + '번 만에 ' + mem.pairs + '쌍 완성';
+    var title = $('#memResultTitle');
+    if (mem.moves <= mem.pairs + 1) title.textContent = '거의 다 외우셨어요, 대단해요!';
+    else if (mem.moves <= mem.pairs * 2) title.textContent = '짝을 모두 찾았어요!';
+    else title.textContent = '끝까지 포기하지 않으셨어요!';
+    awardStamp('memory');
+    try { res.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { res.scrollIntoView(); }
+  }
+
+  /* ── 활동 열기 ───────────────────────────── */
+  function openActivity(kind) {
+    if (kind === 'orient') startQuiz('orient', buildOrient());
+    else if (kind === 'calc') startQuiz('calc', buildCalc());
+    else if (kind === 'proverbs') startQuiz('proverbs', buildProverbs());
+    else if (kind === 'memory') openMemory();
+  }
+
+  /* ── 이벤트 연결 ─────────────────────────── */
+  function init() {
+    screenEls = {
+      home: $('#screen-home'),
+      orient: $('#screen-orient'),
+      memory: $('#screen-memory'),
+      calc: $('#screen-calc'),
+      proverbs: $('#screen-proverbs')
+    };
+
+    buildStampList();
+    renderStamps();
+    renderHeroDate();
+
+    $('#homeBtn').addEventListener('click', function () { show('home'); });
+
+    ['orient', 'calc', 'proverbs'].forEach(function (kind) {
+      var scr = screenEls[kind];
+      var next = scr.querySelector('.next-btn');
+      next.addEventListener('click', function () { nextQuestion(kind); });
+    });
+
+    document.addEventListener('click', function (e) {
+      var goBtn = e.target.closest ? e.target.closest('[data-go]') : null;
+      if (goBtn) {
+        var dest = goBtn.getAttribute('data-go');
+        if (dest === 'home') show('home');
+        else openActivity(dest);
+        return;
+      }
+      var againBtn = e.target.closest ? e.target.closest('[data-again]') : null;
+      if (againBtn) {
+        openActivity(againBtn.getAttribute('data-again'));
+      }
+    });
+
+    $$('#memStart [data-pairs]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        startMemory(Number(btn.getAttribute('data-pairs')));
+      });
+    });
+
+    $('#memAgain').addEventListener('click', function () {
+      startMemory(mem ? mem.pairs : 4);
+    });
+
+    $('#memBoard').addEventListener('click', onMemoryClick);
+
+    $('#nextUp').addEventListener('click', function () {
+      var key = $('#nextUp').getAttribute('data-next');
+      if (key) openActivity(key);
+    });
+
+    var resetBtn = $('#resetToday');
+    var resetArmed = false;
+    var resetTimer = null;
+    resetBtn.addEventListener('click', function () {
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.classList.add('armed');
+        resetBtn.textContent = '한 번 더 누르면 오늘 도장이 지워져요';
+        resetTimer = setTimeout(function () {
+          resetArmed = false;
+          resetBtn.classList.remove('armed');
+          resetBtn.textContent = '선생님용 · 오늘 도장 지우기';
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      resetBtn.classList.remove('armed');
+      resetBtn.textContent = '선생님용 · 오늘 도장 지우기';
+      store.stamps = {};
+      saveStore();
+      renderStamps();
+      toast('오늘 도장을 지웠어요. 새로 시작할 수 있어요.');
+    });
+
+    show('home');
+
+    setInterval(function () {
+      syncToday();
+      renderHeroDate();
+    }, 30000);
+
+    /* 검증용 (주소에 ?debug=1 을 붙였을 때만) */
+    if (/[?&]debug=1/.test(window.location.search)) {
+      window.__brain = {
+        store: function () { return store; },
+        stamps: stampCount,
+        screen: function () { return currentScreen; },
+        quizzes: quizzes,
+        mem: function () { return mem; },
+        show: show,
+        open: openActivity
+      };
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

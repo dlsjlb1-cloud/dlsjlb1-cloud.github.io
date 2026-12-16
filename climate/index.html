@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1310" media="(prefers-color-scheme: dark)">
+<meta name="description" content="오늘의 선택으로 줄인 탄소와 일회용 플라스틱을 실시간으로 계산하고, 헷갈리는 분리배출과 기후위기 O/X 퀴즈까지 한 화면에서. 기후위기·플라스틱 인식개선 웹앱.">
+<title>🌍 지구 체온계 — 기후위기·플라스틱 인식개선</title>
+<meta property="og:title" content="🌍 지구 체온계 — 기후위기·플라스틱 인식개선">
+<meta property="og:description" content="오늘 줄인 탄소·플라스틱을 재 보고, 헷갈리는 분리배출 20가지와 기후위기 O/X 10문항까지.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/climate/preview.png">
+<style>
+:root{
+  --paper:#F2F4EE;
+  --paper-2:#E8EDE3;
+  --card:#FFFFFF;
+  --card-2:#F7F9F4;
+  --ink:#122019;
+  --ink-2:#41544A;
+  --ink-3:#76887D;
+  --line:#DCE4D9;
+  --line-2:#EBF0E8;
+  --moss:#1C6B4B;
+  --moss-2:#2E8C64;
+  --leaf:#6FBE93;
+  --leaf-2:#B4E0C6;
+  --sand:#E9DCC0;
+  --sand-soft:#F6EFDF;
+  --coral:#BC5334;
+  --coral-soft:#F8E2D9;
+  --sky:#2C7391;
+  --sky-soft:#DEF0F6;
+  --shadow:0 14px 34px -24px rgba(18,32,25,.55);
+  --shadow-2:0 8px 18px -14px rgba(18,32,25,.45);
+  --radius:20px;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --num:"Barlow Condensed","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0B1310;
+    --paper-2:#0F1A14;
+    --card:#131F19;
+    --card-2:#17251E;
+    --ink:#E9F1EA;
+    --ink-2:#B2C3B7;
+    --ink-3:#83968A;
+    --line:#25362C;
+    --line-2:#1D2C24;
+    --moss:#7BD3A8;
+    --moss-2:#66C296;
+    --leaf:#59AE83;
+    --leaf-2:#356B51;
+    --sand:#3C3627;
+    --sand-soft:#221F18;
+    --coral:#F0906F;
+    --coral-soft:#3A2419;
+    --sky:#7FBDD6;
+    --sky-soft:#152C33;
+    --shadow:0 16px 34px -24px rgba(0,0,0,.9);
+    --shadow-2:0 8px 18px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:
+    radial-gradient(120% 46% at 50% -10%, rgba(111,190,147,.20), transparent 68%),
+    radial-gradient(90% 40% at 100% 0%, rgba(44,115,145,.10), transparent 62%),
+    var(--paper);
+  min-height:100vh;
+  line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+.app{
+  max-width:1100px;
+  margin:0 auto;
+  padding:20px 16px calc(30px + env(safe-area-inset-bottom));
+}
+/* ---------- header ---------- */
+.brand{
+  display:flex;align-items:center;gap:7px;
+  font-size:10.5px;letter-spacing:.16em;color:var(--moss);font-weight:700;
+  text-transform:uppercase;
+}
+.brand .dot{width:6px;height:6px;border-radius:50%;background:var(--moss-2);box-shadow:0 0 0 3px rgba(46,140,100,.16)}
+h1{
+  font-family:var(--display);font-weight:400;
+  font-size:27px;line-height:1.25;letter-spacing:-.02em;
+  margin:10px 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;
+}
+h1 .h1sub{
+  font-family:var(--font);font-size:11.5px;font-weight:600;letter-spacing:0;
+  color:var(--ink-3);background:var(--card-2);border:1px solid var(--line);
+  padding:3px 8px;border-radius:99px;
+}
+.lead{font-size:13px;color:var(--ink-2);margin:2px 0 14px}
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:20;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  padding:6px;margin:0 0 16px;
+  background:var(--card);
+  background:color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow-2);
+}
+.tab{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  font-family:var(--font);font-size:12.5px;font-weight:700;color:var(--ink-3);
+  padding:10px 4px;border-radius:12px;line-height:1.25;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  transition:background .18s ease,color .18s ease;
+  min-width:0;
+}
+.tab .em{font-size:15px;line-height:1}
+.tab[aria-selected="true"]{background:var(--moss);color:#fff}
+@media (prefers-color-scheme: dark){.tab[aria-selected="true"]{color:#08201a}}
+.tab:focus-visible{outline:2px solid var(--moss-2);outline-offset:2px}
+/* ---------- dashboard layout ---------- */
+.dash{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.dash > *{min-width:0}
+.blk-acts .sec-head{margin-top:2px}
+.blk-side{display:block}
+.blk-totals .total-row{margin-top:0}
+/* ---------- generic card ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);margin:0 0 14px;
+}
+.sec-head{display:flex;align-items:baseline;gap:8px;margin:22px 2px 8px}
+.sec-head .no{font-family:var(--num);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--moss-2)}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:18px;margin:0;letter-spacing:-.01em}
+.sec-head p{margin:0 0 0 auto;font-size:11.5px;color:var(--ink-3);text-align:right}
+.hint{font-size:11.5px;color:var(--ink-3);margin:8px 2px 0;line-height:1.5}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+/* ---------- hero: today ---------- */
+.hero{padding:14px 16px 12px}
+.eyebrow{
+  font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--ink-3);
+  text-transform:uppercase;margin:0 0 8px;display:flex;align-items:center;gap:6px;
+}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--leaf);display:inline-block}
+.hero-grid{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center}
+.treebox{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+svg.tree{width:132px;height:132px;display:block;overflow:visible}
+.ring-bg{fill:none;stroke:var(--line-2);stroke-width:7}
+.ring-fg{
+  fill:none;stroke:var(--moss-2);stroke-width:7;stroke-linecap:round;
+  transform:rotate(-90deg);transform-origin:120px 122px;
+  transition:stroke-dashoffset .9s cubic-bezier(.22,.9,.24,1);
+}
+.leaf{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;
+  transition:opacity .28s ease,transform .38s cubic-bezier(.34,1.56,.56,1)}
+.leaf.on{opacity:1;transform:scale(1)}
+.tree-cap{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em}
+.rank-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:700;color:var(--moss);
+  background:var(--card-2);background:color-mix(in srgb, var(--leaf) 16%, transparent);
+  border:1px solid var(--line);border-color:color-mix(in srgb, var(--leaf) 36%, transparent);
+  padding:3px 9px;border-radius:99px;white-space:nowrap;
+}
+.hero-stats{min-width:0}
+.hero-stats .k{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;margin:0}
+.hero-stats .big{
+  font-family:var(--num);font-weight:700;font-size:46px;line-height:1.02;
+  margin:0;color:var(--moss);letter-spacing:-.01em;
+}
+.hero-stats .big .unit{font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink-3);margin-left:5px;letter-spacing:0}
+.hero-stats .mid{
+  font-family:var(--num);font-weight:700;font-size:26px;line-height:1.1;
+  margin:2px 0 0;color:var(--ink);
+}
+.hero-stats .mid .unit{font-family:var(--font);font-size:11.5px;font-weight:700;color:var(--ink-3);margin-left:4px}
+.hero-stats .row2{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.hero-stats .goal{
+  font-size:11px;color:var(--ink-3);margin:8px 0 0;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.hero-stats .goal b{font-family:var(--num);font-size:13px;color:var(--ink-2)}
+.hero-msg{
+  font-size:12.5px;color:var(--ink-2);margin:10px 0 0;padding:9px 11px;
+  background:var(--card-2);border:1px dashed var(--line);border-radius:12px;
+  display:flex;align-items:center;gap:7px;
+}
+.hero-msg .msg-ic{font-size:14px}
+.hero-foot{
+  display:flex;align-items:center;gap:8px;margin-top:9px;
+  font-size:11px;color:var(--ink-3);flex-wrap:wrap;
+}
+.hero-foot .sep{width:1px;height:10px;background:var(--line)}
+/* ---------- action list ---------- */
+.acts{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:0}
+.act{
+  display:flex;align-items:center;gap:4px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:4px 6px 4px 4px;min-width:0;box-shadow:var(--shadow-2);
+  transition:border-color .16s ease,background .16s ease;
+}
+.act.on{border-color:#9ACCB2;border-color:color-mix(in srgb, var(--leaf) 55%, var(--line));background:var(--card-2);background:color-mix(in srgb, var(--leaf) 8%, var(--card))}
+.actmain{
+  flex:1 1 auto;display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;
+  align-items:center;gap:9px;min-width:0;background:transparent;border:0;
+  padding:5px 4px;cursor:pointer;text-align:left;font-family:var(--font);color:var(--ink);
+  border-radius:11px;min-height:44px;
+}
+.actmain:active{transform:scale(.994)}
+.actmain:focus-visible{outline:2px solid var(--moss-2);outline-offset:1px}
+.act .ic{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--card-2);border:1px solid var(--line-2);font-size:16px;
+}
+.act.on .ic{background:var(--card-2);background:color-mix(in srgb, var(--leaf) 20%, var(--card));border-color:transparent}
+.act .lbl{min-width:0}
+.act .lbl b{display:block;font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act .lbl small{display:block;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act .ctl{display:flex;align-items:center;gap:4px}
+.act .val{
+  font-family:var(--num);font-size:11px;font-weight:700;color:var(--ink-3);
+  background:var(--card-2);border-radius:8px;padding:2px 6px;white-space:nowrap;
+}
+.act.on .val{color:var(--moss);background:var(--card-2);background:color-mix(in srgb, var(--leaf) 18%, transparent)}
+.act .cnt{
+  min-width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--num);font-size:16px;font-weight:700;
+  background:var(--card-2);border:1px solid var(--line);color:var(--ink-3);
+}
+.act.on .cnt{background:var(--moss);border-color:var(--moss);color:#fff}
+@media (prefers-color-scheme: dark){.act.on .cnt{color:#08201a}}
+.act .minus{
+  appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-3);
+  width:30px;height:30px;flex:0 0 auto;border-radius:9px;font-size:15px;line-height:1;cursor:pointer;
+  display:none;place-items:center;font-family:var(--font);
+}
+.act.on .minus{display:grid}
+.act .minus:focus-visible{outline:2px solid var(--moss-2);outline-offset:1px}
+/* ---------- thermometer card ---------- */
+.thermo{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center}
+.thermo-svg{width:86px;height:200px;display:block}
+.thermo-txt{min-width:0}
+.thermo-txt .k{font-size:11px;font-weight:700;color:var(--ink-3);margin:0}
+.thermo-txt .t{
+  font-family:var(--num);font-weight:700;font-size:44px;line-height:1;margin:2px 0 0;color:var(--coral);
+}
+.thermo-txt .t .unit{font-family:var(--font);font-size:13px;color:var(--ink-3);margin-left:2px}
+.thermo-txt .cap{font-size:11.5px;color:var(--ink-2);margin:6px 0 0;line-height:1.5}
+.thermo-txt .body{
+  font-size:12px;color:var(--ink-2);margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line-2);line-height:1.65;
+}
+.src{font-size:10px;color:var(--ink-3);margin:8px 0 0;line-height:1.5}
+/* ---------- stats strip ---------- */
+.stats{
+  display:grid;grid-auto-flow:column;grid-auto-columns:76%;
+  gap:9px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  padding:2px 2px 8px;margin:0 -2px;min-width:0;
+}
+.stats::-webkit-scrollbar{height:0}
+.stat{
+  scroll-snap-align:start;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:13px 13px 11px;box-shadow:var(--shadow-2);
+}
+.stat .n{font-family:var(--num);font-weight:700;font-size:32px;line-height:1;color:var(--moss);letter-spacing:-.01em}
+.stat .n small{font-family:var(--font);font-size:11px;font-weight:700;color:var(--ink-3);margin-left:3px}
+.stat p{margin:6px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.stat .s{display:block;margin-top:5px;font-size:9.5px;color:var(--ink-3)}
+/* ---------- totals row ---------- */
+.total-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
+.total-cell{
+  background:var(--card-2);border:1px solid var(--line-2);border-radius:13px;padding:9px 10px;min-width:0;
+}
+.total-cell .k{font-size:10px;color:var(--ink-3);font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.total-cell .v{font-family:var(--num);font-size:19px;font-weight:700;color:var(--ink);line-height:1.2}
+.total-cell .v small{font-family:var(--font);font-size:10px;color:var(--ink-3);margin-left:2px}
+.tools{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.btn{
+  appearance:none;font-family:var(--font);font-size:12px;font-weight:700;
+  border-radius:11px;padding:9px 13px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:5px;min-height:38px;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--moss);border-color:var(--moss);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#08201a}}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--coral);border-color:color-mix(in srgb, var(--coral) 38%, var(--line))}
+.btn:focus-visible{outline:2px solid var(--moss-2);outline-offset:2px}
+.toast{
+  font-size:11.5px;font-weight:700;color:var(--moss);align-self:center;
+  opacity:0;transition:opacity .25s ease;
+}
+.toast.show{opacity:1}
+.copyout{
+  margin-top:12px;border:1px solid var(--line);border-radius:13px;
+  background:var(--card-2);padding:11px 12px;
+}
+.copyout .ch{display:flex;align-items:center;gap:8px;margin:0 0 7px}
+.copyout .ch b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.copyout .ch .close{
+  margin-left:auto;appearance:none;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-3);border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:12px;
+}
+.copyout pre{
+  margin:0;font-family:var(--font);font-size:12px;line-height:1.65;color:var(--ink);
+  white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text;
+  max-height:280px;overflow:auto;
+}
+.copyout .chint{font-size:10.5px;color:var(--ink-3);margin:7px 0 0}
+/* ---------- waste guide ---------- */
+.search-wrap{position:relative;margin:0 0 10px}
+.search-wrap .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink-3);pointer-events:none}
+input.search{
+  width:100%;appearance:none;font-family:var(--font);font-size:13px;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:11px 38px 11px 34px;min-height:44px;
+}
+input.search::placeholder{color:var(--ink-3)}
+input.search:focus{outline:none;border-color:var(--moss-2);box-shadow:0 0 0 3px rgba(111,190,147,.28);box-shadow:0 0 0 3px color-mix(in srgb, var(--leaf) 22%, transparent)}
+.search-clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;border-radius:8px;border:0;background:var(--card-2);color:var(--ink-3);
+  cursor:pointer;font-size:13px;display:none;
+}
+.search-clear.show{display:block}
+.chips{
+  display:flex;gap:6px;overflow-x:auto;padding:1px 1px 8px;margin:0 -1px;
+  min-width:0;scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{height:0}
+.chip-f{
+  appearance:none;flex:0 0 auto;cursor:pointer;white-space:nowrap;
+  font-family:var(--font);font-size:11.5px;font-weight:700;
+  padding:7px 11px;border-radius:99px;min-height:34px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+}
+.chip-f[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:#fff}
+@media (prefers-color-scheme: dark){.chip-f[aria-pressed="true"]{color:#08201a}}
+.waste-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start}
+.witem{
+  appearance:none;text-align:left;cursor:pointer;font-family:var(--font);color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:9px 9px 8px;display:flex;gap:7px;align-items:center;min-width:0;min-height:52px;
+  transition:border-color .16s ease,background .16s ease;
+}
+.witem .ic{font-size:17px;line-height:1;flex:0 0 auto}
+.witem .tw{min-width:0;flex:1 1 auto}
+.witem b{display:block;font-size:12px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.witem em{
+  display:inline-block;font-style:normal;font-size:9.5px;font-weight:700;
+  padding:1px 5px;border-radius:6px;margin-top:2px;
+}
+.t-recycle{background:color-mix(in srgb, var(--leaf) 20%, transparent);color:var(--moss)}
+.t-bin{background:var(--coral-soft);color:var(--coral)}
+.t-box{background:var(--sky-soft);color:var(--sky)}
+.t-check{background:var(--sand-soft);color:#8a6a1f}
+@media (prefers-color-scheme: dark){.t-check{color:#e0bd76}}
+.witem[aria-expanded="true"]{grid-column:1 / -1;border-color:var(--moss-2);background:var(--card-2);background:color-mix(in srgb, var(--leaf) 9%, var(--card))}
+.witem:focus-visible{outline:2px solid var(--moss-2);outline-offset:2px}
+.wdetail{
+  grid-column:1 / -1;border:1px solid var(--moss-2);border-radius:15px;
+  background:var(--card);padding:13px 13px 11px;box-shadow:var(--shadow);
+  animation:pop .22s ease both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.wdetail .dh{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+.wdetail .dh .ic{font-size:20px}
+.wdetail .dh b{font-family:var(--display);font-weight:400;font-size:16px}
+.wdetail .dh .close{margin-left:auto;appearance:none;border:1px solid var(--line);background:var(--card-2);color:var(--ink-3);border-radius:9px;width:28px;height:28px;cursor:pointer;font-size:13px}
+.wdetail h4{margin:10px 0 4px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:800}
+.wdetail ol{margin:0;padding:0 0 0 17px}
+.wdetail ol li{font-size:12.5px;color:var(--ink-2);margin:0 0 3px;line-height:1.6}
+.wdetail p{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.65}
+.wdetail .alt{
+  margin-top:10px;padding:9px 11px;border-radius:11px;
+  background:var(--card-2);background:color-mix(in srgb, var(--leaf) 12%, transparent);
+  border:1px solid var(--line);border-color:color-mix(in srgb, var(--leaf) 30%, transparent);
+  font-size:12px;color:var(--ink);line-height:1.6;
+}
+.wdetail .alt b{font-weight:800;color:var(--moss)}
+.empty{
+  grid-column:1 / -1;text-align:center;padding:26px 10px;color:var(--ink-3);font-size:12.5px;
+  border:1px dashed var(--line);border-radius:14px;
+}
+/* ---------- quiz ---------- */
+.quiz-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qprog{flex:1 1 auto;height:7px;border-radius:99px;background:var(--line-2);overflow:hidden;min-width:0}
+.qprog span{display:block;height:100%;width:0;border-radius:99px;background:var(--moss);transition:width .35s ease}
+.qcount{font-family:var(--num);font-size:13px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.qcard{min-height:190px}
+.qq{font-size:15px;font-weight:700;line-height:1.55;letter-spacing:-.01em;margin:2px 0 0;color:var(--ink)}
+.qno{display:inline-block;font-family:var(--num);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--moss-2);margin-bottom:6px}
+.ox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.oxbtn{
+  appearance:none;cursor:pointer;font-family:var(--display);font-size:31px;
+  border-radius:16px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink);padding:12px 0;min-height:64px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s ease,border-color .15s ease,background .15s ease;
+}
+.oxbtn small{font-family:var(--font);font-size:11px;color:var(--ink-3);font-weight:700}
+.oxbtn:active{transform:scale(.98)}
+.oxbtn:focus-visible{outline:2px solid var(--moss-2);outline-offset:2px}
+.oxbtn.correct{border-color:var(--moss-2);background:var(--card-2);background:color-mix(in srgb, var(--leaf) 18%, var(--card));color:var(--moss)}
+.oxbtn.wrong{border-color:var(--coral);background:var(--coral-soft);color:var(--coral)}
+.oxbtn.dim{opacity:.45}
+.verdict{margin:12px 0 0;border-radius:14px;padding:12px;border:1px solid var(--line);background:var(--card-2);animation:pop .22s ease both}
+.verdict .vh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;margin:0 0 5px}
+.verdict.ok .vh{color:var(--moss)}
+.verdict.no .vh{color:var(--coral)}
+.verdict p{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.68}
+.verdict .fact{
+  display:block;margin-top:7px;font-size:11.5px;color:var(--ink-2);
+  padding-top:7px;border-top:1px dashed var(--line);line-height:1.55;
+}
+.verdict .fact b{color:var(--ink);font-weight:800}
+.next-row{display:flex;justify-content:flex-end;margin-top:11px}
+.result{text-align:center;padding:6px 2px 2px}
+.ring-wrap{position:relative;width:150px;height:150px;margin:6px auto 8px}
+.ring-wrap svg{width:150px;height:150px;display:block}
+.score-ring-bg{fill:none;stroke:var(--line-2);stroke-width:11}
+.score-ring-fg{fill:none;stroke:var(--moss);stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset 1s ease}
+.ring-wrap .in{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:0}
+.ring-wrap .in b{font-family:var(--num);font-size:38px;line-height:1;color:var(--moss)}
+.ring-wrap .in small{font-size:10.5px;color:var(--ink-3);font-weight:700}
+.result h3{font-family:var(--display);font-weight:400;font-size:19px;margin:6px 0 4px}
+.result p{font-size:12.5px;color:var(--ink-2);margin:0 auto;max-width:34em;line-height:1.65}
+.best{font-size:11px;color:var(--ink-3);margin-top:7px}
+.review{margin-top:14px;text-align:left}
+.review h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px;font-weight:800}
+.review .ri{border-top:1px solid var(--line-2);padding:9px 0 4px}
+.review .rq{font-size:12.5px;font-weight:700;margin:0 0 3px;line-height:1.5}
+.review .ra{font-size:11.5px;color:var(--ink-2);margin:0;line-height:1.6}
+.review .ra b{color:var(--moss)}
+/* ---------- footer ---------- */
+footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.ask{
+  display:block;text-decoration:none;color:var(--ink-2);
+  background:var(--card);border:1px dashed var(--line);border-radius:13px;
+  padding:11px 13px;font-size:12px;margin:0 0 14px;
+}
+.ask b{color:var(--moss)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.links a{
+  text-decoration:none;font-size:11px;font-weight:700;color:var(--ink-2);
+  border:1px solid var(--line);background:var(--card);border-radius:99px;
+  padding:6px 10px;min-height:32px;display:inline-flex;align-items:center;gap:4px;
+}
+.links a:active{background:var(--card-2)}
+.copy{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:0}
+.copy b{color:var(--ink-2);font-weight:700}
+/* ---------- wide ---------- */
+@media (min-width:720px){
+  .app{padding:28px 24px calc(40px + env(safe-area-inset-bottom))}
+  h1{font-size:32px}
+  .tabs{max-width:600px;margin-left:auto;margin-right:auto}
+  .search-wrap{max-width:520px}
+  .acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .waste-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stats{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
+  .hero-grid{grid-template-columns:160px minmax(0,1fr);gap:16px}
+  svg.tree{width:160px;height:160px}
+  .thermo{grid-template-columns:110px minmax(0,1fr);gap:18px}
+  .thermo-svg{width:110px;height:240px}
+  .thermo-txt{max-width:46em}
+}
+@media (min-width:720px) and (max-width:979.98px){
+  .dash{
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;
+    grid-template-areas:"hero thermo" "acts acts" "side side" "totals totals";
+  }
+  .blk-hero{grid-area:hero}
+  .blk-thermo{grid-area:thermo}
+  .blk-acts{grid-area:acts}
+  .blk-side{grid-area:side}
+  .blk-totals{grid-area:totals}
+  .hero-grid{grid-template-columns:142px minmax(0,1fr);gap:12px}
+  svg.tree{width:142px;height:142px}
+  .hero-stats .big{font-size:44px}
+  .blk-thermo .thermo{grid-template-columns:88px minmax(0,1fr);gap:12px}
+  .blk-thermo .thermo-svg{width:88px;height:206px}
+}
+@media (min-width:980px){
+  .dash{
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+    grid-template-areas:"hero hero thermo" "acts acts side" "totals totals totals";
+  }
+  .blk-hero{grid-area:hero}
+  .blk-acts{grid-area:acts}
+  .blk-thermo{grid-area:thermo}
+  .blk-side{grid-area:side}
+  .blk-totals{grid-area:totals}
+  .blk-totals .total-row{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+  .blk-totals{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:22px}
+  .blk-totals .total-row{max-width:none}
+  .blk-totals .tools{margin-top:0;justify-content:flex-end}
+  .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .blk-thermo .thermo{grid-template-columns:96px minmax(0,1fr);gap:12px}
+  .blk-thermo .thermo-svg{width:96px;height:216px}
+  .blk-side .stats{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:20px 22px 16px}
+  .hero-grid{grid-template-columns:212px minmax(0,1fr);gap:24px}
+  svg.tree{width:212px;height:212px}
+  .hero-stats .big{font-size:70px}
+  .hero-stats .mid{font-size:32px}
+  .quiz-shell{max-width:720px;margin:0 auto}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="dot"></span>갓생 일기장 | WINSOME STUDIO</div>
+    <h1>지구 체온계<span class="h1sub">기후위기 · 플라스틱 인식개선</span></h1>
+    <p class="lead">오늘 고른 선택이 지구의 온도를 바꿔요. 1분이면 충분해요.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button class="tab" id="tabbtn-foot" role="tab" aria-controls="panel-foot" aria-selected="true"><span class="em">🌍</span>오늘의 발자국</button>
+    <button class="tab" id="tabbtn-waste" role="tab" aria-controls="panel-waste" aria-selected="false"><span class="em">♻️</span>분리배출</button>
+    <button class="tab" id="tabbtn-quiz" role="tab" aria-controls="panel-quiz" aria-selected="false"><span class="em">🎯</span>O/X 퀴즈</button>
+  </nav>
+
+  <main>
+    <!-- ============ TAB 1 ============ -->
+    <section id="panel-foot" class="panel" role="tabpanel" aria-labelledby="tabbtn-foot">
+      <div class="dash">
+
+        <!-- 오늘의 지구 -->
+        <section class="card hero blk-hero">
+          <h2 id="heroH" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">오늘의 지구</h2>
+          <p class="eyebrow"><i></i>오늘의 지구 · TODAY</p>
+          <div class="hero-grid">
+            <div class="treebox">
+              <svg class="tree" viewBox="0 0 240 240" role="img" aria-labelledby="treeTitle">
+                <title id="treeTitle">오늘 실천한 만큼 잎이 자라는, 지구 위의 나무</title>
+                <defs>
+                  <linearGradient id="gOcean" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#8FD0E4"/>
+                    <stop offset=".55" stop-color="#4C9DBC"/>
+                    <stop offset="1" stop-color="#26688A"/>
+                  </linearGradient>
+                  <linearGradient id="gLeaf" x1="0" y1="0" x2=".3" y2="1">
+                    <stop offset="0" stop-color="#9EDCB8"/>
+                    <stop offset=".55" stop-color="#57B183"/>
+                    <stop offset="1" stop-color="#23805A"/>
+                  </linearGradient>
+                  <radialGradient id="gGlow" cx=".32" cy=".26" r=".85">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="gShadow" cx=".5" cy=".5" r=".5">
+                    <stop offset=".55" stop-color="#000000" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#0A2A38" stop-opacity=".28"/>
+                  </radialGradient>
+                  <clipPath id="cGlobe"><circle cx="120" cy="172" r="44"/></clipPath>
+                </defs>
+                <circle class="ring-bg" cx="120" cy="118" r="104"/>
+                <circle id="ringFg" class="ring-fg" cx="120" cy="118" r="104" stroke-dasharray="653.45" stroke-dashoffset="653.45"/>
+                <!-- 지구 -->
+                <circle cx="120" cy="172" r="44" fill="url(#gOcean)"/>
+                <g clip-path="url(#cGlobe)">
+                  <path d="M84 158c7-8 20-6 25 2 4 7-2 14-10 15-10 1-19-7-15-17z" fill="#3F9A6C"/>
+                  <path d="M133 142c9-5 19 1 20 9 0 7-6 12-14 10-8-2-13-13-6-19z" fill="#4AA576"/>
+                  <path d="M108 186c9-4 19 2 19 9 0 6-8 10-15 7-7-3-11-12-4-16z" fill="#3F9A6C"/>
+                  <path d="M142 176c6-3 13 2 12 8-1 6-8 8-13 4-4-4-3-9 1-12z" fill="#54AC7C"/>
+                  <path d="M100 140c5-4 12-1 13 4 1 5-4 9-9 8-5-1-8-8-4-12z" fill="#54AC7C" opacity=".85"/>
+                </g>
+                <circle cx="120" cy="172" r="44" fill="url(#gShadow)"/>
+                <circle cx="120" cy="172" r="44" fill="url(#gGlow)"/>
+                <circle cx="120" cy="172" r="44" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
+                <!-- 나무 -->
+                <g stroke="#8A5E3B" stroke-linecap="round" fill="none">
+                  <path d="M120 172 C117 152 121 132 120 104" stroke-width="8.5"/>
+                  <path d="M120 140 C112 132 104 126 96 120" stroke-width="5"/>
+                  <path d="M120 128 C130 120 138 114 148 108" stroke-width="5"/>
+                </g>
+                <g fill="url(#gLeaf)" opacity=".92">
+                  <ellipse cx="110" cy="108" rx="9" ry="6.5" transform="rotate(-24 110 108)"/>
+                  <ellipse cx="130" cy="108" rx="9" ry="6.5" transform="rotate(24 130 108)"/>
+                </g>
+                <g id="leaves">
+                  <circle class="leaf" data-i="1"  cx="120" cy="82"  r="18" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="2"  cx="95"  cy="92"  r="16" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="3"  cx="145" cy="92"  r="16" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="4"  cx="120" cy="62"  r="17" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="5"  cx="79"  cy="102" r="15" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="6"  cx="161" cy="102" r="15" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="7"  cx="102" cy="106" r="13" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="8"  cx="138" cy="106" r="13" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="9"  cx="62"  cy="114" r="12" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="10" cx="178" cy="114" r="12" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="11" cx="109" cy="118" r="11" fill="url(#gLeaf)"/>
+                  <circle class="leaf" data-i="12" cx="131" cy="118" r="11" fill="url(#gLeaf)"/>
+                </g>
+              </svg>
+              <span class="rank-chip" id="rankChip">🌰 씨앗 단계</span>
+            </div>
+            <div class="hero-stats">
+              <p class="k">오늘 줄인 탄소</p>
+              <p class="big"><span id="todayCo2" class="num">0</span><span class="unit">g CO₂</span></p>
+              <p class="k" style="margin-top:9px">줄인 일회용 플라스틱</p>
+              <p class="mid"><span id="todayPlastic" class="num">0</span><span class="unit">개</span></p>
+              <p class="goal">오늘의 목표 <b>1,000g</b> · <b id="goalPct">0%</b> 채웠어요</p>
+            </div>
+          </div>
+          <p class="hero-msg"><span class="msg-ic">🌱</span><span id="heroMsg">아래에서 오늘 한 실천을 하나 골라 보세요.</span></p>
+          <div class="hero-foot">
+            <span id="leafTxt">잎 0장</span>
+            <span class="sep"></span>
+            <span id="streakTxt">연속 0일</span>
+            <span class="sep"></span>
+            <span>추정치 기준</span>
+          </div>
+        </section>
+
+        <!-- 오늘의 선택 -->
+        <div class="blk-acts">
+          <div class="sec-head">
+            <span class="no">01</span>
+            <h2>오늘의 선택</h2>
+            <p>누르면 +1 · − 로 하나 빼기</p>
+          </div>
+          <div class="acts" id="acts"></div>
+          <p class="hint">배출량은 제품 생산부터 폐기까지를 본 <b>전과정 추정치</b>예요. 연구마다 값이 달라 반올림했어요.</p>
+        </div>
+
+        <!-- 지구 체온계 -->
+        <section class="card blk-thermo" aria-labelledby="thermoH">
+          <h2 id="thermoH" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">지구 체온계</h2>
+          <div class="thermo">
+            <svg class="thermo-svg" viewBox="0 0 86 200" role="img" aria-labelledby="thermoTitle">
+              <title id="thermoTitle">지구 평균기온이 산업화 이전보다 1.55도 높다는 것을 보여 주는 체온계, 1.5도 선 표시</title>
+              <defs>
+                <linearGradient id="gMerc" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#E3A063"/>
+                  <stop offset="1" stop-color="#BC5334"/>
+                </linearGradient>
+              </defs>
+              <rect x="32" y="12" width="14" height="152" rx="7" fill="var(--card-2)" stroke="var(--line)" stroke-width="1.5"/>
+              <rect x="35" y="93" width="8" height="72" fill="url(#gMerc)"/>
+              <circle cx="39" cy="172" r="15" fill="url(#gMerc)"/>
+              <circle cx="34.5" cy="167.5" r="4.5" fill="#fff" opacity=".28"/>
+              <line x1="16" y1="95.8" x2="60" y2="95.8" stroke="var(--coral)" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <text x="62" y="99" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="700" fill="var(--coral)">1.5</text>
+              <line x1="24" y1="46.3" x2="32" y2="46.3" stroke="var(--ink-3)" stroke-width="1"/>
+              <text x="10" y="49.8" font-family="Barlow Condensed, sans-serif" font-size="10.5" fill="var(--ink-3)">2.0</text>
+              <line x1="24" y1="145.4" x2="32" y2="145.4" stroke="var(--ink-3)" stroke-width="1"/>
+              <text x="10" y="148.9" font-family="Barlow Condensed, sans-serif" font-size="10.5" fill="var(--ink-3)">1.0</text>
+            </svg>
+            <div class="thermo-txt">
+              <p class="k">2024년 지구 평균기온</p>
+              <p class="t"><span class="num" id="tempNum">+1.55</span><span class="unit">°C</span></p>
+              <p class="cap">산업화 이전(1850~1900년) 대비 · 관측 175년 중 가장 더운 해</p>
+              <p class="body">1.5°C는 파리협정이 정한 <b>“넘지 않도록 노력할 선”</b>이에요. 한 해가 넘었다고 목표가 사라지는 건 아니지만, 넘을수록 폭염·집중호우·해수면 상승 위험이 커져요.</p>
+              <p class="src">출처: WMO 「State of the Global Climate 2024」</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 왜 + 누적 -->
+        <div class="blk-side">
+          <div class="sec-head">
+            <span class="no">02</span>
+            <h2>왜 오늘 바꿔야 할까</h2>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <p class="n">230<small>배</small></p>
+              <p>플라스틱 생산량은 1950년 200만 톤에서 2019년 4억 6천만 톤으로 늘었어요.</p>
+              <span class="s">OECD, Global Plastics Outlook</span>
+            </div>
+            <div class="stat">
+              <p class="n">9<small>%</small></p>
+              <p>버려진 플라스틱 가운데 실제로 재활용된 비율. 나머지는 소각·매립되거나 자연으로 흘러갔어요.</p>
+              <span class="s">OECD, 2019년 기준</span>
+            </div>
+            <div class="stat">
+              <p class="n">37.32<small>g</small></p>
+              <p>한국인 1명이 하루에 버리는 생활폐기물 중 일회용품의 양이에요.</p>
+              <span class="s">환경부, 제6차 전국폐기물통계조사</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 누적 기록 -->
+        <section class="card blk-totals">
+          <div class="total-row">
+              <div class="total-cell"><span class="k">누적 탄소</span><span class="v"><span id="totalCo2">0</span><small>g</small></span></div>
+              <div class="total-cell"><span class="k">누적 플라스틱</span><span class="v"><span id="totalPlastic">0</span><small>개</small></span></div>
+              <div class="total-cell"><span class="k">실천 횟수</span><span class="v"><span id="totalCount">0</span><small>회</small></span></div>
+            </div>
+            <div class="tools">
+              <button class="btn primary" id="copyBtn" type="button">📋 기록 보기·복사</button>
+              <button class="btn ghost" id="resetBtn" type="button">오늘 기록 지우기</button>
+            <span class="toast" id="toast" role="status" aria-live="polite"></span>
+          </div>
+          <div class="copyout" id="copyOut" hidden>
+            <div class="ch"><b>오늘의 기록</b><button class="close" id="copyClose" type="button" aria-label="닫기">✕</button></div>
+            <pre id="copyText"></pre>
+            <p class="chint">화면을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ============ TAB 2 ============ -->
+    <section id="panel-waste" class="panel" role="tabpanel" aria-labelledby="tabbtn-waste" hidden>
+      <div class="sec-head" style="margin-top:0">
+        <span class="no">03</span>
+        <h2>헷갈리는 분리배출</h2>
+        <p>환경부 분리배출 표시제도 기준</p>
+      </div>
+      <div class="search-wrap">
+        <span class="ic">🔍</span>
+        <input class="search" id="wSearch" type="search" placeholder="품목을 검색해 보세요 (예: 영수증, 뚜껑, 배달)" autocomplete="off" aria-label="분리배출 품목 검색">
+        <button class="search-clear" id="wClear" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="chips" id="wChips" role="group" aria-label="품목 분류"></div>
+      <div class="waste-grid" id="wGrid"></div>
+      <p class="hint">지자체 조례와 수거 체계에 따라 다를 수 있어요. 헷갈리면 우리 동네 구청·주민센터 안내를 확인해 주세요.</p>
+    </section>
+
+    <!-- ============ TAB 3 ============ -->
+    <section id="panel-quiz" class="panel" role="tabpanel" aria-labelledby="tabbtn-quiz" hidden>
+      <div class="quiz-shell">
+        <div class="sec-head" style="margin-top:0">
+          <span class="no">04</span>
+          <h2>기후위기 · 플라스틱 O/X</h2>
+          <p>10문항 · 바로 해설</p>
+        </div>
+        <section class="card" aria-live="polite">
+          <div class="quiz-top">
+            <div class="qprog"><span id="qProg"></span></div>
+            <span class="qcount" id="qCount">1 / 10</span>
+          </div>
+          <div id="qBody"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="ask" href="prompt:지구 체온계 웹앱을 우리 기관·수업에 맞게 고쳐 주세요">🏫 학교·기관 수업용으로 맞춤 제작이 필요하면 <b>여기를 눌러 알려 주세요</b>.</a>
+    <div class="links">
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.instagram.com/winsome_vlog/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://m.blog.naver.com/winsome95_" target="_blank" rel="noopener">네이버 클립</a>
+      <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">스레드</a>
+      <a href="https://www.keep.go.kr/" target="_blank" rel="noopener">국가환경교육포털</a>
+    </div>
+    <p class="copy"><b>© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</b><br>이 앱의 기록은 이 기기의 브라우저에만 저장되고 어디로도 전송되지 않아요. 탄소·플라스틱 절감량은 공개된 전과정평가(LCA) 자료를 바탕으로 한 추정치입니다.</p>
+  </footer>
+</div>
+<script>
+(function(){
+"use strict";
+
+/* ================= 저장소 ================= */
+var mem={};
+var store={
+  get:function(k,d){
+    try{var v=localStorage.getItem(k); return v===null?(k in mem?mem[k]:d):v;}
+    catch(e){return (k in mem)?mem[k]:d;}
+  },
+  set:function(k,v){
+    mem[k]=String(v);
+    try{localStorage.setItem(k,String(v));}catch(e){}
+  },
+  del:function(k){
+    delete mem[k];
+    try{localStorage.removeItem(k);}catch(e){}
+  }
+};
+var pad=function(n){return n<10?"0"+n:""+n;};
+var dstr=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+var TODAY=dstr(new Date());
+var fmt=function(n){return Number(n).toLocaleString("ko-KR");};
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+
+/* ================= 오늘의 실천 ================= */
+var GOAL_CO2=1000;
+var ACTIONS=[
+  {id:"tumbler",   emoji:"☕", name:"텀블러·다회용 컵", sub:"일회용 컵 대신",      co2:28,  plastic:1},
+  {id:"container", emoji:"🥡", name:"다회용기로 포장",   sub:"배달·포장 용기 대신",   co2:60,  plastic:2},
+  {id:"bag",       emoji:"🛍️", name:"장바구니·에코백",   sub:"비닐봉지 대신",        co2:10,  plastic:1},
+  {id:"transit",   emoji:"🚌", name:"대중교통·도보·자전거", sub:"승용차 5km 대신",     co2:480, plastic:0},
+  {id:"straw",     emoji:"🥤", name:"빨대·수저 거절",    sub:"일회용 빨대·수저 안 받기", co2:4, plastic:1},
+  {id:"bottle",    emoji:"💧", name:"생수 대신 텀블러 물", sub:"페트병 대신",         co2:20,  plastic:1},
+  {id:"refill",    emoji:"🧴", name:"리필·무포장 구매",   sub:"새 용기 대신",         co2:30,  plastic:1},
+  {id:"plate",     emoji:"🍚", name:"음식 남기지 않기",   sub:"한 끼 다 먹기",         co2:180, plastic:0},
+  {id:"recycle",   emoji:"♻️", name:"분리배출 제대로",   sub:"라벨·뚜껑까지 분리",     co2:35,  plastic:2},
+  {id:"hanky",     emoji:"🤧", name:"손수건·개인 수건",   sub:"물티슈·종이타월 대신",   co2:6,   plastic:1}
+];
+var AMAP={};
+ACTIONS.forEach(function(a){AMAP[a.id]=a;});
+
+var S={counts:{}, totalCo2:0, totalPlastic:0, totalCount:0, streakLast:"", streakCount:0};
+S.totalCo2=parseInt(store.get("total.co2","0"),10)||0;
+S.totalPlastic=parseInt(store.get("total.plastic","0"),10)||0;
+S.totalCount=parseInt(store.get("total.count","0"),10)||0;
+S.streakLast=store.get("streak.last","");
+S.streakCount=parseInt(store.get("streak.count","0"),10)||0;
+ACTIONS.forEach(function(a){
+  var raw=store.get("act."+a.id,"");
+  if(!raw) return;
+  try{
+    var o=JSON.parse(raw);
+    if(o && o.d===TODAY && o.n>0) S.counts[a.id]=o.n;
+  }catch(e){}
+});
+
+/* ================= 숫자 애니메이션 ================= */
+function animateNum(el,to){
+  if(!el) return;
+  var from=parseInt(el.getAttribute("data-v")||"0",10);
+  if(from===to){el.textContent=fmt(to);return;}
+  el.setAttribute("data-v",to);
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=fmt(to);return;}
+  var t0=performance.now(), dur=520;
+  function step(t){
+    var p=Math.min(1,(t-t0)/dur);
+    var e=1-Math.pow(1-p,3);
+    el.textContent=fmt(Math.round(from+(to-from)*e));
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ================= 오늘의 발자국 렌더 ================= */
+var actsEl=$("#acts");
+ACTIONS.forEach(function(a){
+  var wrap=document.createElement("div");
+  wrap.className="act";
+  wrap.id="act-"+a.id;
+  var main=document.createElement("button");
+  main.type="button";
+  main.className="actmain";
+  main.setAttribute("aria-label",a.name+" 한 번 추가");
+  main.setAttribute("aria-pressed","false");
+  main.innerHTML=
+    '<span class="ic" aria-hidden="true">'+a.emoji+'</span>'+
+    '<span class="lbl"><b>'+a.name+'</b><small>'+a.sub+'</small></span>'+
+    '<span class="val">-'+a.co2+'g</span>'+
+    '<span class="cnt" aria-hidden="true">0</span>';
+  main.addEventListener("click",function(){addOne(a.id);});
+  var minus=document.createElement("button");
+  minus.type="button";
+  minus.className="minus";
+  minus.textContent="−";
+  minus.setAttribute("aria-label",a.name+" 하나 줄이기");
+  minus.addEventListener("click",function(ev){ev.stopPropagation();minusOne(a.id);});
+  wrap.appendChild(main);
+  wrap.appendChild(minus);
+  actsEl.appendChild(wrap);
+});
+
+function todaySums(){
+  var co2=0,pl=0,cnt=0;
+  Object.keys(S.counts).forEach(function(id){
+    var n=S.counts[id]||0, a=AMAP[id];
+    if(!a||!n) return;
+    co2+=a.co2*n; pl+=a.plastic*n; cnt+=n;
+  });
+  return {co2:co2, pl:pl, cnt:cnt};
+}
+
+var RING_C=2*Math.PI*104;
+var leafEls=$$("#leaves .leaf");
+
+function rankOf(p){
+  if(p>=100) return {emoji:"🌳", txt:"숲 단계"};
+  if(p>=70)  return {emoji:"🌲", txt:"큰 나무 단계"};
+  if(p>=40)  return {emoji:"🌿", txt:"어린 나무 단계"};
+  if(p>0)    return {emoji:"🌱", txt:"새싹 단계"};
+  return {emoji:"🌰", txt:"씨앗 단계"};
+}
+function msgOf(p,cnt){
+  if(cnt===0) return "아래에서 오늘 한 실천을 하나 골라 보세요.";
+  if(p>=100) return "오늘 목표를 채웠어요! 내일도 이어 볼까요?";
+  if(p>=70) return "거의 다 왔어요. 한두 개만 더 하면 오늘의 목표예요.";
+  if(p>=40) return "나무가 자라고 있어요. 조금만 더 해 볼까요?";
+  return "잎이 하나씩 돋고 있어요. 작은 선택이 쌓이는 중이에요.";
+}
+
+function render(){
+  var s=todaySums();
+  var pct=Math.min(100, Math.round(s.co2/GOAL_CO2*100));
+  var ratio=Math.min(1, s.co2/GOAL_CO2);
+  animateNum($("#todayCo2"), s.co2);
+  animateNum($("#todayPlastic"), s.pl);
+  animateNum($("#totalCo2"), S.totalCo2);
+  animateNum($("#totalPlastic"), S.totalPlastic);
+  animateNum($("#totalCount"), S.totalCount);
+  $("#goalPct").textContent=pct+"%";
+  var ring=$("#ringFg");
+  if(ring) ring.setAttribute("stroke-dashoffset", (RING_C*(1-ratio)).toFixed(1));
+  var rk=rankOf(pct);
+  $("#rankChip").textContent=rk.emoji+" "+rk.txt;
+  $("#heroMsg").textContent=msgOf(pct,s.cnt);
+  var leaves=Math.min(leafEls.length, s.cnt);
+  leafEls.forEach(function(l,i){ l.classList.toggle("on", i<leaves); });
+  $("#leafTxt").textContent="잎 "+leaves+"장"+(s.cnt>leafEls.length?" (가득)":"");
+  $("#streakTxt").textContent="연속 "+S.streakCount+"일";
+  ACTIONS.forEach(function(a){
+    var b=$("#act-"+a.id); if(!b) return;
+    var n=S.counts[a.id]||0;
+    b.classList.toggle("on", n>0);
+    var mb=b.querySelector(".actmain");
+    if(mb) mb.setAttribute("aria-pressed", n>0?"true":"false");
+    var c=b.querySelector(".cnt");
+    if(c && c.textContent!==String(n)) c.textContent=String(n);
+  });
+}
+
+function touchStreak(){
+  if(S.streakLast===TODAY) return;
+  var y=new Date(); y.setDate(y.getDate()-1);
+  var yStr=dstr(y);
+  S.streakCount=(S.streakLast===yStr?S.streakCount:0)+1;
+  S.streakLast=TODAY;
+  store.set("streak.last",TODAY);
+  store.set("streak.count",S.streakCount);
+}
+
+function saveTotals(){
+  store.set("total.co2",S.totalCo2);
+  store.set("total.plastic",S.totalPlastic);
+  store.set("total.count",S.totalCount);
+}
+
+function addOne(id){
+  var a=AMAP[id]; if(!a) return;
+  hideRecord();
+  var n=(S.counts[id]||0)+1;
+  S.counts[id]=n;
+  store.set("act."+id, JSON.stringify({d:TODAY,n:n}));
+  S.totalCo2+=a.co2; S.totalPlastic+=a.plastic; S.totalCount+=1;
+  saveTotals(); touchStreak(); render();
+}
+function minusOne(id){
+  var a=AMAP[id]; if(!a) return;
+  hideRecord();
+  var n=Math.max(0,(S.counts[id]||0)-1);
+  S.counts[id]=n;
+  store.set("act."+id, JSON.stringify({d:TODAY,n:n}));
+  S.totalCo2=Math.max(0,S.totalCo2-a.co2);
+  S.totalPlastic=Math.max(0,S.totalPlastic-a.plastic);
+  S.totalCount=Math.max(0,S.totalCount-1);
+  saveTotals(); render();
+}
+
+/* ================= 기록 복사 ================= */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast"); if(!t) return;
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},1900);
+}
+function recordText(){
+  var s=todaySums(), pct=Math.min(100,Math.round(s.co2/GOAL_CO2*100));
+  var d=new Date();
+  var lines=[];
+  lines.push("🌍 지구 체온계 · 오늘의 기록");
+  lines.push(d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일");
+  lines.push("");
+  lines.push("· 오늘 줄인 탄소: "+fmt(s.co2)+"g CO₂ (목표의 "+pct+"%)");
+  lines.push("· 줄인 일회용 플라스틱: "+fmt(s.pl)+"개");
+  lines.push("· 실천: "+fmt(s.cnt)+"회 · 연속 "+S.streakCount+"일");
+  var did=[];
+  ACTIONS.forEach(function(a){ var n=S.counts[a.id]||0; if(n>0) did.push("- "+a.name+" ×"+n); });
+  if(did.length){ lines.push(""); lines=lines.concat(did); }
+  lines.push("");
+  lines.push("· 누적: "+fmt(S.totalCo2)+"g CO₂ · 플라스틱 "+fmt(S.totalPlastic)+"개 · "+fmt(S.totalCount)+"회");
+  lines.push("");
+  lines.push("© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)");
+  return lines.join("\n");
+}
+function copyFallback(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.setAttribute("readonly","");
+  ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";
+  document.body.appendChild(ta);
+  ta.select(); ta.setSelectionRange(0,text.length);
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  document.body.removeChild(ta);
+  return ok;
+}
+function showRecord(text, copied){
+  var box=$("#copyOut"), pre=$("#copyText");
+  if(!box||!pre) return;
+  pre.textContent=text;
+  box.hidden=false;
+  try{
+    var rng=document.createRange();
+    rng.selectNodeContents(pre);
+    var sel=window.getSelection();
+    sel.removeAllRanges(); sel.addRange(rng);
+  }catch(e){}
+  toast(copied?"복사했어요. 아래 기록도 확인해 보세요":"아래 기록을 길게 눌러 복사하세요");
+}
+$("#copyBtn").addEventListener("click",function(){
+  var text=recordText();
+  showRecord(text, copyFallback(text));
+});
+$("#copyClose").addEventListener("click",function(){
+  $("#copyOut").hidden=true;
+});
+function hideRecord(){
+  var b=$("#copyOut");
+  if(b) b.hidden=true;
+}
+
+/* ================= 오늘 기록 지우기 (2단계) ================= */
+var resetBtn=$("#resetBtn");
+var cancelBtn=document.createElement("button");
+cancelBtn.type="button";
+cancelBtn.id="cancelBtn";
+cancelBtn.className="btn ghost";
+cancelBtn.textContent="취소";
+cancelBtn.hidden=true;
+resetBtn.parentNode.insertBefore(cancelBtn, resetBtn.nextSibling);
+var armed=false, armTimer=null;
+function disarm(){
+  armed=false;
+  resetBtn.textContent="오늘 기록 지우기";
+  resetBtn.classList.remove("danger");
+  cancelBtn.hidden=true;
+}
+resetBtn.addEventListener("click",function(){
+  if(!armed){
+    armed=true;
+    resetBtn.textContent="한 번 더 누르면 지워져요";
+    resetBtn.classList.add("danger");
+    cancelBtn.hidden=false;
+    clearTimeout(armTimer);
+    armTimer=setTimeout(disarm,5000);
+    return;
+  }
+  clearTimeout(armTimer);
+  var s=todaySums();
+  hideRecord();
+  ACTIONS.forEach(function(a){
+    if(S.counts[a.id]) store.del("act."+a.id);
+    S.counts[a.id]=0;
+  });
+  S.totalCo2=Math.max(0,S.totalCo2-s.co2);
+  S.totalPlastic=Math.max(0,S.totalPlastic-s.pl);
+  S.totalCount=Math.max(0,S.totalCount-s.cnt);
+  saveTotals(); disarm(); render(); toast("오늘 기록을 지웠어요");
+});
+cancelBtn.addEventListener("click",disarm);
+
+/* ================= 탭 ================= */
+var tabs=$$(".tab");
+function selectTab(i){
+  tabs.forEach(function(t,j){
+    var on=(j===i);
+    t.setAttribute("aria-selected", on?"true":"false");
+    var panel=document.getElementById(t.getAttribute("aria-controls"));
+    if(panel) panel.hidden=!on;
+  });
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(t,i){
+  t.addEventListener("click",function(){selectTab(i);});
+  t.addEventListener("keydown",function(ev){
+    if(ev.key==="ArrowRight"){var n=(i+1)%tabs.length; selectTab(n); tabs[n].focus();}
+    if(ev.key==="ArrowLeft"){var p=(i-1+tabs.length)%tabs.length; selectTab(p); tabs[p].focus();}
+  });
+});
+
+/* ================= 분리배출 가이드 ================= */
+var CATS=[
+  {id:"all", name:"전체"},
+  {id:"cup", name:"컵·병"},
+  {id:"pack", name:"용기·포장"},
+  {id:"vinyl", name:"비닐"},
+  {id:"paper", name:"종이"},
+  {id:"life", name:"생활용품"}
+];
+var TAGS={
+  recycle:{cls:"t-recycle", text:"재활용"},
+  bin:{cls:"t-bin", text:"종량제"},
+  box:{cls:"t-box", text:"전용함"},
+  check:{cls:"t-check", text:"확인 필요"}
+};
+var WASTE=[
+  {id:"receipt", emoji:"🧾", name:"영수증", cat:"paper", tag:"bin", kw:"영수증 감열지 카드전표 계산서",
+    steps:["접어서 종량제 봉투에 넣어요.","여러 장이면 모아서 한 번에 버려도 괜찮아요."],
+    why:"종이처럼 보이지만 열로 글자를 찍는 감열지예요. 화학 코팅(BPA 등)이 있어 종이 섬유로 되살리기 어려워요.",
+    alt:"결제할 때 모바일·이메일 영수증을 요청해요."},
+  {id:"papercup", emoji:"☕", name:"종이컵", cat:"cup", tag:"recycle", kw:"종이컵 커피컵 일회용컵 테이크아웃",
+    steps:["남은 음료를 비우고 물로 한 번 헹궈요.","종이류로 배출하고, 뚜껑·빨대·홀더는 따로 분리해요."],
+    why:"PE 코팅 때문에 '종량제'로 아는 분이 많은데, 국가 기준은 종이류예요(지자체에 따라 다를 수 있어요).",
+    alt:"텀블러를 쓰면 컵 한 개당 약 28g의 CO₂를 아낄 수 있어요."},
+  {id:"pet", emoji:"🥤", name:"페트병", cat:"cup", tag:"recycle", kw:"페트병 생수병 투명페트 콜라병 PET 음료수병",
+    steps:["내용물을 비우고 물로 헹궈요.","라벨은 떼어 비닐류로, 뚜껑은 따로 플라스틱류로 배출해요.","눌러서 부피를 줄여 투명 페트병 전용함에 넣어요."],
+    why:"라벨과 뚜껑이 붙어 있으면 재활용이 안 돼요. 색이 있는 페트병은 일반 플라스틱류로 나가요.",
+    alt:"텀블러·정수기를 쓰면 병 하나하나가 사라져요."},
+  {id:"glass", emoji:"🍶", name:"유리병", cat:"cup", tag:"recycle", kw:"유리병 소주병 잼병 음료병",
+    steps:["내용물을 비우고 헹궈요.","뚜껑(금속·플라스틱)을 분리해 각각 배출해요.","깨진 유리는 신문지에 싸서 종량제 봉투에 넣어요."],
+    why:"유리병과 판유리·거울은 처리 방식이 달라요. 깨진 유리는 재활용 수거 대상이 아니에요.",
+    alt:"리필 스테이션에서 같은 병을 다시 채워요."},
+  {id:"can", emoji:"🥫", name:"캔", cat:"cup", tag:"recycle", kw:"캔 철캔 알루미늄 맥주캔 통조림",
+    steps:["내용물을 비우고 물로 헹궈요.","뚜껑은 캔 안에 넣고 살짝만 눌러요."],
+    why:"국물·기름이 남아 있으면 재활용이 어려워요. 완전히 납작하게 누르면 선별이 힘들어져요.",
+    alt:"다회용 컵에 받아 마시는 선택도 있어요."},
+  {id:"delivery", emoji:"🥡", name:"배달 용기", cat:"pack", tag:"check", kw:"배달용기 포장용기 플라스틱용기 반찬통 도시락",
+    steps:["남은 음식과 기름을 씻어 내요.","용기 바닥의 재질 표시를 확인해요. PP는 플라스틱류, PS(스티로폼)는 스티로폼으로."],
+    why:"기름때가 남으면 재활용이 안 되고, PP와 PS를 섞으면 선별에서 걸러져요. 씻기 어렵다면 종량제로 버리는 게 나아요.",
+    alt:"배달 주문할 때 다회용기 옵션이 있는 가게를 골라요."},
+  {id:"styro", emoji:"🍱", name:"스티로폼 용기", cat:"pack", tag:"box", kw:"스티로폼 스치로폼 도시락 과일상자 택배상자",
+    steps:["테이프·라벨·이물질을 완전히 떼어요.","깨끗한 것만 스티로폼 수거함에 넣어요."],
+    why:"오염되거나 부서진 스티로폼은 재활용이 안 돼요.",
+    alt:"다회용기나 종이 용기로 포장을 부탁해요."},
+  {id:"tube", emoji:"🧴", name:"튜브형 (치약·로션)", cat:"pack", tag:"check", kw:"치약 튜브 로션 핸드크림 연고 파우치",
+    steps:["끝까지 짜서 내용물을 비워요.","뚜껑은 재질 표시를 보고 따로 배출해요.","몸체는 대부분 종량제예요. 매장이나 지자체 튜브 수거함이 있으면 그곳에 넣어요."],
+    why:"플라스틱과 알루미늄이 여러 겹 붙은 복합재질이라 통째로 재활용하기 어려워요.",
+    alt:"고체 치약·샴푸바·리필 파우치는 튜브를 없애 줘요."},
+  {id:"capsule", emoji:"🫘", name:"커피 캡슐", cat:"pack", tag:"check", kw:"캡슐 네스프레소 커피캡슐 일회용커피",
+    steps:["커피 찌꺼기를 비워 음식물 쓰레기로 버려요.","캡슐은 브랜드 회수함(매장)이나 종량제로 배출해요."],
+    why:"알루미늄·플라스틱 캡슐은 크기가 작고 내용물이 남아 일반 선별로는 잘 가지 않아요.",
+    alt:"드리퍼나 핸드드립을 쓰면 캡슐이 아예 생기지 않아요."},
+  {id:"blister", emoji:"💊", name:"약 포장 (PTP)", cat:"pack", tag:"bin", kw:"약 알약 포장 은박 물집",
+    steps:["약을 다 꺼내고 빈 포장만 종량제 봉투에 넣어요."],
+    why:"알루미늄 은박과 플라스틱이 붙은 복합재질이라 재활용이 안 돼요.",
+    alt:"약국에서 알약을 종이 포장으로 받아 달라고 해요."},
+  {id:"vinylbag", emoji:"🛍️", name:"비닐봉지", cat:"vinyl", tag:"recycle", kw:"비닐봉지 봉투 비닐 마트봉투",
+    steps:["이물질을 털고 깨끗한 것만 모아요.","비닐류 수거함에 넣어요."],
+    why:"음식물·기름이 묻은 비닐은 재활용이 안 돼요.",
+    alt:"장바구니·에코백을 쓰면 봉지 한 장당 약 10g을 아낄 수 있어요."},
+  {id:"snackbag", emoji:"🍟", name:"과자·라면 봉지", cat:"vinyl", tag:"bin", kw:"과자봉지 라면봉지 봉지 복합포장",
+    steps:["부스러기를 털어 내고 종량제 봉투에 넣어요."],
+    why:"비닐·알루미늄·종이가 겹친 복합재질이라 재활용이 어려워요.",
+    alt:"무포장·대용량·리필 제품을 골라요."},
+  {id:"bubble", emoji:"🫧", name:"에어캡 (뽁뽁이)", cat:"vinyl", tag:"recycle", kw:"뽁뽁이 에어캡 완충재 포장재",
+    steps:["비닐류로 배출해요.","깨끗하면 다음 택배에 다시 써도 좋아요."],
+    why:"재질은 비닐이지만 부피가 커서 잘게 접어 주세요.",
+    alt:"한 번 더 쓰는 게 가장 빠른 절약이에요."},
+  {id:"label", emoji:"🏷️", name:"병 라벨·스티커", cat:"vinyl", tag:"recycle", kw:"라벨 스티커 상표 택",
+    steps:["병에서 떼어 비닐류로 배출해요."],
+    why:"라벨이 붙은 채 버리면 병이 재활용되지 못해요. 잘 떨어지지 않으면 그대로 두고 병째 종량제로 버리는 게 나아요.",
+    alt:"라벨이 적은 리필 제품을 골라요."},
+  {id:"milkcarton", emoji:"🥛", name:"종이팩 (우유팩)", cat:"paper", tag:"box", kw:"우유팩 종이팩 주스팩 두유팩",
+    steps:["내용물을 비우고 물로 헹궈요.","가위로 펼쳐 말린 뒤 종이팩 전용함에 넣어요."],
+    why:"종이류와 섞으면 섬유가 섞여 재활용이 어려워요. 전용함이 없으면 종이류로 배출해요.",
+    alt:"유리병 우유나 텀블러 음료를 골라요."},
+  {id:"chickenbox", emoji:"🍗", name:"기름 묻은 종이", cat:"paper", tag:"bin", kw:"치킨박스 피자박스 기름종이 종이상자",
+    steps:["기름이 밴 부분은 종량제 봉투로 버려요.","깨끗한 윗면만 찢어 종이류로 배출해요."],
+    why:"기름에 젖은 종이는 재활용 공정에서 종이 섬유로 되살아나지 못해요.",
+    alt:"다회용기로 주문하고, 남기지 않고 먹어요."},
+  {id:"parcelbox", emoji:"📦", name:"택배 상자", cat:"paper", tag:"recycle", kw:"택배상자 박스 종이상자 골판지",
+    steps:["테이프·송장·에어캡을 모두 떼어요.","펴서 종이류로 배출해요."],
+    why:"테이프가 붙어 있으면 섬유 회수율이 떨어져요.",
+    alt:"상자를 다시 쓰거나 재사용 택배 서비스를 이용해요."},
+  {id:"toothbrush", emoji:"🪥", name:"칫솔", cat:"life", tag:"bin", kw:"칫솔 칫솔대 구강",
+    steps:["물기를 말린 뒤 종량제 봉투에 넣어요."],
+    why:"손잡이(플라스틱)와 솔(나일론)이 붙어 있어 분리가 안 돼요.",
+    alt:"대나무 칫솔, 헤드만 바꾸는 칫솔을 써요."},
+  {id:"mask", emoji:"😷", name:"마스크", cat:"life", tag:"bin", kw:"마스크 보건용 일회용마스크",
+    steps:["끈을 자르고 종량제 봉투에 넣어요."],
+    why:"부직포(플라스틱 섬유)라 재활용이 안 되고, 끈이 선별 기계에 걸려요.",
+    alt:"면 마스크를 세탁해 다시 써요."},
+  {id:"cutlery", emoji:"🥢", name:"일회용 수저·젓가락", cat:"life", tag:"check", kw:"수저 젓가락 포크 스푼 일회용",
+    steps:["깨끗한 플라스틱 수저는 플라스틱류로, 나무젓가락은 종량제로 배출해요."],
+    why:"나무젓가락은 재활용이 안 되고, 플라스틱 수저는 재질 표시가 있어야 재활용돼요.",
+    alt:"다회용 수저 세트를 가방에 넣고 다녀요."}
+];
+
+var wCat="all", wQuery="", openId=null, openBtn=null;
+
+function chipHTML(){
+  return CATS.map(function(c){
+    return '<button class="chip-f" type="button" data-cat="'+c.id+'" aria-pressed="'+(wCat===c.id?"true":"false")+'">'+c.name+'</button>';
+  }).join("");
+}
+function matches(w){
+  if(wCat!=="all" && w.cat!==wCat) return false;
+  if(!wQuery) return true;
+  var q=wQuery.toLowerCase();
+  var hay=(w.name+" "+w.kw+" "+w.why+" "+w.alt+" "+w.steps.join(" ")+" "+TAGS[w.tag].text).toLowerCase();
+  return hay.indexOf(q)>=0;
+}
+function renderWaste(){
+  var grid=$("#wGrid");
+  grid.innerHTML="";
+  openId=null; openBtn=null;
+  var list=WASTE.filter(matches);
+  if(!list.length){
+    var e=document.createElement("div");
+    e.className="empty";
+    e.textContent="찾는 품목이 없어요. 다른 말로 검색해 보세요. (예: 뚜껑, 봉지, 용기)";
+    grid.appendChild(e);
+    return;
+  }
+  list.forEach(function(w){
+    var t=TAGS[w.tag];
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="witem";
+    b.setAttribute("aria-expanded","false");
+    b.setAttribute("data-id",w.id);
+    b.innerHTML='<span class="ic" aria-hidden="true">'+w.emoji+'</span>'+
+      '<span class="tw"><b>'+w.name+'</b><em class="'+t.cls+'">'+t.text+'</em></span>';
+    b.addEventListener("click",function(){
+      if(openId===w.id){closeDetail();return;}
+      openDetail(w,b);
+    });
+    grid.appendChild(b);
+  });
+}
+function closeDetail(){
+  var d=$("#wGrid .wdetail");
+  if(d && d.parentNode) d.parentNode.removeChild(d);
+  if(openBtn) openBtn.setAttribute("aria-expanded","false");
+  openId=null; openBtn=null;
+}
+function openDetail(w,btn){
+  closeDetail();
+  var t=TAGS[w.tag];
+  var d=document.createElement("div");
+  d.className="wdetail";
+  d.innerHTML='<div class="dh"><span class="ic" aria-hidden="true">'+w.emoji+'</span><b>'+w.name+'</b>'+
+      '<em class="'+t.cls+'" style="font-style:normal;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:6px">'+t.text+'</em>'+
+      '<button class="close" type="button" aria-label="닫기">✕</button></div>'+
+    '<h4>이렇게 버려요</h4>'+
+    '<ol>'+w.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>'+
+    '<h4>왜 헷갈릴까</h4>'+
+    '<p>'+w.why+'</p>'+
+    '<div class="alt"><b>💡 제로웨이스트 대체품</b><br>'+w.alt+'</div>';
+  d.querySelector(".close").addEventListener("click",function(ev){ev.stopPropagation();closeDetail();});
+  btn.parentNode.insertBefore(d, btn.nextSibling);
+  btn.setAttribute("aria-expanded","true");
+  openId=w.id; openBtn=btn;
+}
+$("#wChips").innerHTML=chipHTML();
+$("#wChips").addEventListener("click",function(ev){
+  var b=ev.target.closest(".chip-f"); if(!b) return;
+  wCat=b.getAttribute("data-cat");
+  $$("#wChips .chip-f").forEach(function(x){x.setAttribute("aria-pressed", x===b?"true":"false");});
+  renderWaste();
+});
+var wSearch=$("#wSearch"), wClear=$("#wClear");
+wSearch.addEventListener("input",function(){
+  wQuery=wSearch.value.trim();
+  wClear.classList.toggle("show", !!wQuery);
+  renderWaste();
+});
+wClear.addEventListener("click",function(){
+  wSearch.value=""; wQuery=""; wClear.classList.remove("show"); renderWaste(); wSearch.focus();
+});
+renderWaste();
+
+/* ================= O/X 퀴즈 ================= */
+var QUIZ=[
+  {q:"지구 평균기온이 1.5°C를 넘으면 그날로 인류의 미래는 끝난다.", a:"X",
+   why:"1.5°C는 파리협정이 '넘지 않도록 노력하자'고 정한 선이에요. 넘었다고 끝나는 게 아니라, 넘을수록 위험이 커지는 거예요.",
+   fact:"2024년은 관측 사상 처음으로 연간 평균기온이 1.5°C를 넘은 해(1.55°C)로 기록됐어요. 협정의 목표 달성 여부는 20년 같은 장기 평균으로 판단해요."},
+  {q:"2024년은 관측 175년 역사상 가장 더운 해였고, 연간 평균기온이 산업화 이전보다 1.5°C 이상 높았던 첫 해였다.", a:"O",
+   why:"세계기상기구(WMO)가 2024년 평균기온을 산업화 이전(1850~1900년) 대비 1.55°C±0.13°C로 발표했어요.",
+   fact:"최근 10년(2015~2024년)이 모두 역대 10위 안에 들었어요. 기록이 한 해씩 갈아치워지는 중이에요."},
+  {q:"미세플라스틱은 사람의 몸속에서도 발견된다.", a:"O",
+   why:"혈액, 폐, 태반 등에서 미세플라스틱이 검출됐다는 연구 결과가 이어지고 있어요. 크기가 작아 몸 밖으로 잘 나가지 못해요.",
+   fact:"2024년 미국 컬럼비아대 연구는 생수 1L에서 나노플라스틱 입자를 평균 약 24만 개 찾아냈어요(PNAS)."},
+  {q:"종이컵은 종이로 만든 것이니 재활용이 아주 쉽다.", a:"X",
+   why:"대부분 물이 새지 않도록 PE로 코팅돼 있고 내용물도 남아 재활용률이 낮아요. 종이류로 배출은 하되, '쉽게 재활용된다'는 건 사실이 아니에요.",
+   fact:"종이컵 1회 사용 시 온실가스는 제조 단계만 11g(환경부), 전과정으로 보면 28g(기후변화행동연구소)~45g(그린피스) 수준이에요."},
+  {q:"페트병은 라벨과 뚜껑을 붙인 채 버려도 재활용에 문제없다.", a:"X",
+   why:"라벨(비닐), 뚜껑(PP), 병(페트)은 재질이 달라요. 섞이면 선별에서 걸러지거나 재활용되지 못해요.",
+   fact:"내용물을 비우고 라벨은 떼어 비닐류로, 뚜껑은 따로 빼서 압착하면 투명 페트병으로 다시 태어나요."},
+  {q:"텀블러·에코백은 한두 번만 써도 일회용품보다 항상 환경에 이롭다.", a:"X",
+   why:"만들 때 나오는 배출량이 커서 여러 번 써야 이득이에요. 사 놓고 안 쓰면 오히려 손해예요.",
+   fact:"전과정 배출량은 텀블러 671g, 플라스틱컵 52g, 종이컵 28g(기후변화행동연구소). 텀블러는 약 24번, 종이컵은 한 달이면 텀블러를 넘어요."},
+  {q:"플라스틱은 석유와 천연가스로 만든다.", a:"O",
+   why:"플라스틱 원료의 대부분이 화석연료예요. 그래서 플라스틱을 덜 쓸수록 석유를 덜 쓰고 온실가스도 덜 나와요.",
+   fact:"플라스틱 1톤을 만들 때 약 1.8~2톤의 CO₂가 나온다는 추정도 있어요."},
+  {q:"영수증은 종이라서 종이류로 분리배출하면 된다.", a:"X",
+   why:"영수증은 열로 글자를 찍는 감열지예요. 화학 코팅(BPA 등) 때문에 종이 섬유로 재활용되지 않아요.",
+   fact:"영수증은 종량제 봉투로. 결제할 때 모바일 영수증을 요청하면 아예 생기지 않아요."},
+  {q:"전 세계 플라스틱 폐기물 가운데 실제로 재활용된 비율은 약 9%다.", a:"O",
+   why:"OECD 집계로 2019년 기준 재활용은 9%에 그쳤어요. 19%는 소각, 50%는 매립, 나머지는 제대로 관리되지 않고 흘러나갔어요.",
+   fact:"그래서 '덜 쓰기'가 '잘 버리기'보다 먼저예요. 재활용은 마지막 단계예요."},
+  {q:"개인이 일회용품을 줄이는 실천은 규모가 작아 기후위기 대응에 의미가 없다.", a:"X",
+   why:"개인 실천만으로 끝낼 수는 없지만, 수요가 줄면 생산과 규제도 함께 움직여요. 제도·기업 변화와 손잡을 때 힘이 커져요.",
+   fact:"한 사람이 하루 1,000g을 아끼면 1년에 약 365kg. 100명이 모으면 36톤이 넘어요."}
+];
+
+var QS={qi:0, answers:{}, done:false};
+(function loadQuiz(){
+  var answered=0;
+  for(var i=0;i<QUIZ.length;i++){
+    var v=store.get("quiz.ans."+i,"");
+    if(v==="O"||v==="X"){QS.answers[i]=v; answered++;}
+  }
+  if(answered===QUIZ.length){QS.done=true;QS.qi=QUIZ.length-1;return;}
+  for(var j=0;j<QUIZ.length;j++){ if(!QS.answers[j]){QS.qi=j;break;} }
+})();
+
+var qBody=$("#qBody"), qProg=$("#qProg"), qCount=$("#qCount");
+function scoreOf(){
+  var s=0;
+  QUIZ.forEach(function(q,i){ if(QS.answers[i]===q.a) s++; });
+  return s;
+}
+function answeredCount(){ return Object.keys(QS.answers).length; }
+
+function renderQuiz(){
+  if(QS.done){ renderResult(); return; }
+  var i=QS.qi, q=QUIZ[i], picked=QS.answers[i];
+  qCount.textContent=(i+1)+" / "+QUIZ.length;
+  qProg.style.width=Math.round(answeredCount()/QUIZ.length*100)+"%";
+  var html='<span class="qno">Q'+(i+1)+'</span>';
+  html+='<p class="qq">'+q.q+'</p>';
+  html+='<div class="ox">';
+  html+='<button class="oxbtn" type="button" data-a="O"'+(picked?" disabled":"")+'>O <small>맞아요</small></button>';
+  html+='<button class="oxbtn" type="button" data-a="X"'+(picked?" disabled":"")+'>X <small>아니에요</small></button>';
+  html+='</div>';
+  html+='<div id="verdict"></div>';
+  qBody.innerHTML=html;
+  if(picked){
+    var btns=$$(".oxbtn",qBody);
+    btns.forEach(function(b){
+      var a=b.getAttribute("data-a");
+      b.disabled=true;
+      if(a===q.a) b.classList.add("correct");
+      else if(a===picked) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    var ok=(picked===q.a);
+    $("#verdict",qBody).innerHTML=
+      '<div class="verdict '+(ok?"ok":"no")+'">'+
+      '<p class="vh">'+(ok?"✅ 정답이에요":"❌ 아쉬워요 · 정답은 "+q.a)+"</p>"+
+      '<p>'+q.why+'</p>'+
+      '<span class="fact">'+q.fact+'</span>'+
+      '</div>'+
+      '<div class="next-row"><button class="btn primary" type="button" id="nextQ">'+(i===QUIZ.length-1?"결과 보기":"다음 문제")+'</button></div>';
+  }
+}
+
+function renderResult(){
+  var score=scoreOf();
+  var best=Math.max(parseInt(store.get("quiz.best","0"),10)||0, score);
+  qCount.textContent=QUIZ.length+" / "+QUIZ.length;
+  qProg.style.width="100%";
+  var msg, sub;
+  if(score===10){msg="완벽해요!"; sub="오늘부터 주변에 알려 줄 환경 선생님이에요.";}
+  else if(score>=8){msg="아주 잘 알고 있어요"; sub="두어 개만 다듬으면 만점이에요.";}
+  else if(score>=6){msg="기본은 튼튼해요"; sub="틀린 문제의 해설만 다시 읽어도 바로 늘어요.";}
+  else if(score>=4){msg="절반은 알고 있어요"; sub="해설에 있는 숫자 하나씩만 기억해도 달라져요.";}
+  else {msg="괜찮아요, 지금부터예요"; sub="해설을 한 번 읽고 다시 풀면 훨씬 올라가요.";}
+  var wrongs=[];
+  QUIZ.forEach(function(q,i){ if(QS.answers[i]!==q.a) wrongs.push({i:i,q:q,my:QS.answers[i]}); });
+  var html='<div class="result">';
+  html+='<div class="ring-wrap"><svg viewBox="0 0 120 120" aria-hidden="true">'+
+        '<circle class="score-ring-bg" cx="60" cy="60" r="52"/>'+
+        '<circle class="score-ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="'+(326.7*(1-score/QUIZ.length)).toFixed(1)+'"/>'+
+        '</svg><div class="in"><b>'+score+'</b><small>' + QUIZ.length + '문항 중</small></div></div>';
+  html+='<h3>'+msg+'</h3>';
+  html+='<p>'+sub+'</p>';
+  html+='<p class="best">최고 기록 '+best+' / '+QUIZ.length+'</p>';
+  if(wrongs.length){
+    html+='<div class="review"><h4>다시 볼 문제 '+wrongs.length+'개</h4>';
+    wrongs.forEach(function(w){
+      html+='<div class="ri"><p class="rq">Q'+(w.i+1)+". "+w.q.q+'</p>'+
+            '<p class="ra">정답은 <b>'+w.q.a+'</b> · '+w.q.why+'</p></div>';
+    });
+    html+='</div>';
+  }
+  html+='<div class="next-row" style="justify-content:center;margin-top:14px"><button class="btn primary" type="button" id="retryQ">다시 풀기</button></div>';
+  html+='</div>';
+  qBody.innerHTML=html;
+}
+
+qBody.addEventListener("click",function(ev){
+  var t=ev.target;
+  var ox=t.closest ? t.closest(".oxbtn") : null;
+  if(ox){
+    var a=ox.getAttribute("data-a");
+    if(!QS.answers[QS.qi]){
+      QS.answers[QS.qi]=a;
+      store.set("quiz.ans."+QS.qi,a);
+      renderQuiz();
+    }
+    return;
+  }
+  if(t.closest && t.closest("#nextQ")){
+    if(QS.qi<QUIZ.length-1){ QS.qi+=1; renderQuiz(); }
+    else {
+      QS.done=true;
+      var sc=scoreOf();
+      var b=parseInt(store.get("quiz.best","0"),10)||0;
+      if(sc>b) store.set("quiz.best",sc);
+      renderResult();
+      window.scrollTo(0,0);
+    }
+    return;
+  }
+  if(t.closest && t.closest("#retryQ")){
+    QUIZ.forEach(function(q,i){ store.del("quiz.ans."+i); });
+    QS.answers={}; QS.qi=0; QS.done=false;
+    renderQuiz();
+    window.scrollTo(0,0);
+  }
+});
+
+/* ================= 시작 ================= */
+render();
+renderQuiz();
+(function tempIn(){
+  var el=$("#tempNum"); if(!el) return;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent="+1.55";return;}
+  var t0=performance.now(), dur=1100;
+  function step(t){
+    var p=Math.min(1,(t-t0)/dur);
+    var e=1-Math.pow(1-p,3);
+    el.textContent="+"+(1.55*e).toFixed(2);
+    if(p<1) requestAnimationFrame(step); else el.textContent="+1.55";
+  }
+  requestAnimationFrame(step);
+})();
+})();
+</script>
+</body>
+</html>

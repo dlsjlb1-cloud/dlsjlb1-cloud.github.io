@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>돌봄 노트 · 중증장애인·만성질환 보호자 지원제도 | 갓생 일기장</title>
+<meta name="description" content="식사·투약·배변·수면을 한 장에 적는 오늘의 돌봄 기록, 날짜별 바이탈 메모, 외래 진료 질문 리스트, 놓치기 쉬운 장애인·노인·호스피스 지원제도와 긴급 연락처, 그리고 보호자 자신을 위한 마음 쉼터까지 담은 노트.">
+<meta property="og:title" content="돌봄 노트 · 중증장애인·만성질환 보호자 지원제도">
+<meta property="og:description" content="오늘의 돌봄과 인수인계, 바이탈·진료 질문, 놓치기 쉬운 지원제도와 긴급 연락처, 보호자의 마음까지 한 장에.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsjlb1-cloud.github.io/caregiver/">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/caregiver/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234C6A51'/%3E%3Cpath d='M20 18h24v34H20z' fill='%23F6F1E4'/%3E%3Cpath d='M26 28h12M26 35h12M26 42h8' stroke='%234C6A51' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F6F1E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131712" media="(prefers-color-scheme: dark)">
+<style>
+  :root{
+    --paper:#F6F1E4; --paper2:#FBF7EE; --card:#FFFDF8; --card2:#F4EEE0;
+    --ink:#2E322B; --ink2:#5B6156; --ink3:#8B9085;
+    --line:#E3DBC9; --line2:#EEE7D8;
+    --sage:#6E8D73; --sage-d:#4C6A51; --sage-l:#E5EDE1; --sage-ink:#3E5944;
+    --clay:#A9745A; --clay-d:#8A5A43; --clay-l:#F6E9E0;
+    --gold:#BE9655;
+    --alarm:#9E4E42;
+    --shadow:0 12px 30px -24px rgba(46,50,43,.6);
+    --r:18px;
+    --f:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --fd:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+    --fm:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#131712; --paper2:#171C17; --card:#1C211B; --card2:#232922;
+      --ink:#E9E7DB; --ink2:#B6BBAE; --ink3:#8A907F;
+      --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.055);
+      --sage:#8FB495; --sage-d:#A6C7AC; --sage-l:#273229; --sage-ink:#D3E4D4;
+      --clay:#C79177; --clay-d:#D9A88F; --clay-l:#33261F;
+      --gold:#D2AE73;
+      --alarm:#E09A8C;
+      --shadow:0 14px 34px -26px rgba(0,0,0,.85);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); font-family:var(--f); font-size:15px; line-height:1.6;
+    background:
+      radial-gradient(1100px 520px at 50% -12%, var(--paper2), transparent 70%),
+      repeating-linear-gradient(180deg, transparent 0 31px, rgba(120,110,90,.045) 31px 32px),
+      var(--paper);
+    background-attachment:fixed;
+    padding-bottom:env(safe-area-inset-bottom);
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  @media (prefers-color-scheme: dark){
+    body{background:
+      radial-gradient(1100px 520px at 50% -12%, #1A201A, transparent 70%),
+      repeating-linear-gradient(180deg, transparent 0 31px, rgba(255,255,255,.022) 31px 32px),
+      var(--paper);}
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px calc(30px + env(safe-area-inset-bottom));min-width:0}
+  a{color:var(--sage-d)}
+
+  /* ── 머리 ─────────────────────────── */
+  .hero{padding:calc(22px + env(safe-area-inset-top)) 0 4px}
+  .kicker{margin:0;font:600 10.5px/1 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--sage-d)}
+  .hero h1{font-family:var(--fd);font-weight:700;font-size:31px;line-height:1.2;letter-spacing:-.015em;margin:9px 0 0}
+  .hero .lede{margin:7px 0 0;font-size:13.5px;color:var(--ink2);max-width:32em}
+  .todayline{display:flex;align-items:baseline;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .todayline strong{font-family:var(--fd);font-size:15px;font-weight:700}
+  .todayline span{font-size:12px;color:var(--ink3)}
+
+  /* ── 탭 ───────────────────────────── */
+  .tabs{
+    position:sticky;top:0;z-index:30;display:flex;gap:6px;overflow-x:auto;min-width:0;
+    padding:11px 0 9px;margin:0 0 2px;
+    background:var(--paper);
+    box-shadow:0 12px 14px -18px rgba(46,50,43,.55);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    border-radius:999px;padding:9px 13px;font:600 13px/1 var(--f);white-space:nowrap;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .tab .dot{width:6px;height:6px;border-radius:50%;background:var(--c,var(--sage));opacity:.85}
+  .tab[aria-selected="true"]{background:var(--c,var(--sage-d));border-color:transparent;color:#fff}
+  .tab[aria-selected="true"] .dot{background:#fff;opacity:.9}
+
+  /* ── 카드 ─────────────────────────── */
+  .panel{display:none}
+  .panel.on{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 17px;box-shadow:var(--shadow);margin:12px 0}
+  .card h2{font-family:var(--fd);font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h2 .tag{font-family:var(--f);font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--sage-d);background:var(--sage-l);border-radius:999px;padding:4px 8px}
+  .hint{margin:7px 0 0;font-size:12.5px;line-height:1.62;color:var(--ink3)}
+  .hint em{font-style:normal;color:var(--clay-d);font-weight:600}
+  .sub{margin:0;font-size:13px;color:var(--ink2);line-height:1.58}
+  .body{margin-top:12px}
+
+  /* ── 입력 ─────────────────────────── */
+  input[type="date"],input[type="text"],input[type="number"],input[type="time"],textarea{
+    width:100%;min-width:0;font-family:var(--f);color:var(--ink);background:var(--card2);
+    border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;line-height:1.55;
+    -webkit-appearance:none;appearance:none;
+  }
+  input:focus,textarea:focus,.tab:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+  textarea{resize:vertical;min-height:78px}
+  textarea.ruled{
+    background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(120,110,90,.11) 27px 28px);
+    background-position:0 6px;line-height:28px;padding:6px 12px;
+  }
+  @media (prefers-color-scheme: dark){textarea.ruled{background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(255,255,255,.06) 27px 28px)}}
+  ::placeholder{color:var(--ink3);opacity:.75}
+  .lbl{display:block;font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--ink3);margin:0 0 5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .field{min-width:0}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  /* 세그먼트 */
+  .seg{display:flex;gap:5px;flex-wrap:nowrap}
+  .seg button{
+    flex:1 1 0;min-width:0;cursor:pointer;border:1px solid var(--line);background:var(--card2);
+    color:var(--ink2);border-radius:11px;padding:10px 4px;font:600 12.5px/1.1 var(--f);
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .seg button[aria-pressed="true"]{background:var(--sage-l);border-color:var(--sage);color:var(--sage-ink)}
+  .seg.tight button{padding:9px 2px;font-size:11.5px}
+  .seg.tight4 button{font-size:11px;letter-spacing:-.02em}
+  .step{
+    width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:var(--card2);
+    color:var(--ink);font:600 20px/1 var(--f);cursor:pointer
+  }
+  .step:active{background:var(--sage-l)}
+  .water{display:flex;align-items:center;gap:14px;justify-content:center;padding:4px 0 2px}
+  .waternum{text-align:center;min-width:96px}
+  .waternum strong{font-family:var(--fd);font-size:30px;font-weight:700;line-height:1}
+  .waternum span{font-size:12px;color:var(--ink3);margin-left:3px}
+  .waternum em{display:block;font-style:normal;font-size:11.5px;color:var(--ink3);margin-top:3px}
+
+  /* 식사 줄 */
+  .mealrow{display:flex;align-items:center;gap:9px;margin-top:9px}
+  .mealrow:first-child{margin-top:0}
+  .mealrow .nm{flex:0 0 38px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+
+  /* 투약 */
+  .medrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .medrow button{
+    cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--ink2);
+    border-radius:13px;padding:12px 3px;font:600 12.5px/1.25 var(--f);position:relative;
+  }
+  .medrow button[aria-pressed="true"]{background:var(--sage-l);border-color:var(--sage);color:var(--sage-ink)}
+  .medrow button .ck{display:block;font-size:13px;margin-bottom:3px;opacity:.45}
+  .medrow button[aria-pressed="true"] .ck{opacity:1}
+
+  /* 버튼 */
+  .primary{
+    width:100%;cursor:pointer;border:0;border-radius:14px;padding:13px 16px;
+    background:var(--sage-d);color:#fff;font:700 15px/1.2 var(--f);
+    box-shadow:0 10px 22px -16px rgba(46,50,43,.9);transition:transform .12s,filter .15s;
+  }
+  @media (prefers-color-scheme: dark){ .primary{color:#101610} }
+  .primary:active{transform:translateY(1px);filter:brightness(.97)}
+  .primary.clay{background:var(--clay-d)}
+  .mini{
+    cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--ink2);
+    border-radius:11px;padding:9px 13px;font:600 12.5px/1 var(--f)
+  }
+  .mini:active{background:var(--sage-l)}
+  .mini.solid{background:var(--sage-d);border-color:transparent;color:#fff}
+  @media (prefers-color-scheme: dark){ .mini.solid{color:#101610} }
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+  /* 저장 표시 */
+  .saveflag{
+    font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--sage-d);
+    border:1px solid var(--sage);border-radius:6px;padding:3px 7px;opacity:0;
+    transform:rotate(-4deg);transition:opacity .3s;
+  }
+  .saveflag.on{animation:stamp .7s ease forwards}
+  @keyframes stamp{
+    0%{opacity:0;transform:scale(1.3) rotate(-9deg)}
+    45%{opacity:1;transform:scale(1) rotate(-4deg)}
+    100%{opacity:1;transform:scale(1) rotate(-4deg)}
+  }
+  .flagrow{display:flex;justify-content:flex-end;height:14px;margin-top:6px}
+
+  /* 날짜 줄 */
+  .datebar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow)}
+  .datebar .dmain{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .datebar .dmain strong{font-family:var(--fd);font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .datebar .dmain span{font-size:11.5px;color:var(--ink3)}
+  .datebar .mini{flex:0 0 auto;white-space:nowrap}
+  .dpick{position:relative;flex:0 0 auto}
+  .dpick > span{
+    display:inline-block;border:1px solid var(--line);background:var(--card2);color:var(--ink2);
+    border-radius:11px;padding:9px 13px;font:600 12.5px/1 var(--f);white-space:nowrap
+  }
+  .dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
+
+  /* 기록 목록 */
+  .rec{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--line)}
+  .rec:first-child{border-top:0;padding-top:2px}
+  .rec .main{flex:1 1 auto;min-width:0}
+  .rec .head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .rec .when{font:600 11.5px/1 var(--fm);color:var(--ink3);letter-spacing:.02em}
+  .rec .big{font-family:var(--fd);font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .rec .note{font-size:12.5px;color:var(--ink2);margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .rec .x{
+    flex:0 0 auto;cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--ink3);
+    border-radius:9px;width:30px;height:30px;font-size:14px;line-height:1
+  }
+  .tick{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;cursor:pointer;
+    border:1px solid var(--line);background:var(--card2);color:transparent;
+    font:700 14px/1 var(--f);display:grid;place-items:center;margin-top:1px
+  }
+  .tick[aria-pressed="true"]{background:var(--sage-d);border-color:transparent;color:#fff}
+  @media (prefers-color-scheme: dark){ .tick[aria-pressed="true"]{color:#101610} }
+  .qtext{font-size:14px;line-height:1.5;font-weight:600;letter-spacing:-.005em}
+  .qtext.done{opacity:.55;text-decoration:line-through;font-weight:500}
+  .chip{display:inline-flex;align-items:center;gap:4px;font:600 10.5px/1 var(--f);letter-spacing:.03em;
+    color:var(--sage-d);background:var(--sage-l);border-radius:999px;padding:4px 8px}
+  .chip.clay{color:var(--clay-d);background:var(--clay-l)}
+  .empty{font-size:12.5px;color:var(--ink3);padding:10px 0 2px}
+
+  /* 지원제도 아코디언 */
+  .sup{border:1px solid var(--line);background:var(--card);border-radius:15px;margin:9px 0;box-shadow:var(--shadow);overflow:hidden}
+  .sup summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;align-items:flex-start;gap:10px}
+  .sup summary::-webkit-details-marker{display:none}
+  .sup summary .s-ico{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--sage-l);color:var(--sage-ink);
+    display:grid;place-items:center;font:700 12px/1 var(--fd)}
+  .sup summary .s-txt{flex:1 1 auto;min-width:0}
+  .sup summary .s-t{display:block;font-family:var(--fd);font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .sup summary .s-d{display:block;font-size:12px;color:var(--ink3);margin-top:3px;line-height:1.5}
+  .sup summary .s-ar{flex:0 0 auto;color:var(--ink3);font-size:12px;transition:transform .2s}
+  .sup[open] summary .s-ar{transform:rotate(180deg)}
+  .sup .s-body{padding:0 14px 14px;font-size:13px;color:var(--ink2);line-height:1.68}
+  .sup .s-body dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start}
+  .sup .s-body dt{font-size:11.5px;font-weight:700;color:var(--sage-d);white-space:nowrap;padding-top:1px}
+  .sup .s-body dd{margin:0;min-width:0}
+  .sup .s-body .ref{margin-top:9px;font-size:11.5px;color:var(--ink3);border-top:1px dashed var(--line);padding-top:8px}
+
+  /* 긴급 연락처 */
+  .emg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .emg a{
+    display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);
+    border:1px solid var(--line);background:var(--card2);border-radius:13px;padding:10px 11px;min-width:0
+  }
+  .emg a strong{font:600 13px/1.3 var(--f);overflow-wrap:anywhere}
+  .emg a span{font:700 15px/1.2 var(--fm);color:var(--sage-d);letter-spacing:.01em}
+  .emg a.red span{color:var(--alarm)}
+  .emg a.red{border-color:var(--alarm);background:transparent}
+
+  /* 마음 */
+  .mooditem{border-top:1px dashed var(--line);padding:12px 0 0;margin-top:12px}
+  .mooditem:first-child{border-top:0;margin-top:0;padding-top:2px}
+  .mooditem p{margin:0 0 7px;font-size:13.5px;line-height:1.55}
+  .result{margin-top:12px;border-radius:14px;padding:13px 14px;background:var(--sage-l);color:var(--sage-ink);font-size:13px;line-height:1.65}
+  .result strong{font-family:var(--fd);font-size:15px;display:block;margin-bottom:4px}
+  .result a{color:inherit;font-weight:700}
+  .breath{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 2px}
+  .orb{
+    width:132px;height:132px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 34% 28%, var(--card), var(--sage) 78%);
+    color:#fff;font:600 13px/1.3 var(--f);text-align:center;
+    transition:transform 4s cubic-bezier(.4,0,.5,1);transform:scale(.7);
+    box-shadow:0 0 0 10px rgba(110,141,115,.10), 0 0 0 22px rgba(110,141,115,.05);
+  }
+  @media (prefers-color-scheme: dark){ .orb{color:#101610} }
+  .orb span{opacity:.95}
+  .bphase{font-family:var(--fd);font-size:15px;font-weight:700;min-height:1.4em}
+  .softquote{
+    border-left:3px solid var(--sage);background:var(--card2);border-radius:0 12px 12px 0;
+    padding:12px 14px;font-family:var(--fd);font-size:14.5px;line-height:1.7;color:var(--ink)
+  }
+  .softquote p{margin:0}
+  .softquote cite{display:block;font-style:normal;font-size:11.5px;color:var(--ink3);margin-top:6px;font-family:var(--f)}
+
+  /* PRO */
+  .pro{border:1px solid var(--clay);background:var(--clay-l);border-radius:16px;padding:14px 15px;margin:12px 0;color:var(--clay-d)}
+  .pro .k{font:700 10.5px/1 var(--f);letter-spacing:.16em}
+  .pro h3{font-family:var(--fd);font-size:16px;margin:6px 0 4px;color:var(--ink)}
+  .pro p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+  .pro a{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:700;color:var(--clay-d);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+
+  /* 안내 상자 */
+  .notice{font-size:12px;line-height:1.65;color:var(--ink3);background:var(--card2);border:1px dashed var(--line);border-radius:13px;padding:11px 13px;margin-top:12px}
+  .notice strong{color:var(--ink2)}
+
+  /* 바닥 */
+  .foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+  .foot .mark{font:600 11.5px/1.6 var(--f);color:var(--ink3);letter-spacing:.02em;text-align:center}
+  .foot .links{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+  .foot .links a{
+    font-size:11.5px;font-weight:600;text-decoration:none;color:var(--ink2);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--card)
+  }
+
+  @media (max-width:360px){
+    .hero h1{font-size:27px}
+    .medrow{grid-template-columns:repeat(2,1fr)}
+    .emg{grid-template-columns:1fr}
+  }
+  @media (max-width:479px){
+    .grid2.stack{grid-template-columns:1fr;gap:14px}
+  }
+  @media (min-width:700px){
+    .hero h1{font-size:35px}
+    .grid2{gap:12px}
+  }
+  /* 넓은 화면: 두 칸으로 나눠 한눈에 */
+  @media (min-width:880px){
+    .wrap{max-width:1020px}
+    .panel.on{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    .panel.on > *{margin:0}
+    .panel.on > .datebar,.panel.on > .notice,.panel.on > .span,.panel.on > .pro,.panel.on > .flagrow{grid-column:1 / -1}
+    .panel.on > .flagrow{height:auto;margin-top:-4px}
+    .panel.on > .datebar{max-width:none}
+    .tabs{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Winsome Studio · Care Note</p>
+    <h1>돌봄 노트</h1>
+    <p class="lede">중증장애인·만성질환·호스피스 곁을 지키는 보호자를 위한 노트.<br>오늘 챙긴 것을 한 장에 적고, 교대하는 사람에게 그대로 넘기세요.</p>
+    <div class="todayline">
+      <strong id="heroDate">—</strong>
+      <span id="heroWeekday"></span>
+      <span>· 기록은 이 브라우저에만 저장돼요</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="노트 갈래" id="tabs">
+    <button class="tab" role="tab" data-tab="daily" data-c="#4C6A51" aria-selected="true" aria-controls="p-daily" id="t-daily"><span class="dot"></span>오늘 돌봄</button>
+    <button class="tab" role="tab" data-tab="vital" data-c="#7A6A9B" aria-selected="false" aria-controls="p-vital" id="t-vital"><span class="dot"></span>수치 노트</button>
+    <button class="tab" role="tab" data-tab="visit" data-c="#8A5A43" aria-selected="false" aria-controls="p-visit" id="t-visit"><span class="dot"></span>진료 준비</button>
+    <button class="tab" role="tab" data-tab="support" data-c="#2F6E8E" aria-selected="false" aria-controls="p-support" id="t-support"><span class="dot"></span>지원제도·연락처</button>
+    <button class="tab" role="tab" data-tab="moment" data-c="#8A6620" aria-selected="false" aria-controls="p-moment" id="t-moment"><span class="dot"></span>소중한 순간</button>
+    <button class="tab" role="tab" data-tab="mind" data-c="#8E5A6E" aria-selected="false" aria-controls="p-mind" id="t-mind"><span class="dot"></span>마음 돌봄</button>
+  </nav>
+
+  <main>
+
+  <!-- ══ 오늘 돌봄 ══════════════════════════════════ -->
+  <section class="panel on" id="p-daily" data-panel="daily" role="tabpanel" aria-labelledby="t-daily">
+
+    <div class="datebar">
+      <div class="dmain"><strong id="dateKo">—</strong><span id="dateMeta"></span></div>
+      <button class="mini" id="dateToday" type="button">오늘</button>
+      <div class="dpick"><span aria-hidden="true">날짜 ▾</span><input type="date" id="dailyDate" aria-label="기록할 날짜"></div>
+    </div>
+    <div class="flagrow"><span class="saveflag" id="flag-daily">저장됨</span></div>
+
+    <div class="card">
+      <h2>식사 <span class="tag">먹은 만큼만</span></h2>
+      <div class="body" id="mealRows"></div>
+      <p class="hint">식사량이 줄어든 날이 이어지면 진료 때 그대로 보여 주세요.</p>
+    </div>
+
+    <div class="card">
+      <h2>수분</h2>
+      <div class="body">
+        <div class="water">
+          <button class="step" type="button" data-water="-1" aria-label="한 컵 줄이기">−</button>
+          <div class="waternum"><strong id="waterVal">0</strong><span>컵</span><em id="waterMl">약 0ml</em></div>
+          <button class="step" type="button" data-water="1" aria-label="한 컵 늘리기">+</button>
+        </div>
+      </div>
+      <p class="hint">한 컵은 200ml로 계산해요. 삼킴이 어려운 분은 진한 것보다 조금씩 자주.</p>
+    </div>
+
+    <div class="card">
+      <h2>투약</h2>
+      <div class="body">
+        <div class="medrow" id="medRow"></div>
+        <div style="margin-top:10px">
+          <label class="lbl" for="medMemo">투약 메모</label>
+          <textarea id="medMemo" placeholder="예) 저녁약 30분 늦게 / 구역질로 한 알 거름 / 새로 바꾼 약 이름"></textarea>
+        </div>
+      </div>
+      <p class="hint">약을 거른 날은 이유까지 남겨 두면 다음 진료에서 도움이 돼요.</p>
+    </div>
+
+    <div class="card">
+      <h2>배변 · 수면 · 컨디션</h2>
+      <div class="body grid2">
+        <div class="field">
+          <label class="lbl" for="bowel">배변 (횟수)</label>
+          <input type="number" id="bowel" min="0" max="20" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="field">
+          <label class="lbl" for="sleep">수면 (시간)</label>
+          <input type="text" id="sleep" placeholder="23:10 ~ 06:40">
+        </div>
+      </div>
+      <div class="body">
+        <label class="lbl">오늘 컨디션</label>
+        <div class="seg" id="condSeg" data-name="cond">
+          <button type="button" data-v="1" aria-pressed="false">아주 힘듦</button>
+          <button type="button" data-v="2" aria-pressed="false">힘듦</button>
+          <button type="button" data-v="3" aria-pressed="false">보통</button>
+          <button type="button" data-v="4" aria-pressed="false">좋음</button>
+          <button type="button" data-v="5" aria-pressed="false">아주 좋음</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>특이사항 <span class="tag">다음 사람에게</span></h2>
+      <div class="body">
+        <textarea id="dailyMemo" class="ruled" placeholder="발작·통증·체위 변경·기분 변화·잠든 자세까지, 교대하는 사람이 꼭 알아야 할 것"></textarea>
+      </div>
+    </div>
+
+    <div class="card span">
+      <h2>인수인계 텍스트 <span class="tag">한 번에 정리</span></h2>
+      <p class="hint">오늘 적은 내용을 교대하는 사람에게 그대로 붙여 넣을 수 있는 글로 묶어요.</p>
+      <div class="body">
+        <button class="primary" id="makeHandover" type="button">인수인계 텍스트 정리하기</button>
+        <div id="handoverBox" hidden style="margin-top:12px">
+          <textarea id="handoverText" readonly style="min-height:210px;font-family:var(--f);font-size:13.5px;line-height:1.7"></textarea>
+          <div class="btnrow">
+            <button class="mini solid" id="copyHandover" type="button">복사하기</button>
+            <button class="mini" id="saveHandover" type="button">텍스트 파일로 저장</button>
+          </div>
+          <p class="hint" id="copyNote" hidden>복사가 막히면 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>이 노트는 의료 기록을 대신하지 않아요.</strong> 응급 상황(호흡 곤란·의식 저하·경련이 멈추지 않음·심한 통증)에서는 기록보다 먼저 <a href="tel:119">119</a>에 연락하세요.
+    </div>
+  </section>
+
+  <!-- ══ 수치 노트 ══════════════════════════════════ -->
+  <section class="panel" id="p-vital" data-panel="vital" role="tabpanel" aria-labelledby="t-vital">
+    <div class="card">
+      <h2>바이탈·수치 메모 <span class="tag">날짜별</span></h2>
+      <p class="hint">매일 다 적지 않아도 괜찮아요. 재거나 물어본 날에만 남겨 두면 진료 때 흐름이 보여요.</p>
+      <div class="body">
+        <div class="grid3">
+          <div class="field"><label class="lbl" for="vSys">수축기</label><input type="number" id="vSys" inputmode="numeric" placeholder="120"></div>
+          <div class="field"><label class="lbl" for="vDia">이완기</label><input type="number" id="vDia" inputmode="numeric" placeholder="80"></div>
+          <div class="field"><label class="lbl" for="vPulse">맥박</label><input type="number" id="vPulse" inputmode="numeric" placeholder="72"></div>
+        </div>
+        <div class="grid3" style="margin-top:9px">
+          <div class="field"><label class="lbl" for="vSugar">혈당</label><input type="number" id="vSugar" inputmode="decimal" placeholder="110"></div>
+          <div class="field"><label class="lbl" for="vTemp">체온</label><input type="number" id="vTemp" inputmode="decimal" step="0.1" placeholder="36.5"></div>
+          <div class="field"><label class="lbl" for="vWeight">체중</label><input type="number" id="vWeight" inputmode="decimal" step="0.1" placeholder="58.4"></div>
+        </div>
+        <div class="grid2" style="margin-top:9px">
+          <div class="field"><label class="lbl" for="vDate">날짜</label><input type="date" id="vDate"></div>
+          <div class="field"><label class="lbl" for="vTime">시간</label><input type="time" id="vTime"></div>
+        </div>
+        <div class="field" style="margin-top:9px">
+          <label class="lbl" for="vMemo">메모</label>
+          <input type="text" id="vMemo" placeholder="예) 식후 2시간 / 약 먹고 30분 뒤 / 평소보다 낮음">
+        </div>
+        <div class="btnrow">
+          <button class="primary" id="addVital" type="button">이 수치 기록하기</button>
+        </div>
+        <p class="hint" id="vitalWarn" hidden></p>
+      </div>
+      <div class="flagrow"><span class="saveflag" id="flag-vital">저장됨</span></div>
+    </div>
+
+    <div class="card">
+      <h2>기록한 수치</h2>
+      <div class="body" id="vitalList"></div>
+    </div>
+
+    <div class="card span">
+      <h2>진료 때 함께 보여 주기</h2>
+      <p class="hint">최근 기록을 표처럼 묶어 한 번에 복사할 수 있어요.</p>
+      <div class="body">
+        <div class="row">
+          <button class="mini" id="vitalRange7" type="button">최근 7일</button>
+          <button class="mini" id="vitalRange30" type="button">최근 30일</button>
+          <button class="mini" id="vitalRangeAll" type="button">전체</button>
+        </div>
+        <div id="vitalExportBox" hidden style="margin-top:10px">
+          <textarea id="vitalExport" readonly style="min-height:170px;font-family:var(--fm);font-size:12.5px;line-height:1.65"></textarea>
+          <div class="btnrow"><button class="mini solid" id="copyVital" type="button">복사하기</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>수치는 진단이 아니에요.</strong> 혈압·혈당의 목표 범위는 사람마다, 질환마다 달라 담당 의사가 정해요. 여기 적힌 숫자는 진료 때 이야기할 재료로만 써 주세요. 갑자기 심하게 높거나 낮고 몸이 이상하면 <a href="tel:119">119</a> 또는 응급실로.
+    </div>
+  </section>
+
+  <!-- ══ 진료 준비 ══════════════════════════════════ -->
+  <section class="panel" id="p-visit" data-panel="visit" role="tabpanel" aria-labelledby="t-visit">
+    <div class="card">
+      <h2>다음 진료 <span class="tag">질문 리스트</span></h2>
+      <div class="body grid2">
+        <div class="field"><label class="lbl" for="visitDate">진료 예정일</label><input type="date" id="visitDate"></div>
+        <div class="field"><label class="lbl" for="visitWhere">진료과·병원</label><input type="text" id="visitWhere" placeholder="예) 신경과 OO병원"></div>
+      </div>
+      <div class="flagrow"><span class="saveflag" id="flag-visit">저장됨</span></div>
+    </div>
+
+    <div class="card span">
+      <h2>꼭 물어볼 것 <span class="tag" id="qCount">0개</span></h2>
+      <p class="hint">떠오를 때 한 줄씩 넣어 두면 진료실에서 말이 막히지 않아요.</p>
+      <div class="body">
+        <div class="row" style="gap:8px;flex-wrap:nowrap">
+          <input type="text" id="qInput" placeholder="예) 이 약을 계속 먹어야 하나요?" style="flex:1 1 auto">
+          <button class="mini solid" id="addQ" type="button" style="flex:0 0 auto;padding:11px 14px">추가</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="mini" type="button" data-qtpl="이 약의 부작용과 오래 먹어도 되는지">약 부작용</button>
+          <button class="mini" type="button" data-qtpl="다음에 어떤 증상이 나타나면 바로 와야 하는지">응급 신호</button>
+          <button class="mini" type="button" data-qtpl="집에서 기록한 수치를 어떻게 봐야 하는지">수치 해석</button>
+          <button class="mini" type="button" data-qtpl="다음 진료까지 식사·운동·수면에서 챙길 것">생활 지침</button>
+        </div>
+      </div>
+      <div class="body" id="qList"></div>
+    </div>
+
+    <div class="card span">
+      <h2>진료 팁 <span class="tag">짧게</span></h2>
+      <div class="body">
+        <div class="softquote">
+          <p>궁금한 것을 다 못 물어봐도 괜찮아요. 오늘 가장 마음에 걸리는 <strong>한 가지</strong>만 또렷하게 물어보세요.</p>
+          <cite>진료실에서 자주 쓰는 방식</cite>
+        </div>
+        <div class="grid2 stack" style="margin-top:12px">
+          <div class="field">
+            <span class="lbl">가기 전에</span>
+            <ul class="sub" style="margin:0;padding-left:18px">
+              <li>먹는 약 전부(영양제·한약 포함) 사진이나 목록</li>
+              <li>최근 수치 기록과 증상이 달라진 날</li>
+              <li>질문은 세 개까지만 추려서</li>
+              <li>함께 가는 사람과 역할을 미리 나누기</li>
+            </ul>
+          </div>
+          <div class="field">
+            <span class="lbl">돌아오기 전에</span>
+            <ul class="sub" style="margin:0;padding-left:18px">
+              <li>다음 진료일과 검사 예약</li>
+              <li>약 이름·용량·먹는 시간이 바뀌었는지</li>
+              <li>어떤 증상이면 바로 연락할지</li>
+              <li>진료비·서류(진단서·소견서) 필요 여부</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hint">진료실에서 들은 답은 이 리스트의 각 질문 아래에 바로 적어 두세요. 나중에 가족에게 설명할 때 그대로 쓰면 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>이 리스트는 진단·처방을 대신하지 않아요.</strong> 약을 임의로 끊거나 양을 바꾸지 말고, 모든 판단은 담당 의사·약사와 상의해 주세요. 응급 상황은 <a href="tel:119">119</a>.
+    </div>
+  </section>
+
+  <!-- ══ 지원제도 ══════════════════════════════════ -->
+  <section class="panel" id="p-support" data-panel="support" role="tabpanel" aria-labelledby="t-support">
+
+    <div class="card">
+      <h2>긴급 연락처 <span class="tag">전화 걸기</span></h2>
+      <p class="hint">번호를 누르면 바로 전화가 열려요.</p>
+      <div class="emg">
+        <a class="red" href="tel:119"><strong>응급 (구급·응급실)</strong><span>119</span></a>
+        <a href="tel:129"><strong>보건복지상담센터</strong><span>129</span></a>
+        <a href="tel:15771000"><strong>건강보험공단 (장기요양)</strong><span>1577-1000</span></a>
+        <a href="tel:1355"><strong>국민연금공단 (활동지원 조사)</strong><span>1355</span></a>
+        <a href="tel:15778899"><strong>중앙호스피스센터</strong><span>1577-8899</span></a>
+        <a href="tel:18005921"><strong>발달장애인 긴급돌봄</strong><span>1800-5921</span></a>
+        <a href="tel:109"><strong>자살예방상담 (24시간)</strong><span>109</span></a>
+        <a href="tel:15770199"><strong>정신건강 위기상담</strong><span>1577-0199</span></a>
+      </div>
+      <p class="hint" style="margin-top:10px">129는 평일 09:00~18:00 상담, 긴급복지·복지사각지대·정신건강 상담은 24시간이에요. 야간·주말에는 ARS 안내를 따라 주세요.</p>
+    </div>
+
+    <div class="card span">
+      <h2>주요 지원제도 <span class="tag">눌러서 펼치기</span></h2>
+      <p class="hint"><em>금액과 소득 기준은 해마다, 지자체마다 달라요.</em> 아래는 제도가 무엇이고 어디에 신청하는지가 중심이에요. 신청 전에 129나 주민센터에서 올해 기준을 확인하세요.</p>
+
+      <details class="sup">
+        <summary>
+          <span class="s-ico">활</span>
+          <span class="s-txt"><span class="s-t">장애인 활동지원</span><span class="s-d">만 6~65세 미만 등록 장애인 · 소득과 무관하게 신청</span></span>
+          <span class="s-ar">▾</span>
+        </summary>
+        <div class="s-body">
+          <dl>
+            <dt>대상</dt><dd>혼자서 일상생활·사회생활이 어려운 만 6세 이상 65세 미만 등록 장애인. 소득수준과 장애유형에 관계없이 신청할 수 있어요.</dd>
+            <dt>내용</dt><dd>신변처리·가사·이동보조 같은 활동보조, 방문목욕, 방문간호를 바우처로 이용. 등급(구간)에 따라 월 이용 한도가 정해지고, 보호자 일시부재·입원·경조사 때 쓰는 특별지원급여도 있어요.</dd>
+            <dt>신청</dt><dd>주소지 읍·면·동 주민센터 또는 복지로(bokjiro.go.kr). 국민연금공단이 가정 방문 조사를 하고, 시·군·구 심의로 등급이 정해져요.</dd>
+            <dt>본인부담</dt><dd>생계·의료급여 수급자는 면제, 차상위와 소득 구간에 따라 차등. 금액은 매년 바뀌어요.</dd>
+            <dt>문의</dt><dd><a href="tel:129">129</a> · 국민연금공단 <a href="tel:1355">1355</a> · ableservice.or.kr</dd>
+          </dl>
+          <p class="ref">거동이 어려워 방문 신청이 힘들면 국민연금공단 지사에 찾아가는 서비스를 요청할 수 있어요.</p>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary>
+          <span class="s-ico">통</span>
+          <span class="s-txt"><span class="s-t">최중증 발달장애인 통합돌봄</span><span class="s-d">18~65세 미만 지적·자폐성 장애 · 1:1 돌봄</span></span>
+          <span class="s-ar">▾</span>
+        </summary>
+        <div class="s-body">
+          <dl>
+            <dt>대상</dt><dd>18세 이상 65세 미만, 장애인복지법상 등록된 지적·자폐성 장애인. 소득과 무관하게 신청할 수 있고, 선정조사 점수와 심의로 정해져요.</dd>
+            <dt>유형</dt><dd>24시간 개별 1:1(주거지원·야간돌봄 포함) · 주간 개별 1:1 · 주간 그룹 1:1(바우처).</dd>
+            <dt>신청</dt><dd>주소지 읍·면·동 행정복지센터. 지역발달장애인지원센터가 방문 조사하고, 시·도 심의를 거쳐 신청 후 30일 안에 결과를 알려 줘요.</dd>
+            <dt>주의</dt><dd>발달장애인 주간활동·방과후활동 서비스와는 중복 이용이 안 돼요. 서비스 이용료는 없지만 식비·송영비 등은 본인 부담일 수 있어요.</dd>
+            <dt>문의</dt><dd><a href="tel:129">129</a> · 지역발달장애인지원센터 · broso.or.kr</dd>
+          </dl>
+          <p class="ref">자리가 정해져 있어 신청해도 바로 선정되지 않을 수 있어요. 대기 중에는 활동지원 신청도 함께 검토해 보세요.</p>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary>
+          <span class="s-ico">급</span>
+          <span class="s-txt"><span class="s-t">발달장애인 긴급돌봄</span><span class="s-d">보호자 입원·경조사·소진 때 24시간 · 1회 7일</span></span>
+          <span class="s-ar">▾</span>
+        </summary>
+        <div class="s-body">
+          <dl>
+            <dt>대상</dt><dd>6세 이상 65세 미만 등록 발달장애인. 보호자의 치료·입원, 경조사, 심리적 소진, 재난·재해 때 이용해요.</dd>
+            <dt>기간</dt><dd>1회 입소 최대 7일, 연간 최대 30일. 다시 이용하려면 퇴소일로부터 15일 뒤부터 가능해요(2026년 기준).</dd>
+            <dt>비용</dt><dd>1일 3만원(이용료 1.5만원 + 식비 1.5만원). 기초생활수급자·차상위는 식비만 부담해요.</dd>
+            <dt>신청</dt><dd>이용 3일 전까지 예약. 평일 주간은 지역 발달장애인지원센터, 야간·주말·공휴일은 지역 긴급돌봄센터로 전화하거나 센터 홈페이지에서 신청해요.</dd>
+            <dt>문의</dt><dd>중앙센터 <a href="tel:18005921">1800-5921</a> · broso.or.kr</dd>
+          </dl>
+          <p class="ref">"심리적 소진"도 이용 사유예요. 내가 쓰러지기 전에 미리 예약해 두는 편이 안전해요.</p>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary>
+          <span class="s-ico">연</span>
+          <span class="s-txt"><span class="s-t">장애인연금 · 장애수당 · 장애아동수당</span><span class="s-d">소득 기준 있는 현금 지원</span></span>
+          <span class="s-ar">▾</span>
+        </summary>
+        <div class="s-body">
+          <dl>
+            <dt>장애인연금</dt><dd>만 18세 이상 장애정도가 심한 등록 장애인 중 소득인정액 기준을 충족하는 경우. 기초급여와 부가급여로 나뉘어요.</dd>
+            <dt>장애수당</dt><dd>만 18세 이상 등록 장애인 중 기초생활보장 수급자·차상위 계층. 장애 정도에 따라 금액이 달라요.</dd>
+            <dt>장애아동수당</dt><dd>만 18세 미만 등록 장애아동 중 소득 기준을 충족하는 경우.</dd>
+            <dt>신청</dt><dd>주소지 읍·면·동 주민센터 또는 복지로(bokjiro.go.kr).</dd>
+            <dt>문의</dt><dd><a href="tel:129">129</a></dd>
+          </dl>
+          <p class="ref">금액과 소득인정액 기준은 해마다 고시로 바뀌어요. 올해 내가 받을 수 있는지는 129에서 가구원 수만 말하면 바로 확인해 줘요.</p>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary>
+          <span class="s-ico">요</span>
+          <span class="s-txt"><span class="s-t">노인장기요양보험</span><span class="s-d">65세 이상, 또는 65세 미만 노인성 질병</span></span>
+          <span class="s-ar">▾</span>
+        </summary>
+        <div class="s-body">
+          <dl>
+            <dt>대상</dt><dd>65세 이상 어르신, 또는 65세 미만이라도 치매·뇌혈관성 질환 등 노인성 질병이 있는 분.</dd>
+            <dt>내용</dt><dd>방문요양, 방문목욕, 방문간호, 주야간보호, 단기보호, 복지용구 대여. 등급(인정점수)에 따라 월 이용 한도가 달라져요.</dd>
+            <dt>신청</dt><dd>국민건강보험공단(<a href="tel:15771000">1577-1000</a>) 또는 가까운 공단 지사. 공단 직원이 방문해 인정조사를 해요.</dd>
+            <dt>함께 보기</dt><dd>장기요양과 활동지원은 한쪽만 받는 경우가 많아요. 어느 쪽이 유리한지 129나 공단에 함께 물어보세요.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary>
+          <span class="s-ico">의</span>
+          <span class="s-txt"><span class="s-t">만성질환 의료비 부담 낮추기</span><span class="s-d">산정특례 · 재난적의료비 · 희귀질환 의료비</span></span>
+          <span class="s-ar">▾</span>
+        </summary>
+        <div class="s-body">
+          <dl>
+            <dt>산정특례</dt><dd>암·희귀난치질환·중증화상·중증치매 등 등록 대상이면 본인부담률이 크게 낮아져요(희귀질환은 입원·외래 10%). 진단받은 병원이나 공단에 등록 신청.</dd>
+            <dt>재난적의료비</dt><dd>과도한 의료비로 부담이 큰 가구에 의료비를 지원. 소득에 따라 본인부담금의 일부를 지원하고 연간 상한이 있어요. 공단·심평원에 신청.</dd>
+            <dt>희귀질환자 의료비</dt><dd>대상 질환 산정특례 등록자 중 소득·재산 기준을 충족하면 본인부담금을 추가 지원. 주소지 보건소 또는 희귀질환 헬프라인.</dd>
+            <dt>의료급여·차상위</dt><dd>기초생활보장 의료급여, 차상위 본인부담 경감은 주민센터에서 상담.</dd>
+            <dt>문의</dt><dd>공단 <a href="tel:15771000">1577-1000</a> · <a href="tel:129">129</a> · helpline.kdca.go.kr</dd>
+          </dl>
+          <p class="ref">퇴원 후 청구가 몰리는 시기를 놓치기 쉬워요. 병원 원무과에 "산정특례 등록됐는지"를 한 번만 물어봐도 달라져요.</p>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary>
+          <span class="s-ico">호</span>
+          <span class="s-txt"><span class="s-t">호스피스·완화의료</span><span class="s-d">입원형 · 가정형 · 자문형, 가족 돌봄 포함</span></span>
+          <span class="s-ar">▾</span>
+        </summary>
+        <div class="s-body">
+          <dl>
+            <dt>대상</dt><dd>말기 암, 말기 후천성면역결핍증, 말기 만성폐쇄성호흡기질환, 말기 만성간경화 등(가정형 기준). 담당 의사의 말기 진단과 호스피스 이용 동의가 필요해요.</dd>
+            <dt>유형</dt><dd>입원형(호스피스 병동), 가정형(팀이 집으로 방문), 자문형(일반병동·외래에서 상담).</dd>
+            <dt>내용</dt><dd>통증·증상 조절, 임종 준비 교육, 주·야간 전화상담, 심리·사회·영적 지지, 장비 대여 연계, <strong>사별가족 돌봄</strong>까지 포함돼요.</dd>
+            <dt>신청</dt><dd>담당 의사와 상의해 의사소견서·진료기록을 준비하고, 호스피스 전문기관에 상담 후 이용 동의서를 작성해요. 건강보험 적용.</dd>
+            <dt>문의</dt><dd>중앙호스피스센터 <a href="tel:15778899">1577-8899</a> · 전문기관 운영문의 1811-8080 · hospice.go.kr(지역별 전문기관 찾기) · 공단 <a href="tel:15771000">1577-1000</a></dd>
+          </dl>
+          <p class="ref">"집에서 지내고 싶다"는 마음도 가정형 호스피스로 이어갈 수 있어요. 보호자가 혼자 감당하지 않도록 돌봄 계획에 가족 지원을 꼭 넣어 달라고 하세요.</p>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary>
+          <span class="s-ico">복</span>
+          <span class="s-txt"><span class="s-t">갑작스러운 위기 — 긴급복지지원</span><span class="s-d">생계·의료·주거, 129로 24시간</span></span>
+          <span class="s-ar">▾</span>
+        </summary>
+        <div class="s-body">
+          <dl>
+            <dt>언제</dt><dd>갑작스러운 실직·질병·사고·화재 등으로 생계가 곤란해졌을 때. 입원비를 감당하기 어려운 경우의 의료지원도 있어요.</dd>
+            <dt>신청</dt><dd>보건복지상담센터 <a href="tel:129">129</a> 또는 주민센터. 129는 긴급복지 상담을 24시간 받아요.</dd>
+            <dt>그 밖에</dt><dd>발달장애인 주간활동·방과후활동, 장애인 보조기기 지원, 지자체 바우처 사업은 지자체마다 달라 주민센터·복지로에서 확인하는 게 정확해요.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>신청할 때 챙기는 것</h2>
+      <div class="body">
+        <ul class="sub" style="margin:0;padding-left:18px;line-height:1.8">
+          <li>신분증, 장애인등록증(복지카드), 주민등록등본</li>
+          <li>건강보험증 또는 건강보험 자격확인서</li>
+          <li>본인 명의 통장사본(본인부담금 환급용)</li>
+          <li>최근 진단서·소견서, 복약 목록</li>
+          <li>대리 신청이면 위임 동의서와 대리인 신분증</li>
+        </ul>
+        <p class="hint">한 번에 다 준비되지 않아도 접수는 됩니다. 빠진 서류는 담당 공무원이 알려 줘요.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>제도 안내는 참고용이에요.</strong> 대상·금액·절차는 매년 보건복지부 사업 안내와 지자체 조례에 따라 달라져요. 최종 확인은 <a href="tel:129">129</a>, 복지로(bokjiro.go.kr), 거주지 주민센터에서 해 주세요. 이 노트는 어떤 신청도 대신하지 않아요.
+    </div>
+  </section>
+
+  <!-- ══ 소중한 순간 ══════════════════════════════════ -->
+  <section class="panel" id="p-moment" data-panel="moment" role="tabpanel" aria-labelledby="t-moment">
+    <div class="card">
+      <h2>곁에 있는 사람의 것 <span class="tag">알아 두기</span></h2>
+      <p class="hint">치료 이야기만으로는 다 담기지 않는 것들. 좋아하는 것부터 적어 두면 대화가 조금 쉬워져요.</p>
+      <div class="body">
+        <div class="field">
+          <label class="lbl" for="mFood">좋아하는 음식</label>
+          <textarea id="mFood" class="ruled" placeholder="예) 미역국은 조금씩, 아이스크림은 한 숟갈씩. 싫어하는 건 오이."></textarea>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label class="lbl" for="mSong">좋아하는 노래·방송</label>
+          <textarea id="mSong" class="ruled" placeholder="예) 트로트 '동반자'. 아침에 라디오 켜 두면 표정이 밝아짐."></textarea>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label class="lbl" for="mStory">아직 나누고 싶은 이야기</label>
+          <textarea id="mStory" class="ruled" placeholder="예) 젊을 때 다니던 여행, 손주 이름 정한 이야기, 꼭 전하고 싶은 한마디."></textarea>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label class="lbl" for="mWish">작은 소망</label>
+          <textarea id="mWish" class="ruled" placeholder="예) 따뜻해지면 창가에서 같이 커피 한 잔, 마당에 나가 햇볕 쬐기."></textarea>
+        </div>
+      </div>
+      <div class="flagrow"><span class="saveflag" id="flag-moment">저장됨</span></div>
+    </div>
+
+    <div class="card span">
+      <h2>마음에 남는 순간 <span class="tag" id="mCount">0개</span></h2>
+      <p class="hint">오늘 웃었던 일, 손을 잡았던 시간, 평소와 달랐던 표정. 작은 것도 괜찮아요.</p>
+      <div class="body">
+        <div class="field">
+          <label class="lbl" for="mDate">날짜</label>
+          <input type="date" id="mDate">
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label class="lbl" for="mKindSeg">종류</label>
+          <div class="seg" id="mKindSeg" role="group" aria-label="순간의 종류">
+            <button type="button" data-v="이야기" aria-pressed="true">이야기</button>
+            <button type="button" data-v="웃음" aria-pressed="false">웃음</button>
+            <button type="button" data-v="음식" aria-pressed="false">음식</button>
+            <button type="button" data-v="사진" aria-pressed="false">사진</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <textarea id="mText" class="ruled" placeholder="예) 오늘 처음으로 창밖을 오래 바라보셨다. 눈이 마주쳐서 같이 웃었다."></textarea>
+        </div>
+        <div class="btnrow"><button class="primary" id="addMoment" type="button">이 순간 남기기</button></div>
+      </div>
+      <div class="body" id="mList"></div>
+    </div>
+
+    <div class="card">
+      <h2>이야기를 여는 작은 질문</h2>
+      <div class="body" id="promptCards"></div>
+      <div class="btnrow"><button class="mini" id="rollPrompt" type="button">다른 질문 보기</button></div>
+    </div>
+
+    <div class="notice">
+      <strong>사진은 이 노트에 저장되지 않아요.</strong> 사진은 어디에 두었는지 한 줄로 적어 두는 방식이에요(예: "휴대폰 앨범 12월 폴더"). 실제 사진은 가족과 따로 보관해 주세요.
+    </div>
+  </section>
+
+  <!-- ══ 마음 돌봄 ══════════════════════════════════ -->
+  <section class="panel" id="p-mind" data-panel="mind" role="tabpanel" aria-labelledby="t-mind">
+
+    <div class="card span">
+      <h2>보호자 번아웃 체크 <span class="tag">5문항</span></h2>
+      <p class="hint">최근 2주를 떠올리며 골라 보세요. 잘하고 못하고를 가리는 검사가 아니라, 나를 살피는 시간이에요.</p>
+      <div class="body" id="moodItems"></div>
+      <div class="btnrow">
+        <button class="primary" id="moodCheck" type="button">결과 보기</button>
+        <button class="mini" id="moodReset" type="button">다시 하기</button>
+      </div>
+      <div id="moodResult"></div>
+      <div class="flagrow"><span class="saveflag" id="flag-mood">저장됨</span></div>
+    </div>
+
+    <div class="card">
+      <h2>오늘 나에게 <span class="tag">호흡</span></h2>
+      <div class="body">
+        <div class="breath">
+          <div class="orb" id="orb"><span id="orbText">시작</span></div>
+          <div class="bphase" id="bphase">4초 들이쉬고, 6초 내쉬기</div>
+          <button class="mini" id="breathBtn" type="button">호흡 시작하기</button>
+        </div>
+        <p class="hint" style="text-align:center">어깨를 내리고, 한 번만 따라 해 보세요. 30초면 충분해요.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>한마디 <span class="tag">위로</span></h2>
+      <div class="body">
+        <div class="softquote" id="quoteBox"><p>—</p></div>
+        <div class="btnrow"><button class="mini" id="rollQuote" type="button">다른 한마디 받기</button></div>
+      </div>
+    </div>
+
+    <div class="card span">
+      <h2>죄책감을 잠시 내려놓기 <span class="tag">호스피스 곁에서</span></h2>
+      <p class="hint">돌봄이 길어질수록 "내가 더 잘할 수 있었는데"라는 마음이 따라옵니다. 그 마음은 사랑의 다른 이름이에요.</p>
+      <div class="body">
+        <ul class="sub" style="margin:0;padding-left:18px;line-height:1.85">
+          <li>지친 것은 사랑이 부족해서가 아니라, 오래 애써 왔기 때문이에요.</li>
+          <li>모든 것을 다 해 주지 못해도, 곁에 있었다는 사실은 남습니다.</li>
+          <li>잠깐 쉬는 시간은 돌봄을 포기하는 게 아니라 오래 가기 위한 준비예요.</li>
+          <li>"그때 그랬어야 했는데" 대신 "그때 내가 할 수 있는 만큼 했다"고 말해 주세요.</li>
+        </ul>
+        <div class="softquote" style="margin-top:12px">
+          <p>지금 곁에 있는 사람에게도, 지금 곁을 지키는 나에게도, <strong>설명하지 않아도 되는 하루</strong>가 있어요.</p>
+          <cite>돌봄 노트</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>혼자 두지 않을 곳 <span class="tag">상담</span></h2>
+      <div class="body">
+        <div class="emg">
+          <a href="tel:129"><strong>보건복지상담센터</strong><span>129</span></a>
+          <a href="tel:15770199"><strong>정신건강 위기상담</strong><span>1577-0199</span></a>
+          <a href="tel:109"><strong>자살예방상담 (24시간)</strong><span>109</span></a>
+          <a href="tel:15889191"><strong>생명의전화</strong><span>1588-9191</span></a>
+          <a href="tel:15778899"><strong>중앙호스피스센터</strong><span>1577-8899</span></a>
+          <a href="tel:18005921"><strong>발달장애인 긴급돌봄</strong><span>1800-5921</span></a>
+        </div>
+        <p class="hint">호스피스 기관은 <strong>사별가족 돌봄</strong>을 제공해요. 돌봄이 끝난 뒤에도 상담과 모임을 이어갈 수 있으니, 담당 호스피스 팀에 물어보세요. 지역 정신건강복지센터에서도 무료 상담을 받을 수 있어요.</p>
+      </div>
+    </div>
+
+    <div class="pro">
+      <div class="k">PRO 준비 중</div>
+      <h3>월간 돌봄 일지 · 가족 공유 양식</h3>
+      <p>한 달을 접어 보는 돌봄 일지, 교대하는 가족에게 보내는 공유 양식, 진료 전 한 장 요약. 지금은 무료로 이 노트의 모든 기록을 쓰실 수 있어요.</p>
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 준비 소식 보기 ↗</a>
+    </div>
+
+    <div class="notice">
+      <strong>이 체크는 진단이 아니에요.</strong> 스스로를 돌아보는 참고일 뿐이에요. 잠을 못 자고, 아무것도 못 할 만큼 지치고, 스스로를 해치고 싶은 마음이 든다면 지금 <a href="tel:109">109</a> 또는 <a href="tel:15770199">1577-0199</a>로 연락해 주세요. 24시간 열려 있어요.
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="row" style="justify-content:center;margin-bottom:12px">
+      <button class="mini" id="exportAll" type="button">모든 기록 텍스트로 내려받기</button>
+    </div>
+    <p class="mark">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</p>
+    <div class="links">
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.instagram.com/winsome_vlog" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://clip.naver.com/@winsome_vlog" target="_blank" rel="noopener">네이버 클립</a>
+      <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">스레드</a>
+    </div>
+    <p class="mark" style="margin-top:12px">기록은 이 브라우저(localStorage)에만 남고 서버로 보내지 않아요.<br>기기를 바꾸면 이어지지 않으니, 필요할 때 텍스트로 내려받아 두세요.</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  "use strict";
+
+  /* ── 저장 ───────────────────────────── */
+  var LS = window.localStorage;
+  var S = {
+    get: function(k, d){ try{ var v = LS.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set: function(k, v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){} },
+    del: function(k){ try{ LS.removeItem(k); }catch(e){} },
+    keys: function(p){ var out = [], i; for(i = 0; i < LS.length; i++){ var k = LS.key(i); if(k && k.indexOf(p) === 0) out.push(k); } return out; }
+  };
+  var SS = window.sessionStorage;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){ var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()); }
+  function nowTime(){ var d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  var WEEK = ['일','월','화','수','목','금','토'];
+  function wd(s){ var d = new Date(s + 'T00:00:00'); return isNaN(d.getTime()) ? '' : WEEK[d.getDay()]; }
+  function shortDate(s){ if(!s) return ''; var a = s.split('-'); return a.length === 3 ? (+a[1]) + '/' + (+a[2]) : s; }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function flag(id){
+    var el = $(id); if(!el) return;
+    el.classList.remove('on');
+    void el.offsetWidth;
+    el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove('on'); }, 1600);
+  }
+
+  /* ── 머리말 ─────────────────────────── */
+  (function(){
+    var t = todayStr();
+    $('heroDate').textContent = t.slice(0,4) + '년 ' + (+t.slice(5,7)) + '월 ' + (+t.slice(8,10)) + '일';
+    $('heroWeekday').textContent = wd(t) + '요일';
+  })();
+
+  /* ── 탭 ─────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var tabStrip = $('tabs');
+  function centerTab(b){
+    var r = b.getBoundingClientRect(), t = tabStrip.getBoundingClientRect();
+    var delta = (r.left - t.left) - (t.width - r.width) / 2;
+    try{ tabStrip.scrollTo({left: tabStrip.scrollLeft + delta, behavior:'smooth'}); }
+    catch(e){ tabStrip.scrollLeft = tabStrip.scrollLeft + delta; }
+  }
+  function selectTab(name){
+    tabs.forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var c = b.getAttribute('data-c'); if(c) b.style.setProperty('--c', c);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){
+      p.classList.toggle('on', p.getAttribute('data-panel') === name);
+    });
+    try{ SS.setItem('cn.tab', name); }catch(e){}
+  }
+  tabs.forEach(function(b){
+    var c = b.getAttribute('data-c'); if(c) b.style.setProperty('--c', c);
+    b.addEventListener('click', function(){ selectTab(b.getAttribute('data-tab')); centerTab(b); });
+  });
+  try{ var saved = SS.getItem('cn.tab'); if(saved) selectTab(saved); else selectTab('daily'); }catch(e){ selectTab('daily'); }
+
+  /* ── 날짜 선택 공통 ─────────────────── */
+  function setDateInput(id, v){ var el = $(id); if(el) el.value = v; }
+
+  /* ══ 1. 오늘 돌봄 ═════════════════════ */
+  var MEALS = [
+    {k:'breakfast', n:'아침'},
+    {k:'lunch', n:'점심'},
+    {k:'dinner', n:'저녁'},
+    {k:'snack', n:'간식'}
+  ];
+  var MEAL_OPTS = [
+    {v:'none', n:'안 먹음'},
+    {v:'little', n:'조금'},
+    {v:'half', n:'절반'},
+    {v:'all', n:'다'}
+  ];
+  var MEAL_LABEL = {none:'안 먹음', little:'조금', half:'절반', all:'다'};
+  var MEDS = [
+    {k:'am', n:'아침'},
+    {k:'noon', n:'점심'},
+    {k:'pm', n:'저녁'},
+    {k:'night', n:'자기 전'}
+  ];
+  var COND = {1:'아주 힘듦', 2:'힘듦', 3:'보통', 4:'좋음', 5:'아주 좋음'};
+
+  var dailyDate = $('dailyDate');
+  setDateInput('dailyDate', todayStr());
+  dailyDate.max = todayStr();
+  function paintDateLabel(){
+    var v = dailyDate.value || todayStr();
+    var parts = v.split('-');
+    $('dateKo').textContent = (+parts[1]) + '월 ' + (+parts[2]) + '일';
+    $('dateMeta').textContent = wd(v) + '요일 · ' + parts[0] + '년';
+  }
+  dailyDate.addEventListener('change', function(){
+    if(!dailyDate.value) dailyDate.value = todayStr();
+    paintDateLabel(); renderMeals(); renderMeds(); loadDailyText();
+  });
+  $('dateToday').addEventListener('click', function(){
+    dailyDate.value = todayStr();
+    paintDateLabel(); renderMeals(); renderMeds(); loadDailyText();
+  });
+  paintDateLabel();
+
+  function dk(field){ return 'cn.d.' + dailyDate.value + '.' + field; }
+
+  function renderMeals(){
+    var box = $('mealRows');
+    box.innerHTML = '';
+    MEALS.forEach(function(m){
+      var row = document.createElement('div');
+      row.className = 'mealrow';
+      var nm = document.createElement('span');
+      nm.className = 'nm';
+      nm.textContent = m.n;
+      var seg = document.createElement('div');
+      seg.className = 'seg';
+      seg.style.flex = '1 1 auto';
+      var cur = S.get(dk('meal.' + m.k), '');
+      MEAL_OPTS.forEach(function(o){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = o.n;
+        b.setAttribute('aria-pressed', cur === o.v ? 'true' : 'false');
+        b.addEventListener('click', function(){
+          var now = S.get(dk('meal.' + m.k), '');
+          var next = now === o.v ? '' : o.v;
+          S.set(dk('meal.' + m.k), next);
+          Array.prototype.forEach.call(seg.children, function(x){ x.setAttribute('aria-pressed', 'false'); });
+          if(next) b.setAttribute('aria-pressed', 'true');
+          flag('flag-daily');
+        });
+        seg.appendChild(b);
+      });
+      row.appendChild(nm); row.appendChild(seg);
+      box.appendChild(row);
+    });
+  }
+
+  function renderMeds(){
+    var box = $('medRow');
+    box.innerHTML = '';
+    MEDS.forEach(function(m){
+      var on = S.get(dk('med.' + m.k), 0) === 1;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.innerHTML = '<span class="ck">' + (on ? '✓' : '○') + '</span>' + esc(m.n);
+      b.addEventListener('click', function(){
+        var next = S.get(dk('med.' + m.k), 0) === 1 ? 0 : 1;
+        S.set(dk('med.' + m.k), next);
+        b.setAttribute('aria-pressed', next ? 'true' : 'false');
+        b.querySelector('.ck').textContent = next ? '✓' : '○';
+        flag('flag-daily');
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderWater(){
+    var n = parseInt(S.get(dk('water'), 0), 10) || 0;
+    $('waterVal').textContent = n;
+    $('waterMl').textContent = '약 ' + (n * 200) + 'ml';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-water]'), function(b){
+    b.addEventListener('click', function(){
+      var n = parseInt(S.get(dk('water'), 0), 10) || 0;
+      n += parseInt(b.getAttribute('data-water'), 10);
+      if(n < 0) n = 0;
+      if(n > 40) n = 40;
+      S.set(dk('water'), n);
+      renderWater();
+      flag('flag-daily');
+    });
+  });
+
+  $('condSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var v = b.getAttribute('data-v');
+    var cur = S.get(dk('cond'), 0);
+    var next = String(cur) === v ? 0 : parseInt(v, 10);
+    S.set(dk('cond'), next);
+    Array.prototype.forEach.call($('condSeg').children, function(x){
+      x.setAttribute('aria-pressed', next && x.getAttribute('data-v') === String(next) ? 'true' : 'false');
+    });
+    flag('flag-daily');
+  });
+
+  function bindText(id, key, flagId){
+    var el = $(id);
+    el.addEventListener('input', function(){
+      S.set(key(), el.value);
+      flag(flagId);
+    });
+  }
+  bindText('medMemo', function(){ return dk('medmemo'); }, 'flag-daily');
+  bindText('bowel', function(){ return dk('bowel'); }, 'flag-daily');
+  bindText('sleep', function(){ return dk('sleep'); }, 'flag-daily');
+  bindText('dailyMemo', function(){ return dk('memo'); }, 'flag-daily');
+
+  function loadDailyText(){
+    var date = dailyDate.value;
+    $('medMemo').value = S.get('cn.d.' + date + '.medmemo', '');
+    $('bowel').value = S.get('cn.d.' + date + '.bowel', '');
+    $('sleep').value = S.get('cn.d.' + date + '.sleep', '');
+    $('dailyMemo').value = S.get('cn.d.' + date + '.memo', '');
+    var cond = S.get('cn.d.' + date + '.cond', 0);
+    Array.prototype.forEach.call($('condSeg').children, function(x){
+      x.setAttribute('aria-pressed', cond && x.getAttribute('data-v') === String(cond) ? 'true' : 'false');
+    });
+    renderWater();
+    $('handoverBox').hidden = true;
+  }
+
+  function mealText(date, k){
+    var v = S.get('cn.d.' + date + '.meal.' + k, '');
+    return v ? MEAL_LABEL[v] : '기록 없음';
+  }
+  function buildHandover(){
+    var date = dailyDate.value;
+    var lines = [];
+    lines.push('[돌봄 인수인계] ' + date + ' (' + wd(date) + ')');
+    lines.push('────────────────────');
+    lines.push('· 식사  ' + MEALS.map(function(m){ return m.n + ' ' + mealText(date, m.k); }).join(' · '));
+    var w = parseInt(S.get('cn.d.' + date + '.water', 0), 10) || 0;
+    lines.push('· 수분  ' + (w ? w + '컵 (약 ' + (w*200) + 'ml)' : '기록 없음'));
+    var medTxt = MEDS.map(function(m){
+      var v = S.get('cn.d.' + date + '.med.' + m.k, -1);
+      return m.n + ' ' + (v === 1 ? '✓' : (v === 0 ? '아직' : '기록 없음'));
+    }).join(' · ');
+    lines.push('· 투약  ' + medTxt);
+    var mm = S.get('cn.d.' + date + '.medmemo', '');
+    if(mm.trim()) lines.push('        메모: ' + mm.trim().replace(/\n/g, ' / '));
+    var bowel = S.get('cn.d.' + date + '.bowel', '');
+    var sleep = S.get('cn.d.' + date + '.sleep', '');
+    lines.push('· 배변  ' + (bowel !== '' ? bowel + '회' : '기록 없음') + ' · 수면 ' + (sleep ? sleep : '기록 없음'));
+    var cond = S.get('cn.d.' + date + '.cond', 0);
+    lines.push('· 컨디션  ' + (cond ? COND[cond] : '기록 없음'));
+    var memo = S.get('cn.d.' + date + '.memo', '');
+    lines.push('· 특이사항');
+    if(memo.trim()){
+      memo.trim().split(/\n+/).forEach(function(t){ lines.push('  - ' + t.trim()); });
+    } else {
+      lines.push('  - 없음');
+    }
+    var vs = listVitals().filter(function(v){ return v.d === date; });
+    if(vs.length){
+      lines.push('· 오늘 수치');
+      vs.slice().reverse().forEach(function(v){
+        lines.push('  - ' + (v.t || '시간 미기록') + ' ' + vitalLine(v));
+      });
+    }
+    var q = listQuestions().filter(function(x){ return !x.asked; });
+    if(q.length){
+      lines.push('· 다음 진료에 물어볼 것 ' + q.length + '개 (진료 준비 탭)');
+    }
+    lines.push('────────────────────');
+    lines.push('기록: 돌봄 노트 (WINSOME STUDIO)');
+    return lines.join('\n');
+  }
+
+  $('makeHandover').addEventListener('click', function(){
+    $('handoverText').value = buildHandover();
+    $('handoverBox').hidden = false;
+    $('copyNote').hidden = true;
+    $('handoverText').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  function copyTextarea(ta, noteEl, btn){
+    var done = function(ok){
+      if(noteEl) noteEl.hidden = ok;
+      if(btn){
+        var old = btn.textContent;
+        btn.textContent = ok ? '복사됐어요' : '길게 눌러 복사';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){ done(true); }, function(){ done(legacyCopy(ta)); });
+    } else {
+      done(legacyCopy(ta));
+    }
+  }
+  function legacyCopy(ta){
+    try{
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      return document.execCommand('copy');
+    }catch(e){ return false; }
+  }
+
+  $('copyHandover').addEventListener('click', function(){
+    copyTextarea($('handoverText'), $('copyNote'), this);
+  });
+  $('saveHandover').addEventListener('click', function(){
+    var d = dailyDate.value;
+    downloadText('돌봄인수인계-' + d + '.txt', $('handoverText').value || buildHandover());
+  });
+
+  function downloadText(name, text){
+    try{
+      var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 1200);
+    }catch(e){}
+  }
+
+  /* ══ 2. 수치 노트 ═════════════════════ */
+  setDateInput('vDate', todayStr());
+  $('vTime').value = nowTime();
+
+  function listVitals(){
+    return S.keys('cn.v.').map(function(k){ return S.get(k, null); })
+      .filter(function(v){ return v && v.d; })
+      .sort(function(a, b){
+        if(a.d !== b.d) return a.d < b.d ? -1 : 1;
+        return (a.t || '') < (b.t || '') ? -1 : 1;
+      });
+  }
+  function vitalLine(v){
+    var p = [];
+    if(v.sys || v.dia) p.push('혈압 ' + (v.sys || '?') + '/' + (v.dia || '?'));
+    if(v.pulse) p.push('맥박 ' + v.pulse);
+    if(v.sugar) p.push('혈당 ' + v.sugar);
+    if(v.temp) p.push('체온 ' + v.temp + '℃');
+    if(v.weight) p.push('체중 ' + v.weight + 'kg');
+    return p.join(' · ') || '수치 없음';
+  }
+
+  function renderVitals(){
+    var box = $('vitalList');
+    var all = listVitals();
+    if(!all.length){
+      box.innerHTML = '<p class="empty">아직 적은 수치가 없어요. 잰 날에만 한 줄씩 남겨 보세요.</p>';
+      return;
+    }
+    box.innerHTML = '';
+    all.slice().reverse().forEach(function(v){
+      var el = document.createElement('div');
+      el.className = 'rec';
+      el.innerHTML =
+        '<div class="main">' +
+          '<div class="head"><span class="when">' + esc(shortDate(v.d)) + (v.t ? ' ' + esc(v.t) : '') + '</span>' +
+          (v.flag ? '<span class="chip clay">평소와 다름</span>' : '') + '</div>' +
+          '<div class="big">' + esc(vitalLine(v)) + '</div>' +
+          (v.memo ? '<div class="note">' + esc(v.memo) + '</div>' : '') +
+        '</div>' +
+        '<button class="x" type="button" aria-label="이 기록 지우기">✕</button>';
+      el.querySelector('.x').addEventListener('click', function(){
+        S.del('cn.v.' + v.id);
+        renderVitals();
+        flag('flag-vital');
+      });
+      box.appendChild(el);
+    });
+  }
+
+  $('addVital').addEventListener('click', function(){
+    var v = {
+      id: uid(),
+      d: $('vDate').value || todayStr(),
+      t: $('vTime').value || '',
+      sys: $('vSys').value.trim(),
+      dia: $('vDia').value.trim(),
+      pulse: $('vPulse').value.trim(),
+      sugar: $('vSugar').value.trim(),
+      temp: $('vTemp').value.trim(),
+      weight: $('vWeight').value.trim(),
+      memo: $('vMemo').value.trim(),
+      flag: false,
+      at: Date.now()
+    };
+    if(!v.sys && !v.dia && !v.pulse && !v.sugar && !v.temp && !v.weight){
+      var warn = $('vitalWarn');
+      warn.hidden = false;
+      warn.textContent = '수치를 하나 이상 적어 주세요. (예: 수축기 120, 이완기 80)';
+      return;
+    }
+    var s = parseFloat(v.sys), d = parseFloat(v.dia), g = parseFloat(v.sugar), tp = parseFloat(v.temp);
+    var unusual = (s >= 180) || (d >= 120) || (s && s < 90) || (g && g < 70) || (g > 300) || (tp >= 38.5);
+    v.flag = !!unusual;
+
+    S.set('cn.v.' + v.id, v);
+    renderVitals();
+    flag('flag-vital');
+
+    var warn2 = $('vitalWarn');
+    if(unusual){
+      warn2.hidden = false;
+      warn2.innerHTML = '평소 범위를 크게 벗어난 수치예요. 몸 상태가 좋지 않으면 <a href="tel:119">119</a>에 연락하거나 진료를 받으세요. (이 표시는 참고용이며 진단이 아니에요.)';
+    } else {
+      warn2.hidden = true;
+    }
+
+    $('vSys').value = ''; $('vDia').value = ''; $('vPulse').value = '';
+    $('vSugar').value = ''; $('vTemp').value = ''; $('vWeight').value = '';
+    $('vMemo').value = '';
+    $('vTime').value = nowTime();
+  });
+
+  function vitalExport(days){
+    var all = listVitals();
+    if(days){
+      var from = new Date(); from.setDate(from.getDate() - days + 1);
+      var fromStr = from.getFullYear() + '-' + p2(from.getMonth()+1) + '-' + p2(from.getDate());
+      all = all.filter(function(v){ return v.d >= fromStr; });
+    }
+    if(!all.length) return '기간 안에 기록된 수치가 없어요.';
+    var lines = ['[수치 기록] ' + (days ? '최근 ' + days + '일' : '전체'), '────────────────────'];
+    var last = '';
+    all.forEach(function(v){
+      if(v.d !== last){ lines.push(''); lines.push(shortDate(v.d) + ' (' + wd(v.d) + ')'); last = v.d; }
+      lines.push('  ' + (v.t || '--:--') + '  ' + vitalLine(v) + (v.memo ? '  / ' + v.memo : ''));
+    });
+    lines.push('────────────────────');
+    lines.push('이 기록은 진료 상담용 참고 자료이며 진단이 아닙니다.');
+    return lines.join('\n');
+  }
+  function showVitalExport(days){
+    $('vitalExport').value = vitalExport(days);
+    $('vitalExportBox').hidden = false;
+  }
+  $('vitalRange7').addEventListener('click', function(){ showVitalExport(7); });
+  $('vitalRange30').addEventListener('click', function(){ showVitalExport(30); });
+  $('vitalRangeAll').addEventListener('click', function(){ showVitalExport(0); });
+  $('copyVital').addEventListener('click', function(){ copyTextarea($('vitalExport'), null, this); });
+
+  /* ══ 3. 진료 준비 ═════════════════════ */
+  var visit = S.get('cn.visit', {d:'', where:''});
+  $('visitDate').value = visit.d || '';
+  $('visitWhere').value = visit.where || '';
+  function saveVisit(){ S.set('cn.visit', {d:$('visitDate').value, where:$('visitWhere').value}); flag('flag-visit'); }
+  $('visitDate').addEventListener('change', saveVisit);
+  $('visitWhere').addEventListener('input', saveVisit);
+
+  function listQuestions(){
+    return S.keys('cn.q.').map(function(k){ return S.get(k, null); })
+      .filter(function(q){ return q && q.text; })
+      .sort(function(a, b){ return (a.at || 0) - (b.at || 0); });
+  }
+
+  function renderQuestions(){
+    var list = listQuestions();
+    var open = list.filter(function(q){ return !q.asked; }).length;
+    $('qCount').textContent = open + '개 남음';
+    var box = $('qList');
+    box.innerHTML = '';
+    if(!list.length){
+      box.innerHTML = '<p class="empty">아직 질문이 없어요. 한 줄이면 충분해요.</p>';
+      return;
+    }
+    list.forEach(function(q){
+      var el = document.createElement('div');
+      el.className = 'rec';
+      el.innerHTML =
+        '<button class="tick" type="button" data-ask aria-pressed="' + (q.asked ? 'true' : 'false') + '" aria-label="물어봤어요로 표시">✓</button>' +
+        '<div class="main">' +
+          '<div class="qtext' + (q.asked ? ' done' : '') + '">' + esc(q.text) + '</div>' +
+          '<div style="margin-top:7px"><textarea data-ans placeholder="진료실에서 들은 답" style="min-height:56px;font-size:13.5px">' + esc(q.answer || '') + '</textarea></div>' +
+        '</div>' +
+        '<button class="x" type="button" aria-label="질문 지우기">✕</button>';
+      el.querySelector('[data-ask]').addEventListener('click', function(){
+        q.asked = q.asked ? 0 : 1;
+        S.set('cn.q.' + q.id, q);
+        renderQuestions();
+        flag('flag-visit');
+      });
+      var ans = el.querySelector('[data-ans]');
+      ans.addEventListener('input', function(){
+        q.answer = ans.value;
+        S.set('cn.q.' + q.id, q);
+        flag('flag-visit');
+      });
+      ans.addEventListener('input', function(){ ans.style.height = 'auto'; ans.style.height = ans.scrollHeight + 'px'; });
+      el.querySelector('.x').addEventListener('click', function(){
+        S.del('cn.q.' + q.id);
+        renderQuestions();
+        flag('flag-visit');
+      });
+      box.appendChild(el);
+    });
+  }
+
+  function addQuestion(text){
+    text = (text || '').trim();
+    if(!text) return;
+    var q = {id:uid(), text:text, asked:0, answer:'', at:Date.now()};
+    S.set('cn.q.' + q.id, q);
+    renderQuestions();
+    flag('flag-visit');
+  }
+  $('addQ').addEventListener('click', function(){
+    addQuestion($('qInput').value);
+    $('qInput').value = '';
+    $('qInput').focus();
+  });
+  $('qInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); addQuestion($('qInput').value); $('qInput').value = ''; }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qtpl]'), function(b){
+    b.addEventListener('click', function(){
+      $('qInput').value = b.getAttribute('data-qtpl');
+      $('qInput').focus();
+    });
+  });
+
+  /* ══ 4. 소중한 순간 ═══════════════════ */
+  setDateInput('mDate', todayStr());
+  var momentKind = '이야기';
+  $('mKindSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    momentKind = b.getAttribute('data-v');
+    Array.prototype.forEach.call($('mKindSeg').children, function(x){
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+  });
+
+  [['mFood','cn.food'],['mSong','cn.song'],['mStory','cn.story'],['mWish','cn.wish']].forEach(function(pair){
+    var el = $(pair[0]);
+    el.value = S.get(pair[1], '');
+    el.addEventListener('input', function(){ S.set(pair[1], el.value); flag('flag-moment'); });
+  });
+
+  function listMoments(){
+    return S.keys('cn.mom.').map(function(k){ return S.get(k, null); })
+      .filter(function(m){ return m && m.text; })
+      .sort(function(a, b){
+        if(a.d !== b.d) return a.d < b.d ? -1 : 1;
+        return (a.at || 0) - (b.at || 0);
+      });
+  }
+  function renderMoments(){
+    var list = listMoments();
+    $('mCount').textContent = list.length ? list.length + '개' : '아직 없음';
+    var box = $('mList');
+    box.innerHTML = '';
+    if(!list.length){
+      box.innerHTML = '<p class="empty">오늘의 작은 장면 하나를 남겨 보세요. 나중에 이 페이지가 제일 따뜻해집니다.</p>';
+      return;
+    }
+    list.slice().reverse().forEach(function(m){
+      var el = document.createElement('div');
+      el.className = 'rec';
+      el.innerHTML =
+        '<div class="main">' +
+          '<div class="head"><span class="when">' + esc(shortDate(m.d)) + '</span><span class="chip">' + esc(m.kind || '이야기') + '</span></div>' +
+          '<div class="note" style="font-size:13.5px;margin-top:6px">' + esc(m.text) + '</div>' +
+        '</div>' +
+        '<button class="x" type="button" aria-label="이 순간 지우기">✕</button>';
+      el.querySelector('.x').addEventListener('click', function(){
+        S.del('cn.mom.' + m.id);
+        renderMoments();
+        flag('flag-moment');
+      });
+      box.appendChild(el);
+    });
+  }
+  $('addMoment').addEventListener('click', function(){
+    var t = $('mText').value.trim();
+    if(!t){ $('mText').focus(); return; }
+    var m = {id:uid(), d:$('mDate').value || todayStr(), kind:momentKind, text:t, at:Date.now()};
+    S.set('cn.mom.' + m.id, m);
+    $('mText').value = '';
+    renderMoments();
+    flag('flag-moment');
+  });
+
+  var PROMPTS = [
+    '어릴 때 가장 좋아했던 장소는 어디였나요?',
+    '요즘 가장 자주 떠올리는 사람은 누구인가요?',
+    '꼭 한 번 더 먹어 보고 싶은 음식이 있나요?',
+    '내가 어렸을 때 어떤 아이였으면 좋겠다고 생각하셨나요?',
+    '요즘 밤에 무슨 생각을 하시나요?',
+    '가장 고마웠던 사람과 그 이유는요?',
+    '지금 창밖으로 무엇이 보이나요?',
+    '손을 잡고 있으면 마음이 편해지는 순간은 언제인가요?',
+    '내가 꼭 기억해 줬으면 하는 이야기가 있나요?',
+    '오늘 하루 중 제일 좋았던 순간은 언제였나요?',
+    '함께 듣고 싶은 노래가 있나요?',
+    '지금 곁에 있는 사람에게 전하고 싶은 한마디가 있나요?'
+  ];
+  function rollPrompt(){
+    $('promptCards').innerHTML = '<div class="softquote"><p>' + esc(PROMPTS[Math.floor(Math.random()*PROMPTS.length)]) + '</p><cite>대답을 들으면, 그대로 한 줄 적어 두세요</cite></div>';
+  }
+  $('rollPrompt').addEventListener('click', rollPrompt);
+
+  /* ══ 5. 마음 돌봄 ═════════════════════ */
+  var MOOD = [
+    '잠들기 어렵거나, 자다 깨서 아침에 피곤하다',
+    '사소한 일에도 짜증이 나거나 눈물이 난다',
+    '내 시간이 없고 숨 쉴 틈이 없다고 느낀다',
+    '도움을 청하고 싶어도 청하기 어렵다',
+    '아무것도 하기 싫고 몸이 무겁다'
+  ];
+  var MOOD_OPTS = [{v:0,n:'없음'},{v:1,n:'가끔'},{v:2,n:'자주'},{v:3,n:'매일'}];
+  var moodAns = [0,0,0,0,0];
+
+  (function buildMood(){
+    var box = $('moodItems');
+    MOOD.forEach(function(q, i){
+      var d = document.createElement('div');
+      d.className = 'mooditem';
+      d.innerHTML = '<p>' + esc(q) + '</p>';
+      var seg = document.createElement('div');
+      seg.className = 'seg tight4';
+      MOOD_OPTS.forEach(function(o){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = o.n;
+        b.setAttribute('aria-pressed', o.v === 0 ? 'true' : 'false');
+        b.addEventListener('click', function(){
+          moodAns[i] = o.v;
+          Array.prototype.forEach.call(seg.children, function(x){ x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+        });
+        seg.appendChild(b);
+      });
+      d.appendChild(seg);
+      box.appendChild(d);
+    });
+  })();
+
+  $('moodCheck').addEventListener('click', function(){
+    var total = moodAns.reduce(function(a, b){ return a + b; }, 0);
+    var rec = S.get('cn.mood.last', null);
+    var history = S.get('cn.mood.hist', []);
+    history.push({at: Date.now(), total: total});
+    if(history.length > 20) history = history.slice(-20);
+    S.set('cn.mood.hist', history);
+    S.set('cn.mood.last', {total: total, at: Date.now(), s: moodAns.slice()});
+
+    var html = '';
+    if(total <= 4){
+      html = '<strong>지금은 그럭저럭 버티고 있어요 (' + total + '/15)</strong>' +
+        '쌓인 피로가 적은 편이에요. 오늘의 좋은 리듬을 기억해 두세요. 잠깐의 산책이나 따뜻한 물 한 잔도 회복에 도움이 돼요.';
+    } else if(total <= 9){
+      html = '<strong>쉬는 틈이 필요한 때예요 (' + total + '/15)</strong>' +
+        '돌봄이 길어지면 누구나 이 지점을 지나요. 오늘 한 가지 일만 미루고 10분을 내 것으로 써 보세요. 이야기하고 싶다면 <a href="tel:129">129</a>에서 보호자 상담을 받을 수 있어요.';
+    } else {
+      html = '<strong>많이 지쳐 있어요 (' + total + '/15)</strong>' +
+        '혼자 견디지 않아도 돼요. 가까운 사람에게 오늘 하루만 도움을 청해 보시고, <a href="tel:15770199">1577-0199</a>(정신건강 위기상담)나 <a href="tel:129">129</a>로 이야기해 보세요. 스스로를 해치고 싶은 마음이 든다면 <a href="tel:109">109</a>로 지금 연락해 주세요.';
+    }
+    html += '<div style="margin-top:8px;font-size:11.5px;opacity:.8">이 결과는 진단이 아니라 스스로를 살피는 참고예요.</div>';
+    $('moodResult').innerHTML = '<div class="result">' + html + '</div>';
+    flag('flag-mood');
+  });
+  $('moodReset').addEventListener('click', function(){
+    moodAns = [0,0,0,0,0];
+    Array.prototype.forEach.call($('moodItems').querySelectorAll('.mooditem'), function(item){
+      Array.prototype.forEach.call(item.querySelectorAll('button'), function(b, i){
+        b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      });
+    });
+    $('moodResult').innerHTML = '';
+  });
+
+  /* 호흡 */
+  var B_PHASES = [
+    {k:'들이쉬기', s:4, scale:1},
+    {k:'잠깐 멈추기', s:2, scale:1},
+    {k:'내쉬기', s:6, scale:0.68}
+  ];
+  var bRunning = false, bIdx = 0, bTimer = null;
+  var orb = $('orb'), orbText = $('orbText'), bphase = $('bphase'), bBtn = $('breathBtn');
+  function runPhase(){
+    var p = B_PHASES[bIdx % B_PHASES.length];
+    orb.style.transitionDuration = p.s + 's';
+    orb.style.transform = 'scale(' + p.scale + ')';
+    bphase.textContent = p.k + ' · ' + p.s + '초';
+    var left = p.s;
+    orbText.textContent = left;
+    clearInterval(bTimer);
+    bTimer = setInterval(function(){
+      left--;
+      orbText.textContent = left > 0 ? left : '';
+      if(left <= 0){
+        clearInterval(bTimer);
+        if(!bRunning) return;
+        bIdx++;
+        runPhase();
+      }
+    }, 1000);
+  }
+  function stopBreath(){
+    bRunning = false;
+    clearInterval(bTimer);
+    bBtn.textContent = '호흡 시작하기';
+    bphase.textContent = '4초 들이쉬고, 6초 내쉬기';
+    orb.textContent = '';
+    orb.appendChild(orbText);
+    orbText.textContent = '시작';
+    orb.style.transitionDuration = '1.2s';
+    orb.style.transform = 'scale(0.7)';
+  }
+  bBtn.addEventListener('click', function(){
+    if(bRunning){ stopBreath(); return; }
+    bRunning = true;
+    bBtn.textContent = '호흡 멈추기';
+    bIdx = 0;
+    runPhase();
+  });
+
+  /* 위로 한마디 */
+  var QUOTES = [
+    '오늘 하루를 버틴 것만으로 충분히 잘하고 있어요.',
+    '돌보는 사람도 돌봄을 받아야 오래 갈 수 있어요.',
+    '완벽한 돌봄보다, 끊기지 않는 곁이 더 따뜻해요.',
+    '지금 느끼는 지침은 약함이 아니라 오래 애쓴 흔적이에요.',
+    '잠깐 쉬어도 사랑은 줄지 않아요.',
+    '말하지 못한 마음이 있다면, 오늘 누군가에게 한 줄만 꺼내 보세요.',
+    '당신이 오늘 해 둔 일은 아무도 못 본 자리에서도 남아 있어요.',
+    '내일의 나를 위해, 오늘은 물 한 잔과 열 분의 숨을 챙겨 주세요.',
+    '돌봄은 혼자 하는 일이 아니에요. 도움을 청하는 것도 돌봄이에요.',
+    '웃는 날과 우는 날이 번갈아 와도, 곁에 있었다는 사실은 변하지 않아요.'
+  ];
+  function rollQuote(){
+    $('quoteBox').innerHTML = '<p>' + esc(QUOTES[Math.floor(Math.random()*QUOTES.length)]) + '</p>';
+    $('quoteBox').appendChild(document.createElement('cite')).textContent = '돌봄 노트 · 오늘의 한마디';
+  }
+  $('rollQuote').addEventListener('click', rollQuote);
+
+  /* ══ 내려받기 ═════════════════════════ */
+  $('exportAll').addEventListener('click', function(){
+    var out = [];
+    out.push('돌봄 노트 기록');
+    out.push('내려받은 날: ' + todayStr() + ' ' + nowTime());
+    out.push('════════════════════');
+
+    var dates = S.keys('cn.d.').map(function(k){ return k.split('.')[2]; })
+      .filter(function(v, i, a){ return v && /^\d{4}-\d{2}-\d{2}$/.test(v) && a.indexOf(v) === i; })
+      .sort();
+    out.push('');
+    out.push('[오늘의 돌봄]');
+    if(!dates.length){
+      out.push('기록 없음');
+    } else {
+      dates.slice().reverse().forEach(function(date){
+        out.push('');
+        out.push('· ' + date + ' (' + wd(date) + ')');
+        out.push('  식사: ' + MEALS.map(function(m){ return m.n + ' ' + mealText(date, m.k); }).join(' / '));
+        var w = parseInt(S.get('cn.d.' + date + '.water', 0), 10) || 0;
+        out.push('  수분: ' + (w ? w + '컵' : '기록 없음'));
+        out.push('  투약: ' + MEDS.map(function(m){
+          var v = S.get('cn.d.' + date + '.med.' + m.k, -1);
+          return m.n + ' ' + (v === 1 ? '✓' : (v === 0 ? '아직' : '-'));
+        }).join(' / '));
+        var mm = S.get('cn.d.' + date + '.medmemo', '');
+        if(mm.trim()) out.push('  투약 메모: ' + mm.trim().replace(/\n/g, ' / '));
+        var cond = S.get('cn.d.' + date + '.cond', 0);
+        out.push('  배변: ' + (S.get('cn.d.' + date + '.bowel', '') || '-') + '회 / 수면: ' + (S.get('cn.d.' + date + '.sleep', '') || '-') + ' / 컨디션: ' + (cond ? COND[cond] : '-'));
+        var memo = S.get('cn.d.' + date + '.memo', '');
+        if(memo.trim()) out.push('  특이사항: ' + memo.trim().replace(/\n/g, ' / '));
+      });
+    }
+
+    out.push('');
+    out.push('[수치 기록]');
+    out.push(vitalExport(0));
+
+    out.push('');
+    out.push('[진료 준비]');
+    var vv = S.get('cn.visit', {d:'', where:''});
+    out.push('  다음 진료: ' + (vv.d || '미정') + ' ' + (vv.where || ''));
+    var qs = listQuestions();
+    if(!qs.length) out.push('  질문 없음');
+    qs.forEach(function(q){
+      out.push('  ' + (q.asked ? '[✓] ' : '[ ] ') + q.text + (q.answer ? '\n      답: ' + q.answer.replace(/\n/g, ' / ') : ''));
+    });
+
+    out.push('');
+    out.push('[소중한 순간]');
+    out.push('  좋아하는 음식: ' + (S.get('cn.food','') || '-'));
+    out.push('  좋아하는 노래: ' + (S.get('cn.song','') || '-'));
+    out.push('  나누고 싶은 이야기: ' + (S.get('cn.story','') || '-'));
+    out.push('  작은 소망: ' + (S.get('cn.wish','') || '-'));
+    var ms = listMoments();
+    if(!ms.length) out.push('  남긴 순간 없음');
+    ms.forEach(function(m){ out.push('  · ' + m.d + ' [' + (m.kind || '') + '] ' + m.text.replace(/\n/g, ' / ')); });
+
+    out.push('');
+    out.push('[마음 돌봄]');
+    var last = S.get('cn.mood.last', null);
+    out.push('  최근 체크: ' + (last ? last.total + '/15 (' + new Date(last.at).toLocaleDateString('ko-KR') + ')' : '기록 없음'));
+
+    out.push('');
+    out.push('────────────────────');
+    out.push('© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)');
+
+    downloadText('돌봄노트-' + todayStr() + '.txt', out.join('\n'));
+  });
+
+  /* ── 시작 ───────────────────────────── */
+  renderMeals();
+  renderMeds();
+  loadDailyText();
+  renderVitals();
+  renderQuestions();
+  renderMoments();
+  rollPrompt();
+  rollQuote();
+  try{ orb.textContent = ''; orb.appendChild(orbText); }catch(e){}
+})();
+</script>
+</body>
+</html>

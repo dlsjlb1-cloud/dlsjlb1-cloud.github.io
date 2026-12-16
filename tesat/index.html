@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F2E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta name="description" content="한경 TESAT(테셋) 독학용 핵심 퀴즈·오답노트·플래시카드. 경제이론·시사경제·경영·상황판단 3영역 22문항, 틀린 문제 자동 수집과 300점 환산 예상 등급.">
+<title>테셋 독학 · 핵심 퀴즈 &amp; 오답노트</title>
+<meta property="og:title" content="테셋 독학 · 핵심 퀴즈 &amp; 오답노트">
+<meta property="og:description" content="경제이론·시사경제·경영·상황판단 22문항, 자동 오답노트, 필수 용어 플래시카드 15장, 300점 환산 예상 등급.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314614B'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='%23F7F2E7' font-family='sans-serif' font-weight='700'%3E%ED%85%8C%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F7F2E7; --paper-2:#FBF7EE; --card:#FFFDF8;
+  --ink:#191712; --ink-2:#4E493F; --ink-3:#877F6E;
+  --rule:#DED3BC; --rule-2:#C3B69A;
+  --accent:#14614B; --accent-soft:#E7F1EA; --accent-ink:#0E4536;
+  --bad:#9C3327; --bad-soft:#F9EAE6;
+  --gold:#A97D22; --gold-soft:#F6EBCE;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+  --serif:"Hahmlet","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:14px;
+  --shadow:0 14px 30px -26px rgba(52,40,16,.85);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#131210; --paper-2:#181612; --card:#1C1A15;
+    --ink:#F1EADB; --ink-2:#C3BAA7; --ink-3:#8C8472;
+    --rule:#332F26; --rule-2:#4A4538;
+    --accent:#68C4A6; --accent-soft:#152B25; --accent-ink:#8DD8BE;
+    --bad:#E68A79; --bad-soft:#2C1B18;
+    --gold:#E2B964; --gold-soft:#2A2314;
+    --shadow:0 16px 32px -26px rgba(0,0,0,.95);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; padding:0;
+  font-family:var(--sans); color:var(--ink);
+  font-size:16px; line-height:1.62; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  background:
+    radial-gradient(120% 70% at 50% -20%, rgba(169,125,34,.10), transparent 62%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(120,100,60,.035) 27px 28px),
+    var(--paper);
+  background-attachment:fixed;
+}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px 24px;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1 0 auto}
+@media (min-width:760px){ .wrap{max-width:820px;padding:0 24px 40px} .mast h1{font-size:46px} }
+
+/* ── 마스트헤드 ─────────────────── */
+.mast{padding:20px 0 0;border-bottom:2px solid var(--ink);margin-bottom:0}
+.mast-top{display:flex;justify-content:space-between;gap:10px;font:600 10px/1.4 var(--mono);
+  letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;padding-bottom:10px}
+.mast h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.08;
+  margin:6px 0 6px;letter-spacing:-.045em}
+.mast h1 span{color:var(--accent)}
+.mast-sub{margin:0 0 10px;font-size:13.5px;color:var(--ink-2);font-weight:600;letter-spacing:0}
+.mast-dek{margin:0 0 14px;font-size:13px;line-height:1.7;color:var(--ink-3)}
+.mast-dek b{color:var(--ink-2);font-weight:600}
+.mast-dek .nb{white-space:nowrap}
+.ticker{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;row-gap:4px;
+  border-top:1px solid var(--rule);padding:9px 0 11px;font-size:12.5px;color:var(--ink-2)}
+.ticker b{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);letter-spacing:0}
+.ticker i{color:var(--rule-2);font-style:normal;font-size:10px}
+@media (min-width:760px){
+  .mast h1{font-size:46px}
+  .mast-sub{font-size:15px}
+  .mast-dek{font-size:13.5px;max-width:660px}
+  .ticker{font-size:13px}
+}
+
+/* ── 탭 ─────────────────────────── */
+.tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;background:var(--paper);border-bottom:1px solid var(--rule);margin:0 -16px;padding:0 12px}
+@media (min-width:760px){ .tabs{margin:0 -24px;padding:0 20px} }
+.tab{appearance:none;border:0;background:none;font-family:var(--sans);font-size:13.5px;font-weight:600;
+  color:var(--ink-3);padding:13px 4px 11px;cursor:pointer;
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s;letter-spacing:-.02em}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tab:active{opacity:.7}
+
+main{padding-top:18px}
+.view[hidden]{display:none}
+
+/* ── 영역 선택 칩 ────────────────── */
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.chip{appearance:none;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink-2);
+  background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:8px 4px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:all .15s;
+  letter-spacing:-.03em;white-space:nowrap;min-width:0}
+.chip b{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--ink-3)}
+@media (min-width:520px){ .areas{gap:8px} .chip{font-size:12.5px} }
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper-2)}
+.chip.on b{color:var(--paper-2);opacity:.7}
+
+/* ── 퀴즈 카드 ───────────────────── */
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--gold-soft);border:1px solid var(--rule);border-radius:10px;
+  padding:9px 12px;margin-bottom:12px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.modebar[hidden]{display:none}
+.modebar button{appearance:none;border:0;background:none;font:inherit;font-size:12px;color:var(--accent);
+  font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+
+.qcard{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);
+  padding:16px 16px 14px;box-shadow:var(--shadow)}
+@media (min-width:760px){ .qcard{padding:22px 24px 20px} }
+
+.qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:11px;
+  border-bottom:1px solid var(--rule);margin-bottom:14px}
+.qno{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.02em}
+.tag{font-size:11px;font-weight:700;letter-spacing:-.01em;color:var(--accent-ink);
+  background:var(--accent-soft);border-radius:5px;padding:3px 7px}
+.pts{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-left:auto}
+.star{appearance:none;border:0;background:none;font-size:19px;line-height:1;color:var(--rule-2);
+  cursor:pointer;padding:2px 0 2px 8px;transition:color .15s,transform .12s}
+.star.on{color:var(--gold)}
+.star:active{transform:scale(.88)}
+
+.qstem{font-size:17px;line-height:1.66;font-weight:600;margin:0 0 14px;letter-spacing:-.025em}
+@media (min-width:760px){ .qstem{font-size:18px} }
+.qbranch{font-size:14.5px;line-height:1.7;color:var(--ink-2);margin:10px 0 0;font-weight:400}
+
+.qtable{overflow-x:auto;margin:0 0 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper-2)}
+.qtable table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.qtable th,.qtable td{border-bottom:1px solid var(--rule);padding:7px 5px;text-align:center;
+  word-break:keep-all;line-height:1.4}
+.qtable th{font-size:11px;font-weight:700;color:var(--ink-2);background:rgba(120,100,60,.05)}
+.qtable tr:last-child td{border-bottom:0}
+.qtable td:first-child,.qtable th:first-child{font-weight:700;color:var(--ink)}
+@media (min-width:480px){ .qtable table{font-size:13px} .qtable th,.qtable td{padding:8px 7px} }
+
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{appearance:none;display:flex;gap:11px;width:100%;text-align:left;align-items:flex-start;
+  padding:12px 13px;border:1px solid var(--rule);border-radius:11px;background:var(--card);
+  color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.58;font-weight:400;
+  cursor:pointer;letter-spacing:-.02em;transition:border-color .15s,background .15s,transform .12s}
+.opt:hover{border-color:var(--rule-2)}
+.opt:active{transform:scale(.995)}
+.opt .ltr{flex:0 0 21px;height:21px;border-radius:50%;border:1px solid var(--rule-2);
+  display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:600;
+  color:var(--ink-3);margin-top:2px;transition:all .15s}
+.opt.right{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right .ltr{background:var(--accent);border-color:var(--accent);color:var(--paper-2)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .ltr{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.62}
+
+.why{margin-top:15px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  border-radius:0 11px 11px 0;padding:13px 14px}
+.why.wrong{border-left-color:var(--bad);background:var(--bad-soft)}
+.why[hidden]{display:none}
+.why-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.why-badge{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--accent-ink);
+  background:var(--card);border-radius:4px;padding:2px 6px;font-family:var(--mono)}
+.why.wrong .why-badge{color:var(--bad)}
+.verdict{font-size:13px;font-weight:700;color:var(--accent-ink)}
+.why.wrong .verdict{color:var(--bad)}
+.why-body{font-size:14px;line-height:1.72;color:var(--ink-2);letter-spacing:-.02em}
+.why-body b{color:var(--ink);font-weight:700}
+.tip{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule-2);
+  font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.tip em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  color:var(--gold);font-weight:700;margin-right:6px}
+.why-act{margin-top:12px}
+.why-act[hidden]{display:none}
+
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;
+  padding-top:13px;border-top:1px solid var(--rule)}
+.qcount{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.btn{appearance:none;font-family:var(--sans);font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+  color:var(--paper-2);background:var(--ink);border:1px solid var(--ink);border-radius:9px;
+  padding:9px 15px;cursor:pointer;transition:opacity .15s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.3;cursor:default}
+.btn.ghost{background:none;color:var(--ink-2);border-color:var(--rule-2)}
+.btn.mini{font-size:12px;padding:7px 11px;border-radius:8px}
+.pbar{height:3px;background:var(--rule);border-radius:99px;overflow:hidden;margin:0 0 13px}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+
+/* ── 오답노트 ───────────────────── */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:10px;
+  overflow:hidden;margin-bottom:12px;background:var(--card)}
+.segbtn{appearance:none;border:0;background:none;font-family:var(--sans);font-size:13px;font-weight:600;
+  color:var(--ink-2);padding:11px 6px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  gap:6px;letter-spacing:-.02em}
+.segbtn + .segbtn{border-left:1px solid var(--rule)}
+.segbtn.on{background:var(--ink);color:var(--paper-2)}
+.segbtn b{font-family:var(--mono);font-size:11px;font-weight:500;opacity:.75}
+.hint{margin:0 0 12px;font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+.notebtns{display:flex;gap:8px;margin-bottom:16px}
+.notelist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.noteitem{width:100%;text-align:left;appearance:none;display:flex;gap:11px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;cursor:pointer;
+  font-family:var(--sans);color:var(--ink);transition:border-color .15s}
+.noteitem:hover{border-color:var(--rule-2)}
+.noteitem .nno{font-family:var(--mono);font-size:11px;color:var(--ink-3);padding-top:2px;flex:0 0 auto}
+.noteitem .ntext{min-width:0}
+.noteitem .ntag{display:block;font-size:10.5px;font-weight:700;color:var(--accent-ink);margin-bottom:3px}
+.noteitem .ntag.s{color:var(--gold)}
+.noteitem .nstem{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:13.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.02em}
+.noteitem .nstem .dot{color:var(--ink-3)}
+.empty{background:var(--card);border:1px dashed var(--rule-2);border-radius:12px;padding:26px 18px;
+  text-align:center;color:var(--ink-3);font-size:13.5px;line-height:1.7}
+.empty b{display:block;color:var(--ink-2);font-size:14.5px;margin-bottom:5px}
+
+/* ── 플래시카드 ──────────────────── */
+.fchd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.fchd h2{font-family:var(--serif);font-size:19px;margin:0;font-weight:600;letter-spacing:-.03em}
+.fchd span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.fc{perspective:1400px;margin-bottom:14px}
+.fc-inner{position:relative;height:clamp(240px,38vh,310px);transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.3,.85,.32,1);cursor:pointer}
+.fc.flip .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid var(--rule);border-radius:16px;background:var(--card);box-shadow:var(--shadow);
+  padding:20px 18px;display:flex;flex-direction:column;overflow:hidden}
+.fc-front{align-items:center;justify-content:center;text-align:center;
+  background-image:radial-gradient(90% 70% at 50% 0%, rgba(169,125,34,.08), transparent 70%)}
+.fclabel{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ink-3);
+  text-transform:uppercase;margin-bottom:10px}
+.fc-term-mini{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);
+  margin:0 0 9px;letter-spacing:-.035em}
+.fc-front h3{font-family:var(--serif);font-size:27px;line-height:1.35;margin:0;font-weight:600;
+  letter-spacing:-.035em}
+@media (min-width:760px){ .fc-front h3{font-size:32px} }
+.fchint{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--ink-3)}
+.fc-back{transform:rotateY(180deg);overflow-y:auto;justify-content:center}
+.fc-back .fclabel{color:var(--accent-ink)}
+.fc-body{font-size:14.5px;line-height:1.75;color:var(--ink-2);letter-spacing:-.02em}
+.fc-body b{color:var(--ink);font-weight:700}
+.fc-point{margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule-2);font-size:12.5px;
+  line-height:1.6;color:var(--ink-2)}
+.fc-point em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  color:var(--gold);font-weight:700;margin-right:5px}
+.fcctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px}
+.fcctl .btn{width:100%;text-align:center;padding:10px 4px;font-size:13px}
+.fcrow{display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--rule);display:block}
+.dots i.k{background:var(--gold)}
+.dots i.cur{background:var(--accent);transform:scale(1.35)}
+
+/* ── 성적표 ─────────────────────── */
+.stampwrap{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--rule);
+  border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.stamp{flex:0 0 auto;width:96px;height:96px;border-radius:50%;border:2px dashed var(--accent);
+  display:grid;place-items:center;transform:rotate(-6deg);background:var(--accent-soft);text-align:center}
+.stamp b{display:block;font-family:var(--serif);font-size:29px;line-height:1;color:var(--accent-ink);
+  font-weight:700;letter-spacing:-.04em}
+.stamp span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--accent-ink);
+  margin-top:4px;opacity:.85}
+.stampinfo{min-width:0}
+.stampinfo .big{font-family:var(--mono);font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.stampinfo .big small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink-3);
+  margin-left:3px;letter-spacing:0}
+.stampinfo p{margin:5px 0 0;font-size:12px;line-height:1.55;color:var(--ink-3)}
+
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:11px;padding:12px 13px}
+.stat span{display:block;font-size:11px;font-weight:600;color:var(--ink-3);margin-bottom:3px;letter-spacing:-.01em}
+.stat b{font-family:var(--mono);font-size:20px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.stat b small{font-family:var(--sans);font-size:11px;color:var(--ink-3);font-weight:600;margin-left:2px}
+@media (min-width:760px){ .statgrid{grid-template-columns:repeat(4,1fr)} }
+
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:15px;
+  margin-bottom:12px}
+.panel h3{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);
+  text-transform:uppercase;font-family:var(--mono)}
+.abar{margin-bottom:12px}
+.abar:last-child{margin-bottom:0}
+.abar .abtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+.abar .abtop span{font-size:13px;font-weight:600;color:var(--ink-2)}
+.abar .abtop b{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink)}
+.abar .abtop b em{font-style:normal;font-size:10.5px;color:var(--ink-3);font-weight:500;margin-left:4px}
+.bar{height:7px;background:var(--rule);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.bar i.low{background:var(--bad)}
+.abnote{margin:5px 0 0;font-size:11.5px;color:var(--ink-3)}
+.disc{font-size:11.5px;line-height:1.7;color:var(--ink-3);border-top:1px solid var(--rule);
+  padding-top:12px;margin:0 0 14px}
+.disc b{color:var(--ink-2)}
+
+@media (min-width:820px){
+  #view-stat{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+  #view-stat .stampwrap,#view-stat .statgrid,#view-stat .disc,#view-stat .notebtns{grid-column:1/-1}
+  #view-stat .statgrid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ── 푸터 ───────────────────────── */
+.foot{border-top:2px solid var(--ink);margin-top:26px;padding:16px 0 calc(26px + env(safe-area-inset-bottom))}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:0 0 10px;
+  font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+.foot-links a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-2);
+  padding-bottom:1px}
+.foot-links a:active{opacity:.6}
+.foot-links span{color:var(--rule-2);font-size:10px}
+.copy{margin:0;font-size:11px;letter-spacing:.02em;color:var(--ink-3);font-family:var(--mono)}
+
+/* ── 토스트 ─────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:var(--ink);color:var(--paper-2);font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  padding:9px 15px;border-radius:99px;box-shadow:0 12px 26px -14px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:60;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .fc-inner{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="mast-top">
+      <span>Winsome Study Desk</span>
+      <span id="today">오늘</span>
+    </div>
+    <h1>테셋 독학<span>.</span></h1>
+    <p class="mast-sub">TESAT 경제이해력 검증시험 · 핵심 퀴즈 &amp; 오답노트</p>
+    <p class="mast-dek">한경 TESAT은 <b class="nb">경제이론·시사경제·경영·상황판단</b> 3영역, <b class="nb">80문항·100분·300점 만점</b>을
+      S~5급으로 평가합니다. 그 3영역에서 뽑은 <b>22문항</b>과 필수 용어 <b>15장</b>으로 오늘의 실력을 가늠해 보세요.</p>
+    <div class="ticker">
+      <span>정답률 <b id="tkAcc">—</b></span><i>◆</i>
+      <span>예상 등급 <b id="tkGrade">—</b></span><i>◆</i>
+      <span>오답 <b id="tkWrong">0</b></span><i>◆</i>
+      <span>★ <b id="tkStar">0</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="학습 메뉴">
+    <button class="tab on" role="tab" aria-selected="true" data-view="quiz">퀴즈</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="note">오답노트</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="card">플래시카드</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="stat">성적표</button>
+  </nav>
+
+  <main>
+    <!-- ── 퀴즈 ── -->
+    <section class="view" id="view-quiz" role="tabpanel" aria-label="퀴즈">
+      <div class="areas" id="areaChips">
+        <button class="chip on" data-area="all">전체 <b id="cAll">22</b></button>
+        <button class="chip" data-area="theory">경제이론 <b id="cTheory">8</b></button>
+        <button class="chip" data-area="biz">시사·경영 <b id="cBiz">8</b></button>
+        <button class="chip" data-area="case">상황판단 <b id="cCase">6</b></button>
+      </div>
+      <div class="modebar" id="modeBar" hidden>
+        <span id="modeText">오답 다시 풀기</span>
+        <button id="modeExit" type="button">전체 문제로</button>
+      </div>
+      <div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
+      <article class="qcard">
+        <div class="qtop">
+          <span class="qno" id="qNo">Q.01</span>
+          <span class="tag" id="qArea">경제이론</span>
+          <span class="pts" id="qPts">3점</span>
+          <button class="star" id="qStar" type="button" aria-label="이 문제 북마크" aria-pressed="false">★</button>
+        </div>
+        <h2 class="qstem" id="qStem"></h2>
+        <div class="qtable" id="qTable" hidden></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="why" id="qWhy" hidden>
+          <div class="why-h">
+            <span class="why-badge">해설</span>
+            <span class="verdict" id="qVerdict"></span>
+          </div>
+          <div class="why-body" id="qWhyBody"></div>
+          <div class="tip" id="qTip"></div>
+          <div class="why-act" id="qRedoWrap" hidden>
+            <button class="btn ghost mini" id="qRedo" type="button">이 문제 다시 풀기</button>
+          </div>
+        </div>
+        <div class="qnav">
+          <button class="btn ghost" id="qPrev" type="button">← 이전</button>
+          <span class="qcount" id="qCount">1 / 22</span>
+          <button class="btn" id="qNext" type="button">다음 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ── 오답노트 ── -->
+    <section class="view" id="view-note" role="tabpanel" aria-label="오답노트" hidden>
+      <div class="seg" id="noteSeg">
+        <button class="segbtn on" type="button" data-note="wrong">오답노트 <b id="nWrong">0</b></button>
+        <button class="segbtn" type="button" data-note="star">★ 모은 문제 <b id="nStar">0</b></button>
+      </div>
+      <p class="hint" id="noteHint">틀린 문제가 자동으로 쌓입니다. 다시 풀어 맞히면 목록에서 사라져요.</p>
+      <div class="notebtns">
+        <button class="btn" id="btnRetry" type="button">다시 풀기</button>
+        <button class="btn ghost mini" id="btnClearNote" type="button">목록 비우기</button>
+      </div>
+      <ul class="notelist" id="noteList"></ul>
+    </section>
+
+    <!-- ── 플래시카드 ── -->
+    <section class="view" id="view-card" role="tabpanel" aria-label="플래시카드" hidden>
+      <div class="fchd">
+        <h2>필수 경제·시사 용어</h2>
+        <span id="fcCount">1 / 15</span>
+      </div>
+      <div class="fc" id="fc">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <span class="fclabel">Term</span>
+            <h3 id="fcTerm">기회비용</h3>
+            <p class="fchint">카드를 눌러 뜻 보기 →</p>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fclabel">뜻 · 시험 포인트</span>
+            <p class="fc-term-mini" id="fcTermBack">기회비용</p>
+            <div class="fc-body" id="fcBody"></div>
+            <div class="fc-point" id="fcPoint"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fcctl">
+        <button class="btn ghost" id="fcPrev" type="button">← 이전</button>
+        <button class="btn" id="fcFlip" type="button">뒤집기</button>
+        <button class="btn ghost" id="fcNext" type="button">다음 →</button>
+      </div>
+      <div class="fcrow">
+        <button class="btn ghost mini" id="fcShuffle" type="button">순서 섞기</button>
+        <button class="btn ghost mini" id="fcKnown" type="button" aria-pressed="false">외운 카드 ✓</button>
+      </div>
+      <div class="dots" id="fcDots" aria-hidden="true"></div>
+    </section>
+
+    <!-- ── 성적표 ── -->
+    <section class="view" id="view-stat" role="tabpanel" aria-label="성적표" hidden>
+      <div class="stampwrap">
+        <div class="stamp"><div><b id="stGrade">—</b><span>예상 등급</span></div></div>
+        <div class="stampinfo">
+          <div class="big"><span id="stScore">—</span> <small>/ 300점 환산</small></div>
+          <p id="stSummary">아직 푼 문제가 없습니다. 퀴즈 탭에서 첫 문제를 풀어 보세요.</p>
+        </div>
+      </div>
+
+      <div class="statgrid">
+        <div class="stat"><span>푼 문항</span><b id="sDone">0<small>/22</small></b></div>
+        <div class="stat"><span>맞은 문항</span><b id="sRight">0</b></div>
+        <div class="stat"><span>정답률</span><b id="sAcc">—</b></div>
+        <div class="stat"><span>외운 카드</span><b id="sKnown">0<small>/15</small></b></div>
+      </div>
+
+      <div class="panel">
+        <h3>영역별 정답률</h3>
+        <div class="abar">
+          <div class="abtop"><span>경제이론</span><b id="bTheoryV">—</b></div>
+          <div class="bar"><i id="bTheory" style="width:0%"></i></div>
+          <p class="abnote">30문항 · 100점 (3점 20문항 + 4점 10문항)</p>
+        </div>
+        <div class="abar">
+          <div class="abtop"><span>시사경제·경영</span><b id="bBizV">—</b></div>
+          <div class="bar"><i id="bBiz" style="width:0%"></i></div>
+          <p class="abnote">30문항 · 100점 (정책·통계, 상식·용어, 회계·재무)</p>
+        </div>
+        <div class="abar">
+          <div class="abtop"><span>상황판단</span><b id="bCaseV">—</b></div>
+          <div class="bar"><i id="bCase" style="width:0%"></i></div>
+          <p class="abnote">20문항 · 100점 (자료해석·이슈분석·의사결정, 문항당 5점)</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>다음 할 일</h3>
+        <p class="abnote" id="nextStep">퀴즈를 풀면 오답이 자동으로 쌓이고, 여기서 약한 영역을 확인할 수 있습니다.</p>
+      </div>
+
+      <p class="disc">※ TESAT 등급 기준(300점 만점): <b>S 270~300 · 1급 240~269 · 2급 210~239 · 3급 180~209 · 4급 150~179 · 5급 120~149</b>.
+        이 앱의 점수는 푼 문항의 배점을 300점으로 환산한 <b>연습용 추정치</b>이며 공식 성적이 아닙니다.
+        문항은 실제 출제 경향을 참고해 직접 만든 학습용 문제로, 기출문제가 아닙니다.</p>
+
+      <div class="notebtns">
+        <button class="btn ghost mini" id="btnReset" type="button">모든 기록 지우기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-links">
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그</a><span>◆</span>
+      <a href="https://www.instagram.com/winsome_vlog/" target="_blank" rel="noopener">인스타그램</a><span>◆</span>
+      <a href="https://m.blog.naver.com/winsome95_" target="_blank" rel="noopener">네이버 클립</a><span>◆</span>
+      <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">유튜브</a><span>◆</span>
+      <a href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">스레드</a>
+    </p>
+    <p class="copy">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ───────────── 데이터 ───────────── */
+  var AREA = {
+    theory: { name: '경제이론', exam: '30문항 · 100점' },
+    biz:    { name: '시사경제·경영', exam: '30문항 · 100점' },
+    case:   { name: '상황판단', exam: '20문항 · 100점' }
+  };
+
+  var QS = [
+    /* ══ 경제이론 ══ */
+    {
+      id: 't1', area: 'theory', pts: 3,
+      stem: '대학생 A는 방학 동안 할 일로 ① 아르바이트(월 80만원), ② 인턴십(월 50만원, 실무 경험), ③ 자격증 공부(교재비 20만원, 미래 수익 기대)를 두고 고민하다 인턴십을 선택했다. 이 선택의 기회비용으로 가장 적절한 것은?',
+      opts: [
+        '인턴십 기간에 지출한 교통비와 식비',
+        '아르바이트로 벌 수 있었던 월 80만원',
+        '자격증 공부에 들었을 교재비 20만원',
+        '세 가지 대안의 가치를 모두 합한 금액',
+        '인턴십이 주는 실무 경험의 가치'
+      ],
+      answer: 1,
+      why: '기회비용은 <b>선택 때문에 포기한 대안 가운데 가장 가치가 큰 하나</b>입니다. 여기서는 아르바이트 수입 80만원이 가장 큰 포기 가치이므로 이것이 인턴십의 기회비용입니다. 교통비·식비처럼 실제로 지출하는 돈은 회계적 비용이고, 자격증 공부를 하지 않았으므로 교재비 20만원은 발생하지 않았습니다. 포기한 대안을 모두 더하는 것도 아닙니다.',
+      tip: '기회비용 = 포기한 대안 중 최선의 하나. 여러 대안을 합치지 않고, 실제 지출과도 구분합니다.'
+    },
+    {
+      id: 't2', area: 'theory', pts: 3,
+      stem: '어느 상품의 가격이 10% 올랐더니 판매량이 20% 줄었다. 이 상품에 대한 설명으로 옳은 것은?',
+      opts: [
+        '수요가 탄력적이어서 가격을 올리면 판매 수입이 줄어든다',
+        '수요가 비탄력적이어서 가격을 올리면 판매 수입이 늘어난다',
+        '수요의 가격탄력성이 1인 단위탄력적 상품이다',
+        '대체재가 거의 없는 필수품일 가능성이 크다',
+        '가격을 더 올릴수록 판매 수입이 계속 늘어난다'
+      ],
+      answer: 0,
+      why: '수요의 가격탄력성은 <b>수요량 변화율 ÷ 가격 변화율</b>로 20% ÷ 10% = 2입니다. 1보다 크므로 수요가 탄력적입니다. 탄력적인 상품은 가격을 올릴 때 판매량이 더 크게 줄어 <b>판매 수입(가격×판매량)이 감소</b>합니다. 가격이 1.1배, 판매량이 0.8배가 되면 수입은 0.88배가 됩니다.',
+      tip: '|E| > 1 탄력 → 가격↑ 수입↓ / |E| < 1 비탄력 → 가격↑ 수입↑'
+    },
+    {
+      id: 't3', area: 'theory', pts: 4,
+      stem: '두 나라가 쌀과 옷을 생산한다. A국은 쌀 1단위에 2시간, 옷 1단위에 4시간이 들고, B국은 쌀 1단위에 4시간, 옷 1단위에 2시간이 든다. 무역에 대한 설명으로 옳은 것은?',
+      opts: [
+        'A국은 쌀, B국은 옷 생산에 비교우위가 있어 특화하고 교환하면 두 나라 모두 이익을 얻는다',
+        'A국이 두 상품 모두에서 절대우위를 가지므로 무역할 필요가 없다',
+        'B국은 옷에서 절대우위가 없으므로 비교우위도 가질 수 없다',
+        '노동시간이 더 적게 드는 A국이 두 상품을 모두 만들어야 한다',
+        '비교우위는 생산량이 더 많은 나라가 가진다'
+      ],
+      answer: 0,
+      why: 'A국은 쌀 1단위의 기회비용이 옷 0.5단위이고, B국은 옷 1단위의 기회비용이 쌀 0.5단위입니다. <b>기회비용이 상대적으로 작은</b> A국은 쌀, B국은 옷에 비교우위가 있어 특화·교환하면 두 나라 생산이 모두 늘어 이익입니다. A국은 쌀에서 절대우위(2시간 < 4시간)를 갖지만 옷에서는 열위(4시간 > 2시간)이므로 두 상품 모두의 절대우위는 아닙니다.',
+      tip: '비교우위 = 기회비용이 더 작은 쪽. 절대우위(더 적은 자원)와 다른 개념입니다.'
+    },
+    {
+      id: 't4', area: 'theory', pts: 4,
+      stem: '한 나라의 명목 GDP가 전년보다 5% 늘었고, GDP 디플레이터가 7% 상승했다. 이 해에 대한 설명으로 옳은 것은?',
+      opts: [
+        '실질 GDP는 약 2% 감소했다',
+        '실질 GDP는 약 12% 증가했다',
+        '실질 GDP는 약 5% 증가했다',
+        '물가가 내려 실질 GDP가 명목 GDP보다 더 크게 늘었다',
+        'GDP 디플레이터가 100보다 작아졌다'
+      ],
+      answer: 0,
+      why: '<b>실질 GDP = 명목 GDP ÷ GDP 디플레이터 × 100</b>입니다. 105 ÷ 107 × 100 ≒ 98.1이므로 실질 생산은 약 1.9% 줄었습니다. 명목 GDP의 증가에는 물가 상승분이 섞여 있으므로, 물가가 생산량보다 빠르게 올랐다는 뜻입니다. 디플레이터는 기준연도 대비 107 수준으로 100보다 큽니다.',
+      tip: '명목이 늘어도 물가가 더 빨리 오르면 실질은 줄 수 있습니다.'
+    },
+    {
+      id: 't5', area: 'theory', pts: 3,
+      stem: '시장금리가 크게 오를 때, 이미 발행된 ‘액면금리 고정’ 국채에서 나타나는 변화로 옳은 것은?',
+      opts: [
+        '채권의 시장가격이 떨어진다',
+        '채권의 시장가격이 오른다',
+        '채권의 액면금리가 즉시 올라간다',
+        '채권의 만기가 짧아진다',
+        '채권 수요가 늘어 가격이 오른다'
+      ],
+      answer: 0,
+      why: '기존 채권의 이자(액면금리)는 발행 때 정해져 바뀌지 않습니다. 새로 발행되는 채권의 금리가 더 높아지면 투자자는 낮은 이자를 주는 기존 채권을 사려 하지 않으므로 <b>기존 채권의 가격이 내려가</b> 수익률이 시장금리 수준까지 올라갑니다. 그래서 금리와 채권가격은 반대 방향으로 움직입니다.',
+      tip: '금리↑ → 채권가격↓ → 채권수익률↑ (만기가 길수록 가격 변동이 큽니다)'
+    },
+    {
+      id: 't6', area: 'theory', pts: 4,
+      stem: '명목 예금금리가 4%, 그 해 소비자물가 상승률이 5%였다. 예금 100만원의 1년 뒤 구매력에 대한 설명으로 옳은 것은?',
+      opts: [
+        '실질금리가 약 -1%여서 구매력이 줄었다',
+        '실질금리가 약 9%여서 구매력이 크게 늘었다',
+        '물가가 올라도 구매력은 변하지 않는다',
+        '실질금리는 4%로 명목금리와 같다',
+        '물가가 오르면 명목금리는 반드시 함께 오른다'
+      ],
+      answer: 0,
+      why: '근사식으로 <b>실질금리 ≒ 명목금리 - 물가상승률</b> = 4% - 5% = -1%입니다(정확히는 1.04 ÷ 1.05 - 1 ≒ -0.95%). 1년 뒤 104만원이 되지만 물가가 5% 올라 같은 물건을 사는 데 105만원이 필요하므로 구매력은 약 1% 줄어듭니다.',
+      tip: '명목금리 < 물가상승률이면 실질금리 마이너스, 예금의 구매력은 감소합니다.'
+    },
+    {
+      id: 't7', area: 'theory', pts: 4,
+      stem: '이윤극대화를 추구하는 독점기업의 생산량 결정과 그 결과에 대한 설명으로 옳은 것은?',
+      opts: [
+        '한계수입과 한계비용이 같아지는 생산량을 택하며, 그때 가격은 한계비용보다 높다',
+        '가격과 한계비용이 같아지는 생산량을 택한다',
+        '한계수입이 가격보다 커지는 생산량을 택한다',
+        '평균비용이 가장 낮아지는 생산량을 택한다',
+        '초과이윤이 0이 되는 생산량을 택한다'
+      ],
+      answer: 0,
+      why: '완전경쟁기업은 가격=한계비용(P=MC)에서 생산하지만, 독점기업은 시장수요곡선에 직면해 판매를 늘리려면 가격을 낮춰야 하므로 <b>한계수입(MR)이 가격보다 작습니다</b>. 그래서 MR=MC가 되는 생산량을 고르고, 그 생산량에서 수요곡선이 정하는 가격을 받습니다. 그 결과 가격이 한계비용보다 높아져 사회적으로 바람직한 수준보다 생산이 적어집니다.',
+      tip: '독점: MR = MC < P. 완전경쟁: P = MC.'
+    },
+    {
+      id: 't8', area: 'theory', pts: 3,
+      stem: '단기 필립스 곡선에 대한 설명으로 옳은 것은?',
+      opts: [
+        '인플레이션율과 실업률이 단기적으로 반대 방향으로 움직이는 관계를 보여 준다',
+        '인플레이션율과 실업률이 항상 같은 방향으로 움직인다',
+        '장기에도 인플레이션과 실업의 교환관계가 그대로 유지된다',
+        '물가와 국내총생산의 관계를 나타낸다',
+        '금리와 환율의 관계를 나타낸다'
+      ],
+      answer: 0,
+      why: '필립스 곡선은 인플레이션율과 실업률의 <b>단기적 상충관계</b>를 나타냅니다. 경기가 좋아 실업률이 낮아지면 임금·물가 상승 압력이 커지는 식입니다. 다만 기대 인플레이션이 조정되면 장기 필립스 곡선은 자연실업률 수준에서 수직이 되어, 장기에는 이 교환관계가 사라진다고 봅니다.',
+      tip: '단기는 상충, 장기는 수직(자연실업률).'
+    },
+
+    /* ══ 시사경제·경영 ══ */
+    {
+      id: 'b1', area: 'biz', pts: 3,
+      stem: '중앙은행이 경기 과열과 물가 상승을 우려해 기준금리를 인상했다. 일반적으로 나타나는 변화로 옳은 것은?',
+      opts: [
+        '시중 대출금리가 올라 가계 소비와 기업 투자가 줄어드는 압력이 생긴다',
+        '은행 예금금리가 내려 저축이 줄어든다',
+        '기존 채권의 가격이 올라 자산가격이 상승한다',
+        '원화 가치가 떨어지는 압력이 커진다',
+        '주택 구입을 위한 대출 수요가 늘어난다'
+      ],
+      answer: 0,
+      why: '기준금리 인상은 긴축 정책입니다. 시중금리가 따라 오르면 대출 이자 부담이 커져 <b>소비·투자가 줄고</b>, 예금금리는 올라갑니다. 채권가격은 금리와 반대로 움직여 하락하고, 금리가 높아지면 외국인 자금이 들어와 원화 가치에는 상승(강세) 압력이 생깁니다.',
+      tip: '기준금리↑ → 시장·예금·대출금리↑ / 채권가격↓ / 원화 강세 압력.'
+    },
+    {
+      id: 'b2', area: 'biz', pts: 3,
+      stem: 'A기업 주가가 30,000원이고 주당순이익(EPS)이 3,000원이다. 이 기업의 PER에 대한 설명으로 옳은 것은?',
+      opts: [
+        'PER은 10배이며, 이익에 비해 주가가 어느 수준인지 비교하는 지표다',
+        'PER은 10배이며, 10년 뒤에 투자금을 회수한다는 뜻이다',
+        'PER은 0.1배이며, 주가가 순자산보다 낮다는 뜻이다',
+        'PER은 배당금을 주가로 나눈 값이다',
+        'PER이 높을수록 반드시 저평가된 기업이다'
+      ],
+      answer: 0,
+      why: '<b>PER(주가수익비율) = 주가 ÷ EPS</b> = 30,000 ÷ 3,000 = 10배입니다. 시장이 이 기업의 1년 이익을 10배로 평가하고 있다는 뜻으로, 같은 업종 평균이나 과거 PER과 비교해 고평가·저평가를 가늠합니다. 성장 기대가 크면 PER이 높게 형성될 수 있어 높고 낮음만으로 판단하지 않습니다. 배당금 ÷ 주가는 배당수익률, 주가 ÷ 주당순자산은 PBR입니다.',
+      tip: 'PER = 주가 / EPS · PBR = 주가 / BPS · 배당수익률 = 배당금 / 주가.'
+    },
+    {
+      id: 'b3', area: 'biz', pts: 4,
+      stem: 'B기업의 자산이 1,000억원, 부채가 600억원이다. 이 기업의 부채비율과 재무 상태에 대한 설명으로 옳은 것은?',
+      opts: [
+        '부채비율은 150%이며, 자기자본 400억원 대비 부채가 1.5배다',
+        '부채비율은 60%이며, 자산 대비 부채의 비중이다',
+        '부채비율은 250%이며, 부채가 자기자본의 2.5배다',
+        '부채비율이 100%를 넘으면 곧바로 부도가 난다',
+        '부채비율은 유동자산을 유동부채로 나눈 값이다'
+      ],
+      answer: 0,
+      why: '<b>부채비율 = 부채 ÷ 자기자본 × 100</b> = 600 ÷ 400 × 100 = 150%입니다. 자산 대비 부채 비중(60%)은 부채비율이 아니고, 유동자산 ÷ 유동부채는 <b>유동비율</b>입니다. 부채비율이 높으면 이자 부담과 재무 위험이 크다는 신호이지만, 적정 수준은 업종마다 다릅니다.',
+      tip: '부채비율 = 부채/자기자본(×100) · 유동비율 = 유동자산/유동부채(100% 이상이 일반적).'
+    },
+    {
+      id: 'b4', area: 'biz', pts: 4,
+      stem: '시장금리가 빠르게 오를 때 주식시장에서 나타나기 쉬운 변화로 가장 적절한 것은?',
+      opts: [
+        '미래 이익을 할인하는 비율이 높아져, 이익이 먼 미래에 집중된 성장주의 주가가 상대적으로 더 조정받기 쉽다',
+        '금리가 오르면 모든 주식의 주가가 반드시 오른다',
+        '배당을 많이 주는 기업의 주가만 항상 오른다',
+        '금리와 주가는 같은 방향으로 움직이는 것이 정설이다',
+        '금리가 오르면 기업의 이자 비용이 줄어 이익이 늘어난다'
+      ],
+      answer: 0,
+      why: '주가는 미래 현금흐름을 할인한 현재가치로 볼 수 있습니다. <b>할인율(금리)이 오르면 같은 이익이라도 현재가치가 낮아져</b> 주가에 부담이 됩니다. 특히 이익이 먼 미래에 몰려 있는 성장주는 할인율 변화에 더 민감합니다. 부채가 많은 기업은 이자 비용이 늘어 이익이 줄 수 있습니다.',
+      tip: '금리↑ → 할인율↑ → 밸류에이션 부담(특히 성장주·고부채 기업).'
+    },
+    {
+      id: 'b5', area: 'biz', pts: 3,
+      stem: '다음 중 경기 ‘선행’ 지표로 보기 어려운 것은?',
+      opts: [
+        '실업률',
+        '재고순환지표',
+        '기계류 내수 출하',
+        '건설 수주액',
+        '소비자 기대지수'
+      ],
+      answer: 0,
+      why: '경기 선행지표는 경기보다 먼저 움직이는 지표로 재고순환지표, 기계류 내수 출하, 건설 수주액, 소비자 기대지수 등이 있습니다. <b>실업률은 경기가 나빠진 뒤에 오르는 대표적인 후행 지표</b>입니다. 동행지표로는 광공업 생산지수, 서비스업 생산지수 등이 쓰입니다.',
+      tip: '선행: 재고순환·건설수주·기계류·기대지수 / 후행: 실업률·소비자물가.'
+    },
+    {
+      id: 'b6', area: 'biz', pts: 4,
+      stem: '국제수지에서 ‘경상수지’에 포함되지 않는 항목은?',
+      opts: [
+        '외국인 직접투자',
+        '상품수지',
+        '서비스수지',
+        '본원소득수지',
+        '이전소득수지'
+      ],
+      answer: 0,
+      why: '<b>경상수지 = 상품수지 + 서비스수지 + 본원소득수지 + 이전소득수지</b>입니다. 외국인 직접투자나 증권투자는 자본·금융계정에 들어갑니다. 본원소득은 임금·배당·이자처럼 소득의 흐름이고, 이전소득은 대가 없이 주고받는 이전(예: 해외 송금)입니다.',
+      tip: '경상수지 4형제: 상품·서비스·본원소득·이전소득. 투자는 금융계정.'
+    },
+    {
+      id: 'b7', area: 'biz', pts: 3,
+      stem: '기업이 유상증자를 통해 자금을 조달할 때 나타나는 변화로 옳은 것은?',
+      opts: [
+        '새 주식을 발행해 자본금이 늘고, 기존 주주의 지분율은 낮아질 수 있다',
+        '빌린 돈이 늘어 부채비율이 반드시 상승한다',
+        '자본금이 줄고 주주 수가 감소한다',
+        '이익잉여금이 늘어 자기자본이 커진다',
+        '주식을 소각해 발행주식 수가 줄어든다'
+      ],
+      answer: 0,
+      why: '유상증자는 대가를 받고 새 주식을 발행해 자본금을 늘리는 조달 방법입니다. 발행주식 수가 늘어나므로 <b>기존 주주의 지분율과 주당순이익(EPS)이 희석</b>될 수 있습니다. 빚이 아니므로 부채비율은 오히려 낮아질 수 있고, 이익잉여금 증가는 이익을 내부에 쌓는 내부유보에 해당합니다. 무상증자는 이익잉여금을 자본금으로 옮기는 것으로 자금 유입이 없습니다.',
+      tip: '유상증자 = 자본금↑·지분 희석 / 무상증자 = 자금 유입 없음 / 소각 = 발행주식↓.'
+    },
+    {
+      id: 'b8', area: 'biz', pts: 3,
+      stem: '어느 나라가 수입품에 관세를 새로 부과했다. 이 정책의 효과에 대한 설명으로 옳은 것은?',
+      opts: [
+        '수입품 가격이 올라 소비자는 손해를 보고, 국내 생산자는 이익을 보며 정부는 관세 수입을 얻는다',
+        '소비자잉여가 늘고 생산자잉여가 줄어든다',
+        '국내 물가가 전반적으로 하락한다',
+        '수입품 가격이 내려 소비가 늘어난다',
+        '사회 전체의 후생은 항상 늘어난다'
+      ],
+      answer: 0,
+      why: '관세는 수입품의 국내 가격을 높여 국내 소비를 줄이고 <b>소비자잉여를 감소</b>시킵니다. 대신 국내 생산자의 판매와 생산자잉여가 늘고 정부는 관세 수입을 얻습니다. 그러나 소비자 손실이 생산자 이익과 정부 수입의 합보다 커서, 과도한 관세는 사회 전체에 순손실(사중손실)을 남깁니다.',
+      tip: '관세: 소비자↓ 생산자↑ 정부수입↑ + 사회적 순손실.'
+    },
+
+    /* ══ 상황판단 ══ */
+    {
+      id: 'c1', area: 'case', pts: 5,
+      stem: '다음은 어느 회사가 두 제품의 가격을 올린 뒤의 자료다. 이 자료를 근거로 한 판단으로 옳은 것은?',
+      table: [
+        ['제품', '가격 전', '가격 후', '판매량 전', '판매량 후'],
+        ['A', '1,000원', '1,100원', '500개', '375개'],
+        ['B', '2,000원', '2,400원', '300개', '282개']
+      ],
+      opts: [
+        'A는 수요가 탄력적이어서 가격 인상 후 매출이 줄었고, B는 비탄력적이어서 매출이 늘었다',
+        'A와 B 모두 가격 인상 후 매출이 늘었다',
+        'B는 수요가 탄력적이어서 매출이 늘었다',
+        'A는 대체재가 거의 없는 필수품이다',
+        '가격 인상률이 더 큰 B의 판매량 감소율이 더 크다'
+      ],
+      answer: 0,
+      why: 'A는 가격 +10%, 판매량 -25%로 탄력성 2.5(탄력적)이며 매출은 50만원 → 41.25만원으로 줄었습니다. B는 가격 +20%, 판매량 -6%로 탄력성 0.3(비탄력적)이며 매출은 60만원 → 67.68만원으로 늘었습니다. <b>탄력적인 A는 가격을 올리면 손해, 비탄력적인 B는 가격 인상이 유리</b>합니다. B는 대체재가 적은 상품으로 볼 수 있습니다.',
+      tip: '매출 = 가격 × 판매량으로 직접 계산해 비교하는 습관이 상황판단의 기본입니다.'
+    },
+    {
+      id: 'c2', area: 'case', pts: 5,
+      stem: '지난달 신청한 1박 2일 워크숍 참가비 5만원을 이미 냈고 환불은 되지 않는다. 당일 참석하려면 교통비 1만원이 들고, 워크숍에서 얻는 가치는 8만원이라고 생각한다. 같은 날 아르바이트를 하면 4만원을 벌 수 있다. 가장 합리적인 판단은?',
+      opts: [
+        '참가비는 매몰비용이므로 제외하고, 참석의 순편익 7만원이 아르바이트 4만원보다 커서 참석한다',
+        '참가비 5만원을 참석 비용에 더해 순편익이 2만원이므로 아르바이트를 택한다',
+        '참가비를 이미 냈으므로 앞으로의 편익과 비용은 따지지 않고 참석한다',
+        '아르바이트 수입 4만원은 기회비용이 아니므로 고려하지 않는다',
+        '교통비 1만원은 매몰비용이므로 계산에서 뺀다'
+      ],
+      answer: 0,
+      why: '이미 낸 참가비 5만원은 어떤 선택을 해도 돌아오지 않는 <b>매몰비용</b>이므로 결정에서 빼야 합니다. 남은 선택의 편익은 참석 8만원 - 교통비 1만원 = 7만원, 아르바이트 4만원이므로 참석이 합리적입니다. 참가비를 참석 비용에 넣으면 2만원이 되어 잘못된 결론(불참)에 이르는데, 이것이 매몰비용 오류입니다.',
+      tip: '매몰비용은 ‘앞으로의’ 편익·비용 비교에서 제외합니다.'
+    },
+    {
+      id: 'c3', area: 'case', pts: 5,
+      stem: '시장금리가 오르는 국면이다. 변동금리 주택담보대출이 있고, 곧 만기가 오는 예금이 있는 직장인에게 가장 합리적인 판단은?',
+      opts: [
+        '고정금리로 바꾸는 비용과 금리 전망을 비교해 결정하고, 예금은 만기까지 둔 뒤 금리를 다시 비교한다',
+        '금리가 더 오르기 전에 예금을 중도 해지해 현금으로 들고 있는다',
+        '금리가 오르면 채권 가격도 오르므로 장기 국채를 매수한다',
+        '변동금리는 언제나 고정금리보다 유리하므로 그대로 둔다',
+        '금리 상승은 주식시장에 항상 좋은 신호이므로 대출을 늘려 주식을 산다'
+      ],
+      answer: 0,
+      why: '변동금리 대출은 금리가 오르면 이자 부담이 커지므로, <b>고정금리 전환 비용(수수료·금리 차)과 향후 금리 전망을 비교</b>해 결정하는 것이 합리적입니다. 예금은 중도 해지하면 약정 이자를 잃으므로 만기까지 두고 재예치 금리를 비교하는 편이 낫습니다. 금리 상승기에는 채권 가격이 하락하고, 주식도 할인율 상승으로 부담을 받습니다.',
+      tip: '금리↑: 대출 부담↑ · 채권가격↓ · 예금금리↑. 중도해지 손실을 먼저 계산합니다.'
+    },
+    {
+      id: 'c4', area: 'case', pts: 5,
+      stem: '다음은 어느 수출기업의 1년 사이 변화다. 원/달러 환율은 1,200원에서 1,300원으로 올랐다. 이 자료에 대한 해석으로 옳은 것은?',
+      table: [
+        ['항목', '전년', '올해'],
+        ['원/달러 환율', '1,200원', '1,300원'],
+        ['달러 표시 수출단가', '100달러', '97달러'],
+        ['수출물량', '100단위', '95단위']
+      ],
+      opts: [
+        '달러 표시 수출단가와 물량이 모두 줄어 달러 기준 수출액이 감소했다',
+        '환율이 올랐으므로 원화 기준 수출액은 반드시 늘었다',
+        '수출물량이 늘었지만 단가가 크게 떨어져 수출액이 줄었다',
+        '환율과 수출액은 항상 같은 방향으로 움직인다',
+        '원화 기준 수출액은 전년과 변함없다'
+      ],
+      answer: 0,
+      why: '달러 기준 수출액은 전년 100×100 = 10,000달러에서 올해 97×95 = 9,215달러로 약 7.9% 줄었습니다. <b>단가(-3%)와 물량(-5%)이 함께 줄었기 때문</b>입니다. 원화로 환산하면 전년 1,200만원, 올해 1,300×9,215 ≒ 1,198만원 수준으로 오히려 소폭 줄어, “환율이 오르면 원화 수출액이 늘어난다”는 단순한 결론이 성립하지 않습니다.',
+      tip: '환율 상승 효과는 단가·물량 변화와 함께 봐야 합니다. 가격경쟁력만으로 수출액이 늘지 않습니다.'
+    },
+    {
+      id: 'c5', area: 'case', pts: 5,
+      stem: '동네 카페를 운영하는데 원두 가격이 크게 올랐다. 대표 커피는 단골이 많아 다른 카페로 잘 옮기지 않지만, 디저트는 경쟁이 심해 손님이 쉽게 다른 곳으로 간다. 가장 합리적인 대응은?',
+      opts: [
+        '수요가 비탄력적인 대표 커피는 가격을 소폭 올리고, 대체재가 많은 디저트는 원가 구조와 구성을 조정해 마진을 지킨다',
+        '모든 메뉴 가격을 30%씩 똑같이 올린다',
+        '원두를 가장 싼 것으로 바꿔 품질을 낮춘다',
+        '가격을 내려 판매량을 늘리면 원가 상승을 만회할 수 있다',
+        '손실을 감수하고 모든 가격을 동결하는 것이 언제나 최선이다'
+      ],
+      answer: 0,
+      why: '원가가 오르면 <b>가격 인상 여지가 큰(수요가 비탄력적인) 상품부터</b> 올리는 것이 매출과 마진을 지키는 방법입니다. 디저트처럼 대체재가 많아 수요가 탄력적인 상품은 가격을 올리면 판매량이 크게 줄 수 있으므로, 원재료·용량·구성이나 세트 구성으로 마진을 관리합니다. 일괄 인상이나 품질 저하는 단골 이탈 위험이 큽니다.',
+      tip: '탄력성 낮은 상품부터 가격 조정, 탄력성 높은 상품은 원가·구성으로 대응합니다.'
+    },
+    {
+      id: 'c6', area: 'case', pts: 5,
+      stem: '최저임금을 큰 폭으로 올릴 때 고용에 미치는 영향에 대한 분석으로 가장 적절한 것은?',
+      opts: [
+        '노동수요가 비탄력적인 업종에서는 고용 감소가 작고, 탄력적인 업종에서는 감소가 커질 수 있다',
+        '최저임금 인상은 업종과 관계없이 항상 고용을 늘린다',
+        '고용 영향은 노동의 수요·공급 탄력성과 무관하다',
+        '최저임금은 시장균형임금보다 항상 낮게 정해진다',
+        '최저임금 인상은 소비자물가에 어떤 영향도 주지 않는다'
+      ],
+      answer: 0,
+      why: '최저임금은 시장균형임금보다 높게 정해지는 <b>가격하한선</b>으로, 노동수요가 탄력적일수록 고용 감소가 크게 나타날 수 있습니다. 반대로 비탄력적이면 고용 영향은 작지만 인건비 상승분이 가격에 전가되어 물가 상승 압력이 될 수 있습니다. 그래서 업종·지역별 영향과 고용 형태를 함께 봐야 합니다.',
+      tip: '가격하한선(최저임금) + 탄력성 → 고용·물가 영향이 달라집니다.'
+    }
+  ];
+
+  var CARDS = [
+    { term: '기회비용', body: '어떤 선택 때문에 <b>포기한 대안 중 가장 가치가 큰 것</b>. 돈뿐 아니라 시간·노력·기회도 포함합니다.', point: '매몰비용과 구분하고, 포기한 여러 대안을 더하지 않습니다.' },
+    { term: '매몰비용', body: '이미 지출해서 <b>어떤 선택을 해도 돌아오지 않는 비용</b>. 합리적 결정에서는 빼고 앞으로의 편익·비용만 비교합니다.', point: '“이미 낸 돈” 때문에 결정이 바뀌면 매몰비용 오류입니다.' },
+    { term: '수요의 가격탄력성', body: '가격이 1% 변할 때 수요량이 몇 % 변하는지를 나타내는 값. 1보다 크면 탄력적, 작으면 비탄력적입니다.', point: '탄력적이면 가격↑ → 판매 수입↓. 비탄력적이면 가격↑ → 수입↑.' },
+    { term: '공급의 가격탄력성', body: '가격 변화에 생산량이 얼마나 민감하게 반응하는지. <b>시간이 길수록 커집니다</b>(설비·생산 조정이 가능해지므로).', point: '단기 공급은 비탄력적, 장기로 갈수록 탄력적입니다.' },
+    { term: 'GDP 디플레이터', body: '<b>명목 GDP ÷ 실질 GDP × 100</b>. 한 나라에서 생산된 모든 최종 생산물의 물가 수준을 보여 줍니다.', point: '소비자물가지수(CPI)는 가계가 사는 고정 바스켓 기준이라 수입품도 일부 포함됩니다.' },
+    { term: '소비자물가지수(CPI)', body: '가계가 자주 사는 상품·서비스 바스켓의 가격 변화를 지수화한 것. 인플레이션율 계산의 기준으로 쓰입니다.', point: '체감물가와 다를 수 있고, 전세·주거비 등 가중치가 있습니다.' },
+    { term: '실질금리', body: '물가를 뺀 <b>구매력 기준 금리</b>. 실질금리 ≒ 명목금리 - 물가상승률로 계산합니다.', point: '명목금리가 물가상승률보다 낮으면 실질금리는 마이너스, 예금 구매력은 감소합니다.' },
+    { term: '기준금리', body: '중앙은행이 정하는 정책금리로, 시중금리 전체의 기준이 됩니다. 물가와 경기를 보고 조정합니다.', point: '인상=긴축 → 대출↓·채권가격↓·원화 강세 압력.' },
+    { term: '환율(원/달러)', body: '외화 1단위와 바꾸는 자국통화의 양. 숫자가 오르면 <b>원화 가치가 떨어지는(평가절하)</b> 것입니다.', point: '환율↑ → 수출품의 달러 가격↓ 경쟁력↑, 수입 원자재 가격↑ → 국내 물가 상승 압력.' },
+    { term: 'PER (주가수익비율)', body: '<b>주가 ÷ 주당순이익(EPS)</b>. 시장이 이 기업의 이익을 몇 배로 평가하는지 보여 줍니다.', point: '업종 평균·과거 PER과 비교. 성장 기대가 반영되면 높게 형성될 수 있습니다.' },
+    { term: 'PBR (주가순자산비율)', body: '<b>주가 ÷ 주당순자산(BPS)</b>. 자산 가치에 비해 주가가 어느 수준인지 봅니다.', point: 'PBR < 1이면 장부상 순자산보다 낮은 평가. PER과 함께 봅니다.' },
+    { term: 'ROE (자기자본이익률)', body: '<b>당기순이익 ÷ 자기자본</b>. 주주가 넣은 돈으로 얼마나 이익을 냈는지 나타냅니다.', point: '듀퐁 분해: 순이익률 × 자산회전율 × 레버리지.' },
+    { term: '부채비율 · 유동비율', body: '부채비율 = <b>부채 ÷ 자기자본</b>, 유동비율 = <b>유동자산 ÷ 유동부채</b>.', point: '부채비율은 재무 위험, 유동비율은 단기 지급 능력(보통 100% 이상).' },
+    { term: '경상수지', body: '<b>상품수지 + 서비스수지 + 본원소득수지 + 이전소득수지</b>. 국제수지의 한 부분입니다.', point: '직접투자·증권투자는 자본·금융계정. 본원소득은 임금·배당·이자입니다.' },
+    { term: '비교우위', body: '다른 나라보다 <b>기회비용이 작은</b> 상품 생산에 특화하는 것. 무역 이익의 근거입니다.', point: '절대우위(더 적은 자원으로 생산)와 다른 개념입니다.' }
+  ];
+
+  /* ───────────── 저장소 ───────────── */
+  var P = { r: 'tesat.r.', w: 'tesat.w.', s: 'tesat.s.', c: 'tesat.c.' };
+  var state = { results: {}, wrong: {}, stars: {}, known: {} };
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function lsKeys(prefix) {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(prefix) === 0) out.push(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function loadState() {
+    state = { results: {}, wrong: {}, stars: {}, known: {} };
+    lsKeys(P.r).forEach(function (k) {
+      var raw = lsGet(k) || '';
+      var parts = raw.split(':');
+      var id = k.slice(P.r.length);
+      if (!id) return;
+      state.results[id] = { ok: parts[0] === '1', chosen: parseInt(parts[1], 10) };
+    });
+    lsKeys(P.w).forEach(function (k) { state.wrong[k.slice(P.w.length)] = 1; });
+    lsKeys(P.s).forEach(function (k) { state.stars[k.slice(P.s.length)] = 1; });
+    lsKeys(P.c).forEach(function (k) { state.known[k.slice(P.c.length)] = 1; });
+  }
+
+  function byId(id) {
+    for (var i = 0; i < QS.length; i++) if (QS[i].id === id) return QS[i];
+    return null;
+  }
+  function plain(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    return (d.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /* ───────────── 토스트 ───────────── */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ───────────── 오늘 날짜 ───────────── */
+  (function () {
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    var d = new Date();
+    document.getElementById('today').textContent =
+      d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
+  })();
+
+  /* ───────────── 통계 계산 ───────────── */
+  function stats() {
+    var done = 0, right = 0, earned = 0, possible = 0;
+    var per = { theory: { d: 0, r: 0 }, biz: { d: 0, r: 0 }, case: { d: 0, r: 0 } };
+    QS.forEach(function (q) {
+      var r = state.results[q.id];
+      if (!r) return;
+      done++;
+      possible += q.pts;
+      per[q.area].d++;
+      if (r.ok) { right++; earned += q.pts; per[q.area].r++; }
+    });
+    var score = possible > 0 ? Math.round(earned / possible * 300) : null;
+    return {
+      done: done, right: right, total: QS.length,
+      acc: done ? Math.round(right / done * 100) : null,
+      earned: earned, possible: possible, score: score,
+      grade: gradeOf(score), per: per,
+      wrong: Object.keys(state.wrong).filter(byId).length,
+      stars: Object.keys(state.stars).filter(byId).length,
+      known: Object.keys(state.known).filter(function (id) { return CARDS[id]; }).length
+    };
+  }
+  function gradeOf(score) {
+    if (score === null) return '—';
+    if (score >= 270) return 'S';
+    if (score >= 240) return '1급';
+    if (score >= 210) return '2급';
+    if (score >= 180) return '3급';
+    if (score >= 150) return '4급';
+    if (score >= 120) return '5급';
+    return '등급외';
+  }
+  function updateTicker() {
+    var s = stats();
+    document.getElementById('tkAcc').textContent = s.acc === null ? '—' : s.acc + '%';
+    document.getElementById('tkGrade').textContent = s.grade;
+    document.getElementById('tkWrong').textContent = s.wrong;
+    document.getElementById('tkStar').textContent = s.stars;
+    var n1 = document.getElementById('nWrong'), n2 = document.getElementById('nStar');
+    if (n1) n1.textContent = s.wrong;
+    if (n2) n2.textContent = s.stars;
+  }
+
+  /* ───────────── 화면 전환 ───────────── */
+  var views = ['quiz', 'note', 'card', 'stat'];
+  function setView(name) {
+    views.forEach(function (v) {
+      var el = document.getElementById('view-' + v);
+      if (el) el.hidden = (v !== name);
+    });
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-view') === name;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    try { sessionStorage.setItem('tesat.tab', name); } catch (e) {}
+    if (name === 'note') renderNote();
+    if (name === 'stat') renderStat();
+    if (name === 'card') renderCardDots();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+  });
+
+  /* ───────────── 퀴즈 ───────────── */
+  var deck = [];
+  var qi = 0;
+  var mode = 'all';
+  var freshMode = false;
+  var freshIds = {};
+  var sessionLocked = {};
+  var currentId = null;
+
+  function buildDeck(m, keepId) {
+    mode = m;
+    sessionLocked = {};
+    freshIds = {};
+    deck = QS.filter(function (q) {
+      if (m === 'all') return true;
+      if (m === 'wrong') return !!state.wrong[q.id];
+      if (m === 'star') return !!state.stars[q.id];
+      return q.area === m;
+    }).map(function (q) { return q.id; });
+    qi = 0;
+    if (keepId) {
+      var idx = deck.indexOf(keepId);
+      if (idx >= 0) qi = idx;
+    }
+    freshMode = (m === 'wrong' || m === 'star');
+    document.querySelectorAll('#areaChips .chip').forEach(function (c) {
+      c.classList.toggle('on', c.getAttribute('data-area') === (m === 'wrong' || m === 'star' ? '' : m));
+    });
+    var mb = document.getElementById('modeBar');
+    if (freshMode) {
+      mb.hidden = false;
+      document.getElementById('modeText').textContent =
+        (m === 'wrong' ? '오답' : '★ 모은 문제') + ' 다시 풀기 · ' + deck.length + '문항';
+    } else {
+      mb.hidden = true;
+    }
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    if (!deck.length) { renderEmptyDeck(); return; }
+    if (qi < 0) qi = 0;
+    if (qi >= deck.length) qi = deck.length - 1;
+    var q = byId(deck[qi]);
+    if (!q) { renderEmptyDeck(); return; }
+
+    var res = state.results[q.id];
+    var locked = !!res && (sessionLocked[q.id] || !(freshMode || freshIds[q.id]));
+
+    document.getElementById('qNo').textContent = 'Q.' + String(qi + 1).padStart(2, '0');
+    document.getElementById('qArea').textContent = AREA[q.area].name;
+    document.getElementById('qPts').textContent = q.pts + '점';
+    document.getElementById('qStem').textContent = plain(q.stem);
+
+    var tb = document.getElementById('qTable');
+    if (q.table) {
+      var html = '<table><tbody>';
+      q.table.forEach(function (row, ri) {
+        html += '<tr>';
+        row.forEach(function (cell) {
+          html += (ri === 0 ? '<th>' : '<td>') + cell + (ri === 0 ? '</th>' : '</td>');
+        });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+      tb.innerHTML = html;
+      tb.hidden = false;
+    } else {
+      tb.innerHTML = '';
+      tb.hidden = true;
+    }
+
+    var star = document.getElementById('qStar');
+    var on = !!state.stars[q.id];
+    star.classList.toggle('on', on);
+    star.setAttribute('aria-pressed', on ? 'true' : 'false');
+
+    var box = document.getElementById('qOpts');
+    box.innerHTML = '';
+    var letters = ['A', 'B', 'C', 'D', 'E'];
+    q.opts.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.innerHTML = '<span class="ltr">' + letters[i] + '</span><span>' + text + '</span>';
+      if (locked) {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add('right');
+        else b.classList.add('dim');
+        if (res && i === res.chosen && !res.ok) {
+          b.classList.remove('dim');
+          b.classList.add('wrong');
+        }
+      } else {
+        b.addEventListener('click', function () { answer(q, i); });
+      }
+      box.appendChild(b);
+    });
+
+    var why = document.getElementById('qWhy');
+    currentId = q.id;
+    if (locked && res) {
+      showWhy(q, res);
+    } else {
+      why.hidden = true;
+    }
+    document.getElementById('qRedoWrap').hidden = !(locked && res);
+
+    document.getElementById('qCount').textContent = (qi + 1) + ' / ' + deck.length;
+    document.getElementById('pbarFill').style.width = ((qi + 1) / deck.length * 100) + '%';
+    document.getElementById('qPrev').disabled = qi === 0;
+    document.getElementById('qNext').disabled = qi === deck.length - 1;
+    document.getElementById('qNext').textContent = qi === deck.length - 1 ? '마지막 문제' : '다음 →';
+  }
+
+  function showWhy(q, res) {
+    var why = document.getElementById('qWhy');
+    why.hidden = false;
+    why.classList.toggle('wrong', !res.ok);
+    var letters = ['A', 'B', 'C', 'D', 'E'];
+    document.getElementById('qVerdict').textContent = res.ok
+      ? '정답입니다 · ' + q.pts + '점 획득'
+      : '오답입니다 · 정답은 ' + letters[q.answer] + ' (' + q.pts + '점)';
+    document.getElementById('qWhyBody').innerHTML = q.why;
+    document.getElementById('qTip').innerHTML = '<em>TIP</em>' + q.tip;
+  }
+
+  function answer(q, idx) {
+    if (sessionLocked[q.id]) return;
+    var ok = idx === q.answer;
+    state.results[q.id] = { ok: ok, chosen: idx };
+    lsSet(P.r + q.id, (ok ? '1' : '0') + ':' + idx);
+    sessionLocked[q.id] = 1;
+
+    var removed = false;
+    if (!ok) {
+      if (!state.wrong[q.id]) { state.wrong[q.id] = 1; lsSet(P.w + q.id, '1'); }
+      toast('오답노트에 추가했어요');
+    } else if (state.wrong[q.id] && (freshMode || freshIds[q.id])) {
+      delete state.wrong[q.id];
+      lsDel(P.w + q.id);
+      removed = true;
+      toast('정답! 오답노트에서 지웠어요');
+    } else {
+      toast('정답입니다 · ' + q.pts + '점');
+    }
+    updateTicker();
+    renderQuiz();
+    if (removed) { /* 목록은 다음 방문 때 갱신 */ }
+  }
+
+  function renderEmptyDeck() {
+    document.getElementById('qNo').textContent = '—';
+    document.getElementById('qArea').textContent = mode === 'wrong' ? '오답노트' : mode === 'star' ? '★ 모은 문제' : '전체';
+    document.getElementById('qPts').textContent = '';
+    document.getElementById('qStem').textContent = mode === 'star'
+      ? '아직 별표한 문제가 없어요. 문제 오른쪽 ★를 누르면 여기에 모입니다.'
+      : '아직 오답이 없어요. 퀴즈를 풀면 틀린 문제가 여기에 자동으로 쌓입니다.';
+    document.getElementById('qTable').hidden = true;
+    document.getElementById('qOpts').innerHTML = '';
+    document.getElementById('qWhy').hidden = true;
+    document.getElementById('qCount').textContent = '0 / 0';
+    document.getElementById('pbarFill').style.width = '0%';
+    document.getElementById('qPrev').disabled = true;
+    document.getElementById('qNext').disabled = true;
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'btn';
+    back.textContent = '전체 문제 풀기';
+    back.addEventListener('click', function () { buildDeck('all'); });
+    var box = document.getElementById('qOpts');
+    box.appendChild(back);
+    document.getElementById('qStar').classList.remove('on');
+  }
+
+  document.querySelectorAll('#areaChips .chip').forEach(function (c) {
+    c.addEventListener('click', function () { buildDeck(c.getAttribute('data-area')); });
+  });
+  document.getElementById('modeExit').addEventListener('click', function () {
+    setView('quiz');
+    buildDeck('all');
+  });
+  document.getElementById('qPrev').addEventListener('click', function () {
+    if (qi > 0) { qi--; renderQuiz(); }
+  });
+  document.getElementById('qNext').addEventListener('click', function () {
+    if (qi < deck.length - 1) { qi++; renderQuiz(); }
+  });
+  document.getElementById('qStar').addEventListener('click', function () {
+    var q = byId(deck[qi]);
+    if (!q) return;
+    if (state.stars[q.id]) {
+      delete state.stars[q.id];
+      lsDel(P.s + q.id);
+      toast('★ 북마크를 해제했어요');
+    } else {
+      state.stars[q.id] = 1;
+      lsSet(P.s + q.id, '1');
+      toast('★ 모은 문제에 담았어요');
+    }
+    this.classList.toggle('on', !!state.stars[q.id]);
+    this.setAttribute('aria-pressed', state.stars[q.id] ? 'true' : 'false');
+    updateTicker();
+  });
+
+  document.getElementById('qRedo').addEventListener('click', function () {
+    if (!currentId) return;
+    freshIds[currentId] = 1;
+    delete sessionLocked[currentId];
+    renderQuiz();
+    toast('이 문제를 처음부터 다시 풀어요');
+  });
+
+  /* ───────────── 오답노트 ───────────── */
+  var noteKind = 'wrong';
+  document.querySelectorAll('#noteSeg .segbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      noteKind = b.getAttribute('data-note');
+      document.querySelectorAll('#noteSeg .segbtn').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+      });
+      renderNote();
+    });
+  });
+
+  function noteIds() {
+    var ids = noteKind === 'wrong' ? Object.keys(state.wrong) : Object.keys(state.stars);
+    return ids.filter(function (id) { return !!byId(id); })
+      .sort(function (a, b) { return QS.indexOf(byId(a)) - QS.indexOf(byId(b)); });
+  }
+
+  function renderNote() {
+    document.getElementById('noteHint').textContent = noteKind === 'wrong'
+      ? '틀린 문제가 자동으로 쌓입니다. 다시 풀어 맞히면 목록에서 사라져요.'
+      : '문제 오른쪽 ★를 눌러 담은 문제만 모아 볼 수 있어요.';
+    var list = document.getElementById('noteList');
+    list.innerHTML = '';
+    var ids = noteIds();
+    var s = stats();
+    document.getElementById('nWrong').textContent = s.wrong;
+    document.getElementById('nStar').textContent = s.stars;
+
+    if (!ids.length) {
+      var li = document.createElement('li');
+      li.innerHTML = '<div class="empty"><b>' +
+        (noteKind === 'wrong' ? '아직 오답이 없어요' : '아직 ★한 문제가 없어요') +
+        '</b>' + (noteKind === 'wrong'
+          ? '퀴즈를 풀다 틀린 문제가 자동으로 여기에 쌓입니다.'
+          : '문제 오른쪽 위 ★를 누르면 여기에 모입니다.') + '</div>';
+      list.appendChild(li);
+      document.getElementById('btnRetry').disabled = true;
+      document.getElementById('btnClearNote').disabled = true;
+      return;
+    }
+    document.getElementById('btnRetry').disabled = false;
+    document.getElementById('btnClearNote').disabled = false;
+    ids.forEach(function (id, i) {
+      var q = byId(id);
+      var starred = !!state.stars[id];
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'noteitem';
+      b.innerHTML = '<span class="nno">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="ntext"><span class="ntag' + (noteKind === 'star' ? ' s' : '') + '">' +
+        AREA[q.area].name + ' · ' + q.pts + '점' + (noteKind === 'star' && starred ? ' · ★' : '') + '</span>' +
+        '<span class="nstem">' + plain(q.stem) + '</span></span>';
+      b.addEventListener('click', function () {
+        setView('quiz');
+        buildDeck(noteKind, id);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('btnRetry').addEventListener('click', function () {
+    var ids = noteIds();
+    if (!ids.length) return;
+    setView('quiz');
+    buildDeck(noteKind);
+    toast(noteKind === 'wrong' ? '오답 ' + ids.length + '문항, 다시 풀어 봐요' : '★ ' + ids.length + '문항, 다시 풀어 봐요');
+  });
+
+  var clearArm = 0;
+  document.getElementById('btnClearNote').addEventListener('click', function () {
+    var btn = this;
+    if (!clearArm) {
+      clearArm = 1;
+      btn.textContent = '한 번 더 누르면 비워요';
+      setTimeout(function () { clearArm = 0; btn.textContent = '목록 비우기'; }, 4000);
+      return;
+    }
+    clearArm = 0;
+    btn.textContent = '목록 비우기';
+    var ids = noteIds();
+    ids.forEach(function (id) {
+      if (noteKind === 'wrong') { delete state.wrong[id]; lsDel(P.w + id); }
+      else { delete state.stars[id]; lsDel(P.s + id); }
+    });
+    toast(noteKind === 'wrong' ? '오답노트를 비웠어요' : '★ 목록을 비웠어요');
+    updateTicker();
+    renderNote();
+  });
+
+  /* ───────────── 플래시카드 ───────────── */
+  var order = CARDS.map(function (_, i) { return i; });
+  var ci = 0;
+
+  function renderCard() {
+    var card = CARDS[order[ci]];
+    if (!card) return;
+    document.getElementById('fcTerm').textContent = card.term;
+    document.getElementById('fcTermBack').textContent = card.term;
+    document.getElementById('fcBody').innerHTML = card.body;
+    document.getElementById('fcPoint').innerHTML = '<em>POINT</em>' + card.point;
+    document.getElementById('fcCount').textContent = (ci + 1) + ' / ' + CARDS.length;
+    var kb = document.getElementById('fcKnown');
+    var known = !!state.known[String(order[ci])];
+    kb.textContent = known ? '외운 카드 ✓' : '외움 표시';
+    kb.setAttribute('aria-pressed', known ? 'true' : 'false');
+    kb.classList.toggle('is-on', known);
+    kb.style.borderColor = known ? 'var(--gold)' : '';
+    kb.style.color = known ? 'var(--gold)' : '';
+    renderCardDots();
+  }
+
+  function renderCardDots() {
+    var dots = document.getElementById('fcDots');
+    dots.innerHTML = '';
+    order.forEach(function (cardIdx, i) {
+      var d = document.createElement('i');
+      if (state.known[String(cardIdx)]) d.className = 'k';
+      if (i === ci) d.className += ' cur';
+      dots.appendChild(d);
+    });
+  }
+
+  function flipCard(force) {
+    var fc = document.getElementById('fc');
+    var on = typeof force === 'boolean' ? force : !fc.classList.contains('flip');
+    fc.classList.toggle('flip', on);
+  }
+
+  document.getElementById('fc').addEventListener('click', function () { flipCard(); });
+  document.getElementById('fcFlip').addEventListener('click', function () { flipCard(); });
+  document.getElementById('fcPrev').addEventListener('click', function () {
+    if (ci > 0) { ci--; flipCard(false); renderCard(); }
+  });
+  document.getElementById('fcNext').addEventListener('click', function () {
+    if (ci < CARDS.length - 1) { ci++; flipCard(false); renderCard(); }
+    else toast('마지막 카드예요. 순서를 섞어 다시 볼까요?');
+  });
+  document.getElementById('fcShuffle').addEventListener('click', function () {
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+    ci = 0;
+    flipCard(false);
+    renderCard();
+    toast('카드 순서를 섞었어요');
+  });
+  document.getElementById('fcKnown').addEventListener('click', function () {
+    var key = String(order[ci]);
+    if (state.known[key]) { delete state.known[key]; lsDel(P.c + key); toast('외움 표시를 해제했어요'); }
+    else { state.known[key] = 1; lsSet(P.c + key, '1'); toast('외운 카드로 표시했어요'); }
+    renderCard();
+  });
+
+  /* ───────────── 성적표 ───────────── */
+  function renderStat() {
+    var s = stats();
+    document.getElementById('stGrade').textContent = s.grade;
+    document.getElementById('stScore').textContent = s.score === null ? '—' : s.score;
+    var sum = document.getElementById('stSummary');
+    if (s.score === null) {
+      sum.textContent = '아직 푼 문제가 없습니다. 퀴즈 탭에서 첫 문제를 풀어 보세요.';
+    } else {
+      sum.textContent = s.done + '문항 중 ' + s.right + '문항 정답 · 배점 ' + s.earned + '/' + s.possible + '점. ' +
+        '푼 문항 기준 300점 환산 추정치입니다.';
+    }
+    document.getElementById('sDone').innerHTML = s.done + '<small>/' + s.total + '</small>';
+    document.getElementById('sRight').textContent = s.right;
+    document.getElementById('sAcc').textContent = s.acc === null ? '—' : s.acc + '%';
+    document.getElementById('sKnown').innerHTML = s.known + '<small>/' + CARDS.length + '</small>';
+
+    [['theory', 'bTheory'], ['biz', 'bBiz'], ['case', 'bCase']].forEach(function (pair) {
+      var a = s.per[pair[0]];
+      var el = document.getElementById(pair[1]);
+      var v = document.getElementById(pair[1] + 'V');
+      var pct = a.d ? Math.round(a.r / a.d * 100) : null;
+      el.style.width = (pct === null ? 0 : pct) + '%';
+      el.classList.toggle('low', pct !== null && pct < 60);
+      v.innerHTML = pct === null ? '—' : pct + '%<em>' + a.r + '/' + a.d + '</em>';
+    });
+
+    var next = document.getElementById('nextStep');
+    var weakest = null, weakestPct = 101;
+    ['theory', 'biz', 'case'].forEach(function (k) {
+      var a = s.per[k];
+      if (a.d > 0) {
+        var p = a.r / a.d * 100;
+        if (p < weakestPct) { weakestPct = p; weakest = k; }
+      }
+    });
+    if (s.done === 0) {
+      next.textContent = '퀴즈를 풀면 오답이 자동으로 쌓이고, 여기서 약한 영역을 확인할 수 있습니다.';
+    } else if (s.done < QS.length) {
+      next.textContent = '아직 ' + (QS.length - s.done) + '문항이 남아 있습니다. 오답 ' + s.wrong + '개' +
+        (weakest && weakestPct < 80 ? ' · 가장 약한 영역은 ' + AREA[weakest].name + '입니다.' : ' · 영역이 고르게 나오고 있습니다.');
+    } else {
+      next.textContent = '22문항을 모두 풀었습니다. 오답노트 ' + s.wrong + '문항과 ★한 문제를 반복해서 풀어 보세요.';
+    }
+    updateTicker();
+  }
+
+  var resetArm = 0;
+  document.getElementById('btnReset').addEventListener('click', function () {
+    var btn = this;
+    if (!resetArm) {
+      resetArm = 1;
+      btn.textContent = '한 번 더 누르면 모두 지워요';
+      setTimeout(function () { resetArm = 0; btn.textContent = '모든 기록 지우기'; }, 5000);
+      return;
+    }
+    resetArm = 0;
+    btn.textContent = '모든 기록 지우기';
+    [P.r, P.w, P.s, P.c].forEach(function (prefix) {
+      lsKeys(prefix).forEach(function (k) { lsDel(k); });
+    });
+    state = { results: {}, wrong: {}, stars: {}, known: {} };
+    sessionLocked = {};
+    freshIds = {};
+    toast('모든 기록을 지웠어요');
+    renderStat();
+    renderQuiz();
+    renderCard();
+  });
+
+  /* ───────────── 시작 ───────────── */
+  loadState();
+  buildDeck('all');
+  renderCard();
+  updateTicker();
+  var saved = null;
+  try { saved = sessionStorage.getItem('tesat.tab'); } catch (e) {}
+  if (saved && views.indexOf(saved) >= 0 && saved !== 'quiz') setView(saved);
+})();
+</script>
+</body>
+</html>

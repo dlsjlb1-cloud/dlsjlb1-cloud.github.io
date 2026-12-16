@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3eee1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1416" media="(prefers-color-scheme: dark)">
+<title>외국인 근로자 도우미 — 월급 계산·병원 표현·긴급 연락처</title>
+<meta name="description" content="한국에서 일하는 외국인 근로자를 위한 무료 도우미. 2026년 최저임금 기준 예상 월급·주휴수당·연장수당 계산, 병원과 일터에서 바로 보여 주는 한국어 표현 카드, 119·1350·1345 긴급 연락처를 8개 언어로.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="외국인 근로자 도우미 — 월급 계산·병원 표현·긴급 연락처">
+<meta property="og:description" content="예상 월급 계산 · 한국어 표현 카드 · 119·1350·1345 연락처. 8개 언어 지원, 무료.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsjlb1-cloud.github.io/worker/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/worker/preview.png">
+<link rel="canonical" href="https://dlsjlb1-cloud.github.io/worker/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5b62'/%3E%3Cpath d='M6 20a10 10 0 0 1 20 0z' fill='%23ffd21e'/%3E%3Crect x='4' y='20' width='24' height='4' rx='2' fill='%23fdf9ee'/%3E%3C/svg%3E">
+<script>
+  (function(){
+    try{
+      var t = localStorage.getItem('fw.theme');
+      if (t !== 'light' && t !== 'dark'){
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    }catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+  })();
+</script>
+<style>
+/* ══════════════ 토큰 ══════════════ */
+:root{
+  --paper:#f3eee1;
+  --paper-2:#ece5d3;
+  --card:#fffdf6;
+  --card-2:#faf5e9;
+  --ink:#152229;
+  --ink-2:#57676d;
+  --ink-3:#8b979a;
+  --line:#e3dac6;
+  --line-2:#cfc3a9;
+  --teal:#0f5b62;
+  --teal-2:#17727a;
+  --teal-soft:#dcecea;
+  --hi:#ffd21e;
+  --hi-ink:#2f2400;
+  --red:#c9381f;
+  --red-soft:#fae2db;
+  --ok:#0c7350;
+  --ok-soft:#dcefe6;
+  --shadow:0 22px 44px -34px rgba(28,40,40,.62);
+  --shadow-2:0 30px 60px -40px rgba(28,40,40,.7);
+  --r:20px;
+  --r-sm:13px;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans Thai","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --disp:"Black Han Sans","Do Hyeon","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+  --num:"Barlow Condensed","Pretendard",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{
+  --paper:#0d1416;
+  --paper-2:#101a1d;
+  --card:#151f22;
+  --card-2:#1a2529;
+  --ink:#eef3f1;
+  --ink-2:#a2b1b4;
+  --ink-3:#7b8b8e;
+  --line:#263236;
+  --line-2:#37474c;
+  --teal:#86dbd2;
+  --teal-2:#9ee6de;
+  --teal-soft:#123037;
+  --red:#ff7a63;
+  --red-soft:#2e1a16;
+  --ok:#4fdc9c;
+  --ok-soft:#122a22;
+  --shadow:0 22px 44px -34px rgba(0,0,0,.9);
+  --shadow-2:0 30px 60px -40px rgba(0,0,0,.95);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0; padding:0}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:74px}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.5;
+  font-size:16px;
+  overflow-x:clip;
+  background-image:
+    radial-gradient(120% 70% at 50% -20%, rgba(255,210,30,.14), transparent 60%),
+    radial-gradient(90% 60% at 110% 10%, rgba(15,91,98,.10), transparent 55%);
+  background-repeat:no-repeat;
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(120% 70% at 50% -20%, rgba(255,210,30,.08), transparent 60%),
+    radial-gradient(90% 60% at 110% 10%, rgba(134,219,210,.07), transparent 55%);
+}
+img,svg{max-width:100%}
+button{font:inherit; color:inherit}
+a{color:inherit}
+.wrap{max-width:1040px; margin:0 auto; padding:0 15px}
+
+/* ══════════════ 안전 테이프 ══════════════ */
+.hazard{
+  height:6px;
+  background:repeating-linear-gradient(115deg, var(--hi) 0 15px, #1b2225 15px 30px);
+}
+
+/* ══════════════ 헤더 ══════════════ */
+header.top{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding-top:14px; padding-bottom:12px;
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.mark{
+  flex:0 0 auto; width:38px; height:38px; border-radius:12px;
+  background:var(--teal); display:grid; place-items:center;
+  box-shadow:0 6px 14px -8px rgba(15,91,98,.8);
+}
+.mark svg{width:24px; height:24px; display:block}
+.bt{min-width:0}
+.bt b{
+  display:block; font-size:15.5px; font-weight:900; letter-spacing:-.03em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bt i{
+  display:block; font-style:normal; font-size:11.5px; color:var(--ink-2);
+  letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.acts{display:flex; align-items:center; gap:7px; flex:0 0 auto}
+.ico{
+  width:38px; height:38px; border-radius:12px; border:1px solid var(--line-2);
+  background:var(--card); display:grid; place-items:center; cursor:pointer;
+  font-size:16px; line-height:1; padding:0;
+}
+.ico:active{transform:scale(.95)}
+.langbtn{
+  height:38px; padding:0 12px 0 10px; border-radius:12px; cursor:pointer;
+  border:1px solid var(--line-2); background:var(--card);
+  display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800;
+  letter-spacing:-.01em; max-width:150px;
+}
+.langbtn .globe{font-size:13px; opacity:.75}
+.langbtn b{font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.langbtn:active{transform:scale(.97)}
+
+/* ══════════════ 언어 스트립 ══════════════ */
+.langstrip{
+  display:flex; gap:6px; overflow-x:auto; overflow-y:hidden;
+  margin:0 -15px 2px; padding:1px 15px 11px;
+  scrollbar-width:none; -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch; scroll-behavior:smooth;
+}
+.langstrip::-webkit-scrollbar{display:none}
+.lchip{
+  flex:0 0 auto; min-height:32px; padding:0 12px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--line-2); background:var(--card); color:var(--ink-2);
+  font-size:12px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  display:flex; align-items:center; gap:5px;
+}
+.lchip .code{font-family:var(--mono); font-size:9px; letter-spacing:.06em; color:var(--ink-3)}
+.lchip.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.lchip.on .code{color:rgba(255,255,255,.55)}
+html[data-theme="dark"] .lchip.on{background:var(--hi); border-color:var(--hi); color:var(--hi-ink)}
+html[data-theme="dark"] .lchip.on .code{color:rgba(47,36,0,.6)}
+.lchip:active{transform:scale(.97)}
+
+/* ══════════════ 탭 ══════════════ */
+.tabs-hold{
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:8px 0;
+}
+html[data-theme="dark"] .tabs-hold{background:color-mix(in srgb, var(--paper) 90%, transparent)}
+.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 auto; max-width:1040px; padding:0 15px}
+.tab{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  min-height:44px; border-radius:12px; text-decoration:none;
+  background:transparent; border:1px solid transparent; color:var(--ink-2);
+  font-size:13px; font-weight:800; letter-spacing:-.02em;
+}
+.tab span{font-size:15px; line-height:1}
+.tab.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+html[data-theme="dark"] .tab.on{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
+.tab:active{transform:scale(.98)}
+
+/* ══════════════ 섹션 ══════════════ */
+main{padding:18px 0 8px}
+section{margin:0 0 26px; scroll-margin-top:76px}
+.sec-h{display:flex; align-items:flex-end; gap:9px; margin:0 0 5px; flex-wrap:wrap}
+.sec-h .no{
+  font-family:var(--num); font-size:13px; font-weight:700; letter-spacing:.06em;
+  color:var(--teal); border:1px solid var(--line-2); border-radius:7px;
+  padding:1px 6px 2px; line-height:1.35; background:var(--card);
+}
+.sec-h h2{
+  font-family:var(--disp); font-size:21px; font-weight:900; letter-spacing:-.02em;
+  margin:0; line-height:1.25;
+}
+html[data-theme="dark"] .sec-h h2{letter-spacing:-.01em}
+.sec-sub{margin:0 0 13px; font-size:12.5px; color:var(--ink-2); letter-spacing:-.01em; max-width:62ch}
+
+/* ══════════════ 카드 공통 ══════════════ */
+.panel{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:16px;
+}
+
+/* ══════════════ 급여 계산기 ══════════════ */
+.paygrid{display:grid; gap:13px}
+@media (min-width:900px){ .paygrid{grid-template-columns:1fr 1fr; align-items:start} }
+.field{margin:0 0 11px}
+.field:last-child{margin-bottom:0}
+.field .lab{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em; margin-bottom:5px;
+}
+.field .lab .unit{font-size:11px; font-weight:700; color:var(--ink-3); font-family:var(--mono)}
+.inrow{
+  display:grid; grid-template-columns:42px 1fr 42px; align-items:stretch; gap:0;
+  border:1px solid var(--line-2); border-radius:12px; overflow:hidden; background:var(--card-2);
+}
+.inrow button{
+  border:0; background:transparent; cursor:pointer; font-size:19px; font-weight:700;
+  color:var(--teal); padding:0; line-height:1; min-height:46px;
+}
+.inrow button:active{background:var(--teal-soft)}
+.inrow input{
+  border:0; background:transparent; text-align:center; width:100%; min-width:0;
+  font-family:var(--num); font-size:21px; font-weight:700; color:var(--ink);
+  padding:9px 2px; letter-spacing:.01em; outline:none; font-variant-numeric:tabular-nums;
+  -moz-appearance:textfield; appearance:textfield;
+}
+.inrow input::-webkit-outer-spin-button, .inrow input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.inrow:focus-within{border-color:var(--teal); box-shadow:0 0 0 3px var(--teal-soft)}
+.hint{margin:4px 0 0; font-size:11px; color:var(--ink-3); letter-spacing:-.01em; line-height:1.45}
+.mini-btn{
+  margin-top:9px; width:100%; min-height:40px; border-radius:11px; cursor:pointer;
+  border:1px dashed var(--line-2); background:transparent; color:var(--teal);
+  font-size:12.5px; font-weight:800; letter-spacing:-.02em;
+}
+.mini-btn:active{background:var(--teal-soft)}
+.flag{
+  margin:11px 0 0; border-radius:11px; padding:9px 11px; font-size:12px; font-weight:700;
+  letter-spacing:-.01em; line-height:1.45; display:flex; gap:7px; align-items:flex-start;
+}
+.flag.warn{background:var(--red-soft); color:var(--red)}
+.flag.ok{background:var(--ok-soft); color:var(--ok)}
+.flag .ic{flex:0 0 auto; font-size:13px; line-height:1.4}
+
+/* 영수증 */
+.receipt{
+  position:relative; background:var(--card); border:1px solid var(--line);
+  border-radius:16px 16px 3px 3px; padding:15px 15px 17px; box-shadow:var(--shadow);
+}
+.receipt::before{
+  content:""; position:absolute; inset:0 0 auto 0; height:4px; border-radius:16px 16px 0 0;
+  background:repeating-linear-gradient(115deg, var(--hi) 0 12px, #1b2225 12px 24px);
+}
+.rc-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:6px 0 10px}
+.rc-head b{font-size:13px; font-weight:900; letter-spacing:-.02em}
+.rc-head span{font-family:var(--mono); font-size:10.5px; color:var(--ink-3); letter-spacing:.02em}
+.rc-row{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  padding:7px 0; border-bottom:1px dashed var(--line-2); font-size:12.5px;
+}
+.rc-row .k{color:var(--ink-2); letter-spacing:-.01em; min-width:0}
+.rc-row .k small{display:block; font-size:10px; color:var(--ink-3); letter-spacing:0}
+.rc-row .v{font-family:var(--num); font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+.rc-row.sum{border-bottom:1px solid var(--line-2); border-top:1px solid var(--line); margin-top:3px; padding-top:9px; padding-bottom:8px}
+.rc-row.sum .k{font-weight:800; color:var(--ink)}
+.rc-row.sum .v{font-size:16.5px}
+.rc-total{
+  margin-top:12px; background:var(--ink); color:var(--paper); border-radius:12px;
+  padding:11px 13px 12px; display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+}
+html[data-theme="dark"] .rc-total{background:var(--card-2); color:var(--ink); border:1px solid var(--line-2)}
+.rc-total .k{font-size:11.5px; font-weight:800; letter-spacing:-.02em; opacity:.85; padding-bottom:3px}
+.rc-total .v{font-family:var(--num); font-size:29px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:.005em; white-space:nowrap}
+.rc-total .v em{font-style:normal; font-size:15px; font-weight:700; opacity:.7; margin-left:2px}
+.rc-cur{margin-top:9px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.rc-cur .lbl{font-size:11.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em}
+.rc-cur .amt{
+  font-family:var(--num); font-size:19px; font-weight:700; color:var(--teal);
+  font-variant-numeric:tabular-nums;
+}
+.rc-cur .rate{
+  margin-left:auto; display:flex; align-items:center; gap:5px; font-size:10.5px; color:var(--ink-3);
+}
+.rc-cur .rate input{
+  width:70px; border:1px solid var(--line-2); border-radius:8px; background:var(--card-2);
+  font-family:var(--num); font-size:13px; font-weight:700; color:var(--ink);
+  text-align:right; padding:5px 6px; outline:none;
+}
+.rc-cur .rate input:focus{border-color:var(--teal)}
+.paynote{
+  margin:12px 0 0; font-size:11px; line-height:1.55; color:var(--ink-3); letter-spacing:-.01em;
+  border-left:3px solid var(--line-2); padding-left:9px;
+}
+
+/* ══════════════ 표현 카드 ══════════════ */
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+.chip{
+  min-height:34px; padding:0 12px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--line-2); background:var(--card); color:var(--ink-2);
+  font-size:12px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+}
+.chip.on{background:var(--teal); border-color:var(--teal); color:#fdf9ee}
+html[data-theme="dark"] .chip.on{color:#07191b}
+.chip:active{transform:scale(.97)}
+.pgrid{display:grid; gap:9px}
+@media (min-width:620px){ .pgrid{grid-template-columns:1fr 1fr} }
+@media (min-width:980px){ .pgrid{grid-template-columns:repeat(3,1fr)} }
+.pcard{
+  position:relative; text-align:left; cursor:pointer; overflow:hidden;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r-sm);
+  padding:12px 13px 12px 16px; display:block; width:100%;
+  box-shadow:0 10px 22px -22px rgba(28,40,40,.9);
+}
+.pcard::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--edge,var(--teal))}
+.pcard .cat{
+  display:inline-block; font-size:10px; font-weight:900; letter-spacing:.04em;
+  color:var(--ink-3); text-transform:uppercase; margin-bottom:3px;
+}
+.pcard .ko{
+  font-family:var(--disp); font-size:20px; font-weight:900; letter-spacing:-.02em;
+  line-height:1.28; margin:0 0 3px; word-break:keep-all;
+}
+.pcard .rom{font-family:var(--mono); font-size:11px; color:var(--teal); letter-spacing:.01em; margin:0 0 5px; word-break:break-word}
+.pcard .tr{font-size:12.5px; color:var(--ink-2); letter-spacing:-.01em; line-height:1.42; margin:0; word-break:break-word}
+.pcard:active{transform:scale(.99); background:var(--card-2)}
+.pcard .go{
+  position:absolute; right:8px; top:8px; width:22px; height:22px; border-radius:50%;
+  background:var(--card-2); border:1px solid var(--line); display:grid; place-items:center;
+  font-size:10px; color:var(--ink-3);
+}
+
+/* ══════════════ 긴급 ══════════════ */
+.callgrid{display:grid; gap:9px}
+@media (min-width:640px){ .callgrid{grid-template-columns:1fr 1fr} }
+.call{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:11px;
+  text-decoration:none; padding:12px 13px; border-radius:15px;
+  border:1px solid var(--line); background:var(--card);
+  box-shadow:0 12px 26px -26px rgba(28,40,40,.9);
+}
+.call:active{transform:scale(.99)}
+.call .n{
+  font-family:var(--num); font-size:27px; font-weight:700; line-height:1;
+  letter-spacing:.01em; min-width:74px;
+}
+.call .txt{min-width:0}
+.call .txt b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.call .txt span{display:block; font-size:10.5px; color:var(--ink-3); letter-spacing:-.01em; line-height:1.4; margin-top:2px}
+.call .dial{
+  width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+  background:var(--teal); color:#fdf9ee; font-size:14px;
+}
+html[data-theme="dark"] .call .dial{color:#07191b}
+.call.sos{border-color:color-mix(in srgb, var(--red) 45%, var(--line)); background:var(--red-soft)}
+.call.sos .n{color:var(--red)}
+.call.sos .dial{background:var(--red); color:#fff}
+.call.teal .n{color:var(--teal)}
+
+.subcard{margin-top:11px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px 15px; box-shadow:var(--shadow)}
+.subcard h3{
+  font-size:12.5px; font-weight:900; letter-spacing:-.01em; margin:0 0 9px;
+  display:flex; align-items:center; gap:6px;
+}
+.subcard h3 .dot{width:6px; height:6px; border-radius:50%; background:var(--hi); box-shadow:0 0 0 3px rgba(255,210,30,.25)}
+.mrow{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  padding:8px 0; border-bottom:1px dashed var(--line-2); text-decoration:none;
+}
+.mrow:last-child{border-bottom:0}
+.mrow .mk{font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--teal); white-space:nowrap}
+.mrow .mv{font-size:11.5px; color:var(--ink-2); letter-spacing:-.01em; text-align:left; flex:1 1 120px; min-width:0}
+ol.steps{margin:0; padding:0; list-style:none; counter-reset:s}
+ol.steps li{
+  position:relative; padding:0 0 10px 30px; font-size:12.5px; letter-spacing:-.01em; line-height:1.5;
+  color:var(--ink-2); counter-increment:s;
+}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps li::before{
+  content:counter(s); position:absolute; left:0; top:0;
+  width:21px; height:21px; border-radius:7px; background:var(--teal-soft); color:var(--teal);
+  font-family:var(--num); font-size:12px; font-weight:700; display:grid; place-items:center;
+}
+ul.rights{margin:0; padding:0; list-style:none}
+ul.rights li{
+  position:relative; padding:6px 0 6px 19px; font-size:12.5px; letter-spacing:-.01em;
+  color:var(--ink-2); line-height:1.48; border-bottom:1px dashed var(--line-2);
+}
+ul.rights li:last-child{border-bottom:0}
+ul.rights li::before{content:""; position:absolute; left:3px; top:13px; width:6px; height:6px; border-radius:2px; background:var(--hi); box-shadow:0 0 0 2px rgba(255,210,30,.2)}
+.fineprint{margin:10px 0 0; font-size:11px; line-height:1.55; color:var(--ink-3); letter-spacing:-.01em}
+
+/* ══════════════ PRO ══════════════ */
+.pro{
+  position:relative; overflow:hidden; border-radius:var(--r);
+  background:#101c1f; color:#f2f6f3; padding:20px 17px 18px;
+  border:1px solid #1f3136;
+  box-shadow:0 30px 60px -44px rgba(0,0,0,.9);
+}
+html[data-theme="dark"] .pro{background:#0a1214}
+.pro::before{
+  content:""; position:absolute; inset:0 0 auto 0; height:5px;
+  background:repeating-linear-gradient(115deg, var(--hi) 0 13px, #0d1517 13px 26px);
+}
+.pro::after{
+  content:""; position:absolute; right:-60px; top:-40px; width:210px; height:210px;
+  border-radius:50%; background:radial-gradient(circle, rgba(255,210,30,.20), transparent 68%);
+}
+.pro-badge{
+  display:inline-block; font-size:10px; font-weight:900; letter-spacing:.1em;
+  background:var(--hi); color:var(--hi-ink); border-radius:6px; padding:3px 7px 4px; margin:6px 0 0;
+}
+.pro h2{font-size:20px; font-weight:900; letter-spacing:-.03em; margin:10px 0 6px; color:#fff; line-height:1.28; position:relative}
+.pro .lead{font-size:12.5px; color:#c6cfcb; line-height:1.6; margin:0; letter-spacing:-.01em; position:relative}
+.pro ul{list-style:none; margin:13px 0 0; padding:0; display:grid; gap:8px; position:relative}
+.pro li{display:grid; grid-template-columns:18px 1fr; gap:8px; font-size:12px; color:#cfd7d4; line-height:1.5; letter-spacing:-.01em}
+.pro li .ic{color:var(--hi); font-weight:900; line-height:1.45}
+.pro li b{display:block; color:#fff; font-size:12.5px; font-weight:800; margin-bottom:1px}
+.pro-cta{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:15px; position:relative}
+.btn{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  min-height:46px; border-radius:12px; text-decoration:none; font-size:13px; font-weight:900;
+  letter-spacing:-.02em; padding:0 10px;
+}
+.btn.primary{background:var(--hi); color:var(--hi-ink)}
+.btn.ghost{border:1px solid rgba(255,255,255,.28); color:#f2f6f3; background:rgba(255,255,255,.05)}
+.btn:active{transform:scale(.98)}
+.pro-note{margin:11px 0 0; font-size:10.5px; color:#98a5a1; letter-spacing:-.01em; line-height:1.5; position:relative}
+
+/* ══════════════ 푸터 ══════════════ */
+footer.foot{padding:6px 0 30px; padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.flinks{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+.flinks a{
+  text-decoration:none; font-size:11.5px; font-weight:800; letter-spacing:-.02em;
+  border:1px solid var(--line-2); background:var(--card); border-radius:999px;
+  padding:7px 11px; color:var(--ink-2);
+}
+.flinks a:active{background:var(--card-2)}
+.fcopy{font-size:11.5px; color:var(--ink-2); letter-spacing:-.01em; line-height:1.6; margin:0}
+.fcopy b{display:block; color:var(--ink); font-size:12px; letter-spacing:-.02em; margin-bottom:3px}
+.ffine{margin:9px 0 0; font-size:10.5px; color:var(--ink-3); letter-spacing:-.01em; line-height:1.6}
+
+/* ══════════════ 언어 시트 ══════════════ */
+.sheet-wrap{
+  position:fixed; inset:0; z-index:90; display:none;
+  background:rgba(8,14,16,.5); backdrop-filter:blur(3px);
+}
+.sheet-wrap.open{display:block}
+.sheet{
+  position:absolute; left:0; right:0; bottom:0;
+  background:var(--card); border-radius:22px 22px 0 0;
+  padding:8px 14px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 50px -20px rgba(0,0,0,.4);
+  max-height:82vh; overflow:auto; animation:up .22s ease-out;
+}
+@keyframes up{from{transform:translateY(18px); opacity:.6} to{transform:none; opacity:1}}
+.sheet .grab{width:38px; height:4px; border-radius:99px; background:var(--line-2); margin:6px auto 10px}
+.sheet h3{font-size:13px; font-weight:900; letter-spacing:-.02em; margin:0 0 10px; text-align:center; color:var(--ink-2)}
+.lgrid{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+@media (min-width:520px){ .lgrid{grid-template-columns:1fr 1fr 1fr} }
+.lbtn{
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  min-height:48px; padding:0 12px; border-radius:12px; cursor:pointer;
+  border:1px solid var(--line-2); background:var(--card-2); color:var(--ink);
+  font-size:13px; font-weight:800; letter-spacing:-.01em; text-align:left;
+}
+.lbtn .code{font-family:var(--mono); font-size:10px; color:var(--ink-3); letter-spacing:.06em}
+.lbtn.on{background:var(--teal); border-color:var(--teal); color:#fdf9ee}
+.lbtn.on .code{color:rgba(253,249,238,.7)}
+html[data-theme="dark"] .lbtn.on{color:#07191b}
+html[data-theme="dark"] .lbtn.on .code{color:rgba(7,25,27,.65)}
+
+/* ══════════════ 큰 화면 카드 ══════════════ */
+.show{
+  position:fixed; inset:0; z-index:100; display:none;
+  background:#0a0f11; color:#fff;
+  padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+}
+.show.open{display:flex; flex-direction:column}
+.show-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.show-tag{
+  font-size:10px; font-weight:900; letter-spacing:.14em; color:var(--hi);
+  border:1px solid rgba(255,210,30,.4); border-radius:6px; padding:4px 8px 5px;
+}
+.show-count{font-family:var(--mono); font-size:11.5px; color:#7f8f92; letter-spacing:.06em}
+.show-x{
+  width:38px; height:38px; border-radius:50%; border:1px solid #2a3a3e; background:#131e21;
+  color:#dfe8e6; font-size:15px; cursor:pointer; padding:0; line-height:1;
+}
+.show-body{
+  flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;
+  min-height:0; padding:8px 0; overflow:auto;
+}
+.show-hint{font-size:11px; color:#7f8f92; letter-spacing:-.01em; margin:14px 0 0; line-height:1.5}
+.show-ko{
+  font-family:var(--disp); font-weight:900; color:#fff;
+  font-size:clamp(34px,11.4vw,76px); line-height:1.24; letter-spacing:-.02em;
+  margin:0; word-break:keep-all; overflow-wrap:break-word;
+}
+.show-rom{font-family:var(--mono); font-size:clamp(14px,4vw,22px); color:var(--hi); margin:14px 0 0; letter-spacing:.01em; word-break:break-word}
+.show-tr{font-size:clamp(14px,3.9vw,19px); color:#a9b8ba; margin:10px 0 0; letter-spacing:-.01em; line-height:1.5}
+.show-foot{display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:center; margin-top:12px}
+.show-nav{
+  min-height:52px; padding:0 16px; border-radius:14px; border:1px solid #2a3a3e;
+  background:#131e21; color:#dfe8e6; font-size:13px; font-weight:800; cursor:pointer; letter-spacing:-.02em;
+}
+.show-say{
+  min-height:52px; border-radius:14px; border:0; background:var(--hi); color:var(--hi-ink);
+  font-size:13.5px; font-weight:900; cursor:pointer; letter-spacing:-.02em;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.show-nav:active, .show-say:active{transform:scale(.98)}
+.show-nav[disabled]{opacity:.35}
+
+/* ══════════════ 토스트 ══════════════ */
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%, 14px);
+  background:var(--ink); color:var(--paper); font-size:12.5px; font-weight:800; letter-spacing:-.02em;
+  padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s; z-index:120; max-width:88vw; text-align:center;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+
+<header class="top wrap">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3.2 15.2a8.8 8.8 0 0 1 17.6 0z" fill="#ffd21e"/><rect x="2" y="15.2" width="20" height="3.2" rx="1.6" fill="#fdf9ee"/><rect x="10.6" y="4.4" width="2.8" height="3.2" rx="1.2" fill="#fdf9ee"/><path d="M4.4 20.6h15.2" stroke="#fdf9ee" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </span>
+    <span class="bt">
+      <b data-i18n="name">외국인 근로자 도우미</b>
+      <i data-i18n="sub">한국 생활 · 임금 · 안전</i>
+    </span>
+  </div>
+  <div class="acts">
+    <button class="ico" id="themeBtn" type="button" aria-label="테마 바꾸기" title="테마">◐</button>
+    <button class="langbtn" id="langBtn" type="button" aria-haspopup="dialog">
+      <span class="globe" aria-hidden="true">◍</span><b id="langName">한국어</b>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="langstrip" id="langStrip" role="tablist" aria-label="Language"></div>
+</div>
+
+<div class="tabs-hold">
+  <nav class="tabs" aria-label="메뉴">
+    <a class="tab on" href="#pay" data-tab="pay"><span aria-hidden="true">💰</span><b data-i18n="navPay">급여</b></a>
+    <a class="tab" href="#phr" data-tab="phr"><span aria-hidden="true">🗣️</span><b data-i18n="navPhr">표현</b></a>
+    <a class="tab" href="#emg" data-tab="emg"><span aria-hidden="true">🚨</span><b data-i18n="navEmg">긴급</b></a>
+  </nav>
+</div>
+
+<main>
+<div class="wrap">
+
+  <!-- ══════════ 01 · 급여 ══════════ -->
+  <section id="pay">
+    <div class="sec-h"><span class="no">01</span><h2 data-i18n="payT">월급 계산기</h2></div>
+    <p class="sec-sub" data-i18n="paySub">시급과 근무시간을 넣으면 이번 달 예상 급여를 계산해 드려요. 2026년 최저임금은 시급 10,320원이에요.</p>
+
+    <div class="paygrid">
+      <div class="panel">
+        <div class="field">
+          <label class="lab" for="iHourly"><span data-i18n="hourly">시급</span><span class="unit">KRW</span></label>
+          <div class="inrow">
+            <button type="button" data-step="iHourly" data-by="-100" aria-label="100원 빼기">−</button>
+            <input id="iHourly" type="number" inputmode="numeric" min="0" step="10" value="10320">
+            <button type="button" data-step="iHourly" data-by="100" aria-label="100원 더하기">＋</button>
+          </div>
+          <p class="hint" data-i18n="hourlyH">2026년 최저임금은 10,320원이에요.</p>
+        </div>
+
+        <div class="field">
+          <label class="lab" for="iWeek"><span data-i18n="weekly">주 소정근로시간</span><span class="unit">H</span></label>
+          <div class="inrow">
+            <button type="button" data-step="iWeek" data-by="-1" aria-label="1시간 빼기">−</button>
+            <input id="iWeek" type="number" inputmode="numeric" min="0" max="80" step="1" value="40">
+            <button type="button" data-step="iWeek" data-by="1" aria-label="1시간 더하기">＋</button>
+          </div>
+          <p class="hint" data-i18n="weeklyH">계약서에 적힌 시간이에요. 주 15시간 이상이면 주휴수당이 붙어요.</p>
+        </div>
+
+        <div class="field">
+          <label class="lab" for="iOvertime"><span data-i18n="ot">주 연장근로</span><span class="unit">H</span></label>
+          <div class="inrow">
+            <button type="button" data-step="iOvertime" data-by="-1" aria-label="1시간 빼기">−</button>
+            <input id="iOvertime" type="number" inputmode="numeric" min="0" max="60" step="1" value="0">
+            <button type="button" data-step="iOvertime" data-by="1" aria-label="1시간 더하기">＋</button>
+          </div>
+          <p class="hint" data-i18n="otH">연장근로는 시급의 1.5배로 계산해요.</p>
+        </div>
+
+        <div class="field">
+          <label class="lab" for="iNight"><span data-i18n="night">주 야간근로</span><span class="unit">H</span></label>
+          <div class="inrow">
+            <button type="button" data-step="iNight" data-by="-1" aria-label="1시간 빼기">−</button>
+            <input id="iNight" type="number" inputmode="numeric" min="0" max="60" step="1" value="0">
+            <button type="button" data-step="iNight" data-by="1" aria-label="1시간 더하기">＋</button>
+          </div>
+          <p class="hint" data-i18n="nightH">밤 10시부터 아침 6시까지는 0.5배를 더 줘요.</p>
+        </div>
+
+        <button class="mini-btn" id="minBtn" type="button" data-i18n="minFill">2026년 최저임금 10,320원으로 채우기</button>
+        <div class="flag" id="wageFlag" hidden><span class="ic" aria-hidden="true">!</span><span id="wageFlagTx"></span></div>
+      </div>
+
+      <div class="receipt" aria-live="polite">
+        <div class="rc-head">
+          <b data-i18n="rcTitle">예상 급여 명세서</b>
+          <span>209H · ESTIMATE</span>
+        </div>
+        <div class="rc-row"><span class="k"><span data-i18n="rcBase">기본급</span><small data-i18n="rcBaseSub">시급 × 주 소정근로</small></span><span class="v" id="vBase">0</span></div>
+        <div class="rc-row"><span class="k"><span data-i18n="rcHoliday">주휴수당</span><small data-i18n="rcHolidaySub">주 15시간 이상일 때</small></span><span class="v" id="vHoliday">0</span></div>
+        <div class="rc-row"><span class="k"><span data-i18n="rcOt">연장수당</span><small data-i18n="rcOtSub">시급 × 1.5</small></span><span class="v" id="vOt">0</span></div>
+        <div class="rc-row"><span class="k"><span data-i18n="rcNight">야간수당</span><small data-i18n="rcNightSub">시급 × 0.5 추가</small></span><span class="v" id="vNight">0</span></div>
+        <div class="rc-row sum"><span class="k" data-i18n="rcWeek">주 예상 합계</span><span class="v" id="vWeek">0</span></div>
+        <div class="rc-total">
+          <span class="k" data-i18n="rcMonth">월 예상 급여</span>
+          <span class="v" id="vMonth">0<em>원</em></span>
+        </div>
+        <div class="rc-cur" id="curBox" hidden>
+          <span class="lbl" data-i18n="curLabel">내 나라 돈으로</span>
+          <span class="amt" id="vCur">0</span>
+          <span class="rate"><span id="curCode">USD</span><span>1 =</span><input id="iRate" type="number" inputmode="decimal" min="0" step="0.001" value="1380"><span>원</span></span>
+        </div>
+        <p class="paynote" id="curNote" data-i18n="curNote">환율은 참고용이에요. 은행 수수료는 따로 들어요.</p>
+      </div>
+    </div>
+
+    <p class="paynote" data-i18n="payNote">참고용 계산이에요. 실제 급여는 근로계약서·근무표·회사 규정에 따라 달라질 수 있어요. 급여가 이상하면 1350에 상담해 보세요.</p>
+  </section>
+
+  <!-- ══════════ 02 · 표현 카드 ══════════ -->
+  <section id="phr">
+    <div class="sec-h"><span class="no">02</span><h2 data-i18n="phrT">병원 · 일터 표현 카드</h2></div>
+    <p class="sec-sub" data-i18n="phrSub">카드를 누르면 한국어 큰 글씨 화면이 열려요. 그 화면을 그대로 보여 주세요.</p>
+
+    <div class="chips" id="catChips" role="tablist" aria-label="표현 분류">
+      <button class="chip on" type="button" data-cat="all" data-i18n="catAll">전체</button>
+      <button class="chip" type="button" data-cat="body" data-i18n="catBody">몸 · 병원</button>
+      <button class="chip" type="button" data-cat="work" data-i18n="catWork">일터</button>
+      <button class="chip" type="button" data-cat="pay" data-i18n="catPay">임금 · 계약</button>
+      <button class="chip" type="button" data-cat="life" data-i18n="catLife">생활</button>
+    </div>
+
+    <div class="pgrid" id="phraseGrid"></div>
+  </section>
+
+  <!-- ══════════ 03 · 긴급 ══════════ -->
+  <section id="emg">
+    <div class="sec-h"><span class="no">03</span><h2 data-i18n="emgT">긴급 연락처</h2></div>
+    <p class="sec-sub" data-i18n="emgSub">번호를 누르면 바로 전화가 걸려요. 대부분 무료이고 통역도 연결할 수 있어요.</p>
+
+    <div class="callgrid">
+      <a class="call sos" href="tel:119">
+        <span class="n">119</span>
+        <span class="txt"><b data-i18n="e119">응급 · 화재 · 구급</b><span data-i18n="n119">24시간 · 불이 났거나 사람이 쓰러졌을 때</span></span>
+        <span class="dial" aria-hidden="true">✆</span>
+      </a>
+      <a class="call sos" href="tel:112">
+        <span class="n">112</span>
+        <span class="txt"><b data-i18n="e112">경찰</b><span data-i18n="n112">24시간 · 범죄 · 폭행 · 협박</span></span>
+        <span class="dial" aria-hidden="true">✆</span>
+      </a>
+      <a class="call teal" href="tel:1350">
+        <span class="n">1350</span>
+        <span class="txt"><b data-i18n="e1350">고용노동부 상담</b><span data-i18n="n1350">평일 9시~18시 · 임금체불 · 산재 · 계약 (외국어는 영어·중국어)</span></span>
+        <span class="dial" aria-hidden="true">✆</span>
+      </a>
+      <a class="call teal" href="tel:1345">
+        <span class="n">1345</span>
+        <span class="txt"><b data-i18n="e1345">외국인종합안내센터</b><span data-i18n="n1345">20개 언어 · 평일 9시~22시 (18시 이후는 한국어·영어·중국어)</span></span>
+        <span class="dial" aria-hidden="true">✆</span>
+      </a>
+    </div>
+
+    <div class="subcard">
+      <h3><span class="dot" aria-hidden="true"></span><span data-i18n="stepsT">일하다 다쳤을 때</span></h3>
+      <ol class="steps">
+        <li data-i18n="s1">먼저 일을 멈추고 119에 전화하거나 가까운 병원에 가세요.</li>
+        <li data-i18n="s2">진료를 받고 진단서와 진료비 영수증을 꼭 받아 두세요.</li>
+        <li data-i18n="s3">다친 곳과 기계를 사진으로 찍어 두세요.</li>
+        <li data-i18n="s4">회사에 알리고 1350에 산재 상담을 받으세요.</li>
+      </ol>
+    </div>
+
+    <div class="subcard">
+      <h3><span class="dot" aria-hidden="true"></span><span data-i18n="rightsT">이런 일이 있으면 도움을 받을 수 있어요</span></h3>
+      <ul class="rights">
+        <li data-i18n="r1">여권이나 외국인등록증을 맡기라고 할 때</li>
+        <li data-i18n="r2">월급을 안 주거나 늦게 줄 때</li>
+        <li data-i18n="r3">근로계약서를 주지 않을 때</li>
+        <li data-i18n="r4">안전장비를 주지 않거나 위험한 일을 시킬 때</li>
+        <li data-i18n="r5">숙소비·식비를 월급에서 너무 많이 뺄 때</li>
+      </ul>
+      <p class="fineprint" data-i18n="rightsNote">상담은 무료이고 통역도 연결돼요. 계약서·급여명세서·문자·사진을 모아 두면 큰 도움이 돼요.</p>
+    </div>
+
+    <div class="subcard">
+      <h3><span class="dot" aria-hidden="true"></span><span data-i18n="moreT">그 밖의 도움</span></h3>
+      <a class="mrow" href="tel:15770071"><span class="mk">1577-0071</span><span class="mv" data-i18n="m1577">외국인력상담센터 · 16개 언어 · 매일 9시~18시</span></a>
+      <a class="mrow" href="tel:15880075"><span class="mk">1588-0075</span><span class="mv" data-i18n="m1588">근로복지공단 · 산재 신청과 치료비</span></a>
+      <a class="mrow" href="tel:129"><span class="mk">129</span><span class="mv" data-i18n="m129">보건복지상담센터 · 24시간 · 병원비·생활 지원</span></a>
+      <a class="mrow" href="tel:1330"><span class="mk">1330</span><span class="mv" data-i18n="m1330">관광통역안내 · 24시간 · 길·교통 안내</span></a>
+    </div>
+  </section>
+
+  <!-- ══════════ PRO ══════════ -->
+  <section id="pro" aria-labelledby="proTitle">
+    <div class="pro">
+      <span class="pro-badge">PRO · 유료 버전</span>
+      <h2 id="proTitle" data-i18n="proT">무료로 쓰고, 필요해지면 내 상황에 맞춰</h2>
+      <p class="lead" data-i18n="proLead">이 페이지는 무료 버전이에요. 계속 쓰다가 더 필요해지면 아래 기능을 붙인 버전을 만들어 드려요.</p>
+      <ul>
+        <li><span class="ic" aria-hidden="true">＋</span><span><b data-i18n="pro1T">내 언어로 계약서·급여명세서 읽기</b><span data-i18n="pro1">사진을 올리면 계약서와 급여명세서를 내 언어로 풀어 드려요.</span></span></li>
+        <li><span class="ic" aria-hidden="true">＋</span><span><b data-i18n="pro2T">급여 명세서 보관함</b><span data-i18n="pro2">매달 급여를 저장하고, 못 받은 돈이 있는지 한눈에 확인해요.</span></span></li>
+        <li><span class="ic" aria-hidden="true">＋</span><span><b data-i18n="pro3T">회사에 보낼 문자 대신 쓰기</b><span data-i18n="pro3">휴가·임금·안전 문제를 한국어 문자로 정리해 드려요.</span></span></li>
+      </ul>
+      <div class="pro-cta">
+        <a class="btn primary" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener" data-i18n="proCta">PRO 문의 · 블로그</a>
+        <a class="btn ghost" href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener" data-i18n="proCta2">스레드로 문의</a>
+      </div>
+      <p class="pro-note" data-i18n="proNote">무료 버전에 넣은 값은 이 브라우저에만 저장되고 어디로도 보내지 않아요.</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot wrap">
+  <div class="flinks">
+    <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그</a>
+    <a href="https://www.instagram.com/winsome_vlog/" target="_blank" rel="noopener">인스타그램</a>
+    <a href="https://m.blog.naver.com/winsome95_" target="_blank" rel="noopener">네이버 클립</a>
+    <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">유튜브</a>
+    <a href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">스레드</a>
+  </div>
+  <p class="fcopy"><b>© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</b><span data-i18n="footNote">번역은 참고용이에요. 법과 제도 안내는 한국어 원문과 1345 상담이 기준이에요.</span></p>
+  <p class="ffine">2026년 최저임금 시급 10,320원(월 2,156,880원, 주 40시간·유급주휴 8시간 기준) · 고용노동부 고시 제2025-47호</p>
+</footer>
+
+<!-- 언어 선택 시트 -->
+<div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet" id="sheet">
+    <div class="grab" aria-hidden="true"></div>
+    <h3 id="sheetTitle">언어 선택</h3>
+    <div class="lgrid" id="langGrid"></div>
+  </div>
+</div>
+
+<!-- 큰 화면 카드 -->
+<div class="show" id="showCard" role="dialog" aria-modal="true" aria-label="한국어 표현 크게 보기" hidden>
+  <div class="show-top">
+    <span class="show-tag" data-i18n="showTag">SHOW THIS</span>
+    <span class="show-count" id="showCount">1 / 23</span>
+    <button class="show-x" id="showClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="show-body">
+    <p class="show-ko" id="showKo">여기가 아파요</p>
+    <p class="show-rom" id="showRom">yeogiga apayo</p>
+    <p class="show-tr" id="showTr">It hurts here.</p>
+    <p class="show-hint" data-i18n="showHint">이 화면을 상대방에게 그대로 보여 주세요.</p>
+  </div>
+  <div class="show-foot">
+    <button class="show-nav" id="showPrev" type="button" data-i18n="prev">이전</button>
+    <button class="show-say" id="showSay" type="button"><span aria-hidden="true">🔊</span><span data-i18n="listen">듣기</span></button>
+    <button class="show-nav" id="showNext" type="button" data-i18n="next">다음</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="max-width:720px;margin:16px auto;padding:0 18px;font-size:14px">계산기와 표현 카드를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 긴급 연락처(119·112·1350·1345)는 그대로 눌러 쓸 수 있습니다.</p></noscript>
+<script>
+(function(){
+'use strict';
+
+/* ════════════════ 언어 데이터 ════════════════ */
+var LANGS = [
+  {k:'ko', n:'한국어',            code:'KO', cur:'KRW', rate:1},
+  {k:'en', n:'English',          code:'EN', cur:'USD', rate:1380},
+  {k:'vi', n:'Tiếng Việt',       code:'VI', cur:'VND', rate:0.053},
+  {k:'zh', n:'中文',              code:'ZH', cur:'CNY', rate:190},
+  {k:'th', n:'ไทย',               code:'TH', cur:'THB', rate:40},
+  {k:'id', n:'Bahasa Indonesia', code:'ID', cur:'IDR', rate:0.085},
+  {k:'ne', n:'नेपाली',            code:'NE', cur:'NPR', rate:9.6},
+  {k:'uz', n:"O‘zbekcha",        code:'UZ', cur:'UZS', rate:0.108}
+];
+
+var I18N = {
+ko:{
+name:'외국인 근로자 도우미', sub:'한국 생활 · 임금 · 안전',
+navPay:'급여', navPhr:'표현', navEmg:'긴급',
+payT:'월급 계산기', paySub:'시급과 근무시간을 넣으면 이번 달 예상 급여를 계산해 드려요. 2026년 최저임금은 시급 10,320원이에요.',
+hourly:'시급', hourlyH:'2026년 최저임금은 10,320원이에요.',
+weekly:'주 소정근로시간', weeklyH:'계약서에 적힌 시간이에요. 주 15시간 이상이면 주휴수당이 붙어요.',
+ot:'주 연장근로', otH:'연장근로는 시급의 1.5배로 계산해요.',
+night:'주 야간근로', nightH:'밤 10시부터 아침 6시까지는 0.5배를 더 줘요.',
+minFill:'2026년 최저임금 10,320원으로 채우기',
+minLow:'입력한 시급이 2026년 최저임금(10,320원)보다 낮아요. 1350에 상담해 보세요.',
+minOk:'2026년 최저임금 이상이에요.',
+rcTitle:'예상 급여 명세서', rcBase:'기본급', rcBaseSub:'시급 × 주 소정근로', rcHoliday:'주휴수당', rcHolidaySub:'주 15시간 이상일 때',
+rcOt:'연장수당', rcOtSub:'시급 × 1.5', rcNight:'야간수당', rcNightSub:'시급 × 0.5 추가',
+rcWeek:'주 예상 합계', rcMonth:'월 예상 급여', curLabel:'내 나라 돈으로', curNote:'환율은 참고용이에요. 은행 수수료는 따로 들어요.',
+payNote:'참고용 계산이에요. 실제 급여는 근로계약서·근무표·회사 규정에 따라 달라질 수 있어요. 급여가 이상하면 1350에 상담해 보세요.',
+phrT:'병원 · 일터 표현 카드', phrSub:'카드를 누르면 한국어 큰 글씨 화면이 열려요. 그 화면을 그대로 보여 주세요.',
+catAll:'전체', catBody:'몸 · 병원', catWork:'일터', catPay:'임금 · 계약', catLife:'생활',
+showTag:'SHOW THIS', showHint:'이 화면을 상대방에게 그대로 보여 주세요.', prev:'이전', next:'다음', listen:'듣기', langT:'언어 선택', close:'닫기',
+emgT:'긴급 연락처', emgSub:'번호를 누르면 바로 전화가 걸려요. 대부분 무료이고 통역도 연결할 수 있어요.',
+e119:'응급 · 화재 · 구급', n119:'24시간 · 불이 났거나 사람이 쓰러졌을 때',
+e112:'경찰', n112:'24시간 · 범죄 · 폭행 · 협박',
+e1350:'고용노동부 상담', n1350:'평일 9시~18시 · 임금체불 · 산재 · 계약 (외국어는 영어·중국어)',
+e1345:'외국인종합안내센터', n1345:'20개 언어 · 평일 9시~22시 (18시 이후는 한국어·영어·중국어)',
+stepsT:'일하다 다쳤을 때',
+s1:'먼저 일을 멈추고 119에 전화하거나 가까운 병원에 가세요.',
+s2:'진료를 받고 진단서와 진료비 영수증을 꼭 받아 두세요.',
+s3:'다친 곳과 기계를 사진으로 찍어 두세요.',
+s4:'회사에 알리고 1350에 산재 상담을 받으세요.',
+rightsT:'이런 일이 있으면 도움을 받을 수 있어요',
+r1:'여권이나 외국인등록증을 맡기라고 할 때', r2:'월급을 안 주거나 늦게 줄 때', r3:'근로계약서를 주지 않을 때',
+r4:'안전장비를 주지 않거나 위험한 일을 시킬 때', r5:'숙소비·식비를 월급에서 너무 많이 뺄 때',
+rightsNote:'상담은 무료이고 통역도 연결돼요. 계약서·급여명세서·문자·사진을 모아 두면 큰 도움이 돼요.',
+moreT:'그 밖의 도움',
+m1577:'외국인력상담센터 · 16개 언어 · 매일 9시~18시', m1588:'근로복지공단 · 산재 신청과 치료비',
+m129:'보건복지상담센터 · 24시간 · 병원비·생활 지원', m1330:'관광통역안내 · 24시간 · 길·교통 안내',
+proT:'무료로 쓰고, 필요해지면 내 상황에 맞춰', proLead:'이 페이지는 무료 버전이에요. 계속 쓰다가 더 필요해지면 아래 기능을 붙인 버전을 만들어 드려요.',
+pro1T:'내 언어로 계약서·급여명세서 읽기', pro1:'사진을 올리면 계약서와 급여명세서를 내 언어로 풀어 드려요.',
+pro2T:'급여 명세서 보관함', pro2:'매달 급여를 저장하고, 못 받은 돈이 있는지 한눈에 확인해요.',
+pro3T:'회사에 보낼 문자 대신 쓰기', pro3:'휴가·임금·안전 문제를 한국어 문자로 정리해 드려요.',
+proCta:'PRO 문의 · 블로그', proCta2:'스레드로 문의', proNote:'무료 버전에 넣은 값은 이 브라우저에만 저장되고 어디로도 보내지 않아요.',
+footNote:'번역은 참고용이에요. 법과 제도 안내는 한국어 원문과 1345 상담이 기준이에요.'
+},
+en:{
+name:'Foreign Worker Helper', sub:'Work, wages & safety in Korea',
+navPay:'Pay', navPhr:'Phrases', navEmg:'Emergency',
+payT:'Pay calculator', paySub:'Enter your hourly wage and hours to see this month’s estimate. The 2026 minimum wage is 10,320 KRW an hour.',
+hourly:'Hourly wage', hourlyH:'The 2026 minimum wage is 10,320 KRW.',
+weekly:'Contracted hours / week', weeklyH:'The hours in your contract. 15 hours or more a week earns weekly holiday pay.',
+ot:'Overtime / week', otH:'Overtime is paid at 1.5× your hourly wage.',
+night:'Night hours / week', nightH:'Between 22:00 and 06:00 you get an extra 0.5×.',
+minFill:'Fill in the 2026 minimum wage',
+minLow:'This wage is below the 2026 minimum (10,320 KRW). Call 1350 for advice.',
+minOk:'This is at or above the 2026 minimum wage.',
+rcTitle:'Estimated payslip', rcBase:'Wage', rcBaseSub:'hourly × weekly hours', rcHoliday:'Weekly holiday pay', rcHolidaySub:'when you work 15h or more',
+rcOt:'Overtime pay', rcOtSub:'hourly × 1.5', rcNight:'Night premium', rcNightSub:'hourly × 0.5 extra',
+rcWeek:'Estimated week', rcMonth:'Estimated month', curLabel:'In my currency', curNote:'The rate is a reference only. Bank fees come on top.',
+payNote:'This is an estimate. Your real pay depends on your contract, schedule and company rules. If something looks wrong, call 1350.',
+phrT:'Hospital & workplace phrases', phrSub:'Tap a card to open the big Korean text, then show that screen.',
+catAll:'All', catBody:'Body · hospital', catWork:'Workplace', catPay:'Wages · contract', catLife:'Daily life',
+showTag:'SHOW THIS', showHint:'Show this screen to the person helping you.', prev:'Back', next:'Next', listen:'Listen', langT:'Language', close:'Close',
+emgT:'Emergency numbers', emgSub:'Tap a number to call. Most are free and interpreters can join.',
+e119:'Ambulance · Fire', n119:'24 hours · fire, injury, someone collapsing',
+e112:'Police', n112:'24 hours · crime, violence, threats',
+e1350:'Labour ministry advice', n1350:'Weekdays 09:00–18:00 · unpaid wages, injury, contracts (English & Chinese interpreters)',
+e1345:'Foreigner help centre', n1345:'20 languages · weekdays 09:00–22:00 (after 18:00 Korean, English, Chinese)',
+stepsT:'If you get hurt at work',
+s1:'Stop working and call 119 or go to the nearest hospital.',
+s2:'Get treated, then take the doctor’s note and the receipts.',
+s3:'Take photos of the injury, the place and the machine.',
+s4:'Tell your employer, then ask 1350 about industrial injury insurance (sanjae).',
+rightsT:'You can get help when…',
+r1:'they ask to keep your passport or ID card', r2:'your wages are unpaid or late', r3:'you were not given a written contract',
+r4:'there is no safety equipment, or the work is dangerous', r5:'too much is taken from your pay for housing or meals',
+rightsNote:'Advice is free and interpreters can join. Keep your contract, payslips, messages and photos — they help a lot.',
+moreT:'More help',
+m1577:'Foreign Workforce Counselling · 16 languages · daily 09:00–18:00', m1588:'Korea Workers’ Compensation · injury claims and medical costs',
+m129:'Health & welfare helpline · 24 hours · medical bills, living support', m1330:'Tourism interpretation · 24 hours · directions and transport',
+proT:'Use it free — and when you need more, built for your case', proLead:'This page is the free version. Keep using it free, and when you need more we build a version with the features below.',
+pro1T:'Read contracts & payslips in your language', pro1:'Upload a photo and we explain the contract and payslip in your language.',
+pro2T:'Payslip archive', pro2:'Save each month’s pay and see at a glance whether money is missing.',
+pro3T:'Messages to your employer, written for you', pro3:'Leave, wage and safety issues turned into a Korean message.',
+proCta:'Ask about PRO · Blog', proCta2:'Ask on Threads', proNote:'What you enter is saved in this browser only and sent nowhere.',
+footNote:'Translations are for reference. Korean law and the 1345 hotline are the standard.'
+},
+vi:{
+name:'Trợ lý lao động nước ngoài', sub:'Việc làm, tiền lương và an toàn tại Hàn Quốc',
+navPay:'Tiền lương', navPhr:'Mẫu câu', navEmg:'Khẩn cấp',
+payT:'Tính tiền lương', paySub:'Nhập lương giờ và số giờ làm để xem ước tính tháng này. Lương tối thiểu 2026 là 10.320 KRW/giờ.',
+hourly:'Lương giờ', hourlyH:'Lương tối thiểu 2026 là 10.320 KRW.',
+weekly:'Giờ làm theo hợp đồng / tuần', weeklyH:'Số giờ trong hợp đồng. Từ 15 giờ/tuần trở lên có lương ngày nghỉ tuần.',
+ot:'Giờ làm thêm / tuần', otH:'Làm thêm được trả 1,5 lần lương giờ.',
+night:'Giờ làm đêm / tuần', nightH:'Từ 22:00 đến 06:00 được thêm 0,5 lần.',
+minFill:'Điền lương tối thiểu 2026',
+minLow:'Lương này thấp hơn mức tối thiểu 2026 (10.320 KRW). Hãy gọi 1350 để được tư vấn.',
+minOk:'Bằng hoặc cao hơn lương tối thiểu 2026.',
+rcTitle:'Phiếu lương ước tính', rcBase:'Lương tuần', rcBaseSub:'lương giờ × giờ trong tuần', rcHoliday:'Lương ngày nghỉ tuần', rcHolidaySub:'khi làm từ 15 giờ/tuần',
+rcOt:'Tiền làm thêm', rcOtSub:'lương giờ × 1,5', rcNight:'Phụ cấp đêm', rcNightSub:'lương giờ × 0,5 thêm',
+rcWeek:'Ước tính 1 tuần', rcMonth:'Ước tính 1 tháng', curLabel:'Theo tiền nước tôi', curNote:'Tỷ giá chỉ để tham khảo. Phí ngân hàng tính riêng.',
+payNote:'Đây là con số ước tính. Lương thật phụ thuộc hợp đồng, lịch làm việc và quy định công ty. Nếu thấy sai, hãy gọi 1350.',
+phrT:'Câu nói ở bệnh viện và nơi làm việc', phrSub:'Chạm vào thẻ để mở chữ Hàn cỡ lớn, rồi đưa màn hình đó cho người kia xem.',
+catAll:'Tất cả', catBody:'Cơ thể · bệnh viện', catWork:'Nơi làm việc', catPay:'Lương · hợp đồng', catLife:'Đời sống',
+showTag:'ĐƯA XEM', showHint:'Đưa màn hình này cho người đang giúp bạn.', prev:'Trước', next:'Tiếp', listen:'Nghe', langT:'Chọn ngôn ngữ', close:'Đóng',
+emgT:'Số khẩn cấp', emgSub:'Chạm vào số để gọi. Hầu hết miễn phí và có thể có phiên dịch.',
+e119:'Cấp cứu · Cứu hỏa', n119:'24 giờ · cháy, tai nạn, ngất xỉu',
+e112:'Cảnh sát', n112:'24 giờ · tội phạm, bạo lực, đe dọa',
+e1350:'Tư vấn lao động', n1350:'Thứ 2–6, 09:00–18:00 · nợ lương, tai nạn lao động, hợp đồng (phiên dịch tiếng Anh, tiếng Trung)',
+e1345:'Trung tâm hỗ trợ người nước ngoài', n1345:'20 ngôn ngữ · T2–T6 09:00–22:00 (sau 18:00: Hàn, Anh, Trung)',
+stepsT:'Khi bị thương khi làm việc',
+s1:'Dừng làm ngay, gọi 119 hoặc đến bệnh viện gần nhất.',
+s2:'Khám bệnh, lấy giấy chẩn đoán và giữ hóa đơn viện phí.',
+s3:'Chụp ảnh chỗ bị thương, nơi làm và máy móc.',
+s4:'Báo cho công ty, rồi gọi 1350 hỏi về bảo hiểm tai nạn lao động (sanjae).',
+rightsT:'Bạn có thể được giúp khi…',
+r1:'họ đòi giữ hộ chiếu hoặc thẻ cư trú', r2:'lương không được trả hoặc trả chậm', r3:'bạn không được giao hợp đồng lao động',
+r4:'không có đồ bảo hộ, hoặc công việc nguy hiểm', r5:'tiền nhà, tiền ăn bị trừ quá nhiều',
+rightsNote:'Tư vấn miễn phí và có phiên dịch. Hãy giữ hợp đồng, phiếu lương, tin nhắn và ảnh — rất có ích.',
+moreT:'Hỗ trợ thêm',
+m1577:'Tư vấn lao động nước ngoài · 16 ngôn ngữ · hằng ngày 09:00–18:00', m1588:'Bảo hiểm tai nạn lao động · yêu cầu bồi thường, chi phí điều trị',
+m129:'Tư vấn y tế và phúc lợi · 24 giờ · viện phí, hỗ trợ sinh hoạt', m1330:'Phiên dịch du lịch · 24 giờ · đường đi, giao thông',
+proT:'Dùng miễn phí — khi cần hơn, làm theo đúng hoàn cảnh của bạn', proLead:'Trang này là bản miễn phí. Cứ dùng miễn phí, khi cần hơn chúng tôi làm bản có các tính năng dưới đây.',
+pro1T:'Đọc hợp đồng, phiếu lương bằng tiếng của bạn', pro1:'Tải ảnh lên, chúng tôi giải thích hợp đồng và phiếu lương bằng tiếng của bạn.',
+pro2T:'Kho phiếu lương', pro2:'Lưu lương từng tháng và thấy ngay tháng nào còn thiếu.',
+pro3T:'Viết tin nhắn gửi công ty', pro3:'Vấn đề nghỉ phép, lương, an toàn được viết thành tin nhắn tiếng Hàn.',
+proCta:'Hỏi về PRO · Blog', proCta2:'Hỏi trên Threads', proNote:'Nội dung bạn nhập chỉ lưu trong trình duyệt này, không gửi đi đâu.',
+footNote:'Bản dịch chỉ để tham khảo. Luật Hàn Quốc và tổng đài 1345 là căn cứ.'
+},
+zh:{
+name:'外籍劳工助手', sub:'在韩国的生活、工资与安全',
+navPay:'工资', navPhr:'常用语', navEmg:'紧急',
+payT:'工资计算器', paySub:'输入时薪和工作时间，查看本月估算。2026年最低时薪为10,320韩元。',
+hourly:'时薪', hourlyH:'2026年最低时薪是10,320韩元。',
+weekly:'每周合同工时', weeklyH:'合同上写的时间。每周15小时以上有周休津贴。',
+ot:'每周加班时间', otH:'加班按1.5倍计算。',
+night:'每周夜间工时', nightH:'22:00到06:00每小时再加0.5倍。',
+minFill:'按2026年最低时薪填入',
+minLow:'这个时薪低于2026年最低时薪（10,320韩元）。请拨1350咨询。',
+minOk:'达到或高于2026年最低时薪。',
+rcTitle:'预计工资单', rcBase:'基本工资', rcBaseSub:'时薪 × 每周工时', rcHoliday:'周休津贴', rcHolidaySub:'每周15小时以上',
+rcOt:'加班费', rcOtSub:'时薪 × 1.5', rcNight:'夜间津贴', rcNightSub:'时薪 × 另加0.5',
+rcWeek:'本周预计', rcMonth:'本月预计', curLabel:'换成我的货币', curNote:'汇率仅供参考，银行手续费另计。',
+payNote:'这是估算。实际工资依合同、排班和公司规定而不同。觉得不对，请拨1350咨询。',
+phrT:'医院和工作现场用语', phrSub:'点开卡片会显示大字韩语，把那个画面给对方看。',
+catAll:'全部', catBody:'身体·医院', catWork:'工作现场', catPay:'工资·合同', catLife:'生活',
+showTag:'请给我看', showHint:'请把这一屏给帮助你的人看。', prev:'上一张', next:'下一张', listen:'听', langT:'选择语言', close:'关闭',
+emgT:'紧急电话', emgSub:'点号码就能拨打。大多免费，也可以接翻译。',
+e119:'急救·火灾', n119:'24小时·火灾、受伤、昏迷',
+e112:'警察', n112:'24小时·犯罪、暴力、威胁',
+e1350:'劳动咨询', n1350:'工作日09:00–18:00·欠薪、工伤、合同（英语、中文翻译）',
+e1345:'外国人综合咨询中心', n1345:'20种语言·工作日09:00–22:00（18点后韩语、英语、中文）',
+stepsT:'工作中受伤时',
+s1:'先停下工作，拨打119或去附近医院。',
+s2:'接受治疗，一定要拿到诊断书和缴费收据。',
+s3:'把受伤的地方和机器拍照留下。',
+s4:'告诉公司，再拨1350咨询工伤（产灾）保险。',
+rightsT:'遇到这些情况可以求助',
+r1:'要你交护照或外国人登录证', r2:'工资不发或拖延', r3:'不给你劳动合同',
+r4:'不给安全装备，或让你做危险的工作', r5:'住宿费、餐费扣得太多',
+rightsNote:'咨询免费，也可以接翻译。请保留合同、工资单、短信和照片，很有帮助。',
+moreT:'更多帮助',
+m1577:'外国人力咨询中心·16种语言·每天09:00–18:00', m1588:'劳动福利公团·工伤申请与治疗费',
+m129:'保健福利咨询中心·24小时·医疗费、生活支援', m1330:'旅游翻译·24小时·路线与交通',
+proT:'先免费使用，需要更多时按你的情况做', proLead:'这一页是免费版。免费用下去，需要更多时我们做带以下功能的版本。',
+pro1T:'用我的语言读合同、工资单', pro1:'上传照片，我们把合同和工资单用你的语言讲清楚。',
+pro2T:'工资单存档', pro2:'每月保存工资，一眼看出有没有少给。',
+pro3T:'帮你写发给公司的短信', pro3:'休假、工资、安全问题整理成韩语短信。',
+proCta:'咨询PRO·博客', proCta2:'在Threads咨询', proNote:'输入的内容只保存在这个浏览器，不会发送出去。',
+footNote:'翻译仅供参考。法律和制度以韩语原文和1345咨询为准。'
+},
+th:{
+name:'ผู้ช่วยแรงงานต่างชาติ', sub:'ชีวิต ค่าจ้าง และความปลอดภัยในเกาหลี',
+navPay:'ค่าจ้าง', navPhr:'ประโยค', navEmg:'ฉุกเฉิน',
+payT:'คำนวณค่าจ้าง', paySub:'ใส่ค่าจ้างต่อชั่วโมงและชั่วโมงทำงาน เพื่อดูประมาณการเดือนนี้ ค่าจ้างขั้นต่ำปี 2026 คือ 10,320 วอน/ชั่วโมง',
+hourly:'ค่าจ้างต่อชั่วโมง', hourlyH:'ค่าจ้างขั้นต่ำปี 2026 คือ 10,320 วอน',
+weekly:'ชั่วโมงตามสัญญา/สัปดาห์', weeklyH:'ชั่วโมงในสัญญา ตั้งแต่ 15 ชั่วโมง/สัปดาห์ได้ค่าวันหยุดประจำสัปดาห์',
+ot:'ชั่วโมงล่วงเวลา/สัปดาห์', otH:'ค่าล่วงเวลาจ่าย 1.5 เท่าของค่าจ้างต่อชั่วโมง',
+night:'ชั่วโมงกลางคืน/สัปดาห์', nightH:'ตั้งแต่ 22:00 ถึง 06:00 ได้เพิ่มอีก 0.5 เท่า',
+minFill:'ใส่ค่าจ้างขั้นต่ำปี 2026',
+minLow:'ค่าจ้างนี้ต่ำกว่าขั้นต่ำปี 2026 (10,320 วอน) โทร 1350 เพื่อปรึกษา',
+minOk:'ไม่ต่ำกว่าค่าจ้างขั้นต่ำปี 2026',
+rcTitle:'สลิปเงินเดือนโดยประมาณ', rcBase:'ค่าจ้างสัปดาห์', rcBaseSub:'ค่าจ้างต่อชั่วโมง × ชั่วโมง/สัปดาห์', rcHoliday:'ค่าวันหยุดประจำสัปดาห์', rcHolidaySub:'เมื่อทำงาน 15 ชม. ขึ้นไป',
+rcOt:'ค่าล่วงเวลา', rcOtSub:'ค่าจ้าง × 1.5', rcNight:'ค่าเพิ่มกลางคืน', rcNightSub:'ค่าจ้าง × เพิ่ม 0.5',
+rcWeek:'รวมต่อสัปดาห์', rcMonth:'รวมต่อเดือน', curLabel:'เป็นเงินประเทศฉัน', curNote:'อัตรานี้ใช้ประกอบเท่านั้น มีค่าธรรมเนียมธนาคารอีก',
+payNote:'นี่เป็นเพียงประมาณการ ค่าจ้างจริงขึ้นกับสัญญา ตารางงาน และกฎของบริษัท ถ้าผิดปกติให้โทร 1350',
+phrT:'ประโยคที่โรงพยาบาลและที่ทำงาน', phrSub:'แตะการ์ดเพื่อเปิดข้อความเกาหลีตัวใหญ่ แล้วยื่นหน้านั้นให้คู่สนทนาดู',
+catAll:'ทั้งหมด', catBody:'ร่างกาย·โรงพยาบาล', catWork:'ที่ทำงาน', catPay:'ค่าจ้าง·สัญญา', catLife:'ชีวิตประจำวัน',
+showTag:'ยื่นให้ดู', showHint:'ยื่นหน้าจอนี้ให้คนที่ช่วยคุณดู', prev:'ก่อนหน้า', next:'ถัดไป', listen:'ฟัง', langT:'เลือกภาษา', close:'ปิด',
+emgT:'เบอร์ฉุกเฉิน', emgSub:'แตะเบอร์เพื่อโทร ส่วนใหญ่ฟรีและมีล่ามช่วยได้',
+e119:'ฉุกเฉิน·ไฟไหม้', n119:'24 ชั่วโมง·ไฟไหม้ บาดเจ็บ หมดสติ',
+e112:'ตำรวจ', n112:'24 ชั่วโมง·อาชญากรรม ความรุนแรง ข่มขู่',
+e1350:'ปรึกษาแรงงาน', n1350:'จ.–ศ. 09:00–18:00·ค่าจ้างค้าง อุบัติเหตุ สัญญา (ล่ามอังกฤษ จีน)',
+e1345:'ศูนย์ช่วยเหลือชาวต่างชาติ', n1345:'20 ภาษา·จ.–ศ. 09:00–22:00 (หลัง 18:00 เกาหลี อังกฤษ จีน)',
+stepsT:'เมื่อบาดเจ็บจากการทำงาน',
+s1:'หยุดงานก่อน โทร 119 หรือไปโรงพยาบาลใกล้ที่สุด',
+s2:'รับการรักษา แล้วขอใบรับรองแพทย์และเก็บใบเสร็จ',
+s3:'ถ่ายรูปจุดที่บาดเจ็บ ที่เกิดเหตุ และเครื่องจักร',
+s4:'แจ้งบริษัท แล้วโทร 1350 ปรึกษาเรื่องประกันอุบัติเหตุ (ซันแจ)',
+rightsT:'ขอความช่วยเหลือได้เมื่อ…',
+r1:'ถูกขอยึดหนังสือเดินทางหรือบัตรต่างชาติ', r2:'ไม่จ่ายค่าจ้างหรือจ่ายช้า', r3:'ไม่ได้รับสัญญาจ้างเป็นลายลักษณ์อักษร',
+r4:'ไม่มีอุปกรณ์ป้องกัน หรือให้ทำงานอันตราย', r5:'หักค่าที่พัก ค่าอาหารมากเกินไป',
+rightsNote:'ปรึกษาฟรีและมีล่าม เก็บสัญญา สลิปเงินเดือน ข้อความ และรูปไว้ ช่วยได้มาก',
+moreT:'ความช่วยเหลือเพิ่มเติม',
+m1577:'ศูนย์ให้คำปรึกษาแรงงานต่างชาติ·16 ภาษา·ทุกวัน 09:00–18:00', m1588:'กองทุนสวัสดิการแรงงาน·เคลมอุบัติเหตุและค่ารักษา',
+m129:'สายด่วนสุขภาพและสวัสดิการ·24 ชั่วโมง·ค่าแพทย์ การช่วยเหลือชีวิต', m1330:'ล่ามท่องเที่ยว·24 ชั่วโมง·เส้นทางและการเดินทาง',
+proT:'ใช้ฟรีก่อน เมื่อต้องการมากกว่านี้ทำให้ตรงกับสถานการณ์คุณ', proLead:'หน้านี้เป็นเวอร์ชันฟรี ใช้ฟรีต่อไปได้ เมื่อต้องการมากกว่านี้เราทำเวอร์ชันที่มีฟีเจอร์ด้านล่าง',
+pro1T:'อ่านสัญญาและสลิปเงินเดือนในภาษาของฉัน', pro1:'อัปโหลดรูป แล้วเราอธิบายสัญญาและสลิปเงินเดือนเป็นภาษาของคุณ',
+pro2T:'คลังสลิปเงินเดือน', pro2:'บันทึกค่าจ้างแต่ละเดือน และเห็นทันทีว่าเดือนไหนขาด',
+pro3T:'เขียนข้อความส่งบริษัทให้', pro3:'เรื่องลาพัก ค่าจ้าง ความปลอดภัย เรียบเรียงเป็นข้อความภาษาเกาหลี',
+proCta:'สอบถาม PRO·บล็อก', proCta2:'สอบถามทาง Threads', proNote:'ข้อมูลที่กรอกเก็บในเบราว์เซอร์นี้เท่านั้น ไม่ส่งไปที่ไหน',
+footNote:'คำแปลใช้ประกอบเท่านั้น กฎหมายเกาหลีและสายด่วน 1345 เป็นหลัก'
+},
+id:{
+name:'Asisten Pekerja Asing', sub:'Kerja, upah & keselamatan di Korea',
+navPay:'Upah', navPhr:'Frasa', navEmg:'Darurat',
+payT:'Kalkulator upah', paySub:'Isi upah per jam dan jam kerja untuk melihat perkiraan bulan ini. Upah minimum 2026 adalah 10.320 KRW per jam.',
+hourly:'Upah per jam', hourlyH:'Upah minimum 2026 adalah 10.320 KRW.',
+weekly:'Jam sesuai kontrak/minggu', weeklyH:'Jam di kontrak Anda. 15 jam atau lebih per minggu dapat upah libur mingguan.',
+ot:'Jam lembur/minggu', otH:'Lembur dibayar 1,5 kali upah per jam.',
+night:'Jam malam/minggu', nightH:'Antara 22:00 dan 06:00 dapat tambahan 0,5 kali.',
+minFill:'Isi upah minimum 2026',
+minLow:'Upah ini di bawah minimum 2026 (10.320 KRW). Hubungi 1350 untuk saran.',
+minOk:'Sama atau di atas upah minimum 2026.',
+rcTitle:'Perkiraan slip gaji', rcBase:'Upah mingguan', rcBaseSub:'upah/jam × jam per minggu', rcHoliday:'Upah libur mingguan', rcHolidaySub:'bila bekerja 15 jam atau lebih',
+rcOt:'Upah lembur', rcOtSub:'upah × 1,5', rcNight:'Tunjangan malam', rcNightSub:'upah × tambahan 0,5',
+rcWeek:'Perkiraan seminggu', rcMonth:'Perkiraan sebulan', curLabel:'Dalam mata uang saya', curNote:'Kurs hanya perkiraan. Biaya bank di luar ini.',
+payNote:'Ini hanya perkiraan. Upah sebenarnya tergantung kontrak, jadwal, dan aturan perusahaan. Bila terasa salah, hubungi 1350.',
+phrT:'Frasa di rumah sakit & tempat kerja', phrSub:'Ketuk kartu untuk membuka tulisan Korea besar, lalu tunjukkan layar itu.',
+catAll:'Semua', catBody:'Tubuh · RS', catWork:'Tempat kerja', catPay:'Upah · kontrak', catLife:'Sehari-hari',
+showTag:'TUNJUKKAN', showHint:'Tunjukkan layar ini kepada orang yang membantu Anda.', prev:'Sebelum', next:'Berikut', listen:'Dengar', langT:'Pilih bahasa', close:'Tutup',
+emgT:'Nomor darurat', emgSub:'Ketuk nomor untuk menelepon. Sebagian besar gratis dan bisa pakai penerjemah.',
+e119:'Gawat darurat · Kebakaran', n119:'24 jam · kebakaran, cedera, pingsan',
+e112:'Polisi', n112:'24 jam · kejahatan, kekerasan, ancaman',
+e1350:'Konsultasi tenaga kerja', n1350:'Sen–Jum 09:00–18:00 · upah belum dibayar, kecelakaan kerja, kontrak (penerjemah Inggris & Mandarin)',
+e1345:'Pusat bantuan orang asing', n1345:'20 bahasa · Sen–Jum 09:00–22:00 (setelah 18:00 Korea, Inggris, Mandarin)',
+stepsT:'Bila cedera saat bekerja',
+s1:'Berhenti bekerja, telepon 119 atau pergi ke rumah sakit terdekat.',
+s2:'Berobat, lalu minta surat keterangan dokter dan simpan kuitansinya.',
+s3:'Foto bagian yang cedera, lokasi kerja, dan mesinnya.',
+s4:'Beri tahu perusahaan, lalu tanya 1350 soal asuransi kecelakaan kerja (sanjae).',
+rightsT:'Anda bisa minta bantuan bila…',
+r1:'paspor atau KTP asing Anda diminta ditahan', r2:'upah tidak dibayar atau terlambat', r3:'Anda tidak diberi kontrak kerja tertulis',
+r4:'tidak ada alat keselamatan, atau pekerjaannya berbahaya', r5:'potongan biaya tempat tinggal atau makan terlalu besar',
+rightsNote:'Konsultasi gratis dan bisa pakai penerjemah. Simpan kontrak, slip gaji, pesan, dan foto — sangat membantu.',
+moreT:'Bantuan lain',
+m1577:'Konseling Tenaga Kerja Asing · 16 bahasa · tiap hari 09:00–18:00', m1588:'Jaminan Kecelakaan Kerja · klaim dan biaya pengobatan',
+m129:'Hotline kesehatan & kesejahteraan · 24 jam · biaya RS, bantuan hidup', m1330:'Penerjemah pariwisata · 24 jam · arah dan transportasi',
+proT:'Pakai gratis — dan bila perlu lebih, dibuat untuk kasus Anda', proLead:'Halaman ini versi gratis. Pakai terus gratis, dan bila perlu lebih kami buatkan versi dengan fitur di bawah.',
+pro1T:'Baca kontrak & slip gaji dalam bahasa saya', pro1:'Unggah foto, kami jelaskan kontrak dan slip gaji dalam bahasa Anda.',
+pro2T:'Arsip slip gaji', pro2:'Simpan upah tiap bulan dan langsung lihat bulan mana yang kurang.',
+pro3T:'Pesan untuk perusahaan, ditulis untuk Anda', pro3:'Soal cuti, upah, dan keselamatan disusun jadi pesan bahasa Korea.',
+proCta:'Tanya PRO · Blog', proCta2:'Tanya di Threads', proNote:'Yang Anda isi hanya tersimpan di browser ini dan tidak dikirim ke mana pun.',
+footNote:'Terjemahan hanya acuan. Hukum Korea dan hotline 1345 yang berlaku.'
+},
+ne:{
+name:'विदेशी कामदार सहायक', sub:'कोरियामा काम, ज्याला र सुरक्षा',
+navPay:'ज्याला', navPhr:'वाक्य', navEmg:'आपतकाल',
+payT:'ज्याला हिसाब', paySub:'प्रति घण्टा ज्याला र कामको घण्टा हालेर यो महिनाको अनुमान हेर्नुहोस्। २०२६ को न्यूनतम ज्याला प्रति घण्टा १०,३२० वन हो।',
+hourly:'प्रति घण्टा ज्याला', hourlyH:'२०२६ को न्यूनतम ज्याला १०,३२० वन हो।',
+weekly:'सम्झौता अनुसार हप्ताको घण्टा', weeklyH:'सम्झौतामा भएको घण्टा। हप्ताको १५ घण्टा वा बढी भए बिदाको ज्याला पाइन्छ।',
+ot:'हप्ताको ओभरटाइम', otH:'ओभरटाइम ज्यालाको १.५ गुणा दिइन्छ।',
+night:'हप्ताको राती काम', nightH:'राति १० बजेदेखि बिहान ६ बजेसम्म थप ०.५ गुणा दिइन्छ।',
+minFill:'२०२६ को न्यूनतम ज्याला राख्नुहोस्',
+minLow:'यो ज्याला २०२६ को न्यूनतम (१०,३२० वन) भन्दा कम छ। सल्लाहका लागि १३५० मा फोन गर्नुहोस्।',
+minOk:'२०२६ को न्यूनतम ज्याला बराबर वा बढी छ।',
+rcTitle:'अनुमानित तलब पर्ची', rcBase:'हप्ताको ज्याला', rcBaseSub:'ज्याला × हप्ताको घण्टा', rcHoliday:'साप्ताहिक बिदा ज्याला', rcHolidaySub:'हप्ताको १५ घण्टा वा बढी काम गरे',
+rcOt:'ओभरटाइम ज्याला', rcOtSub:'ज्याला × १.५', rcNight:'राती भत्ता', rcNightSub:'ज्याला × थप ०.५',
+rcWeek:'हप्ताको अनुमान', rcMonth:'महिनाको अनुमान', curLabel:'मेरो देशको पैसामा', curNote:'विनिमय दर सन्दर्भका लागि मात्र। बैंक शुल्क छुट्टै लाग्छ।',
+payNote:'यो अनुमान मात्र हो। वास्तविक ज्याला सम्झौता, तालिका र कम्पनीको नियममा भर पर्छ। फरक लागे १३५० मा फोन गर्नुहोस्।',
+phrT:'अस्पताल र कामको ठाउँका वाक्य', phrSub:'कार्डमा टच गरेर ठूलो कोरियन अक्षर खोल्नुहोस्, त्यो स्क्रिन देखाउनुहोस्।',
+catAll:'सबै', catBody:'शरीर · अस्पताल', catWork:'कामको ठाउँ', catPay:'ज्याला · सम्झौता', catLife:'दैनिक जीवन',
+showTag:'देखाउनुहोस्', showHint:'यो स्क्रिन सहयोग गर्ने मान्छेलाई देखाउनुहोस्।', prev:'अघिल्लो', next:'अर्को', listen:'सुन्नुहोस्', langT:'भाषा छान्नुहोस्', close:'बन्द',
+emgT:'आपतकालीन नम्बर', emgSub:'नम्बरमा टच गरेर फोन गर्नुहोस्। धेरै निःशुल्क छन् र दोभासे पनि जोड्न सकिन्छ।',
+e119:'आपतकाल · आगलागी', n119:'२४ घण्टा · आगलागी, चोट, बेहोस हुँदा',
+e112:'प्रहरी', n112:'२४ घण्टा · अपराध, हिंसा, धम्की',
+e1350:'श्रम कार्यालय सल्लाह', n1350:'सोम–शुक्र ०९:००–१८:०० · ज्याला नदिएको, कामको दुर्घटना, सम्झौता (अंग्रेजी, चिनियाँ दोभासे)',
+e1345:'विदेशी सहयोग केन्द्र', n1345:'२० भाषा · सोम–शुक्र ०९:००–२२:०० (१८ पछि कोरियन, अंग्रेजी, चिनियाँ)',
+stepsT:'काम गर्दा चोट लाग्दा',
+s1:'पहिले काम रोकेर ११९ मा फोन गर्नुहोस् वा नजिकको अस्पताल जानुहोस्।',
+s2:'उपचार गराएर डाक्टरको प्रमाणपत्र र रसिद लिनुहोस्।',
+s3:'चोट लागेको ठाउँ, काम गरेको ठाउँ र मेसिनको फोटो खिच्नुहोस्।',
+s4:'कम्पनीलाई भन्नुहोस्, त्यसपछि १३५० मा कामको दुर्घटना बीमा (सन्जे) सोध्नुहोस्।',
+rightsT:'यस्तो भए सहयोग पाउनुहुन्छ',
+r1:'राहदानी वा परिचयपत्र राख्न लगाए', r2:'ज्याला नदिएको वा ढिलो दिएको', r3:'लिखित रोजगार सम्झौता नदिएको',
+r4:'सुरक्षा सामान नदिएको वा खतरनाक काम लगाएको', r5:'बास वा खानाको पैसा धेरै काटेको',
+rightsNote:'सल्लाह निःशुल्क छ र दोभासे पनि हुन्छ। सम्झौता, तलब पर्ची, म्यासेज र फोटो राख्नुहोस् — धेरै काम लाग्छ।',
+moreT:'थप सहयोग',
+m1577:'विदेशी श्रमिक परामर्श केन्द्र · १६ भाषा · दैनिक ०९:००–१८:००', m1588:'श्रम कल्याण निगम · दुर्घटना दाबी र उपचार खर्च',
+m129:'स्वास्थ्य तथा कल्याण हटलाइन · २४ घण्टा · अस्पताल खर्च, जीवन सहयोग', m1330:'पर्यटन दोभासे · २४ घण्टा · बाटो र यातायात',
+proT:'निःशुल्क प्रयोग गर्नुहोस् — थप चाहिए तपाईंको अवस्था अनुसार', proLead:'यो पेज निःशुल्क संस्करण हो। निःशुल्क प्रयोग गरिरहनुहोस्, थप चाहिए तलका सुविधासहितको संस्करण बनाइदिन्छौं।',
+pro1T:'सम्झौता र तलब पर्ची मेरो भाषामा पढ्ने', pro1:'फोटो हाल्नुहोस्, सम्झौता र तलब पर्ची तपाईंको भाषामा बुझाइदिन्छौं।',
+pro2T:'तलब पर्ची संग्रह', pro2:'हरेक महिनाको ज्याला सुरक्षित राख्नुहोस् र कुन महिना कम भयो देख्नुहोस्।',
+pro3T:'कम्पनीलाई पठाउने सन्देश लेख्ने', pro3:'बिदा, ज्याला, सुरक्षाका कुरा कोरियन सन्देशमा मिलाइदिन्छौं।',
+proCta:'PRO सोध्नुहोस् · ब्लग', proCta2:'Threads मा सोध्नुहोस्', proNote:'तपाईंले हाल्नुभएको कुरा यही ब्राउजरमा मात्र रहन्छ, कहीँ पठाइँदैन।',
+footNote:'अनुवाद सन्दर्भका लागि मात्र। कानुन र नियमका लागि कोरियन मूल र १३४५ सल्लाह आधार हो।'
+},
+uz:{
+name:'Chet ellik ishchi yordamchisi', sub:'Koreyada ish, ish haqi va xavfsizlik',
+navPay:'Ish haqi', navPhr:'Iboralar', navEmg:'Favqulodda',
+payT:'Ish haqi kalkulyatori', paySub:'Soatlik haq va ish soatlarini kiriting — shu oy uchun taxminni ko‘rasiz. 2026-yil minimal haqi soatiga 10 320 von.',
+hourly:'Soatlik haq', hourlyH:'2026-yil minimal ish haqi 10 320 von.',
+weekly:'Shartnoma bo‘yicha haftalik soat', weeklyH:'Shartnomadagi soat. Haftada 15 soatdan ko‘p bo‘lsa dam olish kuni haqi qo‘shiladi.',
+ot:'Haftalik qo‘shimcha ish', otH:'Qo‘shimcha ish soatlik haqning 1,5 baravari bilan to‘lanadi.',
+night:'Haftalik tungi ish', nightH:'22:00 dan 06:00 gacha yana 0,5 baravar qo‘shiladi.',
+minFill:'2026-yil minimal haqini qo‘yish',
+minLow:'Bu haq 2026-yil minimalidan (10 320 von) past. Maslahat uchun 1350 ga qo‘ng‘iroq qiling.',
+minOk:'2026-yil minimal haqiga teng yoki yuqori.',
+rcTitle:'Taxminiy ish haqi varaqasi', rcBase:'Haftalik haq', rcBaseSub:'soatlik haq × haftalik soat', rcHoliday:'Dam olish kuni haqi', rcHolidaySub:'haftada 15 soatdan ko‘p ishlaganda',
+rcOt:'Qo‘shimcha ish haqi', rcOtSub:'haq × 1,5', rcNight:'Tungi ustama', rcNightSub:'haq × qo‘shimcha 0,5',
+rcWeek:'Haftalik taxmin', rcMonth:'Oylik taxmin', curLabel:'O‘z pulimda', curNote:'Kurs faqat ma’lumot uchun. Bank komissiyasi alohida.',
+payNote:'Bu faqat taxmin. Haqiqiy haq shartnoma, jadval va kompaniya qoidalariga bog‘liq. Noto‘g‘ri ko‘rinsa 1350 ga qo‘ng‘iroq qiling.',
+phrT:'Kasalxona va ish joyidagi iboralar', phrSub:'Kartani bosing — katta koreys yozuvi ochiladi, o‘sha ekranni ko‘rsating.',
+catAll:'Hammasi', catBody:'Tana · kasalxona', catWork:'Ish joyi', catPay:'Haq · shartnoma', catLife:'Kundalik hayot',
+showTag:'KO‘RSATING', showHint:'Bu ekranni yordam berayotgan odamga ko‘rsating.', prev:'Oldingi', next:'Keyingi', listen:'Tinglash', langT:'Tilni tanlash', close:'Yopish',
+emgT:'Favqulodda raqamlar', emgSub:'Raqamni bosing — qo‘ng‘iroq ketadi. Ko‘pchiligi bepul, tarjimon ham ulanadi.',
+e119:'Tez yordam · Yong‘in', n119:'24 soat · yong‘in, jarohat, hushidan ketish',
+e112:'Politsiya', n112:'24 soat · jinoyat, zo‘ravonlik, tahdid',
+e1350:'Mehnat maslahati', n1350:'Du–Ju 09:00–18:00 · to‘lanmagan haq, jarohat, shartnoma (ingliz, xitoy tarjimoni)',
+e1345:'Chet elliklar markazi', n1345:'20 til · Du–Ju 09:00–22:00 (18:00 dan keyin koreys, ingliz, xitoy)',
+stepsT:'Ishda jarohat olsangiz',
+s1:'Avval ishni to‘xtatib 119 ga qo‘ng‘iroq qiling yoki yaqin kasalxonaga boring.',
+s2:'Davolanib, shifokor ma’lumotnomasi va cheklarni albatta oling.',
+s3:'Jarohat joyi, ish joyi va mashinani suratga oling.',
+s4:'Kompaniyaga ayting, so‘ng 1350 dan ish jarohati sug‘urtasi (sanjae) haqida so‘rang.',
+rightsT:'Bunday holatda yordam olasiz',
+r1:'pasport yoki ID kartangizni olib qo‘yishni so‘rasa', r2:'haq to‘lanmasa yoki kechiktirilsa', r3:'yozma mehnat shartnomasi berilmasa',
+r4:'xavfsizlik jihozi berilmasa yoki xavfli ish qildirilsa', r5:'turar joy yoki ovqat uchun haq juda ko‘p ushlansa',
+rightsNote:'Maslahat bepul, tarjimon ham bor. Shartnoma, haq varaqasi, xabarlar va suratlarni saqlang — juda foydali.',
+moreT:'Boshqa yordam',
+m1577:'Chet ellik ishchilar maslahat markazi · 16 til · har kuni 09:00–18:00', m1588:'Mehnat farovonligi jamg‘armasi · jarohat tovoni va davolanish xarajati',
+m129:'Salomatlik va ijtimoiy yordam · 24 soat · davolanish xarajati, yashash yordami', m1330:'Turizm tarjimoni · 24 soat · yo‘l va transport',
+proT:'Bepul foydalaning — kerak bo‘lsa sizning holatingizga moslab', proLead:'Bu sahifa bepul versiya. Bepul foydalanavering, kerak bo‘lsa quyidagi imkoniyatli versiyani tayyorlaymiz.',
+pro1T:'Shartnoma va haq varaqasini o‘z tilimda o‘qish', pro1:'Surat yuklang — shartnoma va haq varaqasini tilingizda tushuntiramiz.',
+pro2T:'Haq varaqalari arxivi', pro2:'Har oylik haqni saqlang va qaysi oy kam qolganini darhol ko‘ring.',
+pro3T:'Kompaniyaga yuboriladigan xabar yozish', pro3:'Ta’til, haq va xavfsizlik masalalari koreyscha xabarga aylantiriladi.',
+proCta:'PRO so‘rash · Blog', proCta2:'Threads da so‘rash', proNote:'Kiritganlaringiz faqat shu brauzerda saqlanadi, hech qayerga yuborilmaydi.',
+footNote:'Tarjima faqat ma’lumot uchun. Qonun va qoidalar uchun koreyscha asl matn va 1345 maslahati asos.'
+}
+};
+
+/* ════════════════ 표현 카드 ════════════════ */
+var PH = [
+ {c:'body', ko:'여기가 아파요', rom:'yeogiga apayo', use:'아픈 곳을 손으로 짚으면서 말해요.',
+  en:'It hurts here.', vi:'Chỗ này bị đau.', zh:'这里疼。', th:'ตรงนี้เจ็บ', id:'Sakit di sini.', ne:'यहाँ दुख्छ।', uz:'Bu yerim og‘riyapti.'},
+ {c:'body', ko:'병원에 가야 해요', rom:'byeongwone gaya haeyo', use:'상태가 심할 때 병원에 가자고 말해요.',
+  en:'I need to go to the hospital.', vi:'Tôi cần đến bệnh viện.', zh:'我要去医院。', th:'ฉันต้องไปโรงพยาบาล', id:'Saya harus ke rumah sakit.', ne:'म अस्पताल जानुपर्छ।', uz:'Kasalxonaga borishim kerak.'},
+ {c:'body', ko:'약국이 어디예요?', rom:'yakgugi eodiyeyo?', use:'약을 사러 갈 때 길을 물어요.',
+  en:'Where is a pharmacy?', vi:'Nhà thuốc ở đâu?', zh:'药店在哪里？', th:'ร้านขายยาอยู่ที่ไหน', id:'Apotek di mana?', ne:'फार्मेसी कहाँ छ?', uz:'Dorixona qayerda?'},
+ {c:'body', ko:'처방전 주세요', rom:'cheobangjeon juseyo', use:'병원에서 처방전을 달라고 할 때.',
+  en:'Please give me a prescription.', vi:'Cho tôi đơn thuốc.', zh:'请给我处方。', th:'ขอใบสั่งยา', id:'Tolong beri saya resep.', ne:'कृपया प्रेस्क्रिप्शन दिनुहोस्।', uz:'Iltimos, retsept bering.'},
+ {c:'body', ko:'알레르기가 있어요', rom:'allereugiga isseoyo', use:'약이나 음식 알레르기를 알릴 때.',
+  en:'I have an allergy.', vi:'Tôi bị dị ứng.', zh:'我有过敏。', th:'ฉันมีอาการแพ้', id:'Saya punya alergi.', ne:'मलाई एलर्जी छ।', uz:'Menda allergiya bor.'},
+ {c:'body', ko:'열이 나고 기침이 나요', rom:'yeori nago gimchimi nayo', use:'몸 상태를 설명할 때.',
+  en:'I have a fever and a cough.', vi:'Tôi bị sốt và ho.', zh:'我发烧、咳嗽。', th:'ฉันมีไข้และไอ', id:'Saya demam dan batuk.', ne:'मलाई ज्वरो र खोकी छ।', uz:'Menda isitma va yo‘tal bor.'},
+ {c:'work', ko:'안전모가 필요해요', rom:'anjeonmoga piryohaeyo', use:'안전장비가 없을 때 요청해요.',
+  en:'I need a safety helmet.', vi:'Tôi cần mũ bảo hộ.', zh:'我需要安全帽。', th:'ฉันต้องการหมวกนิรภัย', id:'Saya perlu helm keselamatan.', ne:'मलाई सेफ्टी हेल्मेट चाहिन्छ।', uz:'Menga himoya kaskasi kerak.'},
+ {c:'work', ko:'보호 장갑을 주세요', rom:'boho janggageul juseyo', use:'장갑이 없거나 찢어졌을 때.',
+  en:'Please give me work gloves.', vi:'Cho tôi găng tay bảo hộ.', zh:'请给我防护手套。', th:'ขอถุงมือป้องกัน', id:'Tolong beri sarung tangan pelindung.', ne:'कृपया सुरक्षा पन्जा दिनुहोस्।', uz:'Iltimos, himoya qo‘lqopi bering.'},
+ {c:'work', ko:'위험해요, 조심하세요', rom:'wiheomhaeyo, josimhaseyo', use:'같이 일하는 사람에게 알려요.',
+  en:'It is dangerous — be careful.', vi:'Nguy hiểm, cẩn thận!', zh:'危险，请小心。', th:'อันตราย ระวัง', id:'Berbahaya, hati-hati.', ne:'खतरनाक छ, सावधान।', uz:'Xavfli, ehtiyot bo‘ling.'},
+ {c:'work', ko:'손을 다쳤어요', rom:'soneul dachyeosseoyo', use:'다친 곳을 보여 주면서 말해요.',
+  en:'I hurt my hand.', vi:'Tôi bị thương ở tay.', zh:'我手受伤了。', th:'ฉันบาดเจ็บที่มือ', id:'Tangan saya terluka.', ne:'मेरो हातमा चोट लाग्यो।', uz:'Qo‘lim jarohatlandi.'},
+ {c:'work', ko:'기계가 멈추지 않아요', rom:'gigyega meomchuji anayo', use:'기계 고장을 알릴 때.',
+  en:'The machine will not stop.', vi:'Máy không chịu dừng.', zh:'机器停不下来。', th:'เครื่องไม่หยุด', id:'Mesin tidak mau berhenti.', ne:'मेसिन रोकिँदैन।', uz:'Mashina to‘xtamayapti.'},
+ {c:'work', ko:'잠깐 쉬어도 될까요?', rom:'jamkkan swieodo doelkkayo?', use:'잠시 쉬어도 되는지 물어요.',
+  en:'May I rest for a moment?', vi:'Tôi nghỉ một chút được không?', zh:'我可以休息一下吗？', th:'ฉันขอพักสักครู่ได้ไหม', id:'Boleh saya istirahat sebentar?', ne:'म अलिकति आराम गर्न सक्छु?', uz:'Biroz dam olsam bo‘ladimi?'},
+ {c:'pay', ko:'월급 명세서 확인하고 싶어요', rom:'wolgeup myeongseeseo hwanginhago sipeoyo', use:'급여 내역을 보고 싶을 때.',
+  en:'I would like to check my payslip.', vi:'Tôi muốn xem phiếu lương.', zh:'我想确认工资单。', th:'ฉันขอตรวจสอบสลิปเงินเดือน', id:'Saya ingin melihat slip gaji.', ne:'मलाई तलब पर्ची हेर्नुछ।', uz:'Ish haqi varaqasini ko‘rmoqchiman.'},
+ {c:'pay', ko:'임금을 못 받았어요', rom:'imgeumeul mot badasseoyo', use:'월급을 못 받았을 때 먼저 말해요.',
+  en:'I have not been paid.', vi:'Tôi chưa nhận được lương.', zh:'我没拿到工资。', th:'ฉันยังไม่ได้รับค่าจ้าง', id:'Saya belum dibayar.', ne:'मलाई ज्याला दिइएको छैन।', uz:'Menga ish haqi berilmadi.'},
+ {c:'pay', ko:'근로계약서를 주세요', rom:'geullogyeyakseoreul juseyo', use:'계약서 사본을 달라고 해요.',
+  en:'Please give me my employment contract.', vi:'Cho tôi hợp đồng lao động.', zh:'请给我劳动合同。', th:'ขอสัญญาจ้างงาน', id:'Tolong beri kontrak kerja saya.', ne:'कृपया रोजगार सम्झौता दिनुहोस्।', uz:'Iltimos, mehnat shartnomasini bering.'},
+ {c:'pay', ko:'연장수당을 받을 수 있나요?', rom:'yeonjang sudangeul badeul su innayo?', use:'연장근무 수당을 물어요.',
+  en:'Can I get overtime pay?', vi:'Tôi có được tiền làm thêm giờ không?', zh:'我能拿到加班费吗？', th:'ฉันได้รับค่าล่วงเวลาไหม', id:'Apakah saya dapat upah lembur?', ne:'मलाई ओभरटाइम भत्ता मिल्छ?', uz:'Menga qo‘shimcha ish haqi beriladimi?'},
+ {c:'pay', ko:'통역해 주실 수 있어요?', rom:'tongyeokhae jusil su isseoyo?', use:'말이 안 통할 때 부탁해요.',
+  en:'Could you interpret for me?', vi:'Bạn phiên dịch giúp tôi được không?', zh:'能帮我翻译一下吗？', th:'ช่วยแปลให้หน่อยได้ไหม', id:'Bisa bantu menerjemahkan?', ne:'मेरो लागि दोभासे गर्नुहुन्छ?', uz:'Men uchun tarjimonlik qila olasizmi?'},
+ {c:'life', ko:'도와주세요', rom:'dowajuseyo', use:'급할 때 크게 말해요.',
+  en:'Please help me.', vi:'Xin giúp tôi!', zh:'请帮帮我。', th:'ช่วยด้วย', id:'Tolong bantu saya.', ne:'कृपया मद्दत गर्नुहोस्।', uz:'Iltimos, yordam bering.'},
+ {c:'life', ko:'한국어를 못해요', rom:'hangugeoreul mot haeyo', use:'먼저 알려 두면 편해요.',
+  en:'I do not speak Korean.', vi:'Tôi không biết tiếng Hàn.', zh:'我不会韩语。', th:'ฉันพูดภาษาเกาหลีไม่ได้', id:'Saya tidak bisa bahasa Korea.', ne:'मलाई कोरियन भाषा आउँदैन।', uz:'Men koreyscha bilmayman.'},
+ {c:'life', ko:'화장실이 어디예요?', rom:'hwajangsiri eodiyeyo?', use:'길을 물어요.',
+  en:'Where is the toilet?', vi:'Nhà vệ sinh ở đâu?', zh:'洗手间在哪里？', th:'ห้องน้ำอยู่ที่ไหน', id:'Toilet di mana?', ne:'शौचालय कहाँ छ?', uz:'Hojatxona qayerda?'},
+ {c:'life', ko:'이거 얼마예요?', rom:'igeo eolmayeyo?', use:'물건 값을 물어요.',
+  en:'How much is this?', vi:'Cái này bao nhiêu tiền?', zh:'这个多少钱？', th:'อันนี้ราคาเท่าไหร่', id:'Ini berapa harganya?', ne:'यो कतिको हो?', uz:'Bu qancha turadi?'},
+ {c:'life', ko:'버스 정류장이 어디예요?', rom:'beoseu jeongnyujangi eodiyeyo?', use:'버스 정류장을 찾아요.',
+  en:'Where is the bus stop?', vi:'Trạm xe buýt ở đâu?', zh:'公交车站在哪里？', th:'ป้ายรถเมล์อยู่ที่ไหน', id:'Halte bus di mana?', ne:'बस स्टप कहाँ छ?', uz:'Avtobus bekati qayerda?'},
+ {c:'life', ko:'은행에 가고 싶어요', rom:'eunhaenge gago sipeoyo', use:'은행 위치나 길을 물어요.',
+  en:'I want to go to the bank.', vi:'Tôi muốn đến ngân hàng.', zh:'我想去银行。', th:'ฉันอยากไปธนาคาร', id:'Saya ingin ke bank.', ne:'म बैंक जान चाहन्छु।', uz:'Bankka bormoqchiman.'}
+];
+
+var CAT_LABEL = {body:'catBody', work:'catWork', pay:'catPay', life:'catLife'};
+var CAT_COLOR = {body:'#c9381f', work:'#0f5b62', pay:'#8a5a00', life:'#3d6b3f'};
+var MIN_WAGE = 10320;
+
+/* ════════════════ 상태 ════════════════ */
+var root = document.documentElement;
+var store = {
+  get:function(k, fb){ try{ var v = localStorage.getItem(k); return v === null ? fb : v; }catch(e){ return fb; } },
+  set:function(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+};
+function detectLang(){
+  var s = store.get('fw.lang','');
+  if (s) { for (var i=0;i<LANGS.length;i++){ if (LANGS[i].k===s) return s; } }
+  var n = (navigator.language || 'ko').toLowerCase();
+  for (var j=0;j<LANGS.length;j++){ if (n.indexOf(LANGS[j].k) === 0) return LANGS[j].k; }
+  if (n.indexOf('fil')===0) return 'en';
+  return 'ko';
+}
+var lang = detectLang();
+var T = function(key){ return (I18N[lang] && I18N[lang][key]) || I18N.ko[key] || ''; };
+
+var $ = function(id){ return document.getElementById(id); };
+var elHourly=$('iHourly'), elWeek=$('iWeek'), elOt=$('iOvertime'), elNight=$('iNight'), elRate=$('iRate');
+var vBase=$('vBase'), vHoliday=$('vHoliday'), vOt=$('vOt'), vNight=$('vNight'), vWeek=$('vWeek'), vMonth=$('vMonth');
+var curBox=$('curBox'), vCur=$('vCur'), curCode=$('curCode'), wageFlag=$('wageFlag'), wageFlagTx=$('wageFlagTx'), curNote=$('curNote');
+
+function fmt(n){
+  n = Math.round(n || 0);
+  return n.toLocaleString('en-US');
+}
+function num(el, fb){
+  var v = parseFloat(el.value);
+  return isFinite(v) && v >= 0 ? v : fb;
+}
+function langMeta(){ for (var i=0;i<LANGS.length;i++){ if (LANGS[i].k===lang) return LANGS[i]; } return LANGS[0]; }
+
+/* ════════════════ 급여 계산 ════════════════ */
+function calc(){
+  var hourly = Math.min(num(elHourly, 0), 1000000);
+  var week   = Math.min(num(elWeek, 0), 80);
+  var ot     = Math.min(num(elOt, 0), 60);
+  var night  = Math.min(num(elNight, 0), 60);
+
+  var base    = hourly * week;
+  var eligible = week >= 15;
+  var holiday = eligible ? hourly * (Math.min(week, 40) / 5) : 0;
+  var otPay   = hourly * 1.5 * ot;
+  var nightPay= hourly * 0.5 * night;
+  var weekTot = base + holiday + otPay + nightPay;
+  /* 월 환산은 한국 관행대로 주 소정+주휴 시간을 209시간(주 40시간) 기준으로 올림해 쓴다 */
+  var W2M = 365 / 12 / 7;
+  var monthHours = Math.round((week + (eligible ? Math.min(week, 40) / 5 : 0)) * W2M);
+  var monthTot = (hourly * monthHours) + ((otPay + nightPay) * W2M);
+
+  vBase.textContent    = fmt(base);
+  vHoliday.textContent = fmt(holiday);
+  vOt.textContent      = fmt(otPay);
+  vNight.textContent   = fmt(nightPay);
+  vWeek.textContent    = fmt(weekTot);
+  vMonth.textContent   = fmt(monthTot);
+  var em = document.createElement('em');
+  em.textContent = (lang === 'ko') ? '원' : 'KRW';
+  vMonth.appendChild(em);
+
+  if (hourly > 0 && hourly < MIN_WAGE){
+    wageFlag.hidden = false; wageFlag.className = 'flag warn';
+    wageFlagTx.textContent = T('minLow');
+  } else if (hourly >= MIN_WAGE){
+    wageFlag.hidden = false; wageFlag.className = 'flag ok';
+    wageFlagTx.textContent = T('minOk');
+  } else {
+    wageFlag.hidden = true;
+  }
+
+  updateCurrency(monthTot);
+}
+function updateCurrency(monthTot){
+  var meta = langMeta();
+  if (lang === 'ko' || !meta.cur || meta.cur === 'KRW'){
+    curBox.hidden = true; curNote.hidden = true; return;
+  }
+  curBox.hidden = false; curNote.hidden = false;
+  curCode.textContent = meta.cur;
+  var rate = num(elRate, meta.rate) || meta.rate;
+  var amount = monthTot / rate;
+  vCur.textContent = Math.round(amount).toLocaleString('en-US') + ' ' + meta.cur;
+}
+
+/* ════════════════ 표현 카드 렌더 ════════════════ */
+var activeCat = 'all';
+var shown = [];          /* 현재 목록 */
+var modalIndex = 0;
+
+function phraseText(p){
+  if (lang === 'ko') return p.use;
+  return p[lang] || p.en;
+}
+function renderPhrases(){
+  var grid = $('phraseGrid');
+  grid.innerHTML = '';
+  shown = PH.filter(function(p){ return activeCat === 'all' || p.c === activeCat; });
+  shown.forEach(function(p, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pcard';
+    b.style.setProperty('--edge', CAT_COLOR[p.c] || '#0f5b62');
+    b.setAttribute('data-i', String(i));
+
+    var cat = document.createElement('span');
+    cat.className = 'cat';
+    cat.textContent = T(CAT_LABEL[p.c]);
+
+    var ko = document.createElement('p');
+    ko.className = 'ko'; ko.textContent = p.ko;
+
+    var rom = document.createElement('p');
+    rom.className = 'rom'; rom.textContent = p.rom;
+
+    var tr = document.createElement('p');
+    tr.className = 'tr'; tr.textContent = phraseText(p);
+
+    var go = document.createElement('span');
+    go.className = 'go'; go.textContent = '↗'; go.setAttribute('aria-hidden','true');
+
+    b.appendChild(go); b.appendChild(cat); b.appendChild(ko); b.appendChild(rom); b.appendChild(tr);
+    grid.appendChild(b);
+  });
+}
+
+/* ════════════════ 큰 화면 카드 ════════════════ */
+var showCard = $('showCard'), showKo = $('showKo'), showRom = $('showRom'), showTr = $('showTr'), showCount = $('showCount');
+var canSpeak = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+
+function openShow(i){
+  if (!shown.length) return;
+  modalIndex = (i + shown.length) % shown.length;
+  var p = shown[modalIndex];
+  showKo.textContent = p.ko;
+  showRom.textContent = p.rom;
+  showTr.textContent = phraseText(p);
+  showCount.textContent = (modalIndex + 1) + ' / ' + shown.length;
+  showCard.hidden = false;
+  showCard.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (canSpeak) { try{ window.speechSynthesis.cancel(); }catch(e){} }
+}
+function closeShow(){
+  showCard.classList.remove('open');
+  showCard.hidden = true;
+  document.body.style.overflow = '';
+  if (canSpeak) { try{ window.speechSynthesis.cancel(); }catch(e){} }
+}
+function speak(){
+  if (!canSpeak) return;
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(shown[modalIndex].ko);
+    u.lang = 'ko-KR'; u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ════════════════ 언어 적용 ════════════════ */
+function applyLang(next, save){
+  lang = next;
+  if (save !== false) store.set('fw.lang', lang);
+  root.setAttribute('lang', lang);
+
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    var v = T(k);
+    if (v) el.textContent = v;
+  });
+  $('sheetTitle').textContent = T('langT');
+  $('langName').textContent = langMeta().n;
+  $('showClose').setAttribute('aria-label', T('close'));
+  $('langStrip').setAttribute('aria-label', T('langT'));
+
+  /* 브랜드 이름이 길면 글자를 줄인다 */
+  var nameEl = document.querySelector('.brand .bt b');
+  var nLen = nameEl.textContent.length;
+  nameEl.style.fontSize = nLen > 18 ? '13px' : (nLen > 14 ? '14px' : '');
+
+  /* 통화 기본 환율 */
+  var meta = langMeta();
+  if (lang !== 'ko'){
+    var savedRate = store.get('fw.rate.' + meta.cur, '');
+    elRate.value = savedRate !== '' ? savedRate : String(meta.rate);
+  }
+
+  /* 카테고리 칩 상태 */
+  document.querySelectorAll('#catChips .chip').forEach(function(c){
+    c.classList.toggle('on', c.getAttribute('data-cat') === activeCat);
+  });
+
+  renderPhrases();
+  renderLangStrip();
+  calc();
+  if (showCard.classList.contains('open')) { /* 열려 있으면 내용 갱신 */
+    var p = shown[modalIndex]; if (p){ showKo.textContent = p.ko; showRom.textContent = p.rom; showTr.textContent = phraseText(p); }
+  }
+  renderLangGrid();
+}
+
+function renderLangStrip(){
+  var strip = $('langStrip');
+  strip.innerHTML = '';
+  LANGS.forEach(function(L){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lchip' + (L.k === lang ? ' on' : '');
+    b.setAttribute('data-lang', L.k);
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', L.k === lang ? 'true' : 'false');
+    var n = document.createElement('span'); n.textContent = L.n;
+    var c = document.createElement('span'); c.className = 'code'; c.textContent = L.code;
+    b.appendChild(n); b.appendChild(c);
+    b.addEventListener('click', function(){ applyLang(L.k, true); });
+    strip.appendChild(b);
+  });
+  var on = strip.querySelector('.lchip.on');
+  if (on && on.scrollIntoView){
+    try{ on.scrollIntoView({block:'nearest', inline:'center'}); }catch(e){}
+  }
+}
+
+function renderLangGrid(){
+  var g = $('langGrid');
+  g.innerHTML = '';
+  LANGS.forEach(function(L){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lbtn' + (L.k === lang ? ' on' : '');
+    b.setAttribute('data-lang', L.k);
+    var n = document.createElement('span'); n.textContent = L.n;
+    var c = document.createElement('span'); c.className = 'code'; c.textContent = L.code;
+    b.appendChild(n); b.appendChild(c);
+    b.addEventListener('click', function(){
+      applyLang(L.k, true);
+      closeSheet();
+      toast(L.n);
+    });
+    g.appendChild(b);
+  });
+}
+
+/* ════════════════ 시트 ════════════════ */
+var sheetWrap = $('sheetWrap');
+function openSheet(){ sheetWrap.hidden = false; sheetWrap.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeSheet(){ sheetWrap.classList.remove('open'); sheetWrap.hidden = true; if (!showCard.classList.contains('open')) document.body.style.overflow = ''; }
+
+/* ════════════════ 토스트 ════════════════ */
+var toastEl = $('toast'), toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1700);
+}
+
+/* ════════════════ 이벤트 ════════════════ */
+document.querySelectorAll('[data-step]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var input = $(btn.getAttribute('data-step'));
+    var by = parseFloat(btn.getAttribute('data-by'));
+    var v = parseFloat(input.value);
+    if (!isFinite(v)) v = 0;
+    v = Math.max(0, v + by);
+    if (input.id === 'iHourly') v = Math.min(v, 1000000);
+    input.value = String(Math.round(v * 1000) / 1000);
+    onPayInput();
+  });
+});
+
+var saveTimer = null;
+function onPayInput(){
+  calc();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    store.set('fw.hourly', elHourly.value);
+    store.set('fw.week', elWeek.value);
+    store.set('fw.ot', elOt.value);
+    store.set('fw.night', elNight.value);
+  }, 260);
+}
+[elHourly, elWeek, elOt, elNight].forEach(function(el){
+  el.addEventListener('input', onPayInput);
+  el.addEventListener('blur', function(){ if (el.value === '') el.value = '0'; onPayInput(); });
+});
+elRate.addEventListener('input', function(){
+  store.set('fw.rate.' + langMeta().cur, elRate.value);
+  calc();
+});
+
+$('minBtn').addEventListener('click', function(){
+  elHourly.value = String(MIN_WAGE);
+  onPayInput();
+  toast(fmt(MIN_WAGE) + (lang === 'ko' ? '원' : ' KRW'));
+});
+
+$('langBtn').addEventListener('click', openSheet);
+sheetWrap.addEventListener('click', function(e){ if (e.target === sheetWrap) closeSheet(); });
+
+$('themeBtn').addEventListener('click', function(){
+  var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  store.set('fw.theme', next);
+});
+
+document.querySelectorAll('#catChips .chip').forEach(function(c){
+  c.addEventListener('click', function(){
+    activeCat = c.getAttribute('data-cat');
+    document.querySelectorAll('#catChips .chip').forEach(function(x){
+      x.classList.toggle('on', x === c);
+    });
+    renderPhrases();
+  });
+});
+
+$('phraseGrid').addEventListener('click', function(e){
+  var card = e.target.closest('.pcard');
+  if (!card) return;
+  openShow(parseInt(card.getAttribute('data-i'), 10) || 0);
+});
+
+$('showClose').addEventListener('click', closeShow);
+$('showPrev').addEventListener('click', function(){ openShow(modalIndex - 1); });
+$('showNext').addEventListener('click', function(){ openShow(modalIndex + 1); });
+$('showSay').addEventListener('click', speak);
+if (!canSpeak) $('showSay').style.display = 'none';
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){
+    if (showCard.classList.contains('open')) { closeShow(); return; }
+    if (sheetWrap.classList.contains('open')) { closeSheet(); return; }
+  }
+  if (showCard.classList.contains('open')){
+    if (e.key === 'ArrowLeft') { openShow(modalIndex - 1); }
+    if (e.key === 'ArrowRight') { openShow(modalIndex + 1); }
+  }
+});
+
+/* 탭 활성 표시 */
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+if ('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        var id = en.target.id;
+        tabs.forEach(function(t){ t.classList.toggle('on', t.getAttribute('data-tab') === id); });
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  ['pay','phr','emg'].forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
+}
+
+/* ════════════════ 시작 ════════════════ */
+(function boot(){
+  var h = store.get('fw.hourly',''), w = store.get('fw.week',''), o = store.get('fw.ot',''), n = store.get('fw.night','');
+  if (h !== '') elHourly.value = h;
+  if (w !== '') elWeek.value = w;
+  if (o !== '') elOt.value = o;
+  if (n !== '') elNight.value = n;
+  applyLang(lang, false);
+})();
+
+})();
+</script>
+</body>
+</html>

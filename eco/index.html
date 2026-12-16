@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2C5F3E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151C15" media="(prefers-color-scheme: dark)">
+<meta name="description" content="숲·공원·하천에서 바로 쓰는 환경교육 야외수업 도구. 생태 관찰 빙고 16칸, 현장 관찰 메모와 탄소중립 실천 약속, 환경 O/X 퀴즈 10문항.">
+<title>🌿 야외 생태 탐험 수첩</title>
+<meta property="og:title" content="🌿 야외 생태 탐험 수첩 — 환경교육 야외수업 도구">
+<meta property="og:description" content="생태 관찰 빙고 16칸 + 현장 관찰 메모 + 환경 O/X 퀴즈. 숲·공원·하천 수업에서 바로 쓰는 무료 웹앱.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/eco/preview.png">
+<style>
+  :root{
+    --bg:#EFE7D3;
+    --dot:rgba(58,70,44,.13);
+    --paper:#F9F4E6;
+    --paper-2:#FCF8EE;
+    --edge:#E2D5B7;
+    --line:#D6C7A4;
+    --line-strong:#B7A57C;
+    --ink:#212C1A;
+    --ink-2:#4C5742;
+    --ink-3:#6E7A62;
+    --green:#2F6B45;
+    --green-deep:#1D4429;
+    --green-soft:rgba(47,107,69,.10);
+    --green-ink:#FBF7EC;
+    --cellon:#2F6B45;
+    --cellon-ink:#FBF7EC;
+    --sun:#F5B524;
+    --sun-soft:#FFE7A8;
+    --sun-ink:#3A2A05;
+    --clay:#B6462A;
+    --clay-soft:rgba(182,70,42,.10);
+    --stick:rgba(239,231,211,.95);
+    --shadow:0 14px 30px -22px rgba(34,44,24,.75);
+    --radius:18px;
+    --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --display:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --hand:"Gaegu","Nanum Pen","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+    --num:"Barlow Condensed","Pretendard",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#11180F;
+      --dot:rgba(220,235,200,.07);
+      --paper:#182016;
+      --paper-2:#1C2519;
+      --edge:#2A3626;
+      --line:#33422B;
+      --line-strong:#4C6041;
+      --ink:#EFE8D6;
+      --ink-2:#C3CCB4;
+      --ink-3:#98A489;
+      --green:#4C9A6B;
+      --green-deep:#77C08E;
+      --green-soft:rgba(120,200,150,.14);
+      --green-ink:#08160D;
+      --cellon:#2C6A46;
+      --cellon-ink:#F6F2E4;
+      --sun:#FFC94A;
+      --sun-soft:#3A2E12;
+      --sun-ink:#241A03;
+      --clay:#E08A6E;
+      --clay-soft:rgba(224,138,110,.14);
+      --stick:rgba(17,24,15,.94);
+      --shadow:0 16px 30px -24px rgba(0,0,0,.95);
+    }
+  }
+  /* ☀️ 야외 모드 — 햇빛 아래 최대 대비 */
+  html[data-outdoor="1"]{
+    --bg:#FFFFFF;
+    --dot:rgba(30,45,20,.20);
+    --paper:#FFFFFF;
+    --paper-2:#FFFFFF;
+    --edge:#9C9276;
+    --line:#8C8468;
+    --line-strong:#5C5540;
+    --ink:#0B1008;
+    --ink-2:#1E2718;
+    --ink-3:#39422F;
+    --green:#14572F;
+    --green-deep:#0B3B1E;
+    --green-soft:rgba(20,87,47,.10);
+    --green-ink:#FFFFFF;
+    --cellon:#14572F;
+    --cellon-ink:#FFFFFF;
+    --sun:#E8A200;
+    --sun-soft:#FFE9A8;
+    --sun-ink:#241A00;
+    --clay:#9E2E12;
+    --clay-soft:rgba(158,46,18,.10);
+    --stick:rgba(255,255,255,.97);
+    --shadow:0 0 0 rgba(0,0,0,0);
+  }
+  html[data-outdoor="1"] body{font-weight:500}
+  html[data-outdoor="1"] .card,
+  html[data-outdoor="1"] .cell,
+  html[data-outdoor="1"] .promise,
+  html[data-outdoor="1"] .chip{border-width:2px !important}
+  html[data-outdoor="1"] .cell .l{font-weight:800}
+  html[data-outdoor="1"] .sub,
+  html[data-outdoor="1"] .hint{color:var(--ink-2)}
+  html[data-outdoor="1"] .cover{box-shadow:none}
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0;max-width:100%}
+  body{
+    font-family:var(--font);
+    color:var(--ink);
+    line-height:1.6;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    background-color:var(--bg);
+    background-image:radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1px);
+    background-size:22px 22px;
+    -webkit-text-size-adjust:100%;
+  }
+  button{font-family:inherit;color:inherit}
+  .app{max-width:780px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+
+  /* ---------- 표지 ---------- */
+  .cover{
+    --pad-x:18px;
+    position:relative;overflow:hidden;
+    border-radius:24px;
+    padding:14px var(--pad-x) 0;
+    color:#EAF2E2;
+    background:
+      radial-gradient(120% 90% at 92% -10%, rgba(245,181,36,.34), transparent 58%),
+      radial-gradient(90% 70% at 0% 110%, rgba(140,200,150,.22), transparent 60%),
+      linear-gradient(158deg,#35714A 0%, #2A5F3D 42%, #1B4529 100%);
+    box-shadow:0 18px 34px -24px rgba(20,40,20,.9), inset 0 0 0 1px rgba(255,255,255,.10);
+  }
+  .cover::after{
+    content:"";position:absolute;inset:9px;border-radius:17px;
+    border:1.5px dashed rgba(233,242,226,.28);
+    pointer-events:none;
+  }
+  .cover-row{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
+  .brand{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:#FFE7A8}
+  .brand i{width:6px;height:6px;border-radius:50%;background:#FFD166;box-shadow:0 0 10px rgba(255,209,102,.9);display:inline-block}
+  .outdoor-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);
+    color:#F4F8EC;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+    padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    min-height:32px;
+  }
+  .outdoor-btn[aria-pressed="true"]{background:#FFD166;border-color:#FFD166;color:#2A2000}
+  .cover h1{
+    position:relative;z-index:2;
+    display:inline-block;margin:16px 0 10px;
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(26px,8.2vw,40px);line-height:1.16;letter-spacing:-.02em;
+    color:#1C4429;
+    background:linear-gradient(#FFFDF4,#F5EACF);
+    padding:8px 15px 10px;border-radius:6px;
+    transform:rotate(-1.1deg);
+    box-shadow:0 10px 20px -14px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.7);
+  }
+  .cover h1 small{display:block;font-family:var(--font);font-size:11px;font-weight:800;letter-spacing:.2em;color:#4C6B3E;margin-bottom:2px}
+  .cover-sub{position:relative;z-index:2;margin:0 0 12px;font-size:13px;color:#D8E5CB;max-width:34ch}
+  .cover-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .cover-tags span{
+    font-family:var(--hand);font-size:15px;line-height:1;
+    color:#FFF6DC;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+    padding:6px 10px;border-radius:999px;
+  }
+  .scene{
+    display:block;height:66px;margin-top:6px;position:relative;z-index:1;
+    width:calc(100% + var(--pad-x) * 2);margin-left:calc(var(--pad-x) * -1);
+  }
+  .cover-note{display:none}
+
+  /* ---------- 탭 ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:30;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+    margin:12px 0 14px;padding:7px 0;
+    background:var(--stick);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .tab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-width:0;min-height:48px;padding:7px 4px;
+    border:1.5px solid transparent;border-radius:13px;
+    background:transparent;color:var(--ink-2);
+    font-size:11.5px;font-weight:700;letter-spacing:-.02em;cursor:pointer;
+    transition:background .18s, color .18s, border-color .18s, transform .12s;
+  }
+  .tab .tt{font-size:clamp(10.5px,3.05vw,13px);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tab .tb{font-family:var(--num);font-size:10.5px;letter-spacing:.02em;color:var(--ink-3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tab[aria-selected="true"]{
+    background:var(--green);border-color:var(--green);color:var(--green-ink);
+    box-shadow:0 8px 16px -12px rgba(20,60,35,.9);
+  }
+  .tab[aria-selected="true"] .tb{color:rgba(255,255,255,.82)}
+  .tab:active{transform:scale(.97)}
+  .tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+  /* ---------- 공통 카드 ---------- */
+  .card{
+    position:relative;
+    background:var(--paper-2);border:1.5px solid var(--line);
+    border-radius:var(--radius);padding:15px;
+    box-shadow:var(--shadow);
+    margin-bottom:13px;
+  }
+  .card.tape::before{
+    content:"";position:absolute;top:-7px;left:18px;width:62px;height:15px;
+    background:rgba(245,181,36,.42);
+    border-left:1px dashed rgba(120,90,20,.25);border-right:1px dashed rgba(120,90,20,.25);
+    transform:rotate(-2.4deg);border-radius:1px;pointer-events:none;
+  }
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+  h2{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.3;margin:0;letter-spacing:-.01em;color:var(--ink)}
+  .tag{
+    font-family:var(--num);font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:var(--green-deep);background:var(--green-soft);
+    border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap;
+  }
+  .sub{margin:3px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+
+  /* ---------- 빙고 ---------- */
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px}
+  .stat{
+    background:var(--paper);border:1.5px dashed var(--line);
+    border-radius:13px;padding:8px 6px;text-align:center;
+  }
+  .stat b{display:block;font-family:var(--num);font-size:22px;line-height:1.05;color:var(--green-deep);letter-spacing:.02em}
+  .stat b i{font-style:normal;font-weight:700;font-size:12px;color:var(--ink-3);margin-left:1px}
+  .stat span{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:1px}
+  .stat.lit{border-style:solid;border-color:var(--sun);background:var(--sun-soft)}
+  .stat.lit b{color:var(--sun-ink)}
+
+  .cheer{
+    display:flex;align-items:center;gap:9px;
+    background:linear-gradient(100deg,var(--sun-soft),#FFF6DA);
+    border:2px solid var(--sun);border-radius:14px;
+    padding:10px 11px;margin-bottom:10px;
+    animation:cheerIn .38s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  html[data-outdoor="1"] .cheer{background:#FFE9A8}
+  .cheer[hidden]{display:none}
+  .cheer-ico{font-size:22px;line-height:1;flex:0 0 auto}
+  .cheer-txt{min-width:0;flex:1}
+  .cheer-txt b{display:block;font-size:13.5px;font-weight:800;color:var(--sun-ink);letter-spacing:-.02em}
+  .cheer-txt span{display:block;font-size:11.5px;color:var(--sun-ink);opacity:.85}
+  .cheer-x{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    border:1px solid rgba(58,42,5,.22);background:rgba(255,255,255,.55);color:var(--sun-ink);
+    font-size:12px;line-height:1;cursor:pointer;
+  }
+  @keyframes cheerIn{from{opacity:0;transform:translateY(-8px) rotate(-1deg)}to{opacity:1;transform:none}}
+
+  .board-frame{
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0/100% 25%,
+      var(--paper);
+    border:1.5px solid var(--line-strong);border-radius:16px;
+    padding:8px;
+  }
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .cell{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    aspect-ratio:1/1;min-width:0;padding:4px 3px;
+    background:var(--paper-2);border:1.5px solid var(--line);border-radius:12px;
+    cursor:pointer;overflow:hidden;
+    transition:background .16s, border-color .16s, transform .1s, box-shadow .18s;
+  }
+  .cell .e{font-size:clamp(19px,6.4vw,25px);line-height:1;transition:transform .18s}
+  .cell .l{font-size:clamp(9.5px,2.75vw,11.5px);font-weight:700;line-height:1.14;letter-spacing:-.03em;color:var(--ink-2);text-align:center}
+  .cell .mk{
+    position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:900;color:transparent;border:1px solid var(--line);
+    background:transparent;line-height:1;
+  }
+  .cell[aria-pressed="true"]{background:var(--cellon);border-color:var(--cellon)}
+  .cell[aria-pressed="true"] .l{color:var(--cellon-ink);opacity:.96}
+  .cell[aria-pressed="true"] .mk{color:var(--cellon);background:var(--sun);border-color:var(--sun)}
+  .cell[aria-pressed="true"] .e{transform:scale(1.06)}
+  .cell.in-line{box-shadow:0 0 0 3px var(--sun), 0 4px 14px -6px rgba(245,181,36,.9);z-index:1}
+  .cell:active{transform:scale(.94)}
+  .cell:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .cell.pop{animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+  .board-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .hint{font-size:11px;color:var(--ink-3);line-height:1.45;flex:1 1 140px;min-width:0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:9px 15px;border-radius:12px;
+    border:1.5px solid var(--line-strong);background:var(--paper);color:var(--ink);
+    font-size:13px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+    transition:background .16s, transform .1s, border-color .16s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .btn.sm{min-height:34px;padding:6px 11px;font-size:12px;border-radius:10px}
+  .btn.warn{border-color:var(--clay);color:var(--clay)}
+  .btn.warn.armed{background:var(--clay);color:#FFF6F2;border-color:var(--clay)}
+  .btn.solid{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+  .btn.sun{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+
+  .guide{margin-top:4px}
+  .guide summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:11px 13px;border:1.5px dashed var(--line-strong);border-radius:12px;
+    font-size:12.5px;font-weight:800;color:var(--ink-2);background:var(--paper);
+  }
+  .guide summary::-webkit-details-marker{display:none}
+  .guide summary .ar{transition:transform .2s;font-size:11px;color:var(--ink-3)}
+  .guide[open] summary .ar{transform:rotate(180deg)}
+  .guide ol{margin:9px 0 0;padding:0 0 0 0;list-style:none;counter-reset:m}
+  .guide li{
+    counter-increment:m;position:relative;padding:8px 0 8px 30px;
+    border-bottom:1px dashed var(--line);font-size:12px;color:var(--ink-2);line-height:1.5;
+  }
+  .guide li:last-child{border-bottom:0}
+  .guide li::before{
+    content:counter(m);position:absolute;left:0;top:8px;
+    width:21px;height:21px;border-radius:50%;background:var(--green-soft);color:var(--green-deep);
+    font-family:var(--num);font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .guide li b{color:var(--ink);font-weight:800;display:block;font-size:12.5px;margin-bottom:1px}
+  .note-line{
+    margin-top:11px;padding:10px 12px;border-radius:12px;
+    background:var(--green-soft);border:1px dashed var(--line-strong);
+    font-size:11.5px;color:var(--ink-2);line-height:1.55;
+  }
+  .note-line b{color:var(--green-deep)}
+
+  /* ---------- 수첩 ---------- */
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .flabel{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+  .flabel .n{
+    width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--green);color:var(--green-ink);font-family:var(--num);font-size:11px;font-weight:700;
+  }
+  .flabel em{font-style:normal;font-weight:600;color:var(--ink-3);font-size:11px;margin-left:auto}
+  input[type="text"],input[type="date"],textarea{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+    padding:11px 12px;min-height:46px;
+    -webkit-appearance:none;appearance:none;
+  }
+  textarea{min-height:110px;resize:vertical;line-height:1.65;font-size:14.5px}
+  input:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+  input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:.75;font-family:var(--hand);font-size:16px}
+  html[data-outdoor="1"] input::placeholder,html[data-outdoor="1"] textarea::placeholder{opacity:.9}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;
+    min-height:36px;padding:6px 11px;border-radius:999px;
+    background:var(--paper);border:1.5px solid var(--line);color:var(--ink-2);
+    font-size:12px;font-weight:700;letter-spacing:-.02em;cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s, transform .1s;
+  }
+  .chip:active{transform:scale(.96)}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+  .chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+  .promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:7px}
+  .promise{
+    display:flex;align-items:center;gap:7px;text-align:left;
+    min-width:0;min-height:52px;padding:9px 10px;
+    background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+    font-size:12px;font-weight:700;line-height:1.35;color:var(--ink-2);cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s, transform .1s;
+  }
+  .promise .pe{font-size:17px;line-height:1;flex:0 0 auto}
+  .promise .pt{min-width:0}
+  .promise[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--ink)}
+  .promise[aria-pressed="true"] .pt::after{content:" ✓";color:var(--green);font-weight:900}
+  .promise:active{transform:scale(.97)}
+  .promise:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+  .stamp-card{
+    border:2px dashed var(--line-strong);border-radius:16px;padding:13px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, var(--green-soft), transparent 62%),
+      var(--paper);
+    text-align:center;
+  }
+  .conds{display:grid;gap:5px;margin:0 0 11px;text-align:left}
+  .cond{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--ink-3)}
+  .cond i{
+    width:17px;height:17px;border-radius:50%;border:1.5px solid var(--line-strong);
+    display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-style:normal;color:transparent;flex:0 0 auto;
+  }
+  .cond.on{color:var(--green-deep)}
+  .cond.on i{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+  .cond.shake{animation:shake .34s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+  .seal-wrap{display:none;flex-direction:column;align-items:center;gap:4px;padding:4px 0 2px}
+  .stamp-card.stamped .seal-wrap{display:flex}
+  .stamp-card.stamped #stampBtn{display:none}
+  .stamp-card.stamped .conds{display:none}
+  .stamp-card.stamped .sub{display:none}
+  .seal{width:124px;height:124px;color:var(--clay);transform:rotate(-9deg)}
+  .stamp-card.stamped .seal{animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) both}
+  @keyframes stampIn{0%{opacity:0;transform:rotate(-16deg) scale(1.9)}70%{opacity:1;transform:rotate(-8deg) scale(.96)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+  .seal-cap{font-size:11.5px;font-weight:800;color:var(--clay);letter-spacing:-.01em}
+  .seal-sub{font-size:11px;color:var(--ink-3);font-family:var(--hand);font-size:14px}
+
+  /* ---------- 퀴즈 ---------- */
+  .quiz-top{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .qbar{flex:1;height:8px;border-radius:99px;background:var(--green-soft);overflow:hidden;min-width:0}
+  .qbar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s ease}
+  .qcount{font-family:var(--num);font-size:13px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .qtext{font-size:17px;font-weight:800;line-height:1.55;letter-spacing:-.02em;margin:2px 0 14px;color:var(--ink)}
+  .qtext .qno{color:var(--green-deep);font-family:var(--num);margin-right:5px}
+  .ox{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .oxbtn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:94px;border-radius:16px;cursor:pointer;
+    background:var(--paper);border:2px solid var(--line-strong);color:var(--ink);
+    transition:transform .1s, background .16s, border-color .16s;
+  }
+  .oxbtn .sym{font-family:var(--num);font-size:34px;line-height:1;font-weight:700;letter-spacing:.02em}
+  .oxbtn .lb{font-size:11.5px;font-weight:800;color:var(--ink-3)}
+  .oxbtn[data-v="O"]{color:var(--green-deep)}
+  .oxbtn[data-v="X"]{color:var(--clay)}
+  .oxbtn:active{transform:scale(.97)}
+  .oxbtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .oxbtn.correct{background:var(--green);border-color:var(--green);color:#FBF7EC}
+  .oxbtn.correct .lb{color:rgba(255,255,255,.85)}
+  .oxbtn.wrong{background:var(--clay);border-color:var(--clay);color:#FFF6F2}
+  .oxbtn.wrong .lb{color:rgba(255,255,255,.85)}
+  .oxbtn.dim{opacity:.55}
+  .fb{margin-top:11px;border-radius:14px;padding:12px;border:1.5px solid var(--line);background:var(--paper);display:none}
+  .fb.show{display:block;animation:fbIn .28s ease both}
+  @keyframes fbIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .fb .verdict{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900;letter-spacing:-.02em;margin-bottom:4px}
+  .fb .why{font-size:12.5px;line-height:1.62;color:var(--ink-2)}
+  .fb.ok{border-color:var(--green);background:var(--green-soft)}
+  .fb.ok .verdict{color:var(--green-deep)}
+  .fb.no{border-color:var(--clay);background:var(--clay-soft)}
+  .fb.no .verdict{color:var(--clay)}
+  .fb .next{margin-top:10px;display:flex;justify-content:flex-end}
+
+  .result{text-align:center;padding:6px 0 2px}
+  .score-ring{
+    width:132px;height:132px;margin:0 auto 10px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:conic-gradient(var(--green) var(--p,0%), var(--green-soft) 0);
+    position:relative;
+  }
+  .score-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--paper-2)}
+  .score-ring b{position:relative;font-family:var(--num);font-size:38px;line-height:1;color:var(--green-deep)}
+  .score-ring span{position:relative;font-size:11px;font-weight:800;color:var(--ink-3)}
+  .result h3{font-family:var(--display);font-weight:400;font-size:20px;margin:6px 0 4px;color:var(--ink)}
+  .result p{margin:0 auto;max-width:34ch;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .result .best{margin-top:9px;display:inline-block;font-size:11.5px;font-weight:800;color:var(--green-deep);background:var(--green-soft);border-radius:999px;padding:4px 11px}
+  .result .again{margin-top:13px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+
+  /* ---------- 공존 이야기 ---------- */
+  .eco-quote{
+    font-family:var(--hand);font-size:18px;line-height:1.55;color:var(--green-deep);
+    margin-top:11px;padding:11px 13px;border-radius:12px;
+    background:var(--sun-soft);border:1.5px dashed var(--sun);
+  }
+  html[data-outdoor="1"] .eco-quote{background:#FFF3CC;color:#14572F}
+  .shifts{display:grid;gap:8px;margin-top:11px}
+  .shift{
+    border:1.5px solid var(--line);border-radius:13px;background:var(--paper);overflow:hidden;
+  }
+  .shift summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+    padding:10px 11px;min-height:52px;
+  }
+  .shift summary::-webkit-details-marker{display:none}
+  .shift .se{font-size:18px;line-height:1;flex:0 0 auto}
+  .shift .pair{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1}
+  .shift .from{font-size:12.5px;font-weight:700;color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .shift .arrow{font-size:11px;color:var(--green);flex:0 0 auto}
+  .shift .to{font-size:13px;font-weight:900;color:var(--green-deep);letter-spacing:-.02em}
+  .shift .ar{font-size:10px;color:var(--ink-3);flex:0 0 auto;transition:transform .2s}
+  .shift[open] .ar{transform:rotate(180deg)}
+  .shift .why{
+    margin:0;padding:0 12px 11px 37px;font-size:12px;line-height:1.62;color:var(--ink-2);
+    animation:fbIn .24s ease both;
+  }
+  .shift summary:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+  .facts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+  .facts li{
+    padding:9px 11px 9px 12px;border-left:3px solid var(--green);
+    background:var(--paper);border-radius:0 10px 10px 0;
+    font-size:12px;line-height:1.62;color:var(--ink-2);
+  }
+  .facts b{display:block;color:var(--ink);font-size:12.5px;font-weight:800;margin-bottom:1px;letter-spacing:-.01em}
+  .acts{display:grid;gap:7px;margin-top:11px}
+  .act{
+    display:flex;align-items:center;gap:9px;min-height:50px;padding:9px 11px;
+    background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+    font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink-2);text-align:left;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s,transform .1s;
+  }
+  .act .ck{
+    flex:0 0 auto;width:20px;height:20px;border-radius:6px;
+    border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:900;color:transparent;
+  }
+  .act .ae{font-size:16px;line-height:1;flex:0 0 auto}
+  .act[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--ink)}
+  .act[aria-pressed="true"] .ck{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+  .act:active{transform:scale(.985)}
+  .act:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+  /* ---------- 채널 ---------- */
+  .links{display:grid;gap:7px;margin-top:10px;grid-template-columns:minmax(0,1fr)}
+  .link{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:13px;text-decoration:none;
+    background:var(--paper);border:1.5px solid var(--line);color:inherit;
+    min-width:0;min-height:52px;transition:transform .14s, border-color .14s, background .14s;
+  }
+  .link:active{transform:scale(.985)}
+  .link:hover{border-color:var(--line-strong);background:var(--paper-2)}
+  .link .ic{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:900;letter-spacing:-.02em;color:#FFF;
+  }
+  .link .txt{min-width:0;flex:1}
+  .link .txt b{display:block;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .link .txt span{display:block;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .link .arw{flex:0 0 auto;color:var(--ink-3);font-size:13px}
+  .ic.keep{background:#0A5E44;font-size:9.5px;letter-spacing:.02em}
+  #refs .links{grid-template-columns:minmax(0,1fr) !important}
+  .ic.blog{background:#03C75A}
+  .ic.insta{background:linear-gradient(135deg,#F9CE34,#EE2A7B 55%,#6228D7)}
+  .ic.clip{background:#00C73C;font-size:9.5px;letter-spacing:.01em}
+  .ic.youtube{background:#FF0000}
+  .ic.threads{background:#111}
+  footer{margin-top:16px;text-align:center}
+  .copy-line{font-size:11.5px;color:var(--ink-3);margin:0 0 3px;font-weight:700;letter-spacing:-.01em}
+  .made{font-size:11px;color:var(--ink-3);margin:0;opacity:.85}
+  .disc{
+    margin-top:12px;font-size:11px;line-height:1.6;color:var(--ink-3);
+    background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:11px 12px;
+  }
+  .disc b{color:var(--ink-2)}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    z-index:100;max-width:min(92vw,420px);
+    background:var(--green-deep);color:var(--green-ink);
+    border-radius:13px;padding:11px 15px;font-size:12.5px;font-weight:700;line-height:1.45;
+    box-shadow:0 16px 30px -18px rgba(0,0,0,.9);
+    opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;
+  }
+  html[data-outdoor="1"] .toast{background:#0B3B1E;color:#FFFFFF}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast b{color:var(--sun)}
+
+  /* ---------- 패널 ---------- */
+  .panel[hidden]{display:none}
+  .panel{animation:panelIn .22s ease both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  @media (min-width:820px){
+    .app{padding:22px 22px calc(34px + env(safe-area-inset-bottom))}
+    .cover{--pad-x:26px;padding:18px var(--pad-x) 0}
+    .cover h1{font-size:38px}
+    .scene{height:78px}
+    .cover-note{
+      display:flex;flex-direction:column;gap:9px;
+      position:absolute;right:34px;top:50%;transform:translateY(-50%) rotate(2.2deg);
+      width:186px;padding:14px 15px 13px;border-radius:8px;
+      background:linear-gradient(#FFFDF3,#F5EAD2);color:#20462C;
+      box-shadow:0 16px 26px -18px rgba(0,0,0,.85);
+      font-family:var(--hand);font-size:16px;line-height:1.2;
+    }
+    .cover-note .cn-top{
+      font-family:var(--font);font-size:8.5px;font-weight:800;letter-spacing:.22em;
+      color:#5B7A4C;border-bottom:1px solid rgba(32,70,44,.22);padding-bottom:6px;
+    }
+    .cover-note .cn-line{display:flex;align-items:flex-end;gap:6px;color:#20462C}
+    .cover-note .cn-line b{font-family:var(--font);font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#4A6B3B;flex:0 0 auto}
+    .cover-note .cn-line i{flex:1;border-bottom:1px dotted rgba(32,70,44,.45);height:11px}
+    .cover-note .cn-foot{font-family:var(--font);font-size:7.5px;font-weight:800;letter-spacing:.16em;color:#6C8759;margin-top:2px}
+    .tab{flex-direction:row;gap:7px;min-height:50px;font-size:13px}
+    .tab .tt{font-size:13.5px}
+    .tab .tt{font-size:13px}
+    .shifts{grid-template-columns:1fr 1fr}
+    .acts{grid-template-columns:1fr 1fr}
+    .bingo-layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:16px;align-items:start}
+    .note-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+    .cell .l{font-size:12px}
+    .cell .e{font-size:26px}
+    .qtext{font-size:19px}
+    .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:359px){
+    .cover h1{font-size:24px}
+    .cell .l{font-size:9px}
+    .stats{gap:5px}
+    .stat b{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 표지 ================= -->
+  <header class="cover">
+    <div class="cover-row">
+      <span class="brand"><i></i>갓생 일기장 · WINSOME STUDIO</span>
+      <button class="outdoor-btn" id="outdoorBtn" type="button" aria-pressed="false">☀️ 야외 모드</button>
+    </div>
+    <h1><small>FIELD NOTE · 6호작</small>야외 생태<br>탐험 수첩</h1>
+    <p class="cover-sub">숲·공원·하천에서 30분, 눈으로 찾고 손으로 기록하는 환경교육 야외수업 도구</p>
+    <div class="cover-tags">
+      <span>#관찰빙고 16칸</span><span>#현장기록</span><span>#환경 O/X</span>
+    </div>
+    <div class="cover-note" aria-hidden="true">
+      <span class="cn-top">FIELD RECORD</span>
+      <span class="cn-line"><b>날짜</b><i></i></span>
+      <span class="cn-line"><b>장소</b><i></i></span>
+      <span class="cn-line"><b>날씨</b><i></i></span>
+      <span class="cn-line"><b>관찰</b><i></i></span>
+      <span class="cn-foot">WINSOME STUDIO · ENV. EDU</span>
+    </div>
+    <svg class="scene" viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70 L0 41 C58 27 118 51 178 40 C240 28 300 47 360 37 L360 70 Z" fill="#236544" opacity=".72"/>
+      <path d="M0 70 L0 54 C80 46 142 61 220 52 C288 44 330 58 360 51 L360 70 Z" fill="#123A24"/>
+      <path d="M0 70 L0 62 C96 59 210 66 360 60 L360 70 Z" fill="#0A2414"/>
+    </svg>
+  </header>
+
+  <!-- ================= 탭 ================= -->
+  <nav class="tabs" role="tablist" aria-label="수첩 갈래">
+    <button class="tab" role="tab" id="tab-bingo" aria-controls="panel-bingo" aria-selected="true" data-panel="bingo" type="button">
+      <span class="tt">🌿 관찰 빙고</span><span class="tb" id="tabBingoStat">0줄</span>
+    </button>
+    <button class="tab" role="tab" id="tab-note" aria-controls="panel-note" aria-selected="false" data-panel="note" type="button">
+      <span class="tt">📝 관찰 수첩</span><span class="tb" id="tabNoteStat">기록 전</span>
+    </button>
+    <button class="tab" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" data-panel="quiz" type="button">
+      <span class="tt">❓ 환경 O/X</span><span class="tb" id="tabQuizStat">10문항</span>
+    </button>
+    <button class="tab" role="tab" id="tab-coexist" aria-controls="panel-coexist" aria-selected="false" data-panel="coexist" type="button">
+      <span class="tt">🌏 공존</span><span class="tb" id="tabCoexistStat">실천 0/7</span>
+    </button>
+  </nav>
+
+  <!-- ================= 1. 빙고 ================= -->
+  <section class="panel" id="panel-bingo" role="tabpanel" aria-labelledby="tab-bingo" tabindex="0">
+    <div class="bingo-layout">
+      <div class="board-col">
+        <div class="card tape" style="padding:13px">
+          <div class="card-head">
+            <h2>생태 관찰 빙고</h2>
+            <span class="tag">4 × 4 · 16칸</span>
+          </div>
+          <p class="sub">찾았으면 칸을 눌러 도장을 찍으세요. 한 줄이 완성되면 빙고!</p>
+
+          <div class="stats" style="margin-top:11px">
+            <div class="stat" id="statFound"><b>0<i>/16</i></b><span>찾은 미션</span></div>
+            <div class="stat" id="statLines"><b>0</b><span>빙고 줄</span></div>
+            <div class="stat" id="statBest"><b>0</b><span>최고 기록</span></div>
+          </div>
+
+          <div class="cheer" id="cheer" hidden aria-live="polite">
+            <span class="cheer-ico" id="cheerIco">🎉</span>
+            <div class="cheer-txt"><b id="cheerTitle">빙고 1줄 완성!</b><span id="cheerText">관찰력이 살아있어요.</span></div>
+            <button class="cheer-x" id="cheerClose" type="button" aria-label="축하 알림 닫기">✕</button>
+          </div>
+
+          <div class="board-frame">
+            <div class="grid" id="grid" role="group" aria-label="생태 관찰 빙고판"></div>
+          </div>
+
+          <div class="board-foot">
+            <p class="hint" id="boardHint">칸을 누를 때마다 자동으로 저장돼요. 손이 젖었으면 수첩을 잠깐 덮어 두세요.</p>
+            <button class="btn sm warn" id="resetBingo" type="button">빙고 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="guide-col">
+        <details class="guide card" style="padding:0;overflow:hidden">
+          <summary>이렇게 찾아보세요 · 16가지 미션 안내 <span class="ar">▼</span></summary>
+          <div style="padding:2px 14px 12px">
+            <ol id="missionList"></ol>
+          </div>
+        </details>
+        <div class="card" style="padding:13px">
+          <div class="card-head"><h2 style="font-size:16px">야외수업 진행 팁</h2><span class="tag">선생님용</span></div>
+          <div class="note-line" style="margin-top:8px">
+            <b>① 안전 먼저.</b> 물가·낙엽 아래·가시덤불은 미리 확인하고, 반드시 두 명 이상 짝을 지어 움직이게 하세요.
+          </div>
+          <div class="note-line">
+            <b>② 만지지 않기 원칙.</b> 버섯·곤충·새 둥지는 눈으로만 관찰해요. 손으로 만진 뒤에는 손을 씻습니다.
+          </div>
+          <div class="note-line">
+            <b>③ 시간 나누기.</b> 빙고 15분 → 수첩 기록 10분 → O/X 퀴즈 10분이면 35분 수업에 맞습니다.
+          </div>
+          <div class="note-line">
+            <b>④ 모두가 성공하게.</b> 16칸을 다 채우지 않아도 5칸이면 수료 도장을 받을 수 있어요.
+          </div>
+          <div class="note-line">
+            <b>⑤ 더 찾아보기.</b> 환경교육 프로그램·교재·교구 대여·연수 안내는 <a href="https://www.keep.go.kr/" target="_blank" rel="noopener" style="color:var(--green-deep);font-weight:800;text-decoration:underline;text-underline-offset:2px">국가환경교육통합플랫폼</a>에서 확인할 수 있어요.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 2. 수첩 ================= -->
+  <section class="panel" id="panel-note" role="tabpanel" aria-labelledby="tab-note" tabindex="0" hidden>
+    <div class="note-layout">
+      <div class="field-col">
+        <div class="card tape">
+          <div class="card-head">
+            <h2>현장 관찰 기록</h2>
+            <span class="tag" id="todayTag">오늘</span>
+          </div>
+          <p class="sub">적는 대로 이 기기에 저장돼요. 나중에 다시 열어도 그대로 남아 있습니다.</p>
+
+          <div class="field" style="margin-top:12px">
+            <label class="flabel" for="place"><span class="n">1</span>오늘 탐험한 장소 <em>필수</em></label>
+            <input type="text" id="place" placeholder="예) 용인 처인구 ○○숲 / 학교 뒤 화단" autocomplete="off" maxlength="60">
+            <div class="chips" id="placeChips">
+              <button class="chip" type="button" data-place="숲">🌲 숲</button>
+              <button class="chip" type="button" data-place="공원">🌳 공원</button>
+              <button class="chip" type="button" data-place="하천">🏞️ 하천</button>
+              <button class="chip" type="button" data-place="학교 화단">🌷 학교 화단</button>
+              <button class="chip" type="button" data-place="산책로">🥾 산책로</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="date"><span class="n">2</span>날짜</label>
+            <input type="date" id="date">
+          </div>
+
+          <div class="field">
+            <div class="flabel"><span class="n">3</span>오늘 날씨 <em>선택</em></div>
+            <div class="chips" id="weatherChips">
+              <button class="chip" type="button" data-weather="맑음">☀️ 맑음</button>
+              <button class="chip" type="button" data-weather="흐림">☁️ 흐림</button>
+              <button class="chip" type="button" data-weather="비">🌧️ 비</button>
+              <button class="chip" type="button" data-weather="눈">❄️ 눈</button>
+              <button class="chip" type="button" data-weather="바람">🌬️ 바람</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="memo"><span class="n">4</span>발견한 생물·특징 메모</label>
+            <textarea id="memo" maxlength="1200" placeholder="예) 참나무 잎맥이 손바닥 같았다. 개미가 줄지어 오르던 나무 밑동에 이끼가 초록빛으로 덮여 있었다. 물가에서 갈대가 바람에 한쪽으로만 기울어 있었다."></textarea>
+            <p class="hint" id="memoCount" style="text-align:right;margin:5px 2px 0">0 / 1200자</p>
+          </div>
+
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px">
+            <button class="btn" id="copyNote" type="button">📄 수첩 내용 복사</button>
+            <button class="btn sm warn" id="clearNote" type="button" style="margin-left:auto">기록 지우기</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="promise-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>오늘 내가 지킬 환경 약속</h2>
+            <span class="tag" id="promiseTag">0 / 3</span>
+          </div>
+          <p class="sub">가장 지키고 싶은 것부터 3개까지 골라 보세요.</p>
+          <div class="promises" id="promises" style="margin-top:11px"></div>
+        </div>
+
+        <div class="card stamp-card" id="stampCard">
+          <div class="card-head" style="justify-content:center;text-align:center">
+            <h2 style="font-size:17px">탐험 수료 도장</h2>
+          </div>
+          <p class="sub" style="text-align:center;margin-bottom:11px">세 가지를 채우면 도장을 찍을 수 있어요.</p>
+
+          <div class="conds">
+            <div class="cond" id="condPlace"><i>✓</i>탐험한 장소를 적었어요</div>
+            <div class="cond" id="condBingo"><i>✓</i>미션 5개 이상 찾았어요<span id="condBingoNum" style="font-family:var(--num);color:var(--ink-3);margin-left:auto">0개</span></div>
+            <div class="cond" id="condPromise"><i>✓</i>환경 약속을 골랐어요</div>
+          </div>
+
+          <button class="btn solid" id="stampBtn" type="button" style="width:100%;min-height:50px;font-size:14px">🏅 수료 도장 받기</button>
+
+          <div class="seal-wrap">
+            <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="탐험 수료 도장">
+              <defs><path id="sealArc" d="M18,60 A42,42 0 0 1 102,60" fill="none"/></defs>
+              <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3.5" opacity=".9"/>
+              <circle cx="60" cy="60" r="51.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".62"/>
+              <text fill="currentColor" font-size="10.5" font-weight="700" letter-spacing="2.2" font-family="Pretendard,system-ui,sans-serif">
+                <textPath href="#sealArc" startOffset="50%" text-anchor="middle">야외 생태 탐험</textPath>
+              </text>
+              <text x="60" y="74" text-anchor="middle" fill="currentColor" font-size="27" font-weight="900" font-family="Jua,Pretendard,system-ui,sans-serif">수료</text>
+              <text x="60" y="88" text-anchor="middle" fill="currentColor" font-size="8.5" font-weight="700" letter-spacing=".6" font-family="Barlow Condensed,Pretendard,system-ui,sans-serif" id="sealDate">2026.12.16</text>
+              <text x="60" y="97.5" text-anchor="middle" fill="currentColor" font-size="6" font-weight="700" letter-spacing=".55" font-family="Pretendard,system-ui,sans-serif" opacity=".9">WINSOME STUDIO</text>
+            </svg>
+            <span class="seal-cap" id="sealPlace">○○숲 · 수료했어요</span>
+            <span class="seal-sub">오늘도 지구를 위해 한 걸음!</span>
+            <button class="btn sm" id="unstamp" type="button" style="margin-top:7px">도장 다시 찍기</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 3. 퀴즈 ================= -->
+  <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0" hidden>
+    <div class="card tape" id="quizCard">
+      <div class="card-head">
+        <h2>환경 O/X 퀴즈</h2>
+        <span class="tag">10문항 · 즉시 해설</span>
+      </div>
+      <p class="sub" id="quizIntro">분리배출·생물다양성·기후위기, 헷갈리기 쉬운 것들만 모았어요.</p>
+      <div id="quizMain" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card" style="padding:13px">
+      <div class="card-head"><h2 style="font-size:16px">선생님용 해설 포인트</h2><span class="tag">수업 후</span></div>
+      <div class="note-line" style="margin-top:8px">
+        <b>정답보다 이유.</b> 틀린 문항은 “왜 그럴까?”를 30초만 이야기해 보게 하면 기억이 오래갑니다.
+      </div>
+      <div class="note-line">
+        <b>현장과 연결.</b> 분리배출 문항은 수업 중 만난 쓰레기통·표지판을 떠올리며 다시 물어보세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 공존 이야기 ================= -->
+  <section class="panel" id="panel-coexist" role="tabpanel" aria-labelledby="tab-coexist" tabindex="0" hidden>
+    <div class="card tape">
+      <div class="card-head">
+        <h2>생물다양성과 공존</h2>
+        <span class="tag">인식개선</span>
+      </div>
+      <p class="sub">우리 동네에도 생태계가 있습니다. 조금만 다르게 보면, 수업이 끝난 뒤의 산책이 달라집니다.</p>
+      <p class="eco-quote">“잡초도, 벌레도, 썩은 나무도 —<br>저마다 숲에서 하던 일이 있어요.”</p>
+      <div class="note-line">
+        <b>이 갈래의 쓰임.</b> 야외수업 마무리 10분, 혹은 비 오는 날 교실 수업으로 쓰세요. ‘다시 보기’ 카드 → 도시 생태 이야기 → 실천 체크 → 공존 O/X 순서로 이어집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>다시 보기 · 말 한 마디</h2>
+        <span class="tag">4개</span>
+      </div>
+      <p class="sub">같은 것을 다르게 부르면 대하는 방식도 달라집니다. 카드를 눌러 이유를 보세요.</p>
+      <div class="shifts" id="shifts"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>우리 동네 생태계가 중요한 이유</h2>
+        <span class="tag">도시 생태</span>
+      </div>
+      <ul class="facts">
+        <li><b>도시도 하나의 생태계입니다.</b> 공원·가로수·화단·하천·담장 틈이 이어져 생물이 오가는 연결망을 만듭니다.</li>
+        <li><b>가까운 자연이 첫 교실입니다.</b> 이름을 아는 생물이 하나 늘 때마다, 아이들은 자연을 ‘지킬 것’으로 보게 됩니다.</li>
+        <li><b>작은 생물이 도시를 지킵니다.</b> 가로수 그늘은 더위를 식히고, 흙과 식물은 빗물을 붙잡아 두며, 곤충은 꽃가루를 옮깁니다.</li>
+        <li><b>한 종이 줄면 이어서 흔들립니다.</b> 먹이사슬은 서로 연결되어 있어, 아래쪽 생물이 사라지면 위쪽 생물도 함께 줄어듭니다.</li>
+        <li><b>도시 생물은 사람과 가장 가까운 생물다양성입니다.</b> 멸종위기종만 보전의 대상이 아니라, 길가의 풀과 벌레가 사는 자리도 서식지입니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>일상 속 공존 실천</h2>
+        <span class="tag" id="actTag">0 / 7</span>
+      </div>
+      <p class="sub">오늘 하나만 해도 충분합니다. 해 본 것을 눌러 체크해 두세요.</p>
+      <div class="acts" id="acts"></div>
+      <div class="note-line" style="margin-top:11px">
+        <b>선생님 팁.</b> “오늘 이 중 하나를 골라 일주일 지켜 보기”로 과제를 주면, 인식개선이 하루로 끝나지 않습니다.
+      </div>
+    </div>
+
+    <div class="card tape" id="coexistQuizCard">
+      <div class="card-head">
+        <h2>공존 O/X 퀴즈</h2>
+        <span class="tag">5문항 · 즉시 해설</span>
+      </div>
+      <p class="sub">‘당연하다’고 생각한 것부터 다시 물어봅니다.</p>
+      <div id="quizCoexist" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ================= 참고 자료 ================= -->
+  <section class="card" id="refs" style="margin-top:4px">
+    <div class="card-head">
+      <h2>참고 자료</h2>
+      <span class="tag">환경교육</span>
+    </div>
+    <p class="sub">야외수업을 더 넓혀 볼 수 있는 공식 자료실입니다.</p>
+    <div class="links" style="margin-top:10px">
+      <a class="link" href="https://www.keep.go.kr/" target="_blank" rel="noopener">
+        <span class="ic keep">KEEP</span>
+        <span class="txt"><b>국가환경교육통합플랫폼</b><span>환경부 · 프로그램·교재·교구 대여 안내</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 채널 ================= -->
+  <section class="card" id="channels" style="margin-top:4px">
+    <div class="card-head">
+      <h2>갓생 일기장에서 더 보기</h2>
+      <span class="tag">무료</span>
+    </div>
+    <p class="sub">환경·생물·기후 이야기와 수업에 바로 쓰는 자료를 계속 올리고 있어요.</p>
+    <div class="links">
+      <a class="link" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">
+        <span class="ic blog">N</span><span class="txt"><b>네이버 블로그</b><span>갓생 일기장 · 환경·생물 이야기</span></span><span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="link" href="https://www.instagram.com/winsome_vlog/" target="_blank" rel="noopener">
+        <span class="ic insta">IG</span><span class="txt"><b>인스타그램</b><span>@winsome_vlog · 카드뉴스</span></span><span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="link" href="https://m.blog.naver.com/winsome95_" target="_blank" rel="noopener">
+        <span class="ic clip">CLIP</span><span class="txt"><b>네이버 클립</b><span>짧은 영상으로 만나기</span></span><span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="link" href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">
+        <span class="ic youtube">▶</span><span class="txt"><b>유튜브</b><span>@winsome_vlog · 브이로그</span></span><span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="link" href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">
+        <span class="ic threads">@</span><span class="txt"><b>스레드</b><span>@winsome_vlog · 짧은 생각</span></span><span class="arw" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="disc">
+      <b>알아 두세요.</b> 이 수첩은 환경교육 야외수업을 돕는 무료 도구이며, 적은 내용은 이 브라우저에만 저장되고 서버로 보내지 않습니다. 관찰할 때는 서식지를 다치지 않도록 <b>보고·듣고·기록하기</b>까지만 해 주세요. 버섯은 먹거나 만지지 않고, 야생 생물은 잡아 가지 않습니다.
+    </div>
+
+    <footer>
+      <p class="copy-line">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</p>
+      <p class="made">만든 곳 · 갓생 일기장 | WINSOME STUDIO · 수업에 자유롭게 쓰세요.</p>
+    </footer>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:720px;margin:16px auto;padding:0 18px;font-size:14px">빙고·수첩·퀴즈를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래 미션 목록과 안내는 그대로 읽으실 수 있습니다.</p>
+</noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var K = "winsome.eco.v1.";
+  var lsGet = function(k){ try { return localStorage.getItem(K + k); } catch(e){ return null; } };
+  var lsSet = function(k, v){
+    try { if (v === null || v === undefined || v === "") localStorage.removeItem(K + k); else localStorage.setItem(K + k, v); } catch(e){}
+  };
+
+  /* ---------------- 토스트 ---------------- */
+  var toastEl = $("#toast"), toastT = null;
+  function toast(msg){
+    toastEl.innerHTML = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------------- 데이터 ---------------- */
+  var MISSIONS = [
+    { e:"🍂", l:"단풍잎",    t:"잎맥을 손끝으로 따라가 보고, 잎 모양이 다른 나무를 두 그루 찾아보세요." },
+    { e:"🐦", l:"새소리",    t:"10초간 눈을 감고 새 소리를 세어 보세요. 몇 번 들렸나요?" },
+    { e:"🌱", l:"이끼",      t:"돌이나 나무 밑동, 습한 그늘에서 초록 이끼를 찾아보세요." },
+    { e:"🐜", l:"곤충 흔적", t:"잎에 난 구멍, 개미 길, 거미줄처럼 ‘흔적’만 찾아도 성공이에요." },
+    { e:"🤎", l:"흙 냄새",   t:"마른 흙과 젖은 흙의 냄새·촉감을 비교해 보세요. 만진 뒤엔 꼭 손 씻기!" },
+    { e:"🌾", l:"수생식물",  t:"물가의 부들·갈대·개구리밥처럼 물에서 자라는 식물을 찾아보세요." },
+    { e:"♻️", l:"분리배출",  t:"간판·쓰레기통·포장재에서 재활용 표시를 찾아 무슨 뜻인지 읽어 보세요." },
+    { e:"🍄", l:"버섯",      t:"썩은 나무나 낙엽 사이 버섯을 찾아보세요. 절대 먹거나 만지지 않아요." },
+    { e:"🕸️", l:"거미줄",    t:"나뭇가지 사이 거미줄을 찾아 모양을 관찰하세요. 이슬이 맺혔으면 더 좋아요." },
+    { e:"🪨", l:"다른 돌",   t:"크기·색·표면이 다른 돌 세 개를 골라 친구에게 설명해 보세요." },
+    { e:"🌳", l:"큰 나무",   t:"두 팔로 안아 보고, 껍질 무늬와 나뭇잎 모양을 기록하세요." },
+    { e:"🐌", l:"달팽이",    t:"잎 위 작은 생물을 찾아 조심히 관찰만 하고 제자리에 놓아주세요." },
+    { e:"💧", l:"물소리",    t:"물 흐르는 소리를 듣고 어디서 나는 소리인지 찾아가 보세요." },
+    { e:"🌤️", l:"그림자",    t:"햇빛에 비친 나뭇잎 그림자 모양을 땅에서 찾아보세요." },
+    { e:"🌸", l:"꽃·열매",   t:"지금 계절에 피어 있는 꽃이나 열매를 찾아 이름을 어림해 보세요." },
+    { e:"🧤", l:"쓰레기 줍기", t:"플로깅! 장갑을 끼고 쓰레기 3개를 주워요. 주운 뒤 손을 씻으세요." }
+  ];
+
+  var PROMISES = [
+    { id:"cup",     e:"🥤", t:"텀블러·다회용 컵 쓰기" },
+    { id:"straw",   e:"🚫", t:"일회용 빨대·비닐 안 쓰기" },
+    { id:"sort",    e:"🫙", t:"분리배출 제대로 하기" },
+    { id:"power",   e:"💡", t:"안 쓰는 불·전원 끄기" },
+    { id:"food",    e:"🍚", t:"음식 남기지 않기" },
+    { id:"plant",   e:"🌿", t:"꽃·나뭇잎 꺾지 않기" },
+    { id:"walk",    e:"🚶", t:"가까운 거리는 걷기" },
+    { id:"plog",    e:"🧤", t:"쓰레기 3개 줍기(플로깅)" }
+  ];
+
+  var QUIZ = [
+    { q:"페트병은 내용물을 비우고 라벨을 떼어 납작하게 눌러 배출한다.", a:"O",
+      w:"맞아요. 내용물을 비우고 물로 헹군 뒤 라벨을 떼고, 납작하게 눌러 투명 페트병 수거함에 넣습니다. 뚜껑은 따로 모아 배출해요." },
+    { q:"기름때가 밴 종이 상자는 종이류로 분리배출하면 된다.", a:"X",
+      w:"아니에요. 음식물·기름에 젖은 종이는 재활용이 안 됩니다. 내용물을 비우고, 오염이 심한 부분은 종량제 봉투에 버립니다." },
+    { q:"유리병의 금속 뚜껑은 병과 분리해 따로 배출한다.", a:"O",
+      w:"맞아요. 유리병은 뚜껑을 열어 내용물을 비우고, 금속 뚜껑은 캔·고철류로 따로 배출합니다." },
+    { q:"음식물 쓰레기를 일반 종량제 봉투에 버리면 과태료가 부과될 수 있다.", a:"O",
+      w:"맞아요. 음식물류 폐기물은 전용 용기나 종량제 방식으로 배출해야 하며, 섞어 버리면 과태료 대상이 될 수 있습니다." },
+    { q:"숲에 나무 한 종류만 가득 차 있으면 생물다양성이 높다고 할 수 있다.", a:"X",
+      w:"아니에요. 다양성은 ‘얼마나 여러 종류가 있는가’입니다. 한 종류만 많은 숲은 그만큼 많은 생물에게 집이 되기 어렵습니다." },
+    { q:"생물다양성이 높은 생태계는 병해충이나 가뭄 같은 변화에 더 잘 견딘다.", a:"O",
+      w:"맞아요. 여러 종이 서로를 대신하며 먹이사슬을 이어 가기 때문에, 하나가 줄어도 생태계 전체가 무너지지 않습니다." },
+    { q:"이산화탄소는 온실가스가 아니다.", a:"X",
+      w:"아니에요. 이산화탄소는 대표적인 온실가스입니다. 열을 붙잡아 두는 기체로, 화석연료를 태울 때 크게 늘어납니다." },
+    { q:"지구가 따뜻해져 해수면이 오르면 해안 생물의 서식지가 줄어들 수 있다.", a:"O",
+      w:"맞아요. 갯벌·습지가 물에 잠기거나 밀려나면서 새와 갯벌 생물이 살 곳을 잃게 됩니다." },
+    { q:"관찰한 나뭇잎과 꽃은 기념으로 따서 가져가는 것이 좋다.", a:"X",
+      w:"아니에요. 관찰은 보고 듣고 기록하는 것까지입니다. 꺾거나 잡아 가면 다음 사람과 다른 생물의 몫을 빼앗게 됩니다." },
+    { q:"재활용 표시가 있는 용기에 든 음식물은 비닐째 음식물 쓰레기에 버린다.", a:"X",
+      w:"아니에요. 내용물은 비우고, 비닐·포장재는 따로 분리해 배출합니다. 비닐은 음식물 쓰레기가 아닙니다." }
+  ];
+
+  /* ---------------- 상태 ---------------- */
+  var found = MISSIONS.map(function(m, i){ return lsGet("bingo.c" + i) === "1"; });
+  var notes = {
+    place:   lsGet("note.place") || "",
+    date:    lsGet("note.date") || "",
+    weather: lsGet("note.weather") || "",
+    memo:    lsGet("note.memo") || ""
+  };
+  var promised = {};
+  PROMISES.forEach(function(p){ promised[p.id] = lsGet("promise." + p.id) === "1"; });
+  var stamp = null;
+  try { var raw = lsGet("stamp"); if (raw) stamp = JSON.parse(raw); } catch(e){ stamp = null; }
+  var bestLines = parseInt(lsGet("bingo.best") || "0", 10) || 0;
+  var bestQuiz = parseInt(lsGet("quiz.best") || "0", 10) || 0;
+
+  function isoToday(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function dotDate(s){
+    if (!s) return "";
+    var p = s.split("-");
+    return p.length === 3 ? (p[0] + "." + p[1] + "." + p[2]) : s;
+  }
+
+  /* ---------------- 야외 모드 ---------------- */
+  var outdoorBtn = $("#outdoorBtn");
+  function setOutdoor(on){
+    if (on) document.documentElement.setAttribute("data-outdoor", "1");
+    else document.documentElement.removeAttribute("data-outdoor");
+    outdoorBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    outdoorBtn.textContent = on ? "🌤 기본 화면" : "☀️ 야외 모드";
+    lsSet("ui.outdoor", on ? "1" : null);
+  }
+  setOutdoor(lsGet("ui.outdoor") === "1");
+  outdoorBtn.addEventListener("click", function(){
+    var on = document.documentElement.getAttribute("data-outdoor") === "1";
+    setOutdoor(!on);
+    toast(on ? "기본 화면으로 돌아왔어요." : "<b>야외 모드</b> — 햇빛 아래서도 잘 보이게 대비를 높였어요.");
+  });
+
+  /* ---------------- 탭 ---------------- */
+  var tabs = $$(".tab");
+  var panels = { bingo: $("#panel-bingo"), note: $("#panel-note"), quiz: $("#panel-quiz"), coexist: $("#panel-coexist") };
+  function showTab(name){
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-panel") === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== name); });
+    try { sessionStorage.setItem(K + "ui.tab", name); } catch(e){}
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ showTab(t.getAttribute("data-panel")); });
+    t.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var next = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[next].focus();
+      showTab(tabs[next].getAttribute("data-panel"));
+    });
+  });
+  var startTab = "bingo";
+  try { startTab = sessionStorage.getItem(K + "ui.tab") || "bingo"; } catch(e){}
+  if (!panels[startTab]) startTab = "bingo";
+  showTab(startTab);
+
+  /* ---------------- 빙고 ---------------- */
+  var grid = $("#grid");
+  var cheerEl = $("#cheer"), cheerTitle = $("#cheerTitle"), cheerText = $("#cheerText"), cheerIco = $("#cheerIco");
+  var cheerTimer = null;
+
+  MISSIONS.forEach(function(m, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cell";
+    b.setAttribute("data-i", i);
+    b.setAttribute("aria-pressed", found[i] ? "true" : "false");
+    b.setAttribute("aria-label", m.l + " — " + m.t);
+    b.innerHTML = '<span class="e" aria-hidden="true">' + m.e + '</span>' +
+                  '<span class="l">' + m.l + '</span>' +
+                  '<span class="mk" aria-hidden="true">✓</span>';
+    b.addEventListener("click", function(){ toggleCell(i, b); });
+    grid.appendChild(b);
+  });
+
+  var missionList = $("#missionList");
+  MISSIONS.forEach(function(m){
+    var li = document.createElement("li");
+    li.innerHTML = "<b>" + m.e + " " + m.l + "</b>" + m.t;
+    missionList.appendChild(li);
+  });
+
+  var LINES = (function(){
+    var out = [];
+    for (var r = 0; r < 4; r++) out.push([r*4, r*4+1, r*4+2, r*4+3]);
+    for (var c = 0; c < 4; c++) out.push([c, c+4, c+8, c+12]);
+    out.push([0,5,10,15]);
+    out.push([3,6,9,12]);
+    return out;
+  })();
+
+  function countLines(state){
+    var n = 0, hit = {};
+    LINES.forEach(function(line){
+      if (line.every(function(i){ return state[i]; })) {
+        n++;
+        line.forEach(function(i){ hit[i] = true; });
+      }
+    });
+    return { lines: n, cells: hit };
+  }
+
+  var prevLines = 0;
+  function renderBingo(animate){
+    var state = countLines(found);
+    var cnt = found.filter(Boolean).length;
+    $$(".cell", grid).forEach(function(c, i){
+      c.setAttribute("aria-pressed", found[i] ? "true" : "false");
+      if (state.cells[i]) c.classList.add("in-line"); else c.classList.remove("in-line");
+    });
+
+    $("#statFound").innerHTML = '<b>' + cnt + '<i>/16</i></b><span>찾은 미션</span>';
+    $("#statLines").innerHTML = '<b>' + state.lines + '</b><span>빙고 줄</span>';
+    $("#statBest").innerHTML = '<b>' + Math.max(bestLines, state.lines) + '</b><span>최고 기록</span>';
+    $("#statLines").classList.toggle("lit", state.lines > 0);
+    $("#statBest").classList.toggle("lit", Math.max(bestLines, state.lines) > 0);
+    $("#tabBingoStat").textContent = state.lines + "줄 · " + cnt + "/16";
+
+    if (state.lines > bestLines) {
+      bestLines = state.lines;
+      lsSet("bingo.best", String(bestLines));
+      $("#statBest").innerHTML = '<b>' + bestLines + '</b><span>최고 기록</span>';
+      $("#statBest").classList.add("lit");
+    }
+
+    if (animate && state.lines > prevLines) cheer(state.lines, cnt);
+    prevLines = state.lines;
+  }
+
+  function cheer(lines, cnt){
+    var msg;
+    if (cnt === 16) { cheerIco.textContent = "🏆"; msg = ["16칸 완성!", "완벽한 탐험 수첩이에요. 오늘의 탐험왕!"]; }
+    else if (lines >= 4) { cheerIco.textContent = "🏆"; msg = ["빙고 " + lines + "줄!", "숲이 다 보이시나요? 진짜 탐험가예요."]; }
+    else if (lines === 3) { cheerIco.textContent = "🌟"; msg = ["빙고 3줄!", "3줄이면 아주 좋아요. 수첩에 기록해 볼까요?"]; }
+    else if (lines === 2) { cheerIco.textContent = "🌿"; msg = ["빙고 2줄!", "관찰이 점점 깊어지고 있어요."]; }
+    else { cheerIco.textContent = "🎉"; msg = ["빙고 1줄 완성!", "한 줄이면 충분해요. 관찰력이 살아있어요."]; }
+    cheerTitle.textContent = msg[0];
+    cheerText.textContent = msg[1];
+    cheerEl.hidden = false;
+    clearTimeout(cheerTimer);
+    cheerTimer = setTimeout(function(){ cheerEl.hidden = true; }, 7000);
+  }
+  $("#cheerClose").addEventListener("click", function(){ cheerEl.hidden = true; });
+
+  function toggleCell(i, el){
+    found[i] = !found[i];
+    lsSet("bingo.c" + i, found[i] ? "1" : null);
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+    renderBingo(true);
+    if (found[i]) {
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch(e){} }
+    }
+  }
+
+  var resetBtn = $("#resetBingo"), armed = false, armT = null;
+  resetBtn.addEventListener("click", function(){
+    if (!armed) {
+      armed = true;
+      resetBtn.classList.add("armed");
+      resetBtn.textContent = "한 번 더 누르면 지워요";
+      clearTimeout(armT);
+      armT = setTimeout(function(){
+        armed = false; resetBtn.classList.remove("armed"); resetBtn.textContent = "빙고 초기화";
+      }, 3200);
+      return;
+    }
+    clearTimeout(armT);
+    armed = false;
+    resetBtn.classList.remove("armed");
+    resetBtn.textContent = "빙고 초기화";
+    found = MISSIONS.map(function(){ return false; });
+    MISSIONS.forEach(function(m, i){ lsSet("bingo.c" + i, null); });
+    prevLines = 0;
+    cheerEl.hidden = true;
+    renderBingo(false);
+    toast("빙고판을 새로 폈어요. 다시 찾아볼까요? 🌿");
+  });
+
+  renderBingo(false);
+
+  /* ---------------- 수첩 ---------------- */
+  var placeEl = $("#place"), dateEl = $("#date"), memoEl = $("#memo");
+  placeEl.value = notes.place;
+  dateEl.value = notes.date || isoToday();
+  memoEl.value = notes.memo;
+  $("#todayTag").textContent = (function(){
+    var d = new Date();
+    var w = ["일","월","화","수","목","금","토"][d.getDay()];
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + w + "요일";
+  })();
+  $("#sealDate").textContent = dotDate(dateEl.value) || dotDate(isoToday());
+
+  function memoCount(){
+    $("#memoCount").textContent = memoEl.value.length + " / 1200자";
+  }
+  memoCount();
+
+  placeEl.addEventListener("input", function(){
+    notes.place = placeEl.value;
+    lsSet("note.place", placeEl.value.trim() ? placeEl.value : null);
+    syncChips($("#placeChips"), placeEl.value.trim());
+    renderConditions();
+    updateTabNote();
+  });
+  dateEl.addEventListener("change", function(){
+    notes.date = dateEl.value;
+    lsSet("note.date", dateEl.value);
+    $("#sealDate").textContent = dotDate(dateEl.value) || dotDate(isoToday());
+  });
+  memoEl.addEventListener("input", function(){
+    notes.memo = memoEl.value;
+    lsSet("note.memo", memoEl.value);
+    memoCount();
+    updateTabNote();
+  });
+
+  function syncChips(wrap, val){
+    $$(".chip", wrap).forEach(function(c){
+      c.setAttribute("aria-pressed", (c.getAttribute("data-place") === val) ? "true" : "false");
+    });
+  }
+  $$("#placeChips .chip").forEach(function(c){
+    c.addEventListener("click", function(){
+      var v = c.getAttribute("data-place");
+      if (placeEl.value.trim() === v) { placeEl.value = ""; }
+      else { placeEl.value = v; }
+      placeEl.dispatchEvent(new Event("input"));
+      placeEl.focus();
+    });
+  });
+  syncChips($("#placeChips"), notes.place.trim());
+
+  $$("#weatherChips .chip").forEach(function(c){
+    var v = c.getAttribute("data-weather");
+    c.setAttribute("aria-pressed", notes.weather === v ? "true" : "false");
+    c.addEventListener("click", function(){
+      var on = notes.weather === v;
+      notes.weather = on ? "" : v;
+      lsSet("note.weather", notes.weather);
+      $$("#weatherChips .chip").forEach(function(x){
+        x.setAttribute("aria-pressed", (x.getAttribute("data-weather") === notes.weather) ? "true" : "false");
+      });
+      updateTabNote();
+    });
+  });
+
+  /* 약속 */
+  var promisesEl = $("#promises");
+  function renderPromises(){
+    promisesEl.innerHTML = "";
+    PROMISES.forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "promise";
+      b.setAttribute("aria-pressed", promised[p.id] ? "true" : "false");
+      b.innerHTML = '<span class="pe" aria-hidden="true">' + p.e + '</span><span class="pt">' + p.t + '</span>';
+      b.addEventListener("click", function(){
+        if (!promised[p.id]) {
+          var n = PROMISES.filter(function(x){ return promised[x.id]; }).length;
+          if (n >= 3) {
+            toast("약속은 <b>3개까지</b> 고를 수 있어요. 하나를 풀고 다시 골라 주세요.");
+            return;
+          }
+        }
+        promised[p.id] = !promised[p.id];
+        lsSet("promise." + p.id, promised[p.id] ? "1" : null);
+        renderPromises();
+        renderConditions();
+        updateTabNote();
+      });
+      promisesEl.appendChild(b);
+    });
+    var n = PROMISES.filter(function(x){ return promised[x.id]; }).length;
+    $("#promiseTag").textContent = n + " / 3";
+    $("#promiseTag").style.background = n > 0 ? "var(--sun-soft)" : "";
+  }
+
+  /* 수료 조건 */
+  function condState(){
+    return {
+      place: placeEl.value.trim().length > 0,
+      bingo: found.filter(Boolean).length >= 5,
+      promise: PROMISES.some(function(x){ return promised[x.id]; })
+    };
+  }
+  function renderConditions(){
+    var s = condState();
+    $("#condPlace").classList.toggle("on", s.place);
+    $("#condBingo").classList.toggle("on", s.bingo);
+    $("#condPromise").classList.toggle("on", s.promise);
+    $("#condBingoNum").textContent = found.filter(Boolean).length + "개";
+    $("#stampBtn").disabled = !(s.place && s.bingo && s.promise) || !!stamp;
+    $("#stampBtn").textContent = stamp ? "🏅 도장을 찍었어요" : "🏅 수료 도장 받기";
+  }
+
+  /* 도장 */
+  var stampCard = $("#stampCard");
+  function renderStamp(){
+    if (stamp && stamp.date) {
+      stampCard.classList.add("stamped");
+      $("#sealDate").textContent = dotDate(stamp.date);
+      $("#sealPlace").textContent = (stamp.place || notes.place || "오늘의 탐험") + " · 수료했어요";
+    } else {
+      stampCard.classList.remove("stamped");
+      $("#sealDate").textContent = dotDate(dateEl.value) || dotDate(isoToday());
+    }
+    renderConditions();
+    updateTabNote();
+  }
+  $("#stampBtn").addEventListener("click", function(){
+    var s = condState();
+    if (!s.place) { $("#condPlace").classList.add("shake"); setTimeout(function(){ $("#condPlace").classList.remove("shake"); }, 400); toast("먼저 <b>탐험한 장소</b>를 적어 주세요."); return; }
+    if (!s.bingo) { $("#condBingo").classList.add("shake"); setTimeout(function(){ $("#condBingo").classList.remove("shake"); }, 400); toast("미션을 <b>5개</b> 찾으면 도장을 찍을 수 있어요. 지금 " + found.filter(Boolean).length + "개!"); return; }
+    if (!s.promise) { $("#condPromise").classList.add("shake"); setTimeout(function(){ $("#condPromise").classList.remove("shake"); }, 400); toast("오늘 지킬 <b>환경 약속</b>을 하나 골라 주세요."); return; }
+    stamp = { date: dateEl.value || isoToday(), place: placeEl.value.trim() };
+    lsSet("stamp", JSON.stringify(stamp));
+    renderStamp();
+    if (navigator.vibrate) { try { navigator.vibrate([15, 40, 25]); } catch(e){} }
+    toast("🏅 수료 도장을 찍었어요! 오늘의 탐험을 축하합니다.");
+  });
+  $("#unstamp").addEventListener("click", function(){
+    stamp = null;
+    lsSet("stamp", null);
+    renderStamp();
+    toast("도장을 지웠어요. 다시 찍을 수 있습니다.");
+  });
+
+  function updateTabNote(){
+    var filled = placeEl.value.trim().length > 0 || memoEl.value.trim().length > 0;
+    $("#tabNoteStat").textContent = stamp ? "수료 ✓" : (filled ? "기록 중" : "기록 전");
+  }
+
+  /* 복사 */
+  function summary(){
+    var s = countLines(found);
+    var picked = PROMISES.filter(function(p){ return promised[p.id]; }).map(function(p){ return p.t; });
+    var lines = [];
+    lines.push("🌿 야외 생태 탐험 수첩");
+    lines.push("· 날짜: " + (dateEl.value || isoToday()));
+    lines.push("· 장소: " + (placeEl.value.trim() || "(미기록)"));
+    if (notes.weather) lines.push("· 날씨: " + notes.weather);
+    lines.push("· 찾은 미션: " + found.filter(Boolean).length + "/16 (빙고 " + s.lines + "줄)");
+    lines.push("");
+    lines.push("[발견한 생물·특징]");
+    lines.push(memoEl.value.trim() || "(미기록)");
+    lines.push("");
+    lines.push("[오늘 지킬 환경 약속]");
+    if (picked.length) picked.forEach(function(t, i){ lines.push((i + 1) + ". " + t); });
+    else lines.push("(미선택)");
+    if (stamp) lines.push("", "🏅 수료 도장: " + dotDate(stamp.date) + " (" + (stamp.place || "-") + ")");
+    lines.push("", "© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)");
+    return lines.join("\n");
+  }
+  function copyText(txt, okMsg){
+    var done = function(){ toast(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  }
+  function fallbackCopy(txt, done){
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if (ok) done();
+    else toast("복사가 막혔어요. 화면의 내용을 길게 눌러 복사해 주세요.");
+  }
+  $("#copyNote").addEventListener("click", function(){
+    copyText(summary(), "수첩 내용을 복사했어요. 카톡·과제에 붙여넣으세요 📋");
+  });
+
+  var clearBtn = $("#clearNote"), clearArmed = false, clearT = null;
+  clearBtn.addEventListener("click", function(){
+    if (!clearArmed) {
+      clearArmed = true;
+      clearBtn.classList.add("armed");
+      clearBtn.textContent = "한 번 더 누르면 지워요";
+      clearT = setTimeout(function(){
+        clearArmed = false; clearBtn.classList.remove("armed"); clearBtn.textContent = "기록 지우기";
+      }, 3200);
+      return;
+    }
+    clearTimeout(clearT);
+    clearArmed = false;
+    clearBtn.classList.remove("armed");
+    clearBtn.textContent = "기록 지우기";
+    placeEl.value = ""; memoEl.value = ""; dateEl.value = isoToday();
+    notes = { place:"", date:"", weather:"", memo:"" };
+    lsSet("note.place", null); lsSet("note.memo", null); lsSet("note.date", null); lsSet("note.weather", null);
+    PROMISES.forEach(function(p){ promised[p.id] = false; lsSet("promise." + p.id, null); });
+    stamp = null;
+    lsSet("stamp", null);
+    $$("#weatherChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    syncChips($("#placeChips"), "");
+    memoCount();
+    renderPromises();
+    renderStamp();
+    updateTabNote();
+    toast("새 수첩을 폈어요. 오늘의 탐험을 적어 보세요.");
+  });
+
+  renderPromises();
+  renderStamp();
+  updateTabNote();
+
+  /* ---------------- 공존 이야기 ---------------- */
+  var SHIFTS = [
+    { e:"🌿", from:"잡초", to:"이름 모르는 풀", why:"길가의 풀은 애벌레의 식탁이고, 꽃가루를 옮기는 벌의 쉼터입니다. 이름을 알면 뽑을지 말지도 달라집니다." },
+    { e:"🐛", from:"벌레", to:"이웃", why:"개미는 청소부, 무당벌레는 진딧물 사냥꾼, 나비는 수분 도우미입니다. ‘해충’과 ‘그냥 벌레’를 구분해 보세요." },
+    { e:"🪵", from:"죽은 나무", to:"숲의 집", why:"고목은 딱정벌레·버섯·새의 집입니다. 썩어서 흙이 되고, 그 흙에서 새 생명이 자랍니다." },
+    { e:"💧", from:"흙탕물", to:"살아 있는 물", why:"하천의 수초와 작은 생물이 물을 스스로 정리합니다. 맑은 것보다 ‘살아 있는 것’이 중요합니다." }
+  ];
+  var shiftsEl = $("#shifts");
+  SHIFTS.forEach(function(s){
+    var d = document.createElement("details");
+    d.className = "shift";
+    d.innerHTML = '<summary><span class="se" aria-hidden="true">' + s.e + '</span>' +
+      '<span class="pair"><span class="from">' + s.from + '</span>' +
+      '<span class="arrow" aria-hidden="true">→</span><span class="to">' + s.to + '</span></span>' +
+      '<span class="ar" aria-hidden="true">▼</span></summary>' +
+      '<p class="why">' + s.why + '</p>';
+    shiftsEl.appendChild(d);
+  });
+
+  var ACTS = [
+    { id:"weed",  e:"🌱", t:"길가의 풀·꽃을 함부로 뽑지 않기" },
+    { id:"bug",   e:"🐞", t:"벌레를 무조건 죽이지 않고 옮겨 주기" },
+    { id:"name",  e:"🌳", t:"우리 동네 나무·꽃 이름 하나 알아 보기" },
+    { id:"trash", e:"🧤", t:"산책하며 쓰레기 1개 줍기" },
+    { id:"pot",   e:"🪴", t:"창가에 작은 화분 하나 두기" },
+    { id:"pet",   e:"🐕", t:"반려동물 배설물 치우고 목줄 하기" },
+    { id:"note",  e:"📝", t:"오늘 만난 생물 이름을 수첩에 적기" }
+  ];
+  var actsEl = $("#acts");
+  function actCount(){ return ACTS.filter(function(a){ return lsGet("coexist.act." + a.id) === "1"; }).length; }
+  function updateActTag(){
+    var n = actCount();
+    $("#actTag").textContent = n + " / " + ACTS.length;
+    $("#actTag").style.background = n > 0 ? "var(--sun-soft)" : "";
+    $("#tabCoexistStat").textContent = "실천 " + n + "/" + ACTS.length;
+  }
+  function renderActs(){
+    actsEl.innerHTML = "";
+    ACTS.forEach(function(a){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "act";
+      b.setAttribute("aria-pressed", lsGet("coexist.act." + a.id) === "1" ? "true" : "false");
+      b.innerHTML = '<span class="ck" aria-hidden="true">✓</span>' +
+        '<span class="ae" aria-hidden="true">' + a.e + '</span><span class="at">' + a.t + '</span>';
+      b.addEventListener("click", function(){
+        var on = b.getAttribute("aria-pressed") === "true";
+        lsSet("coexist.act." + a.id, on ? null : "1");
+        b.setAttribute("aria-pressed", on ? "false" : "true");
+        updateActTag();
+      });
+      actsEl.appendChild(b);
+    });
+    updateActTag();
+  }
+  renderActs();
+
+  /* ---------------- 퀴즈 (공통 부품) ---------------- */
+  function makeQuiz(root, items, opts){
+    opts = opts || {};
+    var total = items.length;
+    var bestKey = opts.bestKey || "quiz.best";
+
+    root.innerHTML =
+      '<div class="quiz-body">' +
+        '<div class="quiz-top"><span class="qcount">1 / ' + total + '</span><div class="qbar"><i style="width:0"></i></div></div>' +
+        '<p class="qtext"></p>' +
+        '<div class="ox">' +
+          '<button class="oxbtn" type="button" data-v="O"><span class="sym">O</span><span class="lb">맞아요</span></button>' +
+          '<button class="oxbtn" type="button" data-v="X"><span class="sym">X</span><span class="lb">아니에요</span></button>' +
+        '</div>' +
+        '<div class="fb" aria-live="polite"><div class="verdict"></div><div class="why"></div>' +
+          '<div class="next"><button class="btn sm solid" type="button">다음 문제 →</button></div></div>' +
+      '</div>' +
+      '<div class="result" hidden>' +
+        '<div class="score-ring" style="--p:0%"><b>0</b><span>/ ' + total + '</span></div>' +
+        '<h3>수고했어요!</h3><p></p><div class="best"></div>' +
+        '<div class="again"><button class="btn solid" type="button">🔄 다시 풀기</button></div>' +
+      '</div>';
+
+    var body = root.querySelector(".quiz-body"),
+        result = root.querySelector(".result"),
+        qcount = root.querySelector(".qcount"),
+        bar = root.querySelector(".qbar i"),
+        qtext = root.querySelector(".qtext"),
+        fb = root.querySelector(".fb"),
+        verdict = root.querySelector(".verdict"),
+        why = root.querySelector(".why"),
+        nextBtn = root.querySelector(".next .btn"),
+        againBtn = root.querySelector(".again .btn"),
+        ox = Array.prototype.slice.call(root.querySelectorAll(".oxbtn")),
+        idx = 0, score = 0, locked = false;
+
+    function bestScore(){ return parseInt(lsGet(bestKey) || "0", 10) || 0; }
+
+    function render(){
+      locked = false;
+      var it = items[idx];
+      qcount.textContent = (idx + 1) + " / " + total;
+      bar.style.width = (idx / total * 100) + "%";
+      qtext.innerHTML = '<span class="qno">Q' + (idx + 1) + '.</span>' + it.q;
+      ox.forEach(function(b){ b.classList.remove("correct", "wrong", "dim"); b.disabled = false; });
+      fb.classList.remove("show", "ok", "no");
+      nextBtn.textContent = (idx === total - 1) ? "결과 보기 →" : "다음 문제 →";
+    }
+
+    function answer(v){
+      if (locked) return;
+      locked = true;
+      var it = items[idx], right = (v === it.a);
+      if (right) score++;
+      ox.forEach(function(b){
+        b.disabled = true;
+        var bv = b.getAttribute("data-v");
+        if (bv === it.a) b.classList.add("correct");
+        if (bv === v && !right) b.classList.add("wrong");
+        if (bv !== v && bv !== it.a) b.classList.add("dim");
+      });
+      fb.classList.remove("ok", "no");
+      fb.classList.add("show", right ? "ok" : "no");
+      verdict.textContent = right ? "정답이에요! 👏" : ("아쉬워요 — 정답은 " + it.a);
+      why.textContent = it.w;
+      bar.style.width = ((idx + 1) / total * 100) + "%";
+    }
+
+    ox.forEach(function(b){
+      b.addEventListener("click", function(){ answer(b.getAttribute("data-v")); });
+    });
+
+    nextBtn.addEventListener("click", function(){
+      if (idx < total - 1) {
+        idx++;
+        render();
+        var card = root.closest(".card");
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        finish();
+      }
+    });
+
+    function finish(){
+      body.hidden = true;
+      result.hidden = false;
+      var pct = Math.round(score / total * 100);
+      root.querySelector(".score-ring").style.setProperty("--p", pct + "%");
+      root.querySelector(".score-ring b").textContent = score;
+      var msg = opts.messages ? opts.messages(score, total) : { title: "수고했어요!", text: "" };
+      root.querySelector(".result h3").textContent = msg.title;
+      root.querySelector(".result p").textContent = msg.text;
+      var b = bestScore();
+      if (score > b) { b = score; lsSet(bestKey, String(b)); }
+      root.querySelector(".best").textContent = "최고 기록 " + b + " / " + total;
+      if (opts.extra && !root.querySelector(".extra-act")) {
+        var eb = document.createElement("button");
+        eb.type = "button";
+        eb.className = "btn extra-act";
+        eb.style.marginTop = "10px";
+        eb.textContent = opts.extra.label;
+        eb.addEventListener("click", opts.extra.onClick);
+        root.querySelector(".again").appendChild(eb);
+      }
+      if (opts.onResult) opts.onResult(score, total, b);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    againBtn.addEventListener("click", function(){
+      idx = 0; score = 0;
+      result.hidden = true;
+      body.hidden = false;
+      render();
+    });
+
+    render();
+  }
+
+  /* 환경 O/X 10문항 */
+  makeQuiz($("#quizMain"), QUIZ, {
+    bestKey: "quiz.best",
+    messages: function(n, total){
+      if (n === total) return { title: "완벽해요! 🌿", text: "환경 상식이 아주 탄탄해요. 오늘 배운 걸 집에서 한 번만 실천해 보세요." };
+      if (n >= 8) return { title: "아주 잘했어요! 🌟", text: "거의 다 맞혔어요. 틀린 문제의 해설만 한 번 더 읽어 보면 완벽합니다." };
+      if (n >= 6) return { title: "좋아요, 반쯤 왔어요 🌱", text: "절반을 넘었어요. 헷갈린 문제 하나를 골라 왜 그런지 이야기해 보세요." };
+      if (n >= 4) return { title: "괜찮아요, 이제 시작이에요 🍃", text: "틀린 문제는 대부분 헷갈리기 쉬운 것들이에요. 해설을 읽고 다시 풀면 금방 올라갑니다." };
+      return { title: "같이 다시 해 봐요 🌤", text: "처음엔 다 그래요. 정답보다 ‘왜 그럴까’를 생각해 보는 게 진짜 공부입니다." };
+    },
+    onResult: function(n, total, best){
+      $("#tabQuizStat").textContent = n + "/" + total + " · 최고 " + best;
+    }
+  });
+
+  /* 공존 O/X 5문항 */
+  var COEXIST_QUIZ = [
+    { q:"도시에는 생태계가 없다.", a:"X",
+      w:"아니에요. 공원·가로수·화단·하천은 물론 보도블록 틈과 담장에도 생물이 살아요. 도시도 하나의 생태계입니다." },
+    { q:"길가의 ‘잡초’도 곤충의 먹이가 되고 꽃가루를 옮기는 데 도움을 준다.", a:"O",
+      w:"맞아요. 이름 모르는 풀의 꽃과 씨앗은 벌·나비·애벌레의 식탁입니다. 뽑기 전에 한 번만 들여다봐 주세요." },
+    { q:"해충이 아닌 벌레도 눈에 띄면 모두 없애는 것이 좋다.", a:"X",
+      w:"아니에요. 무당벌레·거미·꿀벌처럼 우리를 돕는 벌레가 많습니다. ‘해충’과 ‘그냥 벌레’를 구분해 보세요." },
+    { q:"숲에 쓰러진 죽은 나무(고목)는 아무 쓸모가 없다.", a:"X",
+      w:"아니에요. 고목은 딱정벌레·버섯·새의 집이고, 썩으면서 흙을 만듭니다. 숲에서 가장 바쁜 집이에요." },
+    { q:"우리 동네에서 본 생물의 이름과 날짜를 기록해 두는 것도 생태계 보전에 도움이 된다.", a:"O",
+      w:"맞아요. 시민이 남긴 관찰 기록은 서식지가 어떻게 변하는지 보여 주는 자료가 됩니다. 수첩에 적어 두세요." }
+  ];
+
+  makeQuiz($("#quizCoexist"), COEXIST_QUIZ, {
+    bestKey: "coexist.quiz.best",
+    messages: function(n, total){
+      if (n === total) return { title: "완벽해요! 🌏", text: "이제 산책길의 풀과 벌레가 다르게 보일 거예요. 오늘 만난 생물을 수첩에 적어 보세요." };
+      if (n >= 4) return { title: "아주 좋아요 🌿", text: "거의 다 맞혔어요. 틀린 문항의 해설을 한 번 더 읽어 보면 오래 남습니다." };
+      if (n >= 3) return { title: "좋아요, 반쯤 왔어요 🌱", text: "‘당연하다’고 생각한 것일수록 다시 보면 달라집니다. 해설을 천천히 읽어 보세요." };
+      return { title: "같이 다시 봐요 🍃", text: "모르고 지나쳤던 것뿐이에요. ‘다시 보기’ 카드를 먼저 읽고 다시 풀어 보세요." };
+    },
+    extra: { label: "📝 오늘 만난 생물, 수첩에 적기", onClick: function(){ showTab("note"); setTimeout(function(){ try { memoEl.focus(); } catch(e){} }, 150); } }
+  });
+
+  /* ---------------- 첫 방문 안내 ---------------- */
+  if (lsGet("ui.seen") !== "1") {
+    setTimeout(function(){
+      toast("🌿 <b>칸을 눌러</b> 찾은 미션을 기록해 보세요. 기록은 이 기기에 저장됩니다.");
+      lsSet("ui.seen", "1");
+    }, 1100);
+  }
+})();
+</script>
+</body>
+</html>

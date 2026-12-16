@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korea Pocket Guide</title>
+<meta name="description" content="Korea Pocket Guide — 필수 한국어 카드, 한국 매너 O/X, K-컬처 소개 카드, 출발 전 체크리스트. English · 한국어 · 日本語 · 中文.">
+<meta name="theme-color" content="#f7f0e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171410" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Korea Pocket Guide">
+<meta property="og:description" content="Phrases, manners, K-culture and a packing list for people who love Korea — in English, Korean, Japanese and Chinese.">
+<meta property="og:type" content="website">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#f7f0e1; --paper2:#f1e7d3; --paper3:#e8dabf;
+  --ink:#241e18; --ink2:#584e42; --ink3:#8a7d6a;
+  --seal:#b93b2c; --seal-d:#8f2b1f;
+  --celadon:#2c6857; --gold:#a2761f;
+  --line:rgba(36,30,24,.17); --line2:rgba(36,30,24,.09);
+  --disp:"Jua","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Hiragino Sans","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;
+  --body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Hiragino Sans","Noto Sans CJK KR","Noto Sans KR","Noto Sans CJK JP",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --lab:"Barlow Condensed","Pretendard",system-ui,sans-serif;
+  --lat:"Bodoni Moda","Barlow Condensed",Georgia,"Times New Roman","Noto Serif CJK KR",serif;
+  --r:18px;
+  --sh:0 10px 24px -18px rgba(36,30,24,.55);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#171410; --paper2:#1f1a15; --paper3:#282019;
+    --ink:#f5ecdd; --ink2:#c9beaa; --ink3:#978b78;
+    --seal:#e4695a; --seal-d:#f39183;
+    --celadon:#7fcbb6; --gold:#dbae62;
+    --line:rgba(245,236,221,.17); --line2:rgba(245,236,221,.08);
+    --sh:0 10px 24px -18px rgba(0,0,0,.9);
+  }
+}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(110% 60% at 6% -8%, rgba(185,59,44,.07), transparent 62%),
+    radial-gradient(90% 55% at 100% 0%, rgba(44,104,87,.09), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(90,70,40,.028) 0 1px, transparent 1px 4px);
+  background-attachment:fixed;
+  min-height:100vh;
+  line-height:1.6;
+  overflow-wrap:break-word;
+  word-break:normal;
+  -webkit-tap-highlight-color:transparent;
+}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:0 16px}
+
+/* ---------- masthead ---------- */
+.mast{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:14px;position:relative}
+.brandline{display:flex;align-items:center;gap:7px;font-family:var(--lab);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--seal)}
+.brandline .dot{width:5px;height:5px;border-radius:50%;background:var(--seal)}
+.ht{margin:10px 0 0;line-height:1}
+.hk{display:block;font-family:var(--lat);font-weight:700;font-size:clamp(38px,11vw,56px);letter-spacing:.05em}
+.hs{display:block;font-family:var(--lab);font-weight:600;font-size:clamp(13px,3.6vw,17px);letter-spacing:.36em;color:var(--seal);margin-top:6px}
+.tagline{margin:12px 0 0;font-family:var(--disp);font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:34em}
+.seal{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;width:58px;height:58px;color:var(--seal);opacity:.92;transform:rotate(-7deg);pointer-events:none}
+
+/* ---------- language chips ---------- */
+.langs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.lchip{font-family:var(--lab);font-size:13.5px;letter-spacing:.04em;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:rgba(255,255,255,.35);transition:background .15s,color .15s,border-color .15s}
+@media (prefers-color-scheme:dark){.lchip{background:rgba(255,255,255,.04)}}
+.lchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* ---------- tabs ---------- */
+.tabbar{position:sticky;top:0;z-index:30;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px;background:linear-gradient(to bottom,var(--paper) 72%,rgba(0,0,0,0));backdrop-filter:blur(6px)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:4px;min-width:0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:12px;color:var(--ink3);min-width:0;transition:background .15s,color .15s}
+.tab .ti{font-size:15px;line-height:1.1}
+.tab .tl{font-family:var(--lab);font-size:12px;letter-spacing:.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] .tl{font-weight:600}
+
+/* ---------- sections ---------- */
+.sec{padding:18px 0 8px}
+.slabel{font-family:var(--lab);font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--seal);display:flex;align-items:center;gap:8px}
+.slabel::after{content:"";flex:1;height:1px;background:var(--line)}
+h2.sh{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.3;margin:8px 0 6px;letter-spacing:-.01em}
+.lead{margin:0 0 16px;font-size:14px;color:var(--ink2);max-width:40em}
+
+/* filters */
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin:0 -16px 0;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fbtn{flex:0 0 auto;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.fbtn[aria-pressed="true"]{background:var(--celadon);border-color:var(--celadon);color:#fff}
+@media (prefers-color-scheme:dark){.fbtn[aria-pressed="true"]{color:#12211d}}
+
+/* phrase cards */
+.list{display:grid;gap:11px;grid-template-columns:1fr;min-width:0}
+@media (min-width:720px){.list{grid-template-columns:1fr 1fr}}
+.pcard{position:relative;display:block;width:100%;background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:14px 15px 12px 18px;box-shadow:var(--sh);transition:transform .14s ease,border-color .14s ease}
+.pcard::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--c,var(--seal))}
+.pcard[data-cat="food"]{--c:var(--seal)}
+.pcard[data-cat="cafe"]{--c:var(--gold)}
+.pcard[data-cat="shop"]{--c:var(--celadon)}
+.pcard[data-cat="move"]{--c:var(--ink3)}
+.pcard:active{transform:scale(.988)}
+.pcard:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.pcard .ko{font-family:var(--disp);font-size:22px;line-height:1.32;display:block}
+.pcard .ro{display:block;margin-top:3px;font-family:var(--lab);font-size:13.5px;letter-spacing:.05em;color:var(--celadon)}
+.pcard .mn{display:block;margin-top:6px;font-size:13.8px;color:var(--ink2);line-height:1.5}
+.pcard .mn.hint{color:var(--ink3)}
+.pcard .prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+.pcard .cat{font-family:var(--lab);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.pcard .bigbtn{font-family:var(--lab);font-size:12.5px;letter-spacing:.06em;color:var(--seal);display:inline-flex;align-items:center;gap:5px}
+.pcard .bigbtn .g{font-size:14px;line-height:1}
+
+/* ---------- big show screen ---------- */
+.bscreen{position:fixed;inset:0;z-index:60;background:var(--paper);background-image:radial-gradient(90% 55% at 50% 0%, rgba(185,59,44,.08), transparent 60%);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(12px + env(safe-area-inset-bottom))}
+.bscreen .bbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bscreen .blab{font-family:var(--lab);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--seal)}
+.bscreen .bclose{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--ink2);flex:0 0 auto}
+.bscreen .bmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:0;padding:8px 0}
+.bscreen .bko{font-family:var(--disp);font-size:clamp(44px,16.5vw,112px);line-height:1.16;letter-spacing:-.01em;max-width:10em;word-break:keep-all;overflow-wrap:break-word}
+.bscreen .bro{font-family:var(--lab);font-size:clamp(15px,4.4vw,24px);letter-spacing:.09em;color:var(--celadon)}
+.bscreen .bmn{font-size:clamp(15px,4.2vw,21px);color:var(--ink2);max-width:22em;line-height:1.5}
+.bscreen .bhint{text-align:center;font-family:var(--lab);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);padding-top:8px}
+
+/* ---------- quiz ---------- */
+.qcard{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 18px;box-shadow:var(--sh)}
+.qdots{display:flex;gap:5px;margin-bottom:12px}
+.qdot{height:5px;flex:1;border-radius:3px;background:var(--line)}
+.qdot.on{background:var(--seal)}
+.qdot.now{background:var(--gold)}
+.qmeta{font-family:var(--lab);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.qtext{font-family:var(--disp);font-size:19.5px;line-height:1.5;margin:8px 0 16px;letter-spacing:-.01em}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oxb{height:92px;border-radius:16px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--paper);transition:transform .12s,background .15s,border-color .15s}
+.oxb:active{transform:scale(.98)}
+.oxb .glyph{font-family:var(--disp);font-size:40px;line-height:1}
+.oxb .small{font-family:var(--lab);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.oxb[data-v="o"] .glyph{color:var(--celadon)}
+.oxb[data-v="x"] .glyph{color:var(--seal)}
+.oxb.ok{border-color:var(--celadon);border-width:2px;background:rgba(44,104,87,.08)}
+.oxb.no{border-color:var(--seal);border-width:2px;background:rgba(185,59,44,.08)}
+.oxb[aria-disabled="true"]{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 14px;border:1px dashed var(--line);background:var(--paper)}
+.fb .fbt{font-family:var(--disp);font-size:17px;display:flex;align-items:center;gap:7px}
+.fb .fbt .mark{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex:0 0 auto}
+.fb.good .mark{background:var(--celadon)}
+.fb.bad .mark{background:var(--seal)}
+.fb .fbl{font-family:var(--lab);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--seal);margin-top:10px}
+.fb p{margin:4px 0 0;font-size:13.8px;color:var(--ink2);line-height:1.62}
+.nbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;height:52px;border-radius:14px;background:var(--ink);color:var(--paper);font-family:var(--disp);font-size:16px}
+.nrow{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.rescard{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:26px 18px;text-align:center;box-shadow:var(--sh)}
+.rescard .rk{font-family:var(--lab);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--seal)}
+.rescard .rnum{font-family:var(--disp);font-size:64px;line-height:1;margin:10px 0 2px}
+.rescard .rnum small{font-size:24px;color:var(--ink3)}
+.rescard .rmsg{font-size:14.5px;color:var(--ink2);margin:6px 0 0}
+.rescard .rnote{font-family:var(--disp);font-size:15px;margin:12px 0 0;color:var(--ink)}
+
+/* ---------- culture cards ---------- */
+.ccard{position:relative;overflow:hidden;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:16px 15px 14px;box-shadow:var(--sh)}
+.ccard .motif{position:absolute;right:-14px;bottom:-16px;width:112px;height:112px;color:var(--seal);opacity:.1;pointer-events:none}
+.ccard .ctop{position:relative;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ccard h3{font-family:var(--disp);font-weight:400;font-size:21px;margin:0;line-height:1.3}
+.ccard .cko{font-family:var(--lab);font-size:12px;letter-spacing:.14em;color:var(--seal)}
+.ccard .sub{font-size:12.5px;color:var(--ink3);margin:3px 0 10px;position:relative}
+.ccard .story{margin:0 0 11px;font-size:14.3px;line-height:1.72;color:var(--ink2);position:relative}
+.ccard .tags{display:flex;flex-wrap:wrap;gap:5px;position:relative}
+.tag{font-size:12px;color:var(--celadon);background:rgba(44,104,87,.1);border-radius:999px;padding:3px 9px;line-height:1.4}
+@media (prefers-color-scheme:dark){.tag{background:rgba(127,203,182,.13)}}
+.ccard .cbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative}
+.cbtn{font-family:var(--lab);font-size:12.5px;letter-spacing:.04em;padding:9px 12px;border-radius:11px;border:1px solid var(--line);color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.cbtn.primary{border-color:var(--seal);color:var(--seal)}
+.four{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;position:relative}
+.four .langrow{margin:0 0 9px}
+.four .langrow:last-child{margin:0}
+.four .ln{font-family:var(--lab);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--seal)}
+.four .lt{font-size:13.6px;line-height:1.62;color:var(--ink2);margin-top:2px}
+
+/* ---------- checklist ---------- */
+.kits{display:grid;gap:14px;grid-template-columns:1fr;min-width:0}
+@media (min-width:760px){.kits{grid-template-columns:1fr 1fr}}
+.kit{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:13px 13px 8px;box-shadow:var(--sh)}
+.kit h3{font-family:var(--disp);font-weight:400;font-size:15.5px;margin:0 0 8px;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.kit h3 .kic{font-size:15px}
+.krow{display:flex;align-items:flex-start;gap:10px;width:100%;padding:9px 2px;border-top:1px solid var(--line2);min-width:0}
+.krow:first-of-type{border-top:0}
+.kbox{flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:1.6px solid var(--line);margin-top:1px;display:flex;align-items:center;justify-content:center;color:transparent;font-size:13px;transition:background .15s,border-color .15s,color .15s}
+.krow[aria-pressed="true"] .kbox{background:var(--seal);border-color:var(--seal);color:#fff}
+.krow .ktx{font-size:14px;line-height:1.5;color:var(--ink2);min-width:0}
+.krow[aria-pressed="true"] .ktx{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--line)}
+.krow .ksub{display:block;font-size:12px;color:var(--ink3);margin-top:1px;text-decoration:none}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.pbar{flex:1;height:9px;border-radius:6px;background:var(--paper3);overflow:hidden;min-width:0}
+.pfill{height:100%;background:linear-gradient(90deg,var(--seal),var(--gold));border-radius:6px;transition:width .3s ease}
+.ptxt{font-family:var(--lab);font-size:13px;letter-spacing:.04em;color:var(--ink2);white-space:nowrap}
+.rst{font-family:var(--lab);font-size:12.5px;letter-spacing:.05em;color:var(--ink3);border:1px solid var(--line);border-radius:10px;padding:7px 11px;margin-top:12px}
+.rst.armed{color:#fff;background:var(--seal);border-color:var(--seal)}
+
+/* ---------- pro banner ---------- */
+.pro{position:relative;overflow:hidden;margin:26px 0 0;border-radius:22px;border:1px solid var(--line);padding:20px 18px;background:
+  radial-gradient(120% 100% at 100% 0%, rgba(185,59,44,.14), transparent 60%),
+  linear-gradient(160deg,var(--paper2),var(--paper3))}
+.pro .pk{font-family:var(--lab);font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--seal)}
+.pro h3{font-family:var(--disp);font-weight:400;font-size:20px;line-height:1.4;margin:8px 0 6px}
+.pro p{margin:0;font-size:13.6px;color:var(--ink2);line-height:1.6}
+.pro .pcta{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:11px 15px;border-radius:12px;background:var(--ink);color:var(--paper);font-family:var(--lab);font-size:13.5px;letter-spacing:.04em;text-decoration:none}
+
+/* ---------- footer ---------- */
+.foot{padding:24px 0 calc(30px + env(safe-area-inset-bottom))}
+.flinks{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:16px}
+@media (min-width:620px){.flinks{grid-template-columns:1fr 1fr}}
+.flink{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);text-decoration:none;background:rgba(255,255,255,.28)}
+@media (prefers-color-scheme:dark){.flink{background:rgba(255,255,255,.03)}}
+.flink .ic{width:26px;height:26px;border-radius:8px;background:var(--paper3);display:flex;align-items:center;justify-content:center;font-family:var(--lab);font-size:11px;letter-spacing:.02em;color:var(--seal);flex:0 0 auto}
+.flink b{display:block;font-size:13px;line-height:1.35}
+.flink small{display:block;font-family:var(--lab);font-size:11.5px;letter-spacing:.03em;color:var(--ink3)}
+.copy{font-size:11.5px;color:var(--ink3);line-height:1.7;margin:0}
+.copy b{color:var(--ink2);font-weight:600}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:80;background:var(--ink);color:var(--paper);font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:0 0 10px 0;z-index:90}
+.skip:focus{left:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="mast wrap">
+  <svg class="seal" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">
+    <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="currentColor" stroke-width="3"/>
+    <rect x="9.5" y="9.5" width="45" height="45" rx="6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".65"/>
+    <text x="32" y="29" text-anchor="middle" font-size="20" font-family="Jua, serif">韓</text>
+    <text x="32" y="50" text-anchor="middle" font-size="20" font-family="Jua, serif">國</text>
+  </svg>
+  <div class="brandline"><span class="dot"></span><span>WINSOME GUIDE</span></div>
+  <h1 class="ht"><span class="hk">KOREA</span><span class="hs">POCKET GUIDE</span></h1>
+  <p class="tagline" id="tag"></p>
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button class="lchip" data-act="lang" data-lang="en">English</button>
+    <button class="lchip" data-act="lang" data-lang="ko">한국어</button>
+    <button class="lchip" data-act="lang" data-lang="ja">日本語</button>
+    <button class="lchip" data-act="lang" data-lang="zh">中文</button>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-act="tab" data-tab="talk" aria-selected="true"><span class="ti">🗣</span><span class="tl"></span></button>
+      <button class="tab" role="tab" data-act="tab" data-tab="manner" aria-selected="false"><span class="ti">🥢</span><span class="tl"></span></button>
+      <button class="tab" role="tab" data-act="tab" data-tab="culture" aria-selected="false"><span class="ti">🎎</span><span class="tl"></span></button>
+      <button class="tab" role="tab" data-act="tab" data-tab="kit" aria-selected="false"><span class="ti">🎒</span><span class="tl"></span></button>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+  <section class="sec" id="sec-talk" role="tabpanel">
+    <div class="slabel"><span>01 · PHRASES</span></div>
+    <h2 class="sh" id="talkH"></h2>
+    <p class="lead" id="talkLead"></p>
+    <div class="filters" id="filters"></div>
+    <div class="list" id="phrases"></div>
+  </section>
+
+  <section class="sec" id="sec-manner" role="tabpanel" hidden>
+    <div class="slabel"><span>02 · MANNERS</span></div>
+    <h2 class="sh" id="mannerH"></h2>
+    <p class="lead" id="mannerLead"></p>
+    <div id="quiz"></div>
+  </section>
+
+  <section class="sec" id="sec-culture" role="tabpanel" hidden>
+    <div class="slabel"><span>03 · K-CULTURE</span></div>
+    <h2 class="sh" id="cultureH"></h2>
+    <p class="lead" id="cultureLead"></p>
+    <div class="list" id="culture"></div>
+  </section>
+
+  <section class="sec" id="sec-kit" role="tabpanel" hidden>
+    <div class="slabel"><span>04 · CHECKLIST</span></div>
+    <h2 class="sh" id="kitH"></h2>
+    <p class="lead" id="kitLead"></p>
+    <div class="prog"><div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div><span class="ptxt" id="ptxt"></span></div>
+    <div class="kits" id="kits"></div>
+    <button class="rst" id="rst" data-act="reset"></button>
+  </section>
+
+  <section class="pro" aria-labelledby="proTitle">
+    <div class="pk" id="proKicker"></div>
+    <h3 id="proTitle"></h3>
+    <p id="proDesc"></p>
+    <a class="pcta" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener"><span id="proCta"></span></a>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="flinks">
+    <a class="flink" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">B</span><span><b>NAVER BLOG</b><small>blog.naver.com/winsome95_</small></span></a>
+    <a class="flink" href="https://www.instagram.com/winsome_vlog/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">IG</span><span><b>INSTAGRAM</b><small>@winsome_vlog</small></span></a>
+    <a class="flink" href="https://clip.naver.com/@winsome_vlog" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">C</span><span><b>NAVER CLIP</b><small>short videos · @winsome_vlog</small></span></a>
+    <a class="flink" href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">▶</span><span><b>YOUTUBE</b><small>@winsome_vlog</small></span></a>
+    <a class="flink" href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">@</span><span><b>THREADS</b><small>@winsome_vlog</small></span></a>
+  </div>
+  <p class="copy">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)<br><span id="footNote"></span></p>
+</footer>
+
+<div class="bscreen" id="big" hidden>
+  <div class="bbar">
+    <span class="blab" id="bigLab"></span>
+    <button class="bclose" data-act="bigclose" aria-label="Close">✕</button>
+  </div>
+  <div class="bmid" data-act="bigclose">
+    <div class="bko" id="bigKo" lang="ko"></div>
+    <div class="bro" id="bigRo"></div>
+    <div class="bmn" id="bigMn"></div>
+  </div>
+  <div class="bhint" id="bigHint"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var LANG_KEY = "kpgP.lang";
+  var PACK_KEY = "kpgP.pack.";
+
+  /* ================= UI TEXT ================= */
+  var T = {
+    en: {
+      code:"en",
+      tagline:"For everyone who loves Korea — the Korean you actually need, the manners worth knowing, the culture you will want to tell others about, and a bag checklist.",
+      tabs:{talk:"Phrases", manner:"Manners", culture:"K-culture", kit:"Checklist"},
+      talkH:"Say it, show it",
+      talkLead:"Tap any card to put the Korean on a huge screen, then show it at the counter or point at it on the menu.",
+      all:"All", cats:{food:"Food", cafe:"Café", shop:"Shopping", move:"Getting around"},
+      big:"Show large", bigLab:"SHOW THIS", bigHint:"Tap anywhere to close",
+      mannerH:"Manners & travel tips",
+      mannerLead:"Eight questions a Korean would answer in a second. Tap O or X, then read why.",
+      qNo:"Question {i} of {n}", oBtn:"TRUE", xBtn:"NOT TRUE",
+      correct:"Correct!", wrong:"Not quite.", why:"In Korea",
+      next:"Next question", showResult:"See my score",
+      resultK:"YOUR SCORE", resultMsg:"{s} of {n}", retry:"Try again",
+      resHigh:"You could guide other travelers.",
+      resMid:"Good — a couple more and you are set.",
+      resLow:"No worries. Read the answers and go once more.",
+      cultureH:"K-culture cards",
+      cultureLead:"Short stories to tell a friend about Korea — each in four languages, with hashtags ready to post.",
+      showFour:"Read in 4 languages", hideFour:"Hide the other languages",
+      copy:"Copy story + hashtags", copied:"Copied to the clipboard", copyFail:"Press and hold the text to copy it",
+      tagsLabel:"HASHTAGS",
+      kitH:"Before you go",
+      kitLead:"Tick each item as you pack. What you tick is saved on this device only.",
+      packed:"{d} of {t} ready", reset:"Clear all ticks", resetArm:"Tap again to clear",
+      proKicker:"PRO PACKAGE",
+      proTitle:"Seoul · Suwon · Yongin — local food & places",
+      proDesc:"An e-book of the spots locals really go to, plus a schedule built around your dates. Prepared in Yongin by the creator behind this guide.",
+      proCta:"Ask about the PRO package →",
+      footNote:"Hours and prices change — check before you go. No data leaves this page; ticks stay in your browser.",
+      docTitle:"Korea Pocket Guide"
+    },
+    ko: {
+      code:"ko",
+      tagline:"한국을 사랑하는 모든 분께 — 꼭 필요한 한국어, 알아 두면 좋은 매너, 자랑하고 싶은 K-컬처, 그리고 가방에 넣을 준비물까지.",
+      tabs:{talk:"말하기", manner:"매너 O/X", culture:"K-컬처", kit:"체크리스트"},
+      talkH:"말하고, 보여 주세요",
+      talkLead:"카드를 누르면 한국어가 큰 화면으로 열립니다. 계산대나 메뉴 앞에서 그대로 보여 주세요.",
+      all:"전체", cats:{food:"식당", cafe:"카페", shop:"쇼핑", move:"길찾기"},
+      big:"크게 보기", bigLab:"이렇게 보여 주세요", bigHint:"화면을 누르면 닫힙니다",
+      mannerH:"한국 매너 · 여행 팁",
+      mannerLead:"한국 사람이라면 바로 답할 8문항입니다. O나 X를 누르고 이유를 읽어 보세요.",
+      qNo:"{n}문항 중 {i}번", oBtn:"그렇다", xBtn:"아니다",
+      correct:"정답이에요!", wrong:"아쉬워요.", why:"한국에서는",
+      next:"다음 문항", showResult:"결과 보기",
+      resultK:"내 점수", resultMsg:"{n}문항 중 {s}문항", retry:"다시 풀기",
+      resHigh:"다른 여행자에게 알려 줄 수 있겠어요.",
+      resMid:"좋아요. 조금만 더 알면 충분합니다.",
+      resLow:"괜찮아요. 해설을 읽고 한 번 더 풀어 보세요.",
+      cultureH:"K-컬처 소개 카드",
+      cultureLead:"외국인 친구에게 한국을 소개할 때, 또는 한국인 호스트가 손님에게 건네는 짧은 이야기. 4개 국어와 SNS 해시태그를 함께 담았습니다.",
+      showFour:"4개 국어로 보기", hideFour:"다른 언어 접기",
+      copy:"스토리+해시태그 복사", copied:"복사했어요", copyFail:"위 글을 길게 눌러 복사해 주세요",
+      tagsLabel:"해시태그",
+      kitH:"출발 전 준비물",
+      kitLead:"챙길 때마다 체크하세요. 체크한 내용은 이 기기에만 저장됩니다.",
+      packed:"{t}개 중 {d}개 준비", reset:"체크 모두 지우기", resetArm:"한 번 더 누르면 지워져요",
+      proKicker:"PRO 풀패키지",
+      proTitle:"서울 · 수원 · 용인 로컬 맛집과 명소",
+      proDesc:"현지인이 실제로 가는 곳을 담은 전자책과, 여행 날짜에 맞춘 일정을 드립니다. 용인에서 이 가이드를 만든 윈썸이 직접 준비합니다.",
+      proCta:"PRO 풀패키지 문의 →",
+      footNote:"영업시간과 가격은 바뀔 수 있으니 방문 전에 확인하세요. 입력한 체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.",
+      docTitle:"Korea Pocket Guide · 한국 사랑 가이드"
+    },
+    ja: {
+      code:"ja",
+      tagline:"韓国が好きなすべての人へ — 本当に使える韓国語、知っておきたいマナー、紹介したくなるK-カルチャー、そして持ち物リストまで。",
+      tabs:{talk:"フレーズ", manner:"マナー", culture:"K-カルチャー", kit:"持ち物"},
+      talkH:"話して、見せて",
+      talkLead:"カードを押すと韓国語が大きな画面で開きます。レジやメニューの前でそのまま見せてください。",
+      all:"すべて", cats:{food:"食堂", cafe:"カフェ", shop:"買い物", move:"移動"},
+      big:"大きく見せる", bigLab:"これを見せて", bigHint:"画面を押すと閉じます",
+      mannerH:"韓国マナー・旅のヒント",
+      mannerLead:"韓国の人ならすぐ答えられる8問です。OかXを押して、理由を読んでみてください。",
+      qNo:"{n}問中 {i}問目", oBtn:"そう思う", xBtn:"ちがう",
+      correct:"正解です！", wrong:"おしい！", why:"韓国では",
+      next:"次の問題", showResult:"結果を見る",
+      resultK:"あなたのスコア", resultMsg:"8問中 {s}問", retry:"もう一度",
+      resHigh:"他の旅行者に教えてあげられそうですね。",
+      resMid:"いい感じです。あと少しで完璧。",
+      resLow:"大丈夫。解説を読んで、もう一度やってみましょう。",
+      cultureH:"K-カルチャーカード",
+      cultureLead:"海外の友だちに韓国を紹介するとき、または韓国のホストがゲストに渡す短い話。4か国語とSNS用ハッシュタグ付きです。",
+      showFour:"4か国語で読む", hideFour:"他の言語を閉じる",
+      copy:"ストーリーとタグをコピー", copied:"コピーしました", copyFail:"上の文章を長押ししてコピーしてください",
+      tagsLabel:"ハッシュタグ",
+      kitH:"出発前の持ち物",
+      kitLead:"用意できたらチェック。チェックはこの端末にのみ保存されます。",
+      packed:"{t}個中{d}個 準備完了", reset:"チェックを全部消す", resetArm:"もう一度押すと消えます",
+      proKicker:"PRO パッケージ",
+      proTitle:"ソウル・水原・龍仁 ローカルの名店と名所",
+      proDesc:"地元の人が通う店をまとめた電子書籍と、旅行日程に合わせたスケジュール。龍仁でこのガイドを作ったクリエイターが直接ご用意します。",
+      proCta:"PROパッケージについて問い合わせる →",
+      footNote:"営業時間と価格は変わることがあります。訪れる前にご確認ください。チェックはこのブラウザにのみ保存されます。",
+      docTitle:"Korea Pocket Guide"
+    },
+    zh: {
+      code:"zh",
+      tagline:"献给所有喜爱韩国的人——真正用得上的韩语、该懂的礼仪、想分享的K文化，以及出发前的行李清单。",
+      tabs:{talk:"实用韩语", manner:"礼仪", culture:"K文化", kit:"清单"},
+      talkH:"说出来，给对方看",
+      talkLead:"点一下卡片，韩语会在整屏大字上打开。在柜台或菜单前直接给对方看就好。",
+      all:"全部", cats:{food:"餐厅", cafe:"咖啡", shop:"购物", move:"出行"},
+      big:"放大显示", bigLab:"请看这个", bigHint:"点屏幕任意处关闭",
+      mannerH:"韩国礼仪与旅行提示",
+      mannerLead:"八个韩国人一秒就能答出的判断题。点 O 或 X，再看为什么。",
+      qNo:"第 {i} 题 / 共 {n} 题", oBtn:"对", xBtn:"不对",
+      correct:"答对了！", wrong:"差一点。", why:"在韩国",
+      next:"下一题", showResult:"看结果",
+      resultK:"你的得分", resultMsg:"8题中答对 {s} 题", retry:"再答一次",
+      resHigh:"你都可以给别的旅人当向导了。",
+      resMid:"不错，再补一点点就齐了。",
+      resLow:"没关系，读完解释再来一次。",
+      cultureH:"K文化介绍卡",
+      cultureLead:"向外国朋友介绍韩国、或韩国主人递给客人的小故事。四种语言，配上可直接发布的标签。",
+      showFour:"看四种语言", hideFour:"收起其他语言",
+      copy:"复制故事和标签", copied:"已复制", copyFail:"请长按上面的文字复制",
+      tagsLabel:"标签",
+      kitH:"出发前准备",
+      kitLead:"收拾好一项就勾一项。勾选只保存在这台设备上。",
+      packed:"已准备 {d} / {t}", reset:"清除全部勾选", resetArm:"再点一次即可清除",
+      proKicker:"PRO 全套",
+      proTitle:"首尔·水原·龙仁 本地美食与景点",
+      proDesc:"本地人真正会去的店，做成一册电子书，再按你的行程排出日程。由在龙仁制作这份指南的创作者准备。",
+      proCta:"咨询 PRO 全套 →",
+      footNote:"营业时间和价格可能变动，出发前请确认。勾选只保存在你的浏览器里，不会上传。",
+      docTitle:"Korea Pocket Guide · 韩国口袋指南"
+    }
+  };
+  var LANGORDER = ["en","ko","ja","zh"];
+  var LANGNAME = {en:"ENGLISH", ko:"한국어", ja:"日本語", zh:"中文"};
+
+  /* ================= PHRASES ================= */
+  var PHRASES = [
+    {id:"p1", cat:"food", ko:"이거 하나 주세요", ro:"i-geo ha-na ju-se-yo",
+      en:"One of this, please.", ja:"これを一つください。", zh:"请给我这个一个。"},
+    {id:"p2", cat:"food", ko:"맵지 않게 해 주세요", ro:"maep-ji an-ke hae ju-se-yo",
+      en:"Not spicy, please.", ja:"辛くしないでください。", zh:"请做得不辣。"},
+    {id:"p3", cat:"food", ko:"물 좀 주세요", ro:"mul jom ju-se-yo",
+      en:"Some water, please.", ja:"お水をください。", zh:"请给我水。"},
+    {id:"p4", cat:"food", ko:"여기요!", ro:"yeo-gi-yo!",
+      en:"Excuse me! (calling a staff member)", ja:"すみません！（店員を呼ぶ）", zh:"服务员！"},
+    {id:"p5", cat:"food", ko:"돼지고기 빼 주세요", ro:"dwae-ji-go-gi ppae ju-se-yo",
+      en:"No pork, please.", ja:"豚肉を抜いてください。", zh:"请不要放猪肉。"},
+    {id:"p6", cat:"food", ko:"두 명이에요", ro:"du myeong-i-e-yo",
+      en:"A table for two.", ja:"二人です。", zh:"两位。"},
+    {id:"p7", cat:"food", ko:"계산해 주세요", ro:"gye-san-hae ju-se-yo",
+      en:"The bill, please.", ja:"お会計をお願いします。", zh:"请结账。"},
+    {id:"p8", cat:"cafe", ko:"아이스로 주세요", ro:"a-i-seu-ro ju-se-yo",
+      en:"Iced, please.", ja:"アイスでお願いします。", zh:"请给我冰的。"},
+    {id:"p9", cat:"cafe", ko:"텀블러에 담아 주세요", ro:"teom-beul-leo-e dam-a ju-se-yo",
+      en:"In my tumbler, please.", ja:"タンブラーに入れてください。", zh:"请装进我的随行杯。"},
+    {id:"p10", cat:"cafe", ko:"사이즈 큰 걸로 주세요", ro:"sa-i-jeu keun geol-lo ju-se-yo",
+      en:"The large one, please.", ja:"大きいサイズでお願いします。", zh:"请给我大杯。"},
+    {id:"p11", cat:"cafe", ko:"여기서 먹고 갈게요", ro:"yeo-gi-seo meok-go gal-ge-yo",
+      en:"For here, please.", ja:"店内で食べます。", zh:"我在这里吃。"},
+    {id:"p12", cat:"shop", ko:"카드 결제 돼요?", ro:"ka-deu gyeol-je dwae-yo?",
+      en:"Can I pay by card?", ja:"カードで払えますか？", zh:"可以刷卡吗？"},
+    {id:"p13", cat:"shop", ko:"이거 얼마예요?", ro:"i-geo eol-ma-ye-yo?",
+      en:"How much is this?", ja:"これはいくらですか？", zh:"这个多少钱？"},
+    {id:"p14", cat:"shop", ko:"봉투 하나 주세요", ro:"bong-tu ha-na ju-se-yo",
+      en:"One bag, please.", ja:"袋を一枚ください。", zh:"请给我一个袋子。"},
+    {id:"p15", cat:"shop", ko:"포장해 주세요", ro:"po-jang-hae ju-se-yo",
+      en:"To go, please.", ja:"持ち帰りでお願いします。", zh:"请帮我打包。"},
+    {id:"p16", cat:"move", ko:"화장실 어디예요?", ro:"hwa-jang-sil eo-di-ye-yo?",
+      en:"Where is the restroom?", ja:"トイレはどこですか？", zh:"洗手间在哪里？"},
+    {id:"p17", cat:"move", ko:"여기서 내려 주세요", ro:"yeo-gi-seo nae-ryeo ju-se-yo",
+      en:"Please let me off here.", ja:"ここで降ります。", zh:"请在这里让我下车。"},
+    {id:"p18", cat:"move", ko:"택시 불러 주세요", ro:"taek-si bul-leo ju-se-yo",
+      en:"Please call a taxi for me.", ja:"タクシーを呼んでください。", zh:"请帮我叫出租车。"},
+    {id:"p19", cat:"move", ko:"이 버스 시청에 가요?", ro:"i beo-seu si-cheong-e ga-yo?",
+      en:"Does this bus go to City Hall?", ja:"このバスは市庁（シチョン）に行きますか？", zh:"这辆公交去市厅吗？"}
+  ];
+
+
+  /* Korean UI shows a one-line usage hint instead of repeating the phrase */
+  var TIPS_KO = {
+    p1:"메뉴를 손가락으로 짚으며", p2:"매운 음식이 어려울 때", p3:"물은 보통 셀프지만 부탁해도 됩니다",
+    p4:"직원을 부를 때 (벨이 없으면)", p5:"못 먹는 재료를 알릴 때", p6:"들어가며 인원을 말할 때",
+    p7:"다 먹고 계산대에서", p8:"따뜻한 음료가 기본일 때", p9:"텀블러를 가져가면 할인되는 곳도 있어요",
+    p10:"사이즈를 고를 때", p11:"포장이 아니라 매장에서 먹을 때", p12:"계산 전에 한 번",
+    p13:"가격표가 없을 때", p14:"편의점·마트에서", p15:"남은 음식이나 테이크아웃",
+    p16:"지하철역·식당에서", p17:"택시·버스에서", p18:"가게에 부탁할 때", p19:"탈 때 목적지를 확인"
+  };
+  PHRASES.forEach(function(p){ p.tip = TIPS_KO[p.id]; });
+
+  /* ================= QUIZ ================= */
+  var QUIZ = [
+    {id:"q1", a:"o",
+      q:{en:"Refills of water and side dishes (banchan) at Korean restaurants are usually free.",
+         ko:"한국 식당에서 물과 반찬 리필은 보통 무료다.",
+         ja:"韓国の食堂では、お水やおかず（パンチャン）のおかわりはふつう無料です。",
+         zh:"在韩国餐厅，水和各样小菜（반찬）通常可以免费续。"},
+      w:{en:"Water comes from a dispenser or a self-service bar and side dishes are normally refilled for free. A few places print a limit such as “one refill only”.",
+         ko:"물은 정수기나 셀프바에서 직접 받고, 반찬은 대부분 무료로 더 줍니다. “리필 1회”처럼 안내를 두는 집도 있습니다.",
+         ja:"お水は冷水器やセルフバーで自分で注ぎ、おかずはふつう無料でおかわりできます。「おかわり1回まで」と書いてある店もあります。",
+         zh:"水在饮水机或自助台自取，小菜通常免费续。也有店写明“只限续一次”。"}},
+    {id:"q2", a:"x",
+      q:{en:"The seats for older people on the subway are for anyone to sit on when they are empty.",
+         ko:"지하철 노약자석은 비어 있으면 누구나 앉아도 되는 자리다.",
+         ja:"地下鉄の「弱者の席」は、空いていれば誰が座ってもいい。",
+         zh:"地铁上标着“老弱者席”的座位，空着时谁都可以坐。"},
+      w:{en:"They are kept for older people, pregnant passengers, disabled people and anyone injured. Most people leave them empty even on a crowded train — sitting down can draw a hard look.",
+         ko:"노약자·임산부·장애인·부상자를 위해 비워 두는 자리입니다. 만차여도 대부분 비워 두고, 앉으면 눈총을 받을 수 있습니다.",
+         ja:"高齢者・妊婦・障がい者・けが人のための席です。満員でも空けておくのがふつうで、座ると冷たい視線を浴びることがあります。",
+         zh:"这些座位是留给老人、孕妇、残障人士和伤者的。即使车厢很挤，大多数人也会留空——坐下来很容易招来白眼。"}},
+    {id:"q3", a:"o",
+      q:{en:"In a restaurant you call a staff member with a table bell or by saying “yeogiyo”.",
+         ko:"식당에서 테이블 벨을 누르거나 “여기요”라고 불러 직원을 부른다.",
+         ja:"食堂ではテーブルベルを押すか、「ヨギヨ」と声をかけて店員を呼びます。",
+         zh:"在餐厅，可以按桌上的呼叫铃或喊一声“여기요”来叫服务员。"},
+      w:{en:"Table bells are common, and “yeogiyo” (or “jeogiyo”) with a small raise of the hand is the usual way. A quiet “excuse me” in English is often not heard.",
+         ko:"테이블 벨이 흔하고, 벨이 없으면 “여기요”나 “저기요” 하며 손을 살짝 들면 됩니다. 영어로 조용히 말하면 잘 못 듣는 경우가 많아요.",
+         ja:"テーブルベルがよくあり、なければ「ヨギヨ」か「チョギヨ」と手を軽く挙げて呼びます。英語で小さく言うと聞こえないことが多いです。",
+         zh:"桌上呼叫铃很常见；没有铃就轻轻举手说“여기요（或 저기요）”。小声说英语往往没人听见。"}},
+    {id:"q4", a:"x",
+      q:{en:"You are expected to leave a 10–15% tip at a Korean restaurant.",
+         ko:"한국 식당에서는 팁(10~15%)을 꼭 남겨야 한다.",
+         ja:"韓国の食堂では10〜15%のチップを必ず置く。",
+         zh:"在韩国餐厅，必须留下10%～15%的小费。"},
+      w:{en:"There is no tipping culture. The bill has no tip line, and offering one is often politely refused. Pay at the counter on your way out.",
+         ko:"팁 문화가 없습니다. 계산서에 팁 항목이 없고, 팁을 주면 오히려 사양하는 경우가 많습니다. 나갈 때 계산대에서 결제하면 됩니다.",
+         ja:"チップの習慣はありません。会計にチップ欄はなく、渡すと丁寧に断られることも多いです。帰りにカウンターで払います。",
+         zh:"这里没有小费文化。账单上没有小费一栏，给的话反而常被婉拒。离开时在柜台结账即可。"}},
+    {id:"q5", a:"x",
+      q:{en:"It is fine to take a loud phone call on the subway.",
+         ko:"지하철에서 큰 소리로 통화해도 괜찮다.",
+         ja:"地下鉄で大きな声で電話しても大丈夫。",
+         zh:"在地铁上大声打电话也没关系。"},
+      w:{en:"Keep calls short and quiet, and use earphones for video. Even outside the quiet car, a loud call draws attention.",
+         ko:"통화는 짧고 작게, 영상은 이어폰으로 보는 것이 기본 예절입니다. 조용한 칸이 아니어도 큰 통화는 눈에 띕니다.",
+         ja:"通話は短く小声で、動画はイヤホンで。静かな車両でなくても、大きな通話は目立ちます。",
+         zh:"通话尽量短而小声，看视频要戴耳机。即使不是静音车厢，大声通话也很显眼。"}},
+    {id:"q6", a:"o",
+      q:{en:"If you buy instant noodles at a convenience store, you can use the microwave and hot water inside for free.",
+         ko:"편의점에서 라면을 사면 매장 안 전자레인지와 온수를 무료로 쓸 수 있다.",
+         ja:"コンビニでカップ麺を買えば、店内の電子レンジとお湯を無料で使えます。",
+         zh:"在便利店买泡面，店里的微波炉和热水可以免费用。"},
+      w:{en:"Almost every store has a microwave, hot water and a small table. You can heat and eat there, and the bins are for what you bought.",
+         ko:"거의 모든 매장에 전자레인지·온수기·먹는 테이블이 있습니다. 사서 바로 데워 먹어도 되고, 쓰레기는 매장 분리수거함에 버리면 됩니다.",
+         ja:"ほぼどの店にも電子レンジ・お湯・イートイン用のテーブルがあります。買ってすぐ温めて食べられ、ゴミは店内の分別箱へ。",
+         zh:"几乎所有店都有微波炉、热水和小桌。可以买了当场加热吃，垃圾丢在店内的分类桶。"}},
+    {id:"q7", a:"x",
+      q:{en:"In Korea it is polite to pick up your spoon and wait before the food arrives.",
+         ko:"한국에서는 음식이 나오기 전에 수저를 먼저 들고 기다리는 것이 예의다.",
+         ja:"韓国では料理が来る前にスプーンを持って待つのが礼儀です。",
+         zh:"在韩国，上菜前先拿起勺子等着才算有礼貌。"},
+      w:{en:"Wait until the oldest person at the table lifts their spoon. Until then the spoon rests on the table or a spoon rest, not in your hand.",
+         ko:"자리에서 가장 어른이 수저를 든 뒤에 먹기 시작합니다. 그 전에는 수저를 상이나 받침에 내려 둡니다.",
+         ja:"その場で一番年上の人がスプーンを持ってから食べ始めます。それまではスプーンは卓上かスプーンレストに置きます。",
+         zh:"要等桌上最年长的人先拿起勺子再开始吃。在那之前，勺子放在桌上或勺架上。"}},
+    {id:"q8", a:"o",
+      q:{en:"Tap your transit card on the reader when you get on a bus or subway and the fare is paid automatically.",
+         ko:"버스나 지하철을 탈 때 교통카드를 단말기에 대면 요금이 자동으로 결제된다.",
+         ja:"バスや地下鉄に乗るとき交通カードを端末にかざせば、運賃が自動で支払われます。",
+         zh:"上下公交或地铁时把交通卡在机器上刷一下，车费会自动扣除。"},
+      w:{en:"A T-money card deducts the fare, and you tap again when you get off the bus to get the transfer discount. On the subway you tap both in and out.",
+         ko:"티머니 같은 카드를 대면 요금이 빠져나가고, 버스는 내릴 때 한 번 더 대야 환승 할인이 됩니다. 지하철은 탈 때와 내릴 때 모두 대야 합니다.",
+         ja:"Tマネーなどをかざすと運賃が引かれ、バスは降りるときにもう一度かざすと乗り換え割引になります。地下鉄は乗るときと降りるときの両方でかざします。",
+         zh:"刷T-money等卡片会自动扣费；公交下车时再刷一次才有换乘优惠。地铁进出站都要刷。"}}
+  ];
+
+  /* ================= K-CULTURE ================= */
+  var CULTURE = [
+    {id:"hanbok", motif:"hanbok",
+      title:{en:"Hanbok", ko:"한복", ja:"韓服", zh:"韩服"},
+      sub:{en:"Clothes that make an ordinary day feel like one to remember.",
+           ko:"평범한 하루를 특별하게 만드는 옷.",
+           ja:"ふつうの一日を特別にする服。",
+           zh:"让平凡的一天变得特别的衣服。"},
+      story:{
+        en:"Hanbok is Korea’s traditional dress: a short jacket (jeogori) over a wide skirt (chima) for women, a jacket with loose trousers (baji) for men. Colours once followed the season and the occasion, and silk made the same shape formal while cotton made it everyday wear. Families still dress up for the New Year and Chuseok, and many visitors rent a hanbok to walk around the palaces — several palaces let you in free if you wear one.",
+        ko:"한복은 여성은 짧은 저고리와 넓은 치마, 남성은 저고리와 바지로 이루어진 한국의 전통 옷입니다. 색은 계절과 격식에 따라 골랐고, 비단이면 격식 있는 옷, 무명이면 일상복이 되었습니다. 설과 추석에는 가족이 한복을 갖춰 입고, 요즘은 궁 근처에서 대여해 입고 걷는 사람이 많습니다. 한복을 입으면 궁궐 무료 입장이 되는 곳도 있습니다.",
+        ja:"韓服は女性が短いチョゴリと広いチマ、男性がチョゴリとゆったりしたパジを合わせる伝統衣装です。色は季節や晴れの場に合わせて選ばれ、絹なら晴れ着、木綿なら普段着になりました。お正月（ソルラル）と秋夕（チュソク）には家族そろって着飾り、最近は宮殿の近くでレンタルして着て歩く人も多いです。韓服を着ていると入場料が無料になる宮殿もあります。",
+        zh:"韩服是韩国的传统服饰：女性是短上衣（저고리）配宽裙（치마），男性是上衣配宽松裤（바지）。颜色原本按季节和场合来选，丝绸的显得正式，棉布的则适合日常。如今在春节（설날）和秋夕（추석）全家还会穿上韩服，很多游客也会在宫殿附近租一套穿着散步。穿着韩服，有些宫殿还能免费入场。"
+      },
+      tags:["#한복","#Hanbok","#韓服","#韩服","#경복궁","#Gyeongbokgung","#KoreaTravel"]},
+    {id:"ondol", motif:"ondol",
+      title:{en:"Ondol — a warm floor", ko:"온돌", ja:"オンドル", zh:"温突 온돌"},
+      sub:{en:"Why Koreans sit and sleep on the floor.",
+           ko:"한국 사람이 바닥에 앉고 바닥에서 자는 이유.",
+           ja:"韓国の人が床に座り、床で寝る理由。",
+           zh:"韩国人为什么坐在地上、睡在地上。"},
+      story:{
+        en:"Ondol is underfloor heating: hot air from the kitchen fire once ran beneath the floor and warmed the room from below. That is why the floor became the seat of the house — a mat, a low table and a warm stone floor make a whole living room. Modern homes use hot-water pipes under the floor for the same effect, so take your shoes off at the door and enjoy it. Sleeping on a warm floor is said to be good for your back.",
+        ko:"온돌은 방바닥을 데우는 난방 방식입니다. 예전에는 아궁이 불의 열기가 마루 밑을 지나 방을 아래에서부터 덥혔습니다. 그래서 바닥이 집의 중심이 되었습니다. 요·낮은 상·따뜻한 돌바닥만 있으면 거실이 됩니다. 요즘 집은 바닥 밑 수도관으로 같은 방식으로 난방을 합니다. 집 안에서는 신발을 벗고, 따뜻한 바닥에 누워 자는 것이 허리에 좋다고들 합니다.",
+        ja:"オンドルは床下暖房です。昔はかまどの熱が床下を通り、部屋を下から暖めました。だから床が家の中心になりました。敷き布団と低い机、温かい石の床だけで居間になります。今の家は床下の温水パイプで同じ仕組みを再現しています。家の中では靴を脱ぎ、温かい床で寝るのは腰に良いと言われます。",
+        zh:"温突是地面供暖：过去灶火的热气从地板下流过，从下面把房间烘暖。所以地板成了家的中心——一张垫子、一张矮桌、温热的石板地，就是一间客厅。现在的住宅用地板下的热水管实现同样的效果，进屋记得脱鞋。据说睡在温热的地板上对腰有好处。"
+      },
+      tags:["#온돌","#Ondol","#オンドル","#温突","#KoreanHouse","#한국문화"]},
+    {id:"kimjang", motif:"kimjang",
+      title:{en:"Banchan & kimjang", ko:"김장과 반찬", ja:"キムジャンとパンチャン", zh:"腌泡菜与小菜"},
+      sub:{en:"A table is not a meal until the small dishes arrive.",
+           ko:"작은 접시들이 올라와야 밥상이 됩니다.",
+           ja:"小皿が並んでこそ食卓になります。",
+           zh:"小碟摆上桌，饭才算一顿。"},
+      story:{
+        en:"Banchan are the small side dishes that come with every Korean meal, and rice without them feels empty. Kimjang is the late-autumn ritual of making a winter’s worth of kimchi together: cabbages salted, chilli paste mixed, the work shared between family and neighbours. Every house still claims its own kimchi tastes best. If you are invited to help, expect a very generous dinner afterwards.",
+        ko:"반찬은 밥상에 함께 오르는 작은 요리들입니다. 반찬이 없으면 밥 한 그릇이 허전합니다. 김장은 늦가을에 겨울 내내 먹을 김치를 가족·이웃과 함께 담그는 일입니다. 배추를 절이고 양념을 버무리며 품앗이처럼 일을 나눕니다. 집집마다 자기 집 김치가 제일 맛있다고 말합니다. 김장을 함께했다면 그날 저녁은 푸짐하게 대접받습니다.",
+        ja:"パンチャンはご飯と一緒に並ぶ小さなおかずで、これがないと食卓が寂しくなります。キムジャンは晩秋に冬の分のキムチを家族や近所で一緒に漬ける行事です。白菜を塩漬けにし、薬味を混ぜ、仕事を分け合います。「うちのキムチが一番」は今もどの家でも聞く言葉です。手伝ったら、その晩はたくさんごちそうになります。",
+        zh:"小菜是每顿饭一起上桌的几样小菜，没有它，一碗饭就显得空。腌泡菜（김장）是深秋时全家或邻里一起腌一整冬泡菜的习俗：白菜用盐腌好，拌上辣酱，活儿大家分担。“我家的泡菜最好吃”至今是每家的说法。帮忙腌泡菜的话，晚上一定会被好好招待。"
+      },
+      tags:["#김장","#Kimjang","#김치","#Kimchi","#キムチ","#泡菜","#KoreanFood"]},
+    {id:"hangul", motif:"hangul",
+      title:{en:"Hangul, the Korean alphabet", ko:"한글", ja:"ハングル", zh:"韩文 한글"},
+      sub:{en:"A writing system you can learn in a weekend.",
+           ko:"주말이면 읽을 수 있는 문자.",
+           ja:"週末で読めるようになる文字。",
+           zh:"一个周末就能读的文字。"},
+      story:{
+        en:"Hangul was made in 1443 so that anyone could learn to read in a few days. Its letters are drawn from the shape of the mouth and tongue when the sound is made — ㅁ is a mouth, ㅇ is a throat. Letters are written in square blocks: consonant and vowel stack into one syllable, left to right, top to bottom. Learn the 24 basic letters and you can read shop signs and menu names on your first trip.",
+        ko:"한글은 1443년에 만들어져 누구나 며칠이면 읽을 수 있게 설계된 문자입니다. 글자는 소리를 낼 때의 입과 혀 모양을 본떠 만들었습니다. ㅁ은 입, ㅇ은 목구멍의 모양입니다. 자음과 모음을 한 칸에 모아 왼쪽에서 오른쪽, 위에서 아래로 씁니다. 기본 24자를 익히면 첫 여행에서 간판과 메뉴 이름을 읽을 수 있습니다.",
+        ja:"ハングルは1443年に作られ、誰でも数日で読めるように設計された文字です。字形は音を出すときの口や舌の形から作られました。ㅁは口、ㅇはのどの形です。子音と母音を一つの四角にまとめ、左から右、上から下へ書きます。基本の24字を覚えれば、初めての旅行でも看板やメニューの名前が読めます。",
+        zh:"韩文创制于1443年，目的是让任何人都能在几天内学会阅读。字母的形状取自发音时的口型和舌位：ㅁ像嘴，ㅇ像喉咙。字母按方块组合，辅音和元音拼成一个音节，自左向右、自上而下写。记住基本24个字母，第一次旅行就能读出招牌和菜名。"
+      },
+      tags:["#한글","#Hangul","#ハングル","#韩文","#KoreanLanguage","#한국어공부"]},
+    {id:"cvs", motif:"cvs",
+      title:{en:"Convenience stores & delivery", ko:"편의점과 배달", ja:"コンビニとデリバリー", zh:"便利店与外卖"},
+      sub:{en:"Open all night, and dinner arrives in 25 minutes.",
+           ko:"밤새 열려 있고, 저녁은 25분이면 도착합니다.",
+           ja:"一晩中開いていて、夕食は25分で届く。",
+           zh:"通宵开着，晚饭25分钟就到。"},
+      story:{
+        en:"Korea has a convenience store on almost every corner, open 24 hours, with hot water for instant noodles, a microwave, a table to eat at and a parcel counter. Delivery is just as ordinary: a fried chicken or a full dinner arrives in 20 to 30 minutes, ordered from an app or the phone number printed on the shop window. Delivery riders are part of the street scene, so look both ways when you cross.",
+        ko:"한국에는 24시간 편의점이 골목마다 있습니다. 라면에 부을 뜨거운 물, 전자레인지, 먹을 수 있는 테이블, 택배 접수대까지 갖춰져 있습니다. 배달도 일상입니다. 치킨 한 마리부터 저녁 한 상까지 앱이나 가게에 붙은 전화번호로 20~30분이면 옵니다. 배달 오토바이가 골목을 자주 다니니 길을 건널 때 살피세요.",
+        ja:"韓国には24時間のコンビニがほぼ一軒おきにあります。カップ麺用のお湯、電子レンジ、食べられるテーブル、宅配の受付まで揃っています。デリバリーも日常です。フライドチキン一羽から夕食一式まで、アプリや店先の電話番号で20〜30分で届きます。配達のバイクが多いので、道を渡るときは気をつけて。",
+        zh:"韩国几乎每个街角都有24小时便利店：泡面用的热水、微波炉、能坐下吃的小桌、寄包裹的柜台一应俱全。外卖也很平常：一只炸鸡或一整份晚餐，用App或店门上印的电话号码点，20～30分钟就送到。送餐摩托车在街上很常见，过马路时多留意。"
+      },
+      tags:["#편의점","#コンビニ","#便利商店","#KoreaDelivery","#배달","#치킨","#Chicken"]},
+    {id:"cafe", motif:"cafe",
+      title:{en:"Café culture", ko:"카페 문화", ja:"カフェ文化", zh:"咖啡文化"},
+      sub:{en:"One drink, a whole afternoon, no hurry.",
+           ko:"음료 하나로 오후를 보내도 눈치 없음.",
+           ja:"一杯で午後じゅう、急かされない。",
+           zh:"一杯咖啡坐一下午，没人催。"},
+      story:{
+        en:"Korea runs on cafés: study cafés with desks and sockets, dessert cafés where the cake is the point, and late-night cafés that stay open until the last train. Ordering usually happens at the counter — pay first, take a buzzer or a number, and collect your drink yourself. Many places ask you to leave the tray at a return table, and some take a little off the price if you bring your own tumbler. Sitting for hours over one drink is normal.",
+        ko:"한국은 카페의 나라입니다. 책상과 콘센트가 있는 스터디카페, 디저트가 주인공인 카페, 막차까지 여는 카페가 있습니다. 보통 계산대에서 먼저 결제하고 진동벨이나 번호를 받아 음료를 직접 받아 옵니다. 다 마신 쟁반은 정리대에 두는 곳이 많고, 텀블러를 가져가면 조금 깎아 주는 곳도 있습니다. 음료 하나로 오래 앉아 있어도 눈치를 주지 않습니다.",
+        ja:"韓国はカフェの国です。机とコンセントのあるスタディカフェ、デザートが主役のカフェ、終電まで開いているカフェがあります。注文はカウンターで先払いがふつうで、呼び出しベルや番号を受け取って自分で受け取ります。トレーは返却台に置く店が多く、タンブラーを持参すると少し安くなる店もあります。一杯で長居しても特に気にされません。",
+        zh:"韩国是咖啡之国：有带书桌和插座的自习咖啡馆，有以甜点为主角的咖啡馆，也有开到末班车的深夜咖啡馆。一般先在柜台点单付钱，拿到取餐器或号码后自己去取。很多店要自己把托盘放回回收台，自带随行杯还能便宜一点。点一杯坐很久，店家也不会催。"
+      },
+      tags:["#카페","#Cafe","#カフェ","#咖啡厅","#CafeVlog","#KoreaCafe"]}
+  ];
+
+  /* ================= CHECKLIST ================= */
+  var KIT = [
+    {id:"move", ic:"🚇",
+      g:{en:"Getting around", ko:"교통·이동", ja:"交通・移動", zh:"交通出行"},
+      items:[
+        {id:"tmoney", t:{en:"T-money transit card (convenience store or station machine)", ko:"티머니 교통카드 (편의점·역 발매기에서 구입)", ja:"Tマネー交通カード（コンビニか駅の券売機で購入）", zh:"T-money 交通卡（便利店或站内机器购买）"},
+         s:{en:"Tap on buses and subway; also pays at many shops.", ko:"버스·지하철에 대고, 많은 가게에서도 결제됩니다.", ja:"バス・地下鉄にかざす。多くの店でも使えます。", zh:"刷公交和地铁，很多商店也能用。"}},
+        {id:"mapapp", t:{en:"Naver Map or KakaoMap installed", ko:"네이버지도나 카카오맵 설치", ja:"ネイバーマップかカカオマップを入れる", zh:"安装 Naver地图或Kakao地图"},
+         s:{en:"Google Maps walking routes are limited in Korea.", ko:"한국에서는 구글지도 도보 길찾기가 제한적입니다.", ja:"韓国ではGoogleマップの徒歩ルートが弱いです。", zh:"在韩国，谷歌地图的步行路线不太好用。"}},
+        {id:"airport", t:{en:"Airport railroad or limousine bus route checked", ko:"공항철도·리무진 노선 확인", ja:"空港鉄道かリムジンバスの路線を確認", zh:"确认机场铁路或机场大巴路线"},
+         s:{en:"Look up the last train time before you land.", ko:"도착 전에 막차 시간을 확인해 두세요.", ja:"到着前に終電の時刻を確認。", zh:"落地前先查好末班车时间。"}},
+        {id:"lasttrain", t:{en:"Last train time checked", ko:"지하철 막차 시간 확인", ja:"地下鉄の終電時刻を確認", zh:"查好地铁末班车时间"},
+         s:{en:"Seoul’s subway runs until around midnight.", ko:"서울 지하철은 자정 무렵까지 다닙니다.", ja:"ソウルの地下鉄は真夜中ごろまで。", zh:"首尔地铁大约运行到午夜。"}}
+      ]},
+    {id:"apps", ic:"📱",
+      g:{en:"Apps & phone", ko:"앱·통신", ja:"アプリ・通信", zh:"应用与通信"},
+      items:[
+        {id:"sim", t:{en:"SIM or eSIM ready", ko:"유심·eSIM 준비", ja:"SIMかeSIMを用意", zh:"准备好SIM卡或eSIM"},
+         s:{en:"Airport counters and online eSIM both work.", ko:"공항 통신사 부스와 온라인 eSIM 모두 됩니다.", ja:"空港のカウンターでもオンラインeSIMでも可。", zh:"机场柜台和线上eSIM都可以。"}},
+        {id:"papago", t:{en:"Papago translation app", ko:"파파고 번역 앱", ja:"Papago翻訳アプリ", zh:"安装Papago翻译"},
+         s:{en:"Better than most apps at Korean menus and signs.", ko:"한국어 메뉴·간판은 대부분의 앱보다 정확합니다.", ja:"韓国語のメニューや看板は他のアプリより正確。", zh:"翻韩文菜单和招牌比多数App准确。"}},
+        {id:"kakao", t:{en:"KakaoTalk installed", ko:"카카오톡 설치", ja:"カカオトークを入れる", zh:"安装KakaoTalk"},
+         s:{en:"How shops, hosts and new friends reach you here.", ko:"가게·호스트·새 친구와 연락하는 기본 앱입니다.", ja:"店やホスト、新しい友だちとの連絡手段。", zh:"店家和朋友主要用它联系你。"}},
+        {id:"delivery", t:{en:"A delivery app checked (Baemin, Coupang Eats)", ko:"배달 앱 확인 (배달의민족·쿠팡이츠)", ja:"デリバリーアプリを確認（ペミン、クーパンイーツ）", zh:"查看外卖App（배달의민족、쿠팡이츠）"},
+         s:{en:"Many need a Korean phone number to sign up.", ko:"가입에 한국 전화번호가 필요한 경우가 많습니다.", ja:"登録に韓国の電話番号が必要なことが多いです。", zh:"注册常常需要韩国手机号。"}}
+      ]},
+    {id:"daily", ic:"🧺",
+      g:{en:"Daily kit", ko:"생활·편의점", ja:"生活・コンビニ", zh:"生活与便利店"},
+      items:[
+        {id:"adapter", t:{en:"220V adapter (type C or F)", ko:"220V 어댑터 (C·F형)", ja:"220V変換プラグ（C・Fタイプ）", zh:"220V转换插头（C/F型）"},
+         s:{en:"Two round pins. Check your charger's voltage.", ko:"둥근 두 다리. 충전기 전압을 확인하세요.", ja:"丸ピン2本。充電器の電圧を確認。", zh:"两个圆脚，确认充电器电压。"}},
+        {id:"tumbler", t:{en:"Tumbler or travel cup", ko:"텀블러", ja:"タンブラー", zh:"随行杯"},
+         s:{en:"Cafés often take 200–500 won off.", ko:"카페에서 200~500원 깎아 주는 곳이 많습니다.", ja:"カフェで200〜500ウォン安くなることも。", zh:"不少咖啡店能减200～500韩元。"}},
+        {id:"tissue", t:{en:"Pocket tissues", ko:"휴대용 티슈", ja:"ポケットティッシュ", zh:"便携纸巾"},
+         s:{en:"Some public restrooms have no paper.", ko:"공중화장실에 휴지가 없는 곳이 있습니다.", ja:"公衆トイレに紙がない所があります。", zh:"有些公厕没有纸。"}},
+        {id:"layers", t:{en:"Thin layers for heated rooms", ko:"실내용 얇은 옷", ja:"室内用の薄手の服", zh:"室内穿的薄外套"},
+         s:{en:"Ondol floors and heating run hot in winter.", ko:"겨울 온돌·난방이 아주 따뜻합니다.", ja:"冬のオンドル暖房はとても暖かいです。", zh:"冬天温突和暖气很热。"}}
+      ]},
+    {id:"safe", ic:"🛟",
+      g:{en:"Safety & manners", ko:"안전·예절", ja:"安全・マナー", zh:"安全与礼仪"},
+      items:[
+        {id:"numbers", t:{en:"119 and 112 saved in your phone", ko:"119·112 전화번호 저장", ja:"119・112を保存", zh:"保存119和112"},
+         s:{en:"119 fire and ambulance, 112 police. English is available.", ko:"119는 화재·구급, 112는 경찰. 영어 통역이 됩니다.", ja:"119は消防・救急、112は警察。英語可。", zh:"119火警急救，112警察，可用英语。"}},
+        {id:"passport", t:{en:"A photo of your passport kept apart", ko:"여권 사본 따로 보관", ja:"パスポートの写真を別に保管", zh:"护照照片分开保存"},
+         s:{en:"Leave the original in the hotel safe.", ko:"원본은 숙소 금고에 두세요.", ja:"原本はホテルの金庫に。", zh:"原件放酒店保险箱。"}},
+        {id:"yeogiyo", t:{en:"Try saying “yeogiyo” in a restaurant", ko:"식당에서 “여기요” 써 보기", ja:"食堂で「ヨギヨ」を使ってみる", zh:"在餐厅试着说“여기요”"},
+         s:{en:"The fastest way to make a Korean smile.", ko:"한국 사람이 웃는 가장 빠른 길입니다.", ja:"韓国の人が笑顔になる一番の近道。", zh:"让韩国人笑起来最快的办法。"}},
+        {id:"notip", t:{en:"Remember: no tip needed", ko:"팁은 따로 내지 않습니다", ja:"チップは要りません", zh:"记住：不需要小费"},
+         s:{en:"Pay the bill and go — that is the custom.", ko:"계산하고 나오면 됩니다.", ja:"会計して帰れば大丈夫。", zh:"结完账走人就好。"}}
+      ]}
+  ];
+
+  /* ================= state ================= */
+  var S = {
+    lang:"en",
+    tab:"talk",
+    cat:"all",
+    big:null,
+    quiz:{i:0, score:0, ans:null, over:false},
+    four:{},
+    packed:{},
+    arm:false,
+    armTimer:null
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function tl(k){ return T[S.lang][k]; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function fmt(str, obj){
+    return str.replace(/\{(\w+)\}/g, function(m, k){ return (obj[k]===undefined)?m:obj[k]; });
+  }
+  function store(key, val){
+    try{ if(val===null){ localStorage.removeItem(key); } else { localStorage.setItem(key, val); } }catch(e){}
+  }
+  function readStore(key){
+    try{ return localStorage.getItem(key); }catch(e){ return null; }
+  }
+  function sess(key, val){
+    try{ if(val===undefined){ return sessionStorage.getItem(key); } sessionStorage.setItem(key, val); }catch(e){ return null; }
+  }
+
+  /* ================= boot state ================= */
+  (function boot(){
+    var saved = sess(LANG_KEY);
+    if(saved && T[saved]){ S.lang = saved; }
+    else {
+      var n = (navigator.language || "en").toLowerCase();
+      if(n.indexOf("ko")===0){ S.lang = "ko"; }
+      else if(n.indexOf("ja")===0){ S.lang = "ja"; }
+      else if(n.indexOf("zh")===0){ S.lang = "zh"; }
+      else { S.lang = "en"; }
+    }
+    KIT.forEach(function(g){
+      g.items.forEach(function(it){
+        S.packed[it.id] = readStore(PACK_KEY + it.id) === "1";
+      });
+    });
+  })();
+
+  function totalItems(){
+    var n = 0;
+    KIT.forEach(function(g){ n += g.items.length; });
+    return n;
+  }
+  function doneItems(){
+    var n = 0;
+    KIT.forEach(function(g){ g.items.forEach(function(it){ if(S.packed[it.id]) n++; }); });
+    return n;
+  }
+
+  /* ================= render: chrome ================= */
+  function renderChrome(){
+    var t = T[S.lang];
+    document.documentElement.lang = (S.lang === "zh") ? "zh-Hans" : S.lang;
+    document.title = t.docTitle;
+    $("tag").textContent = t.tagline;
+    var chips = $("langs").querySelectorAll(".lchip");
+    for(var i=0;i<chips.length;i++){
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-lang") === S.lang ? "true" : "false");
+    }
+    var tabs = $("tabs").querySelectorAll(".tab");
+    for(var j=0;j<tabs.length;j++){
+      var name = tabs[j].getAttribute("data-tab");
+      tabs[j].querySelector(".tl").textContent = t.tabs[name];
+      tabs[j].setAttribute("aria-selected", name === S.tab ? "true" : "false");
+    }
+    $("talkH").textContent = t.talkH;
+    $("talkLead").textContent = t.talkLead;
+    $("mannerH").textContent = t.mannerH;
+    $("mannerLead").textContent = t.mannerLead;
+    $("cultureH").textContent = t.cultureH;
+    $("cultureLead").textContent = t.cultureLead;
+    $("kitH").textContent = t.kitH;
+    $("kitLead").textContent = t.kitLead;
+    $("proKicker").textContent = t.proKicker;
+    $("proTitle").textContent = t.proTitle;
+    $("proDesc").textContent = t.proDesc;
+    $("proCta").textContent = t.proCta;
+    $("footNote").textContent = t.footNote;
+    $("bigLab").textContent = t.bigLab;
+    $("bigHint").textContent = t.bigHint;
+  }
+
+  /* ================= render: phrases ================= */
+  function renderFilters(){
+    var t = T[S.lang];
+    var cats = [["all", t.all],["food",t.cats.food],["cafe",t.cats.cafe],["shop",t.cats.shop],["move",t.cats.move]];
+    var html = "";
+    for(var i=0;i<cats.length;i++){
+      html += '<button class="fbtn" data-act="filter" data-cat="'+cats[i][0]+'" aria-pressed="'+(S.cat===cats[i][0]?"true":"false")+'">'+esc(cats[i][1])+'</button>';
+    }
+    $("filters").innerHTML = html;
+  }
+
+  function renderPhrases(){
+    var t = T[S.lang];
+    renderFilters();
+    var html = "";
+    for(var i=0;i<PHRASES.length;i++){
+      var p = PHRASES[i];
+      if(S.cat !== "all" && p.cat !== S.cat) continue;
+      html += '<button class="pcard" data-act="big" data-id="'+p.id+'" data-cat="'+p.cat+'" aria-label="'+esc(p.ko)+' — '+esc(t.big)+'">'
+        + '<span class="ko" lang="ko">'+esc(p.ko)+'</span>'
+        + '<span class="ro">'+esc(p.ro)+'</span>'
+        + '<span class="mn'+(S.lang==="ko"?" hint":"")+'">'+esc((S.lang==="ko"&&p.tip)?p.tip:p[S.lang])+'</span>'
+        + '<span class="prow"><span class="cat">'+esc(t.cats[p.cat])+'</span>'
+        + '<span class="bigbtn"><span class="g" aria-hidden="true">⤢</span>'+esc(t.big)+'</span></span>'
+        + '</button>';
+    }
+    $("phrases").innerHTML = html;
+  }
+
+  /* ================= render: quiz ================= */
+  function renderQuiz(){
+    var t = T[S.lang];
+    var q = QUIZ[S.quiz.i];
+    var n = QUIZ.length;
+    var dots = "";
+    for(var d=0; d<n; d++){
+      var cls = "qdot";
+      if(d < S.quiz.i) cls += " on";
+      else if(d === S.quiz.i && !S.quiz.over) cls += " now";
+      dots += '<span class="'+cls+'"></span>';
+    }
+    var html = "";
+
+    if(S.quiz.over){
+      var s = S.quiz.score;
+      var note = (s >= 7) ? t.resHigh : (s >= 4 ? t.resMid : t.resLow);
+      html += '<div class="rescard">'
+        + '<div class="rk">'+esc(t.resultK)+'</div>'
+        + '<div class="rnum">'+s+'<small> / '+n+'</small></div>'
+        + '<p class="rmsg">'+esc(fmt(t.resultMsg,{s:s,n:n}))+'</p>'
+        + '<p class="rnote">'+esc(note)+'</p>'
+        + '</div>'
+        + '<button class="nbtn" data-act="retry">'+esc(t.retry)+'</button>';
+      $("quiz").innerHTML = html;
+      return;
+    }
+
+    var ans = S.quiz.ans;
+    html += '<div class="qcard">'
+      + '<div class="qdots">'+dots+'</div>'
+      + '<div class="qmeta">'+esc(fmt(t.qNo,{i:(S.quiz.i+1), n:n}))+'</div>'
+      + '<div class="qtext">'+esc(q.q[S.lang])+'</div>'
+      + '<div class="ox">'
+      + '  <button class="oxb'+(ans?(q.a==="o"?" ok":(ans==="o"?" no":"")):"")+'" data-act="ans" data-v="o" '+(ans?'aria-disabled="true"':'')+'>'
+      + '    <span class="glyph">O</span><span class="small">'+esc(t.oBtn)+'</span></button>'
+      + '  <button class="oxb'+(ans?(q.a==="x"?" ok":(ans==="x"?" no":"")):"")+'" data-act="ans" data-v="x" '+(ans?'aria-disabled="true"':'')+'>'
+      + '    <span class="glyph">X</span><span class="small">'+esc(t.xBtn)+'</span></button>'
+      + '</div>';
+
+    if(ans){
+      var good = (ans === q.a);
+      html += '<div class="fb '+(good?"good":"bad")+'">'
+        + '<div class="fbt"><span class="mark" aria-hidden="true">'+(good?"✓":"✕")+'</span>'+esc(good?t.correct:t.wrong)+'</div>'
+        + '<div class="fbl">'+esc(t.why)+'</div>'
+        + '<p>'+esc(q.w[S.lang])+'</p>'
+        + '</div>';
+      var isLast = (S.quiz.i === n-1);
+      html += '<button class="nbtn" data-act="'+(isLast?"finish":"next")+'">'+esc(isLast?t.showResult:t.next)+'</button>';
+    }
+    html += '</div>';
+    $("quiz").innerHTML = html;
+  }
+
+  /* ================= render: culture ================= */
+  function motif(id){
+    var A = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+    if(id==="hanbok"){
+      return '<svg viewBox="0 0 64 64" aria-hidden="true"><g '+A+'><circle cx="32" cy="9" r="5"/><path d="M26 16h12l4 11h-6l-1 4h-6l-1-4h-6z"/><path d="M24 31h16l9 25H15z"/></g></svg>';
+    }
+    if(id==="ondol"){
+      return '<svg viewBox="0 0 64 64" aria-hidden="true"><g '+A+'><path d="M7 30 32 9l25 21"/><path d="M14 30v24h36V30"/><path d="M20 46c4-5 8 5 12 0s8 5 12 0"/></g></svg>';
+    }
+    if(id==="kimjang"){
+      return '<svg viewBox="0 0 64 64" aria-hidden="true"><g '+A+'><path d="M21 17h22"/><path d="M24 22c-6 6-8 12-8 18 0 8 8 13 16 13s16-5 16-13c0-6-2-12-8-18"/><path d="M24 36h16"/></g></svg>';
+    }
+    if(id==="hangul"){
+      return '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="47" text-anchor="middle" font-size="42" font-family="Jua, serif" fill="currentColor">가</text></svg>';
+    }
+    if(id==="cvs"){
+      return '<svg viewBox="0 0 64 64" aria-hidden="true"><g '+A+'><path d="M9 25h46l-4-10H13z"/><path d="M12 25v28h40V25"/><path d="M24 53V38h9v15"/><path d="M42 34h5v7h-5z"/></g></svg>';
+    }
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><g '+A+'><path d="M14 27h28v11a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12z"/><path d="M42 31h4a6 6 0 0 1 0 12h-4"/><path d="M23 19c0-4 4-4 4-8"/><path d="M33 19c0-4 4-4 4-8"/><path d="M12 54h32"/></g></svg>';
+  }
+
+  function renderCulture(){
+    var t = T[S.lang];
+    var html = "";
+    for(var i=0;i<CULTURE.length;i++){
+      var c = CULTURE[i];
+      var open = !!S.four[c.id];
+      html += '<article class="ccard" data-cid="'+c.id+'">'
+        + '<span class="motif">'+motif(c.motif)+'</span>'
+        + '<div class="ctop"><h3>'+esc(c.title[S.lang])+'</h3><span class="cko" lang="ko">'+esc(c.title.ko)+'</span></div>'
+        + '<p class="sub">'+esc(c.sub[S.lang])+'</p>'
+        + '<p class="story">'+esc(c.story[S.lang])+'</p>'
+        + '<div class="tags">'+c.tags.map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join("")+'</div>'
+        + '<div class="cbtns">'
+        + '  <button class="cbtn primary" data-act="copy" data-id="'+c.id+'">⧉ '+esc(t.copy)+'</button>'
+        + '  <button class="cbtn" data-act="four" data-id="'+c.id+'" aria-expanded="'+(open?"true":"false")+'">'+esc(open?t.hideFour:t.showFour)+'</button>'
+        + '</div>';
+      if(open){
+        html += '<div class="four">';
+        for(var k=0;k<LANGORDER.length;k++){
+          var lg = LANGORDER[k];
+          html += '<div class="langrow"><div class="ln">'+esc(LANGNAME[lg])+'</div><div class="lt" lang="'+(lg==="zh"?"zh-Hans":lg)+'">'+esc(c.story[lg])+'</div></div>';
+        }
+        html += '</div>';
+      }
+      html += '</article>';
+    }
+    $("culture").innerHTML = html;
+  }
+
+  /* ================= render: checklist ================= */
+  function renderKit(){
+    var t = T[S.lang];
+    var html = "";
+    for(var i=0;i<KIT.length;i++){
+      var g = KIT[i];
+      html += '<div class="kit"><h3><span class="kic" aria-hidden="true">'+g.ic+'</span>'+esc(g.g[S.lang])+'</h3>';
+      for(var j=0;j<g.items.length;j++){
+        var it = g.items[j];
+        var on = !!S.packed[it.id];
+        html += '<button class="krow" data-act="tick" data-id="'+it.id+'" aria-pressed="'+(on?"true":"false")+'">'
+          + '<span class="kbox" aria-hidden="true">✓</span>'
+          + '<span class="ktx">'+esc(it.t[S.lang])
+          + (it.s ? '<span class="ksub">'+esc(it.s[S.lang])+'</span>' : '')
+          + '</span></button>';
+      }
+      html += '</div>';
+    }
+    $("kits").innerHTML = html;
+    var done = doneItems(), total = totalItems();
+    $("pfill").style.width = (total ? Math.round(done/total*100) : 0) + "%";
+    $("ptxt").textContent = fmt(t.packed,{d:done,t:total});
+    renderReset();
+  }
+
+  function renderReset(){
+    var t = T[S.lang];
+    var b = $("rst");
+    b.textContent = S.arm ? t.resetArm : t.reset;
+    if(S.arm){ b.classList.add("armed"); } else { b.classList.remove("armed"); }
+  }
+
+  /* ================= render all ================= */
+  function render(){
+    renderChrome();
+    renderPhrases();
+    renderQuiz();
+    renderCulture();
+    renderKit();
+    var secs = {talk:"sec-talk", manner:"sec-manner", culture:"sec-culture", kit:"sec-kit"};
+    for(var k in secs){
+      if(!secs.hasOwnProperty(k)) continue;
+      $(secs[k]).hidden = (k !== S.tab);
+    }
+  }
+
+  /* ================= toast ================= */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("on");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2000);
+  }
+
+  /* ================= big screen ================= */
+  function openBig(id){
+    var p = null;
+    for(var i=0;i<PHRASES.length;i++){ if(PHRASES[i].id===id) p = PHRASES[i]; }
+    if(!p) return;
+    S.big = id;
+    $("bigKo").textContent = p.ko;
+    $("bigRo").textContent = p.ro;
+    $("bigMn").textContent = (S.lang === "ko" && p.tip) ? p.tip : p[S.lang];
+    $("big").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeBig(){
+    S.big = null;
+    $("big").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  /* ================= copy ================= */
+  function cultureCopyText(c){
+    var lang = S.lang;
+    var head = c.title[lang] + " · " + c.title.ko;
+    return head + "\n\n" + c.story[lang] + "\n\n" + c.tags.join(" ");
+  }
+  function copyText(text){
+    var done = false;
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          toast(T[S.lang].copied);
+        }, function(){
+          fallbackCopy(text);
+        });
+        return;
+      }
+    }catch(e){}
+    fallbackCopy(text);
+  }
+  function fallbackCopy(text){
+    var ok = false;
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(e){ ok = false; }
+    toast(ok ? T[S.lang].copied : T[S.lang].copyFail);
+  }
+
+  /* ================= events ================= */
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-act]");
+    if(!el) return;
+    var act = el.getAttribute("data-act");
+
+    if(act === "lang"){
+      var lg = el.getAttribute("data-lang");
+      if(T[lg]){
+        S.lang = lg;
+        sess(LANG_KEY, lg);
+        render();
+        if(S.big){ openBig(S.big); }
+      }
+      return;
+    }
+    if(act === "tab"){
+      S.tab = el.getAttribute("data-tab");
+      render();
+      var bar = document.querySelector(".tabbar");
+      if(bar){
+        var top = bar.getBoundingClientRect().top + window.pageYOffset - 4;
+        if(window.pageYOffset > top){ window.scrollTo(0, top); }
+      }
+      return;
+    }
+    if(act === "filter"){
+      S.cat = el.getAttribute("data-cat");
+      renderPhrases();
+      return;
+    }
+    if(act === "big"){
+      openBig(el.getAttribute("data-id"));
+      return;
+    }
+    if(act === "bigclose"){
+      closeBig();
+      return;
+    }
+    if(act === "ans"){
+      if(S.quiz.ans !== null) return;
+      var v = el.getAttribute("data-v");
+      var q = QUIZ[S.quiz.i];
+      S.quiz.ans = v;
+      if(v === q.a) S.quiz.score++;
+      renderQuiz();
+      return;
+    }
+    if(act === "next"){
+      if(S.quiz.i < QUIZ.length - 1){
+        S.quiz.i++;
+        S.quiz.ans = null;
+        renderQuiz();
+      }
+      return;
+    }
+    if(act === "finish"){
+      S.quiz.over = true;
+      renderQuiz();
+      return;
+    }
+    if(act === "retry"){
+      S.quiz = {i:0, score:0, ans:null, over:false};
+      renderQuiz();
+      return;
+    }
+    if(act === "four"){
+      var idf = el.getAttribute("data-id");
+      S.four[idf] = !S.four[idf];
+      renderCulture();
+      return;
+    }
+    if(act === "copy"){
+      var idc = el.getAttribute("data-id");
+      var c = null;
+      for(var i=0;i<CULTURE.length;i++){ if(CULTURE[i].id===idc) c = CULTURE[i]; }
+      if(c) copyText(cultureCopyText(c));
+      return;
+    }
+    if(act === "tick"){
+      var idt = el.getAttribute("data-id");
+      S.packed[idt] = !S.packed[idt];
+      store(PACK_KEY + idt, S.packed[idt] ? "1" : null);
+      renderKit();
+      return;
+    }
+    if(act === "reset"){
+      if(!S.arm){
+        S.arm = true;
+        renderReset();
+        if(S.armTimer) clearTimeout(S.armTimer);
+        S.armTimer = setTimeout(function(){ S.arm = false; renderReset(); }, 4000);
+        return;
+      }
+      S.arm = false;
+      if(S.armTimer) clearTimeout(S.armTimer);
+      for(var k in S.packed){
+        if(!S.packed.hasOwnProperty(k)) continue;
+        S.packed[k] = false;
+        store(PACK_KEY + k, null);
+      }
+      renderKit();
+      return;
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !$("big").hidden){ closeBig(); }
+  });
+
+  /* ================= start ================= */
+  render();
+})();
+</script>
+</body>
+</html>
