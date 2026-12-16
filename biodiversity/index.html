@@ -179,6 +179,7 @@
     background-size:11px 11px;opacity:.5;
   }
   .cframe svg{width:100%;height:100%;display:block;position:relative;z-index:1}
+  .cframe img.ph{width:100%;height:100%;display:block;position:relative;z-index:1;object-fit:cover}
   .cname{
     font-family:var(--serif);font-weight:700;font-size:15.5px;letter-spacing:-.02em;
     margin:8px 0 1px;line-height:1.2;
@@ -286,6 +287,7 @@
     padding:6px;display:grid;place-items:center;
   }
   .cp-art svg{width:100%;height:auto;max-height:190px;display:block}
+  .cp-art img.ph{width:100%;height:auto;display:block;border-radius:5px}
   .cp-body{position:relative;z-index:1;padding:12px 4px 0;text-align:center}
   .cp-name{
     font-family:var(--serif);font-weight:700;font-size:25px;letter-spacing:-.03em;
@@ -414,6 +416,7 @@
   }
   .result .rk{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--ink3)}
   .result .rart{width:190px;max-width:72%;margin:8px auto 2px}
+  .result .rart img.ph{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
   .result h3{font-family:var(--serif);font-size:24px;margin:2px 0 3px;letter-spacing:-.03em}
   .result .rsci{font-family:var(--latin);font-style:italic;font-size:11px;color:var(--ink3)}
   .result .rper{font-size:13px;line-height:1.75;color:var(--ink2);margin:11px 6px 0}
@@ -462,6 +465,15 @@
   .flink small{display:block;font-family:var(--mono);font-size:9px;color:var(--ink3);margin-top:2px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .flink .ar{color:var(--ink3);font-size:12px}
+  .photolist{border:1px solid var(--line);border-radius:10px;background:var(--paper2);padding:9px 11px;margin:0 0 12px}
+  .photolist summary{font-size:11px;font-weight:700;color:var(--ink2);cursor:pointer;list-style:none}
+  .photolist summary::-webkit-details-marker{display:none}
+  .photolist summary::before{content:"▸ ";color:var(--ink3)}
+  .photolist[open] summary::before{content:"▾ "}
+  .photolist ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+  .photolist li{font-size:9.5px;line-height:1.55;color:var(--ink3);word-break:break-word}
+  .photolist li b{color:var(--ink2);font-weight:700}
+  .photolist li a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
   .src{font-size:10.5px;line-height:1.7;color:var(--ink3);margin:0 0 12px}
   .src a{color:var(--ink2)}
   .copy-line{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink3);text-align:center;margin:0 0 4px}
@@ -497,6 +509,9 @@
     background:linear-gradient(180deg,var(--paper2),var(--paper3));padding:6px;
   }
   .sheet-art svg{width:100%;height:auto;display:block}
+  .sheet-art img.ph{width:100%;height:auto;display:block;border-radius:8px}
+  .photo-credit{font-family:var(--mono);font-size:8.5px;letter-spacing:.02em;color:var(--ink3);line-height:1.6;margin:7px 2px 0}
+  .photo-credit a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
   .dlist{margin:10px 0 0;display:grid;gap:10px}
   .ditem{display:grid;gap:2px}
   .ditem dt{
@@ -511,6 +526,7 @@
     padding:6px;cursor:pointer;text-align:center;
   }
   .pick svg{width:100%;height:auto;display:block}
+  .pick img.ph{width:100%;height:auto;display:block;border-radius:5px}
   .pick b{display:block;font-size:10.5px;margin-top:3px;font-weight:700;letter-spacing:-.02em}
   .pick.on{border-color:var(--moss);box-shadow:0 0 0 2px var(--moss-soft)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -561,7 +577,7 @@
     <div class="grid" id="grid"></div>
 
     <div class="guide-note">
-      <b>읽는 법</b> · <span style="color:var(--clay);font-weight:700">I급</span>은 개체수가 크게 줄어 멸종위기에 처한 종, <span style="color:var(--ochre);font-weight:700">II급</span>은 지금의 위협이 이어지면 곧 위기에 처할 종, <span style="color:var(--moss);font-weight:700">핵심종</span>은 법적 지정과 별개로 생태계를 떠받치는 종입니다. 등급과 서식지 정보는 환경부·국립생태원 자료를 참고했어요. 더 자세한 생물 정보는 <a href="https://www.kbr.go.kr/" target="_blank" rel="noopener">국가생물다양성 정보공유체계</a>에서 확인할 수 있습니다.
+      <b>읽는 법</b> · <span style="color:var(--clay);font-weight:700">I급</span>은 개체수가 크게 줄어 멸종위기에 처한 종, <span style="color:var(--ochre);font-weight:700">II급</span>은 지금의 위협이 이어지면 곧 위기에 처할 종, <span style="color:var(--moss);font-weight:700">핵심종</span>은 법적 지정과 별개로 생태계를 떠받치는 종입니다. 등급과 서식지 정보는 환경부·국립생태원 자료를 참고했어요. 사진은 위키미디어 커먼즈의 공개 라이선스(CC BY·CC BY-SA·KOGL 제1유형) 사진 15장을 쓰고, 카드마다 찍은 사람과 라이선스를 적었습니다. 더 자세한 생물 정보는 <a href="https://www.kbr.go.kr/" target="_blank" rel="noopener">국가생물다양성 정보공유체계</a>에서 확인할 수 있습니다.
     </div>
     <div style="height:6px"></div>
   </section>
@@ -707,6 +723,11 @@
     </div>
     <p class="src">생물 등급·서식지 정보는 환경부 「야생생물 보호 및 관리에 관한 법률 시행규칙」 별표1(2022.12.9. 개정, 282종)과 국립생태원·국립생물자원관·국가유산청 자료를 참고해 정리했습니다. 현장에서는 관찰만 하고, 잡거나 옮기지 않습니다.</p>
     <p class="src">자료 · <a href="https://www.nie.re.kr/" target="_blank" rel="noopener">국립생태원</a> · <a href="https://www.kbr.go.kr/" target="_blank" rel="noopener">국가생물다양성 정보공유체계</a> · <a href="https://www.khs.go.kr/" target="_blank" rel="noopener">국가유산청</a></p>
+    <details class="photolist" id="photocredits">
+      <summary>사진 출처 · 위키미디어 커먼즈 15장 (저작자 · 라이선스)</summary>
+      <ul></ul>
+      <p class="src" style="margin:8px 0 0;font-size:9px">CC BY-SA 사진은 원본과 같은 조건(저작자 표시·동일조건변경하락)으로 써 주세요. 한국꼬마잠자리 사진은 2020년 분리 전 같은 종으로 보던 Nannophya pygmaea를 찍은 것입니다.</p>
+    </details>
     <p class="copy-line">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</p>
   </footer>
 </div>
@@ -888,6 +909,43 @@
   ];
   const BY_ID = {}; S.forEach(function(s){ BY_ID[s.id]=s; });
 
+  /* ─────────── photos (Wikimedia Commons, open licences) ─────────── */
+  const PHOTO = {
+    otter:{a:"서문홍 / 국립생물자원관", l:"KOGL 제1유형", f:"Wild Otter in South Korea.jpeg", u:"https://commons.wikimedia.org/wiki/File:Wild_Otter_in_South_Korea.jpeg"},
+    spoonbill:{a:"Cp9asngf", l:"CC BY-SA 3.0", f:"Black faced spoonbill at Niigata.JPG", u:"https://commons.wikimedia.org/wiki/File:Black_faced_spoonbill_at_Niigata.JPG"},
+    bear:{a:"ThomasMelle", l:"CC BY 3.0", f:"Ursus thibetanus ussuricus.JPG", u:"https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_ussuricus.JPG"},
+    leopard:{a:"Derek Ramsey (Ram-Man)", l:"CC BY-SA 2.5", f:"Amur Leopard Panthera pardus orientalis Facing Forward 1761px.jpg", u:"https://commons.wikimedia.org/wiki/File:Amur_Leopard_Panthera_pardus_orientalis_Facing_Forward_1761px.jpg"},
+    goral:{a:"YoungJun Kim", l:"CC BY-SA 4.0", f:"Adult male amur goral standing on rock at National Institute of Ecology, Korea.jpg", u:"https://commons.wikimedia.org/wiki/File:Adult_male_amur_goral_standing_on_rock_at_National_Institute_of_Ecology,_Korea.jpg"},
+    marten:{a:"Rushenb", l:"CC BY 3.0", f:"Martes flavigula, yellow-throated marten.jpg", u:"https://commons.wikimedia.org/wiki/File:Martes_flavigula,_yellow-throated_marten.jpg"},
+    porpoise:{a:"ori2uru", l:"CC BY 2.0", f:"Neophocaena phocaenoides -Miyajima Aquarium -Japan-8a.jpg", u:"https://commons.wikimedia.org/wiki/File:Neophocaena_phocaenoides_-Miyajima_Aquarium_-Japan-8a.jpg"},
+    owl:{a:"Rhododendrites", l:"CC BY-SA 4.0", f:"Eurasian eagle-owl (44088).jpg", u:"https://commons.wikimedia.org/wiki/File:Eurasian_eagle-owl_(44088).jpg"},
+    turtle:{a:"Kim, Hyun-tae", l:"CC BY 4.0", f:"Mauremys reevesii 4271553.jpg", u:"https://commons.wikimedia.org/wiki/File:Mauremys_reevesii_4271553.jpg"},
+    goldenfrog:{a:"국립생태원 National Institute of Ecology", l:"KOGL 제1유형", f:"Pelophylax chosenicus (cropped) 2.jpg", u:"https://commons.wikimedia.org/wiki/File:Pelophylax_chosenicus_(cropped)_2.jpg"},
+    microhyla:{a:"국립생태원 National Institute of Ecology", l:"KOGL 제1유형", f:"Kaloula borealis.jpg", u:"https://commons.wikimedia.org/wiki/File:Kaloula_borealis.jpg"},
+    toad:{a:"Zinogre", l:"CC BY-SA 4.0", f:"Bufo gargarizans 160435665.jpg", u:"https://commons.wikimedia.org/wiki/File:Bufo_gargarizans_160435665.jpg"},
+    salamander:{a:"Kim, Hyun-tae", l:"CC BY 4.0", f:"Hynobius leechii 31958247.jpg", u:"https://commons.wikimedia.org/wiki/File:Hynobius_leechii_31958247.jpg"},
+    bee:{a:"星外之神", l:"CC BY-SA 4.0", f:"Apis cerana in Beijing's Haidian Park.jpg", u:"https://commons.wikimedia.org/wiki/File:Apis_caerana_in_Beijing%27s_Haidian_Park.jpg"},
+    dragonfly:{a:"Alpsdake", l:"CC BY-SA 3.0", f:"Nannophya pygmaea.JPG", u:"https://commons.wikimedia.org/wiki/File:Nannophya_pygmaea.JPG"}
+  };
+  function photoSrc(id){ return 'images/'+id+'.jpg'; }
+  function phImg(id, cls){
+    var s = BY_ID[id];
+    return '<img class="ph'+(cls?' '+cls:'')+'" src="'+photoSrc(id)+'" width="480" height="360" decoding="async"'+
+      ' alt="'+(s?esc(s.ko):'')+' 실제 사진">';
+  }
+  function photoCredit(id){
+    var p = PHOTO[id]; if(!p) return '';
+    return '<div class="photo-credit">사진 · '+esc(p.a)+' · '+esc(p.l)+' · <a href="'+p.u+'" target="_blank" rel="noopener">Wikimedia Commons</a></div>';
+  }
+  function loadPhoto(id){
+    return new Promise(function(res, rej){
+      var im = new Image();
+      im.onload = function(){ if(im.naturalWidth>0) res(im); else rej(new Error('empty photo')); };
+      im.onerror = function(){ rej(new Error('photo load fail')); };
+      im.src = photoSrc(id);
+    });
+  }
+
   const GRADELABEL = {I:'멸종위기 I급', II:'멸종위기 II급', K:'핵심종'};
   const GRADECLS = {I:'g1', II:'g2', K:'gk'};
 
@@ -952,7 +1010,7 @@
     $('#grid').innerHTML = list.map(function(s){
       return '<button class="card" data-id="'+s.id+'" aria-label="'+esc(s.ko)+' 상세 보기">'+
         '<div class="plate"><span>PLATE '+(S.indexOf(s)+1<10?'0':'')+(S.indexOf(s)+1)+'</span><i></i></div>'+
-        '<div class="cframe">'+artSVG(s.id)+'</div>'+
+        '<div class="cframe">'+phImg(s.id)+'</div>'+
         '<div class="cname">'+esc(s.ko)+'</div>'+
         '<div class="csci">'+esc(s.sci)+'</div>'+
         '<div class="tags"><span class="tag '+GRADECLS[s.grade]+'">'+GRADELABEL[s.grade]+'</span>'+
@@ -992,7 +1050,7 @@
           '<div class="tags" style="margin-top:8px"><span class="tag '+GRADECLS[s.grade]+'">'+GRADELABEL[s.grade]+'</span>'+
           (s.cm?'<span class="tag gn">천연기념물</span>':'')+'</div>'+
         '</div><button class="xbtn" type="button" aria-label="닫기" data-close>✕</button></div>'+
-        '<div class="sheet-art">'+artSVG(s.id)+'</div>'+
+        '<div class="sheet-art">'+phImg(s.id)+'</div>'+photoCredit(s.id)+
         '<dl class="dlist">'+
           '<div class="ditem"><dt>서식지</dt><dd>'+esc(s.hab)+'</dd></div>'+
           '<div class="ditem"><dt>생태적 역할</dt><dd>'+esc(s.role)+'</dd></div>'+
@@ -1010,7 +1068,7 @@
         '<div class="sci">그림과 이름이 함께 실립니다</div></div>'+
         '<button class="xbtn" type="button" aria-label="닫기" data-close>✕</button></div>'+
         '<div class="picklist">'+ S.map(function(x){
-          return '<button class="pick" type="button" data-pick="'+x.id+'">'+artSVG(x.id)+'<b>'+esc(x.ko)+'</b></button>';
+          return '<button class="pick" type="button" data-pick="'+x.id+'">'+phImg(x.id)+'<b>'+esc(x.ko)+'</b></button>';
         }).join('') +'</div>'+
         '<div class="sheet-actions"><button class="btn ghost block" type="button" data-close>닫기</button></div>';
     }
@@ -1089,7 +1147,7 @@
     var d = currentInput();
     var s = d.sp ? BY_ID[d.sp] : null;
     els.cpDate.textContent = fmtDate(d.date);
-    els.cpArt.innerHTML = s ? artSVG(s.id) : (ART_SVG_PLACEHOLDER());
+    els.cpArt.innerHTML = s ? phImg(s.id) : (ART_SVG_PLACEHOLDER());
     els.cpName.textContent = d.name;
     els.cpSci.textContent = s ? s.sci : '관찰 기록 · Field observation';
     els.cpPlace.textContent = d.place;
@@ -1298,9 +1356,13 @@
     for(var gx=pad+20; gx<W-pad-10; gx+=22){ for(var gy=panelY+20; gy<panelY+panelH-10; gy+=22){ ctx.fillRect(gx,gy,1.6,1.6); } }
     ctx.restore();
 
-    function drawStamp(){
+    function drawStamp(onPhoto){
       ctx.save();
       ctx.translate(W-pad-86, panelY+panelH-84); ctx.rotate(-0.14);
+      if(onPhoto){
+        ctx.beginPath(); ctx.arc(0,0,56,0,Math.PI*2);
+        ctx.fillStyle = 'rgba(248,243,231,.88)'; ctx.fill();
+      }
       ctx.strokeStyle = 'rgba(164,81,59,.5)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(0,0,52,0,Math.PI*2); ctx.stroke();
       ctx.lineWidth = 1;
@@ -1398,7 +1460,17 @@
       cb(cv);
     }
 
-    try{
+    function drawPhotoCover(im){
+      // photo fills the art panel (cover crop, small inner margin)
+      var m = 8, px = pad + m, py = panelY + m, pw = innerW - m*2, ph = panelH - m*2;
+      var sc = Math.max(pw / im.width, ph / im.height);
+      var dw = im.width * sc, dh = im.height * sc;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+      ctx.drawImage(im, px + (pw - dw)/2, py + (ph - dh)/2, dw, dh);
+      ctx.restore();
+    }
+    function drawArtSVG(){
       var artMarkup = d.sp ? artSVG(d.sp) : ART_SVG_PLACEHOLDER();
       artMarkup = artMarkup.replace(/class="body"/g,'fill="#24301F"').replace(/class="soft"/g,'fill="#9CB292"')
         .replace(/class="acc"/g,'fill="#C08535"').replace(/class="light"/g,'fill="#FBF7EC"')
@@ -1410,15 +1482,19 @@
         .replace(/fill="var\(--moss\)"/g,'fill="#4F7A57"').replace(/stroke="var\(--ochre\)"/g,'stroke="#C08535"')
         .replace(/fill="var\(--paper2\)"/g,'fill="#FBF7EC"');
       loadSVGImage(artMarkup, 700, 490).then(function(im){
-        // fit art in panel
         var aw = 690, ah = aw*140/200;
         ctx.drawImage(im, W/2-aw/2, panelY + (panelH-ah)/2, aw, ah);
-        drawStamp();
-        afterArt();
-      }).catch(function(){
-        afterArt();
-      });
-    }catch(e){ afterArt(); }
+        finish();
+      }).catch(function(){ finish(); });
+    }
+    var finished = false;
+    function finish(onPhoto){ if(finished) return; finished = true; drawStamp(onPhoto); afterArt(); }
+    try{
+      if(d.sp && PHOTO[d.sp]){
+        loadPhoto(d.sp).then(function(im){ drawPhotoCover(im); finish(true); })
+          .catch(function(){ drawArtSVG(); });
+      } else { drawArtSVG(); }
+    }catch(e){ finish(); }
   }
 
   $('#btn-img').addEventListener('click', function(){
@@ -1606,7 +1682,7 @@
     lsSet('guardian', best);
     $('#guard').innerHTML =
       '<div class="result"><div class="rk">YOUR GUARDIAN SPECIES</div>'+
-      '<div class="rart">'+artSVG(s.id)+'</div>'+
+      '<div class="rart">'+phImg(s.id)+'</div>'+
       '<h3>'+esc(s.ko)+'</h3>'+
       '<div class="rsci">'+esc(s.sci)+' · '+GRADELABEL[s.grade]+'</div>'+
       '<p class="rper">'+esc(s.per)+'</p>'+
@@ -1631,6 +1707,15 @@
     $('#gagain').addEventListener('click', function(){ guard={i:0,picked:[]}; renderGuard(); });
   }
   renderGuard();
+
+  /* ─────────── photo credits list ─────────── */
+  (function renderPhotoCredits(){
+    var ul = $('#photocredits ul'); if(!ul) return;
+    ul.innerHTML = S.map(function(s){
+      var p = PHOTO[s.id]; if(!p) return '';
+      return '<li><b>'+esc(s.ko)+'</b> · '+esc(p.a)+' · '+esc(p.l)+' · <a href="'+p.u+'" target="_blank" rel="noopener">'+esc(p.f)+'</a></li>';
+    }).join('');
+  })();
 
   /* ─────────── misc ─────────── */
   // keep the last quiz best visible when returning to the tab
