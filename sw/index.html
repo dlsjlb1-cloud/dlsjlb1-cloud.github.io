@@ -295,18 +295,64 @@
 
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
 
+  /* ---------- PRO strip / templates / modal ---------- */
+  .pstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--tan);border-radius:13px;padding:11px 13px;box-shadow:var(--shadow)}
+  .pstrip.on{border-left-color:var(--teal);background:linear-gradient(90deg,var(--teal-l),var(--paper) 65%)}
+  .pstrip .pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1 1 220px}
+  .pbadge{display:inline-flex;align-items:center;gap:5px;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:var(--tan-l);color:var(--tan);border:1px solid var(--tan);white-space:nowrap}
+  .pstrip.on .pbadge{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal)}
+  .pstrip .pm{font-size:12px;color:var(--ink2);font-weight:600;line-height:1.5}
+  .pstrip .pm b{font-family:var(--fm);font-weight:700}
+  .tplbox{margin-top:16px;background:var(--paper2);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+  .tplhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .tplhead b{font-size:12.5px;font-weight:800;color:var(--ink2)}
+  .tplhead span{font-family:var(--fm);font-size:10.5px;color:var(--ink3);font-weight:700}
+  .tplgrid{display:grid;gap:7px;margin-top:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (min-width:760px){ .tplgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .tpl{position:relative;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 10px;min-height:56px;min-width:0;transition:border-color .15s,background-color .15s}
+  .tpl b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .tpl small{display:block;margin-top:3px;font-size:10.8px;line-height:1.45;color:var(--ink3);font-weight:600}
+  .tpl .tl{display:inline-block;margin-top:5px;font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:.05em;padding:2px 5px;border-radius:5px;background:var(--teal-l);color:var(--teal-d)}
+  .tpl .tl.pro{background:var(--tan-l);color:var(--tan)}
+  .tpl[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-l);box-shadow:0 0 0 2px var(--teal-glow)}
+  .tpl.locked{opacity:.82}
+  .tpl.locked b{color:var(--ink2)}
+  .toolgrid{display:grid;gap:9px;margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:560px){ .toolgrid{grid-template-columns:1fr} }
+  .toolgrid .btn{justify-content:flex-start;text-align:left;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 13px;line-height:1.35}
+  .toolgrid .btn small{display:block;font-size:10.5px;font-weight:600;color:var(--ink3);margin-top:2px}
+  .pmodal[hidden]{display:none !important}
+  .pmodal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+  @media (min-width:600px){ .pmodal{align-items:center;padding:20px} }
+  .pmodal-back{position:absolute;inset:0;background:rgba(20,24,19,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .pmodal-card{position:relative;z-index:1;width:100%;max-width:440px;max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+  @media (min-width:600px){ .pmodal-card{border-radius:20px;padding:24px 22px 22px} }
+  .pmodal-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);color:var(--ink3);font-size:14px}
+  .pmodal-x:hover{color:var(--ink);border-color:var(--teal)}
+  .pmodal-k{display:inline-flex;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:4px 9px;border-radius:999px;background:var(--teal);color:#FCF9F0}
+  .pmodal-card h3{margin:10px 0 0;font-family:var(--fd);font-size:20px;font-weight:700;letter-spacing:-.03em}
+  .pmodal-desc{margin-top:7px;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+  .pmodal-list{margin:12px 0 0;padding:11px 12px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);font-size:12px;line-height:1.75;color:var(--ink2)}
+  .pmodal-list li{display:flex;gap:7px}
+  .pmodal-list li::before{content:"✓";color:var(--teal-d);font-weight:800;flex:none}
+  .pform{margin-top:14px;display:grid;gap:8px}
+  .pform input{width:100%;background:var(--paper2);border:1px solid var(--line);border-radius:11px;padding:12px 13px;font-size:14px;font-weight:700;letter-spacing:.03em;font-family:var(--fm);text-transform:uppercase;color:var(--ink)}
+  .pform input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-glow)}
+  .perr{font-size:12px;font-weight:700;color:var(--stamp)}
+  .pbuy{margin-top:11px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+  .pbuy a{color:var(--teal-d);font-weight:700}
+  .poff{margin-top:10px;font-size:11.5px;color:var(--ink3);text-decoration:underline}
+  body.modal-open{overflow:hidden}
+
   /* ---------- print ---------- */
+  #printRoot{display:none}
   @media print{
     body{background:#fff !important;color:#000 !important;padding:0 !important}
-    .top,.tabs,.privacy,.genform,.saved,.pro,footer,.dock,.toast,.filters,#sec2,#sec3{display:none !important}
-    #sec1 .fhead{display:none !important}
-    .file{background:#fff !important;border:0;box-shadow:none;padding:0;margin:0}
-    .file::before{display:none !important}
-    .s1{display:block !important;margin:0}
-    .paperwrap{position:static !important}
-    .paper{background:#fff !important;border:0;box-shadow:none;padding:0;margin:0;border-radius:0}
-    .clip,.stamp,.pbar{display:none !important}
-    .draft{font-size:11pt;line-height:1.75}
+    body > *:not(#printRoot){display:none !important}
+    #printRoot{display:block !important;color:#000;font-family:var(--f);padding:0 4mm}
+    #printRoot h1{font-family:var(--fd);font-size:17pt;margin:0 0 10pt}
+    #printRoot .pr-doc{white-space:pre-wrap;font-size:10.5pt;line-height:1.75;page-break-after:always}
+    #printRoot .pr-doc:last-child{page-break-after:auto}
   }
 </style>
 </head>
@@ -330,6 +376,11 @@
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z" stroke-linejoin="round"/><path d="M9.2 12.2l2 2 3.6-3.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <p><b>개인정보는 입력하지 마세요</b>성명·주민번호·연락처·주소 등 개인을 알아볼 수 있는 정보는 넣지 마세요. 대상자는 ‘A어르신’, ‘3호 가구’처럼 가명·별칭으로 적습니다. 이 화면에서 만든 기록은 <strong>이 브라우저에만</strong> 저장되고 어디로도 전송되지 않습니다.</p>
     </div>
+
+    <div class="pstrip" id="proStrip" aria-label="PRO 이용 상태">
+      <div class="pt"><span class="pbadge" id="proBadge">무료 체험 중</span><span class="pm" id="proMsg">기본 서식 <b>2종</b> 무료 · 고급 서식·내보내기·백업은 PRO</span></div>
+      <button class="btn primary sm" type="button" id="btnPro">PRO 코드 입력</button>
+    </div>
   </header>
 </div>
 
@@ -351,6 +402,11 @@
           <span>유형·욕구·관찰을 고르면 기록 문장이 바로 조립됩니다. 복사해서 기관 양식에 붙여 넣으세요.</span>
         </h2>
         <span class="tagpill">30초 조립</span>
+      </div>
+
+      <div class="tplbox" id="tplBox" aria-label="서식 선택">
+        <div class="tplhead"><b>서식 선택</b><span>무료 2종 · PRO 4종</span></div>
+        <div class="tplgrid" id="tplGrid"></div>
       </div>
 
       <div class="s1">
@@ -416,6 +472,7 @@
             <div class="pbar" id="draftBar" hidden>
               <button class="btn primary sm" id="btnCopy" type="button"><span class="ic">⧉</span> 초안 복사</button>
               <button class="btn sm" id="btnSave" type="button"><span class="ic">＋</span> 저장</button>
+              <button class="btn sm" id="btnDownload" type="button"><span class="ic">⤓</span> 파일 저장</button>
               <button class="btn sm ghost" id="btnPrint" type="button"><span class="ic">🖨</span> 인쇄</button>
               <span class="saveflash" id="saveFlash" hidden>저장했어요</span>
             </div>
@@ -478,20 +535,38 @@
     </div>
   </section>
 
+  <!-- ================= PRO TOOLS ================= -->
+  <div class="file" data-tab="TOOL · PRO" id="proTools">
+    <div class="fhead">
+      <h2>PRO 도구 — 내보내기 · 백업
+        <span>파일 내보내기와 저장한 초안 일괄 내보내기·일괄 인쇄, 데이터 백업·복원은 PRO 기능이에요.</span>
+      </h2>
+      <span class="tagpill">PRO</span>
+    </div>
+    <div class="toolgrid">
+      <button class="btn" type="button" id="btnBulkExport">📄 저장한 초안 일괄 내보내기<small>저장한 초안 + 체크리스트 현황을 한 파일로</small></button>
+      <button class="btn" type="button" id="btnBulkPrint">🖨 일괄 인쇄 (저장 초안 전체)<small>제출·보관용 인쇄 / PDF</small></button>
+      <button class="btn" type="button" id="btnBackup">💾 데이터 JSON 백업<small>서식·저장 초안·체크리스트 전체</small></button>
+      <button class="btn" type="button" id="btnRestore">📂 JSON 백업 복원</button>
+      <input type="file" id="fileRestore" accept="application/json,.json" hidden>
+    </div>
+    <p class="hint">무료 체험에서는 버튼을 누르면 PRO 안내가 뜹니다. PRO 코드를 입력하면 모두 열립니다.</p>
+  </div>
+
   <!-- ================= PRO ================= -->
   <div class="pro">
     <span class="badge">FREE → PRO</span>
-    <h2>지금은 무료로, 기관 단위로는 PRO로</h2>
-    <p>이 도구는 계속 무료로 쓸 수 있습니다. 팀·기관 단위로 쓰실 때 필요한 것만 골라 담은 PRO를 준비하고 있어요.</p>
+    <h2>무료 체험 2종, PRO로 서식 6종 전체 열기</h2>
+    <p>무료 체험에서는 기본 상담 서식 2종을 쓸 수 있어요. PRO 코드를 입력하면 고급 서식 4종과 파일 내보내기·일괄 인쇄·데이터 백업이 모두 열립니다.</p>
     <ul>
-      <li><span class="ck" aria-hidden="true"></span><span>기관 양식에 맞춘 일지·결과보고·만족도 서식 패키지</span></li>
-      <li><span class="ck" aria-hidden="true"></span><span>우리 기관 용어·사업명으로 바꾼 맞춤 문장 세트</span></li>
-      <li><span class="ck" aria-hidden="true"></span><span>참석자 명단·안내 문자·공고문 초안 자동 작성</span></li>
-      <li><span class="ck" aria-hidden="true"></span><span>사례관리 점검 주기·서류 마감 알림</span></li>
+      <li><span class="ck" aria-hidden="true"></span><span>고급 서식 4종 — 사례관리 계획서 · 종결 보고서 · 위기개입 기록지 · 프로그램 결과보고</span></li>
+      <li><span class="ck" aria-hidden="true"></span><span>파일 내보내기(TXT) · 인쇄 / PDF</span></li>
+      <li><span class="ck" aria-hidden="true"></span><span>저장한 초안 일괄 내보내기 · 일괄 인쇄</span></li>
+      <li><span class="ck" aria-hidden="true"></span><span>데이터 JSON 백업 · 복원</span></li>
     </ul>
     <div class="btnrow">
-      <a class="btn primary sm" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">PRO 문의 · 블로그</a>
-      <a class="btn ghost sm" href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">스레드로 문의</a>
+      <button class="btn primary sm" type="button" id="btnPro2">PRO 코드 입력</button>
+      <a class="btn ghost sm" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">PRO 코드 구매 문의 · 블로그</a>
     </div>
     <p class="foot">필요한 서식이 있다면 알려 주세요. 실제 현장에서 쓰는 양식부터 맞춰 드립니다.</p>
   </div>
@@ -513,6 +588,30 @@
   <a class="hot" href="tel:129"><span class="n">☎ 129</span> 긴급복지 상담</a>
   <a href="#sec3">긴급 연계 색인</a>
 </div>
+
+<div class="pmodal" id="proModal" hidden role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+  <div class="pmodal-back" data-proclose="1"></div>
+  <div class="pmodal-card">
+    <button class="pmodal-x" type="button" data-proclose="1" aria-label="닫기">✕</button>
+    <span class="pmodal-k">WINSOME PRO</span>
+    <h3 id="proModalTitle">PRO 코드 입력</h3>
+    <p class="pmodal-desc" id="proModalDesc">PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.</p>
+    <ul class="pmodal-list">
+      <li>고급 서식 4종 무제한 사용 (사례관리 계획서 · 종결 보고서 · 위기개입 기록지 · 프로그램 결과보고)</li>
+      <li>파일 내보내기(TXT) · 인쇄 / PDF</li>
+      <li>저장한 초안 일괄 내보내기 · 일괄 인쇄</li>
+      <li>데이터 JSON 백업 · 복원</li>
+    </ul>
+    <form class="pform" id="proForm" autocomplete="off">
+      <input id="proInput" type="text" placeholder="PRO 코드 입력 (예: WINSOME-SW-PRO)" aria-label="PRO 코드" spellcheck="false">
+      <p class="perr" id="proErr" hidden></p>
+      <button class="btn primary wide" type="submit" id="proSubmit">PRO 활성화</button>
+    </form>
+    <p class="pbuy">아직 코드가 없나요? <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 PRO 구매 문의 ↗</a></p>
+    <button class="poff" type="button" id="proOff" hidden>이 기기에서 PRO 해제</button>
+  </div>
+</div>
+<div id="printRoot"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -636,6 +735,20 @@
     { id: 'next',     label: '다음 상담 예약',   line: '다음 상담 일정을 정하고 재방문하기로 함.' }
   ];
 
+  var TPL = [
+    { id: 'visit',  name: '방문상담 일지', desc: '유형·욕구·관찰을 골라 상담 기록 문장을 조립', pro: false },
+    { id: 'phone',  name: '전화·내방 상담 메모', desc: '짧게 주고받은 상담 내용을 간단 메모로 정리', pro: false },
+    { id: 'plan',   name: '사례관리 계획서', desc: '욕구·목표·지원계획을 묶은 사례관리 계획 초안', pro: true },
+    { id: 'close',  name: '종결 보고서', desc: '지원 경과·종결 사유·사후 계획을 보고서로', pro: true },
+    { id: 'crisis', name: '위기개입 기록지', desc: '위기 상황·즉시 조치·연계 내용 정리', pro: true },
+    { id: 'report', name: '프로그램 결과보고', desc: '진행 개요·성과·개선점을 결과보고 형식으로', pro: true }
+  ];
+  function tplById(id){
+    for(var i = 0; i < TPL.length; i++){ if(TPL[i].id === id) return TPL[i]; }
+    return TPL[0];
+  }
+  function isTplFree(id){ return !tplById(id).pro; }
+
   var form = LS.get('sw.form.v1', null) || {};
   var state = {
     date: form.date || isoToday(),
@@ -646,6 +759,7 @@
     obs: new Set(form.obs || []),
     plan: new Set(form.plan || []),
     memo: form.memo || '',
+    tpl: (function(){ var t = LS.get('sw.tpl.v1', 'visit'); return tplById(t).id === t ? t : 'visit'; })(),
     generated: false
   };
   function persistForm(){
@@ -655,6 +769,125 @@
       memo: state.memo
     });
   }
+
+  /* ---------------- PRO 잠금 해제 ---------------- */
+  var PRO_KEY = 'sw.pro.v1';
+  var PRO_CODES = ['WINSOME-SHUTTLE-PRO', 'WINSOME-SW-PRO', 'WINSOME-CARE-PRO', 'WINSOME-ALL-2026'];
+  var proState = { active: false, code: '' };
+  function normPro(v){ return String(v == null ? '' : v).trim().toUpperCase(); }
+  function validPro(v){ return PRO_CODES.indexOf(normPro(v)) >= 0; }
+  function isPro(){ return proState.active; }
+  function loadPro(){
+    try{
+      var c = localStorage.getItem(PRO_KEY);
+      if(c && validPro(c)){ proState.active = true; proState.code = normPro(c); }
+    }catch(e){}
+    if(!proState.active && state.tpl && tplById(state.tpl).pro){
+      state.tpl = 'visit';
+      LS.set('sw.tpl.v1', 'visit');
+    }
+  }
+  function syncProUI(){
+    var strip = $('#proStrip'), badge = $('#proBadge'), msg = $('#proMsg'), btn = $('#btnPro'), off = $('#proOff');
+    if(!strip) return;
+    strip.classList.toggle('on', proState.active);
+    if(proState.active){
+      badge.textContent = 'PRO 활성화';
+      msg.innerHTML = '모든 기능이 열려 있어요 · <b>서식 6종</b> · 내보내기 · 인쇄 · 백업·복원';
+      btn.textContent = 'PRO 관리';
+      if(off) off.hidden = false;
+    }else{
+      badge.textContent = '무료 체험 중';
+      msg.innerHTML = '기본 서식 <b>2종</b> 무료 · 고급 서식 4종·내보내기·백업은 PRO';
+      btn.textContent = 'PRO 코드 입력';
+      if(off) off.hidden = true;
+    }
+  }
+  function refreshAfterProChange(){
+    syncProUI();
+    renderTpl();
+    if(state.generated) renderDraft();
+  }
+  function savePro(code){
+    proState.active = true;
+    proState.code = normPro(code);
+    try{ localStorage.setItem(PRO_KEY, proState.code); }catch(e){}
+    refreshAfterProChange();
+  }
+  function clearPro(){
+    proState.active = false;
+    proState.code = '';
+    try{ localStorage.removeItem(PRO_KEY); }catch(e){}
+    if(state.tpl && tplById(state.tpl).pro){ state.tpl = 'visit'; LS.set('sw.tpl.v1', 'visit'); }
+    refreshAfterProChange();
+  }
+  var proModal = $('#proModal');
+  function openProModal(msg){
+    if(!proModal) return;
+    $('#proModalDesc').textContent = msg || 'PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.';
+    $('#proErr').hidden = true;
+    $('#proInput').value = '';
+    proModal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function(){ try{ $('#proInput').focus(); }catch(e){} }, 40);
+  }
+  function closeProModal(){
+    if(!proModal) return;
+    proModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  function requirePro(feature){
+    if(proState.active) return true;
+    openProModal(feature + '은(는) PRO 기능이에요. PRO 코드를 입력하면 바로 열려요.');
+    return false;
+  }
+  function renderTpl(){
+    var host = $('#tplGrid');
+    if(!host) return;
+    host.textContent = '';
+    TPL.forEach(function(t){
+      var b = el('button', 'tpl' + (t.pro && !isPro() ? ' locked' : ''));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', state.tpl === t.id ? 'true' : 'false');
+      b.appendChild(el('b', null, t.name));
+      b.appendChild(el('small', null, t.desc));
+      b.appendChild(el('span', 'tl' + (t.pro ? ' pro' : ''), t.pro ? (isPro() ? 'PRO · 열림' : 'PRO · 잠금') : '무료'));
+      b.addEventListener('click', function(){
+        if(t.pro && !isPro()){
+          openProModal('‘' + t.name + '’ 서식은 PRO 전용이에요. PRO 코드를 입력하면 고급 서식 4종을 모두 쓸 수 있어요.');
+          return;
+        }
+        state.tpl = t.id;
+        LS.set('sw.tpl.v1', t.id);
+        renderTpl();
+        if(state.generated) renderDraft();
+        toast('서식: ' + t.name);
+      });
+      host.appendChild(b);
+    });
+  }
+  if($('#btnPro')) $('#btnPro').addEventListener('click', function(){ openProModal(); });
+  if($('#btnPro2')) $('#btnPro2').addEventListener('click', function(){ openProModal(); });
+  if(proModal){
+    proModal.addEventListener('click', function(e){
+      if(e.target && e.target.getAttribute && e.target.getAttribute('data-proclose')) closeProModal();
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !proModal.hidden) closeProModal(); });
+  }
+  if($('#proForm')) $('#proForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var raw = $('#proInput').value, err = $('#proErr');
+    if(!normPro(raw)){ err.textContent = 'PRO 코드를 입력해 주세요.'; err.hidden = false; return; }
+    if(!validPro(raw)){ err.textContent = '코드가 맞지 않아요. 받으신 PRO 코드의 오타·기호를 확인해 주세요.'; err.hidden = false; return; }
+    savePro(raw);
+    closeProModal();
+    toast('PRO가 활성화됐어요 · 모든 기능이 열렸습니다');
+  });
+  if($('#proOff')) $('#proOff').addEventListener('click', function(){
+    clearPro();
+    closeProModal();
+    toast('이 기기에서 PRO를 해제했습니다 · 무료 체험 상태로 돌아갔어요');
+  });
 
   function chipGroup(host, items, isOn, onToggle, single){
     host.textContent = '';
@@ -687,51 +920,208 @@
   function compose(){
     var alias = (state.alias || '').trim();
     var who = alias ? alias : '○○님';
-    var lines = [];
-    lines.push('사례관리 상담일지 (초안)');
-    lines.push('────────────────────────────');
-    lines.push('· 상담일: ' + longDate(state.date));
-    lines.push('· 대상자: ' + who + (alias ? ' (가명)' : ' (가명 기재)'));
-    lines.push('· 상담 유형: ' + TYPE[state.type].label);
-    lines.push('· 상담 방식: ' + METHOD[state.method].label);
-    lines.push('· 작성자: 담당 사회복지사');
-    lines.push('');
-    lines.push('■ 상담 배경');
-    lines.push(TYPE[state.type].line);
-    lines.push('');
-    lines.push('■ 주요 욕구');
     var picked = NEEDS.filter(function(n){ return state.needs.has(n.id); });
-    if(picked.length){
-      picked.forEach(function(n, i){ lines.push((i + 1) + ') ' + n.label + ' — ' + n.line); });
-    }else{
-      lines.push('· 이번 상담에서는 특정 욕구가 확인되지 않았으며, 생활 상태를 지속적으로 관찰할 필요가 있음.');
-    }
-    lines.push('');
-    lines.push('■ 현장 관찰');
     var obs = OBS.filter(function(o){ return state.obs.has(o.id); });
-    if(obs.length){
-      obs.forEach(function(o){ lines.push('· ' + o.line); });
-    }else{
-      lines.push('· (현장에서 확인한 내용을 추가해 주세요)');
-    }
-    lines.push('');
-    lines.push('■ 지원 계획');
     var plan = PLAN.filter(function(p){ return state.plan.has(p.id); });
-    if(plan.length){
-      plan.forEach(function(p, i){ lines.push((i + 1) + ') ' + p.line); });
-      lines.push('· 위 계획의 담당자와 일정은 실제 계획에 맞게 기재.');
-    }else{
-      lines.push('· (지원 계획을 추가해 주세요)');
-    }
     var memo = (state.memo || '').trim();
-    if(memo){
-      lines.push('');
-      lines.push('■ 특이사항');
-      memo.split(/\n+/).forEach(function(m){ if(m.trim()) lines.push('· ' + m.trim()); });
+    var tpl = state.tpl || 'visit';
+    var L = [];
+    function pushMemo(){
+      if(!memo) return;
+      L.push('');
+      L.push('■ 특이사항');
+      memo.split(/\n+/).forEach(function(m){ if(m.trim()) L.push('· ' + m.trim()); });
     }
-    lines.push('');
-    lines.push('※ 위 내용은 자동 조립된 초안입니다. 확인되지 않은 부분은 실제 상담 내용에 맞게 고쳐 주세요.');
-    return lines.join('\n');
+    function pushNeeds(title){
+      L.push('');
+      L.push('■ ' + title);
+      if(picked.length){
+        picked.forEach(function(n, i){ L.push((i + 1) + ') ' + n.label + ' — ' + n.line); });
+      }else{
+        L.push('· 이번 상담에서는 특정 욕구가 확인되지 않았으며, 생활 상태를 지속적으로 관찰할 필요가 있음.');
+      }
+    }
+    function pushObs(title){
+      L.push('');
+      L.push('■ ' + (title || '현장 관찰'));
+      if(obs.length){
+        obs.forEach(function(o){ L.push('· ' + o.line); });
+      }else{
+        L.push('· (현장에서 확인한 내용을 추가해 주세요)');
+      }
+    }
+    function pushPlan(title){
+      L.push('');
+      L.push('■ ' + (title || '지원 계획'));
+      if(plan.length){
+        plan.forEach(function(p, i){ L.push((i + 1) + ') ' + p.line); });
+        L.push('· 위 계획의 담당자와 일정은 실제 계획에 맞게 기재.');
+      }else{
+        L.push('· (지원 계획을 추가해 주세요)');
+      }
+    }
+
+    if(tpl === 'phone'){
+      L.push('전화·내방 상담 메모 (초안)');
+      L.push('────────────────────────────');
+      L.push('· 상담일: ' + longDate(state.date));
+      L.push('· 대상자: ' + who + (alias ? ' (가명)' : ' (가명 기재)'));
+      L.push('· 상담 유형: ' + TYPE[state.type].label + ' · 상담 방식: ' + METHOD[state.method].label);
+      L.push('· 작성자: 담당 사회복지사');
+      L.push('');
+      L.push('■ 상담 내용');
+      L.push(TYPE[state.type].line);
+      pushNeeds('주요 욕구');
+      pushObs('확인된 관찰');
+      pushPlan('안내·합의 사항');
+      pushMemo();
+      L.push('');
+      L.push('※ 위 내용은 자동 조립된 초안입니다. 확인되지 않은 부분은 실제 상담 내용에 맞게 고쳐 주세요.');
+      return L.join('\n');
+    }
+
+    if(tpl === 'plan'){
+      L.push('사례관리 계획서 (초안)');
+      L.push('────────────────────────────');
+      L.push('· 작성일: ' + longDate(state.date));
+      L.push('· 대상자: ' + who + (alias ? ' (가명)' : ' (가명 기재)'));
+      L.push('· 담당: 담당 사회복지사');
+      L.push('');
+      L.push('Ⅰ. 사례 개요');
+      L.push('· 상담 유형: ' + TYPE[state.type].label + ' · 상담 방식: ' + METHOD[state.method].label);
+      L.push('· ' + TYPE[state.type].line);
+      pushNeeds('주요 욕구와 문제');
+      L.push('');
+      L.push('Ⅱ. 지원 목표');
+      if(picked.length){
+        picked.forEach(function(n, i){ L.push((i + 1) + ') [' + n.label + '] ' + n.line + ' 목표를 구체적으로 적어 주세요.'); });
+      }else{
+        L.push('· (욕구를 먼저 고르면 목표 문장 초안이 채워집니다)');
+      }
+      pushObs('현장에서 확인된 강점·자원');
+      pushPlan('실행 계획');
+      L.push('');
+      L.push('Ⅲ. 점검 계획');
+      L.push('· 정기 방문·사례회의에서 목표 달성 정도를 점검함.');
+      L.push('· 다음 점검 예정일: (작성)');
+      pushMemo();
+      L.push('');
+      L.push('※ 위 내용은 자동 조립된 초안입니다. 확인되지 않은 부분은 실제 사례 내용에 맞게 고쳐 주세요.');
+      return L.join('\n');
+    }
+
+    if(tpl === 'close'){
+      L.push('사례 종결 보고서 (초안)');
+      L.push('────────────────────────────');
+      L.push('· 작성일: ' + longDate(state.date));
+      L.push('· 대상자: ' + who + (alias ? ' (가명)' : ' (가명 기재)'));
+      L.push('· 담당: 담당 사회복지사');
+      L.push('· 지원 기간: (작성) ~ ' + longDate(state.date));
+      L.push('');
+      L.push('Ⅰ. 지원 경과');
+      L.push('· ' + TYPE[state.type].line);
+      if(plan.length){
+        plan.forEach(function(p, i){ L.push((i + 1) + ') ' + p.line); });
+      }else{
+        L.push('· (주요 지원 내용을 적어 주세요)');
+      }
+      L.push('');
+      L.push('Ⅱ. 지원 성과');
+      if(picked.length){
+        picked.forEach(function(n){ L.push('· ' + n.label + ': ' + n.line + ' 관련 변화를 적어 주세요.'); });
+      }else{
+        L.push('· (상담에서 확인된 변화를 적어 주세요)');
+      }
+      L.push('');
+      L.push('Ⅲ. 종결 사유');
+      L.push('· [ ] 목표 달성   [ ] 대상자 요청   [ ] 이전·연계   [ ] 기타( )');
+      L.push('');
+      L.push('Ⅳ. 사후 계획');
+      L.push('· 종결 후에도 필요한 경우 재접수·연계가 가능함을 안내함.');
+      L.push('· 사후 모니터링 일정: (작성)');
+      pushMemo();
+      L.push('');
+      L.push('※ 위 내용은 자동 조립된 초안입니다. 실제 종결 사유와 성과에 맞게 고쳐 주세요.');
+      return L.join('\n');
+    }
+
+    if(tpl === 'crisis'){
+      L.push('위기개입 기록지 (초안)');
+      L.push('────────────────────────────');
+      L.push('· 기록일: ' + longDate(state.date));
+      L.push('· 대상자: ' + who + (alias ? ' (가명)' : ' (가명 기재)'));
+      L.push('· 개입 방식: ' + METHOD[state.method].label);
+      L.push('· 작성자: 담당 사회복지사');
+      L.push('');
+      L.push('Ⅰ. 위기 상황');
+      L.push('· ' + TYPE[state.type].line);
+      L.push('· 위기 상황이 확인된 경위와 시각: (작성)');
+      pushNeeds('위험 요인');
+      pushObs('현장 관찰');
+      L.push('');
+      L.push('Ⅱ. 즉시 조치');
+      L.push('· 대상자의 안전 확보 및 위험 요인 점검');
+      L.push('· 응급·신고 필요 시 119·112·129 등 관련 기관 연계');
+      L.push('· (실제로 취한 조치를 적어 주세요)');
+      pushPlan('연계 및 후속 계획');
+      pushMemo();
+      L.push('');
+      L.push('※ 위 내용은 자동 조립된 초안입니다. 실제 위기 상황과 조치 내용에 맞게 고쳐 주세요.');
+      return L.join('\n');
+    }
+
+    if(tpl === 'report'){
+      var pn = (($('#pName') && $('#pName').value) || '').trim() || '○○ 프로그램';
+      var pd = ($('#pDate') && $('#pDate').value) ? longDate($('#pDate').value) : '일정 미정';
+      var po = (($('#pOwner') && $('#pOwner').value) || '').trim() || '담당 미정';
+      var prog = progressData();
+      L.push('프로그램 결과보고 (초안)');
+      L.push('────────────────────────────');
+      L.push('· 프로그램명: ' + pn);
+      L.push('· 진행일: ' + pd);
+      L.push('· 담당: ' + po);
+      L.push('· 작성일: ' + longDate(isoToday()));
+      L.push('');
+      L.push('Ⅰ. 진행 개요');
+      L.push('· 대상: (작성)');
+      L.push('· 장소: (작성)');
+      L.push('· 참여 인원: (작성)');
+      L.push('');
+      L.push('Ⅱ. 준비·진행 점검 현황');
+      L.push('· 전체 ' + prog.total + '개 항목 중 ' + prog.done + '개 완료 (' + (prog.total ? Math.round(prog.done / prog.total * 100) : 0) + '%)');
+      if(prog.left.length) prog.left.slice(0, 8).forEach(function(x){ L.push('   - [' + x.step + '] ' + x.label); });
+      if(prog.left.length > 8) L.push('   - 외 ' + (prog.left.length - 8) + '개');
+      L.push('');
+      L.push('Ⅲ. 성과 및 만족도');
+      L.push('· 만족도 조사 결과: (작성)');
+      L.push('· 참여자 반응: (작성)');
+      L.push('');
+      L.push('Ⅳ. 개선점 및 다음 회차 계획');
+      L.push('· (개선할 점과 다음 회차 일정을 적어 주세요)');
+      pushMemo();
+      L.push('');
+      L.push('※ 위 내용은 자동 조립된 초안입니다. 실제 결과에 맞게 고쳐 주세요.');
+      return L.join('\n');
+    }
+
+    /* 기본 서식: 방문상담 일지 */
+    L.push('사례관리 상담일지 (초안)');
+    L.push('────────────────────────────');
+    L.push('· 상담일: ' + longDate(state.date));
+    L.push('· 대상자: ' + who + (alias ? ' (가명)' : ' (가명 기재)'));
+    L.push('· 상담 유형: ' + TYPE[state.type].label);
+    L.push('· 상담 방식: ' + METHOD[state.method].label);
+    L.push('· 작성자: 담당 사회복지사');
+    L.push('');
+    L.push('■ 상담 배경');
+    L.push(TYPE[state.type].line);
+    pushNeeds('주요 욕구');
+    pushObs('현장 관찰');
+    pushPlan('지원 계획');
+    pushMemo();
+    L.push('');
+    L.push('※ 위 내용은 자동 조립된 초안입니다. 확인되지 않은 부분은 실제 상담 내용에 맞게 고쳐 주세요.');
+    return L.join('\n');
   }
 
   var draftEl = $('#draftBody'), emptyEl = $('#emptyState'), barEl = $('#draftBar'), stampEl = $('#stamp');
@@ -758,9 +1148,45 @@
     }
   }
 
-  $('#btnGen').addEventListener('click', generate);
-  $('#btnCopy').addEventListener('click', function(){ copyText(compose(), '일지 초안을 복사했어요'); });
-  $('#btnPrint').addEventListener('click', function(){ window.print(); });
+  function escHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  }
+  function downloadText(name, text){
+    try{
+      var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 1200);
+      return true;
+    }catch(e){ toast('파일 저장이 막혔어요'); return false; }
+  }
+  $('#btnGen').addEventListener('click', function(){
+    if(!isTplFree(state.tpl) && !isPro()){
+      openProModal('‘' + tplById(state.tpl).name + '’ 서식은 PRO 전용이에요. PRO 코드를 입력하면 고급 서식 4종을 모두 쓸 수 있어요.');
+      return;
+    }
+    generate();
+  });
+  $('#btnCopy').addEventListener('click', function(){
+    if(!isTplFree(state.tpl) && !isPro()){
+      openProModal('‘' + tplById(state.tpl).name + '’ 서식은 PRO 전용이에요. PRO 코드를 입력하면 복사할 수 있어요.');
+      return;
+    }
+    copyText(compose(), '일지 초안을 복사했어요');
+  });
+  $('#btnDownload').addEventListener('click', function(){
+    if(!requirePro('파일 내보내기')) return;
+    var fname = '사회복지_' + tplById(state.tpl).name.replace(/[\s·]+/g, '_') + '_' + state.date + '.txt';
+    if(downloadText(fname, compose())) toast('일지 초안 파일을 내려받았어요');
+  });
+  $('#btnPrint').addEventListener('click', function(){
+    if(!requirePro('인쇄 / PDF')) return;
+    var root = $('#printRoot');
+    root.innerHTML = '<div class="pr-doc">' + escHtml(compose()) + '</div>';
+    try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했어요'); }
+  });
 
   var fDate = $('#fDate'), fAlias = $('#fAlias'), fMemo = $('#fMemo');
   fDate.value = state.date;
@@ -808,7 +1234,7 @@
       var row = el('div', 'srow');
       var dot = el('span', 'dot'); dot.setAttribute('aria-hidden', 'true');
       var txt = el('div', 'txt');
-      txt.appendChild(el('b', null, (d.alias || '○○님') + ' · ' + (TYPE[d.type] ? TYPE[d.type].label : '상담')));
+      txt.appendChild(el('b', null, (d.alias || '○○님') + ' · ' + tplById(d.tpl || 'visit').name));
       txt.appendChild(el('small', null, longDate(d.date) + ' 저장'));
       var acts = el('div', 'acts');
       var bOpen = el('button', null, '열기');
@@ -816,6 +1242,10 @@
       bOpen.addEventListener('click', function(){
         var full = LS.get('sw.draft.' + id, null);
         if(!full){ toast('불러올 수 없어요'); return; }
+        if(tplById(full.tpl || 'visit').pro && !isPro()){
+          openProModal('저장한 ‘' + tplById(full.tpl || 'visit').name + '’ 초안은 PRO 서식이에요. PRO 코드를 입력하면 다시 열 수 있어요.');
+          return;
+        }
         var i = full.inputs || {};
         state.date = i.date || isoToday();
         state.alias = i.alias || '';
@@ -825,8 +1255,10 @@
         state.obs = new Set(i.obs || []);
         state.plan = new Set(i.plan || []);
         state.memo = i.memo || '';
+        state.tpl = tplById(full.tpl || 'visit').id;
+        LS.set('sw.tpl.v1', state.tpl);
         fDate.value = state.date; fAlias.value = state.alias; fMemo.value = state.memo;
-        persistForm(); refreshChips();
+        persistForm(); refreshChips(); renderTpl();
         draftEl.textContent = full.text || compose();
         emptyEl.hidden = true; barEl.hidden = false;
         state.generated = true;
@@ -837,7 +1269,12 @@
       bCopy.type = 'button';
       bCopy.addEventListener('click', function(){
         var full = LS.get('sw.draft.' + id, null);
-        if(full) copyText(full.text, '저장한 초안을 복사했어요');
+        if(!full) return;
+        if(tplById(full.tpl || 'visit').pro && !isPro()){
+          openProModal('PRO 서식으로 저장한 초안의 복사는 PRO 코드를 입력하면 다시 열려요.');
+          return;
+        }
+        copyText(full.text, '저장한 초안을 복사했어요');
       });
       var bDel = el('button', 'warn', '삭제');
       bDel.type = 'button';
@@ -869,7 +1306,7 @@
     var text = compose();
     var id = 'd' + Date.now();
     var rec = {
-      at: new Date().toISOString(), date: state.date, alias: state.alias, type: state.type, text: text,
+      at: new Date().toISOString(), date: state.date, alias: state.alias, type: state.type, tpl: state.tpl, text: text,
       inputs: {
         date: state.date, alias: state.alias, type: state.type, method: state.method,
         needs: Array.from(state.needs), obs: Array.from(state.obs), plan: Array.from(state.plan), memo: state.memo
@@ -1250,13 +1687,112 @@
     requestAnimationFrame(function(){ syncTab(); raf = false; });
   }, { passive: true });
 
+  /* ---------------- PRO 도구: 일괄 내보내기 · 백업 ---------------- */
+  function bulkText(){
+    var out = [];
+    out.push('[사회복지사 업무능률 UP 실무 도우미 · 일괄 내보내기]');
+    out.push('내보낸 날: ' + longDate(isoToday()));
+    out.push('════════════════════════════════');
+    out.push('');
+    var ids = draftIds();
+    out.push('## 1. 저장한 일지 초안 (' + ids.length + '건)');
+    if(!ids.length) out.push('저장한 초안이 없습니다.');
+    ids.slice().reverse().forEach(function(id){
+      var d = LS.get('sw.draft.' + id, null);
+      if(!d) return;
+      out.push('');
+      out.push('──────── ' + tplById(d.tpl || 'visit').name + ' · ' + longDate(d.date) + ' ────────');
+      out.push(d.text || '');
+    });
+    out.push('');
+    out.push('## 2. 프로그램 체크리스트');
+    var name = ($('#pName').value || '').trim() || '프로그램';
+    var pdate = $('#pDate').value ? longDate($('#pDate').value) : '일정 미정';
+    var owner = ($('#pOwner').value || '').trim();
+    var p = progressData();
+    out.push('· 프로그램: ' + name);
+    out.push('· 진행일: ' + pdate + (owner ? ' · 담당: ' + owner : ''));
+    out.push('· 준비 ' + p.total + '개 중 ' + p.done + '개 완료 (' + (p.total ? Math.round(p.done / p.total * 100) : 0) + '%)');
+    if(p.left.length){
+      p.left.forEach(function(x){ out.push('   - [' + x.step + '] ' + x.label); });
+    }else{
+      out.push('· 남은 일: 없음 (전 단계 완료)');
+    }
+    out.push('');
+    out.push('════════════════════════════════');
+    out.push('© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)');
+    return out.join('\n');
+  }
+  $('#btnBulkExport').addEventListener('click', function(){
+    if(!requirePro('저장한 초안 일괄 내보내기')) return;
+    if(downloadText('사회복지사_일괄내보내기_' + isoToday() + '.txt', bulkText())) toast('일괄 내보내기 파일을 내려받았어요');
+  });
+  $('#btnBulkPrint').addEventListener('click', function(){
+    if(!requirePro('일괄 인쇄')) return;
+    var ids = draftIds();
+    if(!ids.length){ toast('저장한 초안이 없어요 · 먼저 초안을 [저장]해 주세요'); return; }
+    var root = $('#printRoot');
+    var html = '';
+    ids.slice().reverse().forEach(function(id){
+      var d = LS.get('sw.draft.' + id, null);
+      if(!d) return;
+      html += '<div class="pr-doc">' + escHtml(d.text || '') + '</div>';
+    });
+    root.innerHTML = html;
+    try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했어요'); }
+  });
+  $('#btnBackup').addEventListener('click', function(){
+    if(!requirePro('데이터 JSON 백업')) return;
+    var data = {};
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf('sw.') === 0 && k !== PRO_KEY) data[k] = localStorage.getItem(k);
+    }
+    var payload = { app: 'winsome-sw', version: 1, exportedAt: new Date().toISOString(), data: data };
+    if(downloadText('사회복지사_백업_' + isoToday() + '.json', JSON.stringify(payload, null, 2))) toast('JSON 백업 파일을 내려받았어요');
+  });
+  $('#btnRestore').addEventListener('click', function(){
+    if(!requirePro('JSON 백업 복원')) return;
+    $('#fileRestore').value = '';
+    $('#fileRestore').click();
+  });
+  $('#fileRestore').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var obj = JSON.parse(String(reader.result));
+        if(!obj || obj.app !== 'winsome-sw' || !obj.data || typeof obj.data !== 'object') throw new Error('bad');
+        var keys = [];
+        for(var i = 0; i < localStorage.length; i++){
+          var k = localStorage.key(i);
+          if(k && k.indexOf('sw.') === 0 && k !== PRO_KEY) keys.push(k);
+        }
+        keys.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+        Object.keys(obj.data).forEach(function(k){
+          if(k.indexOf('sw.') !== 0 || k === PRO_KEY) return;
+          try{ localStorage.setItem(k, String(obj.data[k])); }catch(e){}
+        });
+        toast('백업을 복원했어요 · 잠시 뒤 새로고침됩니다');
+        setTimeout(function(){ location.reload(); }, 900);
+      }catch(e){
+        toast('백업 파일을 읽지 못했어요 · 이 앱에서 내려받은 JSON인지 확인해 주세요');
+      }
+    };
+    reader.readAsText(f);
+  });
+
   /* ---------------- init ---------------- */
+  loadPro();
   refreshChips();
+  renderTpl();
   renderSaved();
   renderSteps();
   renderIndex();
   renderFilters();
   updateProgress();
+  syncProUI();
   syncTab();
 })();
 </script>

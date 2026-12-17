@@ -443,6 +443,60 @@
     .rmv{gap:2px}
     .mv{width:30px; height:30px}
   }
+  /* ── PRO 배너 · 모달 · 내보내기 ── */
+  .prostrip{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--card); border:1px solid var(--line-strong); border-left:4px solid var(--accent); border-radius:14px; padding:11px 14px; box-shadow:var(--shadow)}
+  .prostrip.on{border-left-color:var(--ok); background:linear-gradient(90deg, var(--ok-soft), var(--card) 62%)}
+  .prostrip .pt{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0; flex:1 1 220px}
+  .pbadge{display:inline-flex; align-items:center; gap:5px; font-family:var(--fm); font-size:10.5px; font-weight:700; letter-spacing:.04em; padding:4px 9px; border-radius:999px; background:var(--warn-soft); color:var(--warn); border:1px solid rgba(154,98,8,.25); white-space:nowrap}
+  .prostrip.on .pbadge{background:var(--ok-soft); color:var(--ok); border-color:rgba(15,123,95,.3)}
+  .prostrip .pm{font-size:12px; color:var(--ink-2); font-weight:600; line-height:1.5}
+  .prostrip .pm b{font-family:var(--fm); font-weight:700}
+  .prostrip .btn{padding:8px 13px; font-size:12.5px; white-space:nowrap}
+  .lock-tag{display:inline-block; font-family:var(--fm); font-size:9.5px; font-weight:700; letter-spacing:.06em; padding:2px 6px; border-radius:5px; background:var(--accent); color:var(--accent-ink); margin-left:2px; vertical-align:1px}
+  .prostrip.on .lock-tag{display:none}
+  .export-grid{display:grid; gap:9px; grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:640px){ .export-grid{grid-template-columns:1fr} }
+  .export-grid .btn{justify-content:flex-start; text-align:left; padding:11px 13px; line-height:1.35; flex-direction:column; align-items:flex-start; gap:2px}
+  .export-grid .btn small{display:block; font-size:10.5px; font-weight:600; color:var(--muted); margin-top:2px}
+  .modal[hidden]{display:none !important}
+  .modal{position:fixed; inset:0; z-index:90; display:flex; align-items:flex-end; justify-content:center; padding:0}
+  @media (min-width:600px){ .modal{align-items:center; padding:20px} }
+  .modal-back{position:absolute; inset:0; background:rgba(10,18,32,.55); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px)}
+  .modal-card{position:relative; z-index:1; width:100%; max-width:440px; max-height:90vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:20px 20px 0 0; padding:22px 20px calc(20px + env(safe-area-inset-bottom)); box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  @media (min-width:600px){ .modal-card{border-radius:20px; padding:24px 22px 22px} }
+  .modal-x{position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:14px}
+  .modal-x:hover{color:var(--ink); border-color:var(--line-strong)}
+  .modal-card .mk{display:inline-flex; align-items:center; font-family:var(--fm); font-size:10.5px; font-weight:700; letter-spacing:.12em; padding:4px 9px; border-radius:999px; background:var(--navy); color:var(--accent)}
+  .modal-card h3{margin:10px 0 0; font-size:19px; font-weight:800; letter-spacing:-.02em}
+  .modal-card .desc{margin-top:7px; font-size:12.5px; line-height:1.65; color:var(--ink-2)}
+  .modal-card .plist{margin:12px 0 0; padding:11px 12px; border-radius:12px; background:var(--card-2); border:1px solid var(--line); font-size:12px; line-height:1.75; color:var(--ink-2)}
+  .modal-card .plist li{list-style:none; display:flex; gap:7px}
+  .modal-card .plist li::before{content:"✓"; color:var(--ok); font-weight:800; flex:none}
+  .proform{margin-top:14px; display:grid; gap:8px}
+  .proform input{width:100%; border:1px solid var(--line-strong); background:var(--field); color:var(--ink); border-radius:11px; padding:12px 13px; font-size:14px; font-weight:700; letter-spacing:.03em; font-family:var(--fm); text-transform:uppercase}
+  .proform input:focus{outline:none; border-color:var(--navy-2); box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+  .proerr{font-size:12px; font-weight:700; color:var(--danger)}
+  .probuy{margin-top:11px; font-size:11.5px; color:var(--muted); line-height:1.6}
+  .probuy a{color:var(--navy-2); font-weight:700}
+  @media (prefers-color-scheme: dark){ .probuy a{color:var(--accent)} }
+  .prooff{margin-top:10px; font-size:11.5px; color:var(--muted); text-decoration:underline; background:transparent; border:0; padding:0}
+  body.modal-open{overflow:hidden}
+  #printRoot{display:none}
+  @media print{
+    body{background:#fff !important; padding:0 !important; color:#000}
+    body > *:not(#printRoot){display:none !important}
+    #printRoot{display:block !important; color:#000; font-family:var(--f); padding:0 4mm}
+    #printRoot h1{font-size:20pt; margin:0 0 4pt; letter-spacing:-.02em}
+    #printRoot .pr-meta{font-size:9.5pt; color:#333; margin:0 0 14pt}
+    #printRoot .pr-route{margin:0 0 16pt; page-break-inside:avoid}
+    #printRoot .pr-route h2{font-size:13pt; margin:0 0 5pt; border-bottom:1.5pt solid #000; padding-bottom:3pt}
+    #printRoot table{width:100%; border-collapse:collapse; font-size:9.5pt}
+    #printRoot th, #printRoot td{border:0.6pt solid #888; padding:4pt 5pt; text-align:left; vertical-align:top}
+    #printRoot th{background:#eee; font-weight:700}
+    #printRoot td.t{width:52pt; font-family:var(--fm); font-weight:700}
+    #printRoot td.c{width:40pt; text-align:right}
+    #printRoot .pr-foot{margin-top:10pt; font-size:8.5pt; color:#555}
+  }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important; scroll-behavior:auto !important}
   }
@@ -471,6 +525,14 @@
 
 <main class="wrap">
 
+  <section class="prostrip" id="proStrip" aria-label="PRO 이용 상태">
+    <div class="pt">
+      <span class="pbadge" id="proBadge">무료 체험 중</span>
+      <span class="pm" id="proMsg">노선(차량) <b>1대</b> · 탑승 학생 <b>5명</b>까지 무료 체험</span>
+    </div>
+    <button class="btn btn-navy" type="button" id="btnPro">PRO 코드 입력</button>
+  </section>
+
   <!-- 01 기본 설정 -->
   <section class="card" id="card-settings">
     <div class="sec"><span class="num">01</span><h2>운행 기본 설정</h2><span class="hint">학원 도착 시각에서 거꾸로 픽업 시각을 계산합니다</span></div>
@@ -486,8 +548,8 @@
       <div class="field chipsfield">
         <label>차량 대수</label>
         <div class="chips" id="chipsVehicles" role="group" aria-label="차량 대수">
-          <button class="chip" type="button" data-v="1" aria-pressed="false">1대</button>
-          <button class="chip" type="button" data-v="2" aria-pressed="true">2대</button>
+          <button class="chip" type="button" data-v="1" aria-pressed="true">1대</button>
+          <button class="chip" type="button" data-v="2" aria-pressed="false">2대</button>
           <button class="chip" type="button" data-v="3" aria-pressed="false">3대</button>
           <button class="chip" type="button" data-v="4" aria-pressed="false">4대</button>
         </div>
@@ -612,6 +674,19 @@
     </div>
   </section>
 
+  <!-- 05 내보내기 · 백업 -->
+  <section class="card" id="card-export">
+    <div class="sec"><span class="num">05</span><h2>내보내기 · 백업</h2><span class="hint">PRO 기능 <span class="lock-tag">PRO</span></span></div>
+    <div class="export-grid">
+      <button class="btn" type="button" id="btnPrintDriver">🖨 기사님용 배차표 인쇄 / PDF<small>호차별 노선·픽업 시각을 표로 인쇄·PDF 저장</small></button>
+      <button class="btn" type="button" id="btnCsv">📄 배차·정류장 CSV 내보내기<small>엑셀에서 열리는 CSV 파일로 저장</small></button>
+      <button class="btn" type="button" id="btnBackup">💾 데이터 JSON 백업<small>설정·정류장·배차안 전체를 파일로 저장</small></button>
+      <button class="btn" type="button" id="btnRestore">📂 JSON 백업 복원<small>백업 파일로 한 번에 되돌리기</small></button>
+      <input type="file" id="fileRestore" accept="application/json,.json" hidden>
+    </div>
+    <p class="note-line">무료 체험에서는 버튼을 누르면 <b>PRO 안내</b>가 뜹니다. PRO 코드를 입력하면 인쇄·PDF, CSV 내보내기, JSON 백업·복원이 모두 열립니다.</p>
+  </section>
+
   <footer class="foot">
     <div class="links">
       <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">네이버 블로그</a>
@@ -637,6 +712,30 @@
   </div>
 </div>
 
+<div class="modal" id="proModal" hidden role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+  <div class="modal-back" data-proclose="1"></div>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-proclose="1" aria-label="닫기">✕</button>
+    <span class="mk">WINSOME PRO</span>
+    <h3 id="proModalTitle">PRO 코드 입력</h3>
+    <p class="desc" id="proModalDesc">PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.</p>
+    <ul class="plist">
+      <li>노선(차량)·정류장·탑승 학생 무제한</li>
+      <li>기사님용 배차표 인쇄 / PDF 저장</li>
+      <li>배차·정류장 CSV 내보내기</li>
+      <li>데이터 JSON 백업 / 복원</li>
+    </ul>
+    <form class="proform" id="proForm" autocomplete="off">
+      <input id="proInput" type="text" placeholder="PRO 코드 입력 (예: WINSOME-SHUTTLE-PRO)" aria-label="PRO 코드" spellcheck="false">
+      <p class="proerr" id="proErr" hidden></p>
+      <button class="btn btn-accent btn-block" type="submit" id="proSubmit">PRO 활성화</button>
+    </form>
+    <p class="probuy">아직 코드가 없나요? <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 PRO 구매 문의 ↗</a></p>
+    <button class="prooff" type="button" id="proOff" hidden>이 기기에서 PRO 해제</button>
+  </div>
+</div>
+<div id="printRoot" aria-hidden="true"></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><div style="padding:16px;text-align:center;font-size:13px">이 화면은 자바스크립트가 필요합니다.</div></noscript>
@@ -653,6 +752,99 @@
   var MAP_KM = 6;                       // 지도 한 변 = 6km
   var VCOLOR = ['var(--v1)','var(--v2)','var(--v3)','var(--v4)'];
   var WEEK = ['일','월','화','수','목','금','토'];
+
+  /* ───────── 0-1. PRO 잠금 해제 ───────── */
+  var PRO_KEY = 'shuttle.v1.pro';
+  var PRO_CODES = ['WINSOME-SHUTTLE-PRO', 'WINSOME-SW-PRO', 'WINSOME-CARE-PRO', 'WINSOME-ALL-2026'];
+  var FREE_MAX_VEHICLES = 1, FREE_MAX_STOPS = 5, FREE_MAX_STUDENTS = 5;
+  var proState = { active:false, code:'' };
+  function normPro(v){ return String(v == null ? '' : v).trim().toUpperCase(); }
+  function validPro(v){ return PRO_CODES.indexOf(normPro(v)) >= 0; }
+  function isPro(){ return proState.active; }
+  function loadPro(){
+    try{
+      var c = LS.getItem(PRO_KEY);
+      if(c && validPro(c)){ proState.active = true; proState.code = normPro(c); }
+    }catch(e){}
+  }
+  function syncProUI(){
+    var strip = $('#proStrip'), badge = $('#proBadge'), msg = $('#proMsg'), btn = $('#btnPro'), off = $('#proOff');
+    if(!strip) return;
+    strip.classList.toggle('on', proState.active);
+    if(proState.active){
+      badge.textContent = 'PRO 활성화';
+      msg.innerHTML = '모든 기능이 열려 있어요 · <b>노선·학생 무제한</b> · 인쇄 / CSV / 백업·복원';
+      btn.textContent = 'PRO 관리';
+      if(off) off.hidden = false;
+    }else{
+      badge.textContent = '무료 체험 중';
+      msg.innerHTML = '노선(차량) <b>1대</b> · 탑승 학생 <b>5명</b>까지 무료 체험';
+      btn.textContent = 'PRO 코드 입력';
+      if(off) off.hidden = true;
+    }
+  }
+  function applyProLimits(){
+    if(proState.active) return;
+    if(S.settings.vehicles > FREE_MAX_VEHICLES){
+      S.settings.vehicles = FREE_MAX_VEHICLES;
+      S.routes = null;
+      persist();
+    }
+  }
+  function savePro(code){
+    proState.active = true;
+    proState.code = normPro(code);
+    try{ LS.setItem(PRO_KEY, proState.code); }catch(e){}
+    syncProUI(); renderAll();
+  }
+  function clearPro(){
+    proState.active = false; proState.code = '';
+    try{ LS.removeItem(PRO_KEY); }catch(e){}
+    applyProLimits();
+    syncProUI(); renderAll();
+  }
+  var proModal = $('#proModal');
+  function openProModal(msg){
+    if(!proModal) return;
+    $('#proModalDesc').textContent = msg || 'PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.';
+    $('#proErr').hidden = true;
+    $('#proInput').value = '';
+    proModal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function(){ try{ $('#proInput').focus(); }catch(e){} }, 40);
+  }
+  function closeProModal(){
+    if(!proModal) return;
+    proModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  function requirePro(feature){
+    if(proState.active) return true;
+    openProModal(feature + '은(는) PRO 기능이에요. PRO 코드를 입력하면 바로 열려요.');
+    return false;
+  }
+  if($('#btnPro')) $('#btnPro').addEventListener('click', function(){ openProModal(); });
+  if(proModal){
+    proModal.addEventListener('click', function(e){
+      if(e.target && e.target.getAttribute && e.target.getAttribute('data-proclose')) closeProModal();
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !proModal.hidden) closeProModal(); });
+  }
+  if($('#proForm')) $('#proForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var raw = $('#proInput').value;
+    var err = $('#proErr');
+    if(!normPro(raw)){ err.textContent = 'PRO 코드를 입력해 주세요.'; err.hidden = false; return; }
+    if(!validPro(raw)){ err.textContent = '코드가 맞지 않아요. 받으신 PRO 코드의 오타·기호를 확인해 주세요.'; err.hidden = false; return; }
+    savePro(raw);
+    closeProModal();
+    toast('PRO가 활성화됐어요 · 모든 기능이 열렸습니다');
+  });
+  if($('#proOff')) $('#proOff').addEventListener('click', function(){
+    clearPro();
+    closeProModal();
+    toast('이 기기에서 PRO를 해제했습니다 · 무료 체험 상태로 돌아갔어요', {warn:true});
+  });
 
   function esc(s){
     return String(s==null?'':s).replace(/[&<>"']/g, function(c){
@@ -676,7 +868,7 @@
 
   /* ───────── 1. 상태 ───────── */
   var DEF = {
-    academy:'우리 학원', arrival:'15:00', vehicles:2, capacity:15,
+    academy:'우리 학원', arrival:'15:00', vehicles:1, capacity:15,
     dwell:1, speed:20, ax:3.1, ay:4.1,
     note:'정류장 도착 5분 전에 대기해 주세요.'
   };
@@ -1440,6 +1632,13 @@
 
   function addStopAt(p, opts){
     opts = opts || {};
+    if(!isPro()){
+      var want = opts.count == null ? 1 : opts.count;
+      if(S.stops.length >= FREE_MAX_STOPS || totalPeople() + want > FREE_MAX_STUDENTS){
+        openProModal('무료 체험에서는 정류장 5곳 · 탑승 학생 5명까지 저장할 수 있어요. PRO 코드를 입력하면 노선과 학생을 무제한으로 추가할 수 있어요.');
+        return null;
+      }
+    }
     var spot = freeSpot(p, null);
     var n = S.stops.length + 1;
     var s = {
@@ -1484,6 +1683,10 @@
     if(!b) return;
     var v = num(b.getAttribute('data-v'), 0);
     if(v === S.settings.vehicles) return;
+    if(v > FREE_MAX_VEHICLES && !isPro()){
+      openProModal('무료 체험에서는 노선(차량)을 1대까지만 배차할 수 있어요. PRO 코드를 입력하면 최대 4대까지 운행할 수 있어요.');
+      return;
+    }
     S.settings.vehicles = v;
     var hadRoutes = !!S.routes;
     if(hadRoutes){
@@ -1505,23 +1708,50 @@
     persist(); renderShare();
   });
 
+  function freeSampleStops(){
+    var out = [], people = 0;
+    for(var i=0;i<SAMPLE.length && out.length<FREE_MAX_STOPS && people<FREE_MAX_STUDENTS;i++){
+      var c = Math.min(SAMPLE[i].count, FREE_MAX_STUDENTS - people);
+      if(c <= 0) break;
+      out.push({ id: uid(), name: SAMPLE[i].name, count: c, memo: (c < SAMPLE[i].count ? '무료 체험 예시' : SAMPLE[i].memo), x: SAMPLE[i].x, y: SAMPLE[i].y });
+      people += c;
+    }
+    return out;
+  }
+
   // 예시 · 초기화
   $('#btnSample').addEventListener('click', function(){
+    if(isPro()){
+      S.settings = {
+        academy:'윈썸 수학학원', arrival:'15:00', vehicles:3, capacity:12,
+        dwell:1, speed:20, ax:3.1, ay:4.2,
+        note:'정류장 도착 5분 전에 대기해 주세요. 늦어질 경우 학원 행정실로 연락 주세요.'
+      };
+      S.stops = SAMPLE.map(function(s){
+        return { id: uid(), name: s.name, count: s.count, memo: s.memo, x: s.x, y: s.y };
+      });
+      S.routes = null;
+      ui.selected = null; ui.placeMode = null;
+      persist();
+      renderAll();
+      $('#bulkPanel').hidden = true;
+      $('#btnBulkToggle').setAttribute('aria-expanded','false');
+      toast('예시 정류장 10곳을 불러왔습니다 · 아래 ‘최적 노선 자동 배차’를 눌러 보세요');
+      return;
+    }
     S.settings = {
-      academy:'윈썸 수학학원', arrival:'15:00', vehicles:3, capacity:12,
+      academy:'윈썸 수학학원', arrival:'15:00', vehicles:1, capacity:12,
       dwell:1, speed:20, ax:3.1, ay:4.2,
-      note:'정류장 도착 5분 전에 대기해 주세요. 늦어질 경우 학원 행정실로 연락 주세요.'
+      note:'정류장 도착 5분 전에 대기해 주세요.'
     };
-    S.stops = SAMPLE.map(function(s){
-      return { id: uid(), name: s.name, count: s.count, memo: s.memo, x: s.x, y: s.y };
-    });
+    S.stops = freeSampleStops();
     S.routes = null;
     ui.selected = null; ui.placeMode = null;
     persist();
     renderAll();
     $('#bulkPanel').hidden = true;
     $('#btnBulkToggle').setAttribute('aria-expanded','false');
-    toast('예시 정류장 10곳을 불러왔습니다 · 아래 ‘최적 노선 자동 배차’를 눌러 보세요');
+    toast('무료 체험용 예시 ' + S.stops.length + '곳(' + totalPeople() + '명)을 불러왔습니다 · PRO에서는 10곳·27명 전체 예시를 쓸 수 있어요');
   });
   $('#btnReset').addEventListener('click', function(){
     var btn = this;
@@ -1550,6 +1780,7 @@
   $('#btnAddStop').addEventListener('click', function(){
     var p = { x: 1 + Math.random()*4, y: 1 + Math.random()*4 };
     var s = addStopAt(p, { name:'새 정류장', count:1, silent:true });
+    if(!s) return;
     ui.selected = s.id;
     renderMap(); renderStopList();
     var input = $('.srow[data-id="'+s.id+'"] [data-f="name"]');
@@ -1596,6 +1827,25 @@
   function applyBulk(replace){
     var rows = parseBulk($('#bulkText').value);
     if(!rows.length){ toast('붙여넣은 내용에서 정류장을 찾지 못했습니다', {warn:true}); return; }
+    var cut = false;
+    if(!isPro()){
+      var baseN = replace ? 0 : S.stops.length;
+      var baseP = replace ? 0 : totalPeople();
+      var kept = [], n = baseN, p = baseP;
+      for(var k2=0;k2<rows.length;k2++){
+        if(n >= FREE_MAX_STOPS || p >= FREE_MAX_STUDENTS){ cut = true; break; }
+        var r0 = rows[k2];
+        var c0 = Math.min(r0.count, FREE_MAX_STUDENTS - p);
+        if(c0 < r0.count) cut = true;
+        kept.push({ name: r0.name, count: c0, memo: r0.memo, zone: r0.zone });
+        n++; p += c0;
+      }
+      rows = kept;
+      if(!rows.length){
+        openProModal('무료 체험 한도(정류장 5곳 · 탑승 학생 5명)에 이미 도달했어요. PRO 코드를 입력하면 한 번에 모두 추가할 수 있어요.');
+        return;
+      }
+    }
     if(replace){ S.stops = []; S.routes = null; }
     rows.forEach(function(r, i){
       var p;
@@ -1615,7 +1865,8 @@
     });
     persist();
     renderAll();
-    toast(rows.length + '곳을 ' + (replace ? '새로 입력했습니다' : '추가했습니다') + ' · 지도에서 위치를 맞춰 보세요');
+    if(cut) openProModal('무료 체험에서는 정류장 5곳 · 탑승 학생 5명까지만 추가돼요. 나머지는 PRO 코드를 입력한 뒤 다시 추가해 주세요.');
+    else toast(rows.length + '곳을 ' + (replace ? '새로 입력했습니다' : '추가했습니다') + ' · 지도에서 위치를 맞춰 보세요');
   }
 
   // 정류장 목록 편집
@@ -1631,6 +1882,15 @@
     else if(f === 'memo'){ s.memo = e.target.value.slice(0,60); }
     else if(f === 'count'){
       var c = e.target.value === '' ? 0 : clamp(num(e.target.value,0),0,99);
+      if(!isPro()){
+        var others = totalPeople() - s.count;
+        var room = Math.max(0, FREE_MAX_STUDENTS - others);
+        if(c > room){
+          c = room;
+          e.target.value = c;
+          openProModal('무료 체험에서는 탑승 학생이 모두 5명까지예요. PRO 코드를 입력하면 학생 수 제한 없이 입력할 수 있어요.');
+        }
+      }
       s.count = c;
     }
     else if(f === 'x' || f === 'y'){
@@ -1712,6 +1972,10 @@
   function doDispatch(){
     if(!S.stops.length){ toast('정류장을 먼저 추가해 주세요', {warn:true}); return; }
     if(!activeStops().length){ toast('탑승 인원이 1명 이상인 정류장이 필요합니다', {warn:true}); return; }
+    if(!isPro() && (S.stops.length > FREE_MAX_STOPS || totalPeople() > FREE_MAX_STUDENTS)){
+      openProModal('무료 체험 한도(정류장 5곳 · 탑승 학생 5명)를 넘는 저장 데이터가 있어요. PRO 코드를 입력하면 이 데이터를 그대로 배차할 수 있어요.');
+      return;
+    }
     var res = autoDispatch();
     persist();
     renderAll();
@@ -1795,9 +2059,148 @@
     });
   });
 
+  /* ───────── 7-1. PRO 내보내기 · 백업 ───────── */
+  function downloadBlob(name, text, mime){
+    try{
+      var blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 1200);
+    }catch(e){ toast('파일 저장이 막혔어요', {warn:true}); }
+  }
+  function fileStamp(){
+    var d = new Date();
+    function p2(n){ return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate());
+  }
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if(/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function buildCsv(){
+    var rows = [['호차','순번','픽업시각','정류장','인원','메모','X(km)','Y(km)','배정여부']];
+    var seen = {};
+    if(S.routes){
+      S.routes.list.forEach(function(r, vi){
+        var m = routeModel(vi);
+        m.sch.rows.forEach(function(row, i){
+          var s = byId(row.id); if(!s) return;
+          seen[s.id] = 1;
+          rows.push([(vi+1)+'호차', i+1, fromMin(row.pick), s.name || '이름 없음', s.count, s.memo || '', s.x.toFixed(1), s.y.toFixed(1), '배차']);
+        });
+      });
+    }
+    S.stops.forEach(function(s){
+      if(seen[s.id]) return;
+      rows.push(['미배차', '', '', s.name || '이름 없음', s.count, s.memo || '', s.x.toFixed(1), s.y.toFixed(1), (s.count > 0 ? '미배차' : '0명 제외')]);
+    });
+    return '\uFEFF' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+  }
+  function buildPrintHTML(){
+    var st = S.settings;
+    var h = '<h1>' + esc(st.academy || '학원') + ' 셔틀 배차표</h1>';
+    h += '<p class="pr-meta">' + esc(dateLabel()) + ' · 도착 목표 ' + esc(st.arrival) + ' · 정차 ' + st.dwell + '분 · 평균 ' + st.speed + 'km/h · 탑승 ' + totalPeople() + '명</p>';
+    S.routes.list.forEach(function(r, vi){
+      var m = routeModel(vi);
+      if(!m.stops.length) return;
+      h += '<section class="pr-route"><h2>' + (vi+1) + '호차 · ' + st.capacity + '인승 · ' + m.load + '명 탑승 · ' + m.km.toFixed(1) + 'km · 약 ' + m.dur + '분</h2>';
+      h += '<table><thead><tr><th>순번</th><th>픽업</th><th>정류장</th><th>인원</th><th>메모</th></tr></thead><tbody>';
+      m.sch.rows.forEach(function(row, i){
+        var s = byId(row.id); if(!s) return;
+        h += '<tr><td>' + (i+1) + '</td><td class="t">' + fromMin(row.pick) + '</td><td>' + esc(s.name || '이름 없음') + '</td><td class="c">' + s.count + '명</td><td>' + esc(s.memo || '') + '</td></tr>';
+      });
+      h += '<tr><td></td><td class="t">' + esc(st.arrival) + '</td><td>' + esc(st.academy || '학원') + ' 도착</td><td colspan="2"></td></tr>';
+      h += '</tbody></table></section>';
+    });
+    var un = unassignedStops();
+    if(un.length) h += '<p class="pr-foot">※ 미배차(정원 초과): ' + un.map(function(s){ return esc(s.name || '이름 없음'); }).join(', ') + '</p>';
+    h += '<p class="pr-foot">출력일 ' + esc(dateLabel()) + ' · WINSOME STUDIO 학원 셔틀 배차판</p>';
+    return h;
+  }
+  function applyBackupData(obj){
+    var st = obj.settings || {};
+    var def = JSON.parse(JSON.stringify(DEF));
+    def.academy = typeof st.academy === 'string' ? st.academy.slice(0,24) : def.academy;
+    def.arrival = /^\d{2}:\d{2}$/.test(st.arrival) ? st.arrival : def.arrival;
+    def.vehicles = clamp(num(st.vehicles, def.vehicles), 1, 4);
+    def.capacity = [12,15,25].indexOf(num(st.capacity, 15)) >= 0 ? num(st.capacity, 15) : 15;
+    def.dwell = clamp(num(st.dwell, def.dwell), 0, 15);
+    def.speed = clamp(num(st.speed, def.speed), 10, 60);
+    def.ax = clamp(Number(st.ax) || def.ax, .15, MAP_KM-.15);
+    def.ay = clamp(Number(st.ay) || def.ay, .15, MAP_KM-.15);
+    def.note = typeof st.note === 'string' ? st.note.slice(0,80) : '';
+    S.settings = def;
+    S.stops = (Array.isArray(obj.stops) ? obj.stops : []).filter(function(s){ return s && typeof s.name === 'string'; }).map(function(s){
+      return {
+        id: s.id || uid(), name: String(s.name).slice(0,30), count: clamp(num(s.count, 0), 0, 99),
+        memo: String(s.memo || '').slice(0,60),
+        x: clamp(Number(s.x) || 3, .15, MAP_KM-.15), y: clamp(Number(s.y) || 3, .15, MAP_KM-.15)
+      };
+    });
+    var routes = null;
+    if(obj.routes && Array.isArray(obj.routes.list)){
+      var valid = {};
+      S.stops.forEach(function(s){ valid[s.id] = 1; });
+      var list = obj.routes.list.slice(0,4).map(function(v){ return { ids: (v.ids || []).filter(function(id){ return valid[id]; }) }; });
+      while(list.length < S.settings.vehicles) list.push({ ids: [] });
+      routes = { list: list, at: Date.now() };
+    }
+    S.routes = routes;
+    ui.selected = null; ui.placeMode = null;
+    persist(); renderAll(); syncProUI();
+  }
+  $('#btnPrintDriver').addEventListener('click', function(){
+    if(!requirePro('기사님용 배차표 인쇄 / PDF')) return;
+    if(!S.routes || !S.routes.list.some(function(r){ return r.ids.length; })){ toast('먼저 ‘최적 노선 자동 배차’를 눌러 주세요', {warn:true}); return; }
+    var root = $('#printRoot');
+    root.innerHTML = buildPrintHTML();
+    try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했어요', {warn:true}); }
+  });
+  $('#btnCsv').addEventListener('click', function(){
+    if(!requirePro('CSV 내보내기')) return;
+    if(!S.stops.length){ toast('정류장을 먼저 추가해 주세요', {warn:true}); return; }
+    downloadBlob('셔틀배차_' + fileStamp() + '.csv', buildCsv(), 'text/csv;charset=utf-8');
+    toast('CSV 파일을 내려받았습니다');
+  });
+  $('#btnBackup').addEventListener('click', function(){
+    if(!requirePro('데이터 JSON 백업')) return;
+    var payload = { app:'winsome-shuttle', version:1, exportedAt:new Date().toISOString(), settings:S.settings, stops:S.stops, routes:S.routes };
+    downloadBlob('셔틀배차_백업_' + fileStamp() + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+    toast('JSON 백업 파일을 내려받았습니다');
+  });
+  $('#btnRestore').addEventListener('click', function(){
+    if(!requirePro('JSON 백업 복원')) return;
+    $('#fileRestore').value = '';
+    $('#fileRestore').click();
+  });
+  $('#fileRestore').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var obj = JSON.parse(String(reader.result));
+        if(!obj || typeof obj !== 'object' || !Array.isArray(obj.stops)) throw new Error('bad');
+        var prev = JSON.parse(JSON.stringify({ settings:S.settings, stops:S.stops, routes:S.routes }));
+        applyBackupData(obj);
+        toast('백업을 복원했습니다 · 정류장 ' + S.stops.length + '곳', { action:{ label:'되돌리기', fn:function(){ applyBackupData(prev); toast('복원을 되돌렸습니다'); } } });
+      }catch(e){
+        toast('백업 파일을 읽지 못했어요 · 이 앱에서 내려받은 JSON인지 확인해 주세요', {warn:true});
+      }
+    };
+    reader.readAsText(f);
+  });
+
   /* ───────── 8. 시작 ───────── */
+  loadPro();
   loadSaved();
+  applyProLimits();
   renderAll();
+  syncProUI();
 
   // 키보드로 선택한 정류장 미세 이동 (좌표 입력 대신)
   document.addEventListener('keydown', function(e){

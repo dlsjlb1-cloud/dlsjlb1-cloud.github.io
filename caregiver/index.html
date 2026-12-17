@@ -302,6 +302,52 @@
     border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--card)
   }
 
+  /* ── PRO 배너 · 모달 · 체크리스트 ── */
+  .pstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:10px 13px;box-shadow:var(--shadow)}
+  .pstrip.on{border-left-color:var(--sage);background:linear-gradient(90deg,var(--sage-l),var(--card) 65%)}
+  .pstrip .pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1 1 200px}
+  .pbadge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:var(--clay-l);color:var(--clay-d);border:1px solid var(--clay);white-space:nowrap}
+  .pstrip.on .pbadge{background:var(--sage-l);color:var(--sage-ink);border-color:var(--sage)}
+  .pstrip .pm{font-size:12px;color:var(--ink2);font-weight:600;line-height:1.5}
+  .pstrip .pm b{font-weight:700}
+  .pstrip .mini{padding:8px 12px}
+  .modal[hidden]{display:none !important}
+  .modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+  @media (min-width:600px){ .modal{align-items:center;padding:20px} }
+  .modal-back{position:absolute;inset:0;background:rgba(25,28,20,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .modal-card{position:relative;z-index:1;width:100%;max-width:440px;max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  @media (min-width:600px){ .modal-card{border-radius:20px;padding:24px 22px 22px} }
+  .modal-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);color:var(--ink3);font-size:14px;background:var(--card)}
+  .modal-k{display:inline-flex;font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:4px 9px;border-radius:999px;background:var(--sage-d);color:#fff}
+  .modal-card h3{margin:10px 0 0;font-family:var(--fd);font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .modal-desc{margin-top:7px;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+  .modal-list{margin:12px 0 0;padding:11px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:12px;line-height:1.75;color:var(--ink2);list-style:none}
+  .modal-list li{display:flex;gap:7px}
+  .modal-list li::before{content:"✓";color:var(--sage-d);font-weight:800;flex:none}
+  .pform{margin-top:14px;display:grid;gap:8px}
+  .pform input[type="text"]{width:100%;font-family:var(--fm);font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:14px;color:var(--ink)}
+  .perr{font-size:12px;font-weight:700;color:var(--alarm)}
+  .pbuy{margin-top:11px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+  .pbuy a{font-weight:700}
+  .poff{margin-top:10px;font-size:11.5px;color:var(--ink3);text-decoration:underline;background:none;border:0;padding:0}
+  body.modal-open{overflow:hidden}
+  .rep-list{display:grid;gap:8px;margin-top:10px}
+  .rep-list label{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink2);background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer}
+  .rep-list input{margin-top:3px;accent-color:var(--sage-d)}
+  .rep-list small{display:block;color:var(--ink3);font-size:11.5px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:95;background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:min(92vw,420px);text-align:center}
+  @media (prefers-color-scheme: dark){ .toast{background:#E9E7DB;color:#131712} }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  #printRoot{display:none}
+  @media print{
+    body{background:#fff !important;padding:0 !important;color:#000}
+    body > *:not(#printRoot){display:none !important}
+    #printRoot{display:block !important;color:#000;font-family:var(--f);padding:0 4mm}
+    #printRoot h1{font-family:var(--fd);font-size:18pt;margin:0 0 4pt}
+    #printRoot .pr-meta{font-size:9.5pt;color:#333;margin:0 0 12pt}
+    #printRoot .pr-doc{white-space:pre-wrap;font-size:10.5pt;line-height:1.75}
+  }
+
   @media (max-width:360px){
     .hero h1{font-size:27px}
     .medrow{grid-template-columns:repeat(2,1fr)}
@@ -339,6 +385,11 @@
       <span>· 기록은 이 브라우저에만 저장돼요</span>
     </div>
   </header>
+
+  <div class="pstrip" id="proStrip" aria-label="PRO 이용 상태">
+    <div class="pt"><span class="pbadge" id="proBadge">무료 체험 중</span><span class="pm" id="proMsg">돌봄 일지 <b>5일분</b>까지 저장 · 지원제도 체크리스트 열람</span></div>
+    <button class="mini solid" id="btnPro" type="button">PRO 코드 입력</button>
+  </div>
 
   <nav class="tabs" role="tablist" aria-label="노트 갈래" id="tabs">
     <button class="tab" role="tab" data-tab="daily" data-c="#4C6A51" aria-selected="true" aria-controls="p-daily" id="t-daily"><span class="dot"></span>오늘 돌봄</button>
@@ -558,6 +609,27 @@
           </div>
         </div>
         <p class="hint">진료실에서 들은 답은 이 리스트의 각 질문 아래에 바로 적어 두세요. 나중에 가족에게 설명할 때 그대로 쓰면 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="card span" id="reportCard">
+      <h2>병원·복지관 제출용 요약 리포트 <span class="tag">PRO</span></h2>
+      <p class="hint">최근 돌봄 기록·수치·진료 질문을 한 장 요약으로 묶어 인쇄하거나 텍스트로 저장해요. PRO 코드를 입력하면 열려요.</p>
+      <div class="body">
+        <div class="row">
+          <button class="mini" type="button" data-report="7">최근 7일</button>
+          <button class="mini" type="button" data-report="14">최근 14일</button>
+          <button class="mini" type="button" data-report="30">최근 30일</button>
+          <button class="mini" type="button" data-report="0">전체 기간</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="mini solid" id="btnReportPrint" type="button">요약 리포트 인쇄 / PDF</button>
+          <button class="mini" id="btnReportSave" type="button">요약 리포트 텍스트 저장</button>
+        </div>
+        <p class="hint" id="reportState">기간을 누르면 최근 기록을 묶은 요약 리포트 미리보기가 만들어져요.</p>
+        <div id="reportBox" hidden style="margin-top:10px">
+          <textarea id="reportText" readonly style="min-height:220px;font-family:var(--fm);font-size:12.5px;line-height:1.65"></textarea>
+        </div>
       </div>
     </div>
 
@@ -877,11 +949,19 @@
       </div>
     </div>
 
+    <div class="card span">
+      <h2>지원제도 체크리스트 <span class="tag">해당되는 것에 체크</span></h2>
+      <p class="hint">우리 가족에게 해당될 수 있는 제도를 하나씩 확인해 보세요. 체크한 내용은 이 브라우저에만 저장돼요.</p>
+      <div class="body">
+        <div class="rep-list" id="supChecklist"></div>
+      </div>
+    </div>
+
     <div class="pro">
-      <div class="k">PRO 준비 중</div>
-      <h3>월간 돌봄 일지 · 가족 공유 양식</h3>
-      <p>한 달을 접어 보는 돌봄 일지, 교대하는 가족에게 보내는 공유 양식, 진료 전 한 장 요약. 지금은 무료로 이 노트의 모든 기록을 쓰실 수 있어요.</p>
-      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 준비 소식 보기 ↗</a>
+      <div class="k">PRO</div>
+      <h3>무제한 돌봄 기록 · 요약 리포트 · 백업</h3>
+      <p>PRO 코드를 입력하면 돌봄 일지 무제한 저장, 병원·복지관 제출용 요약 리포트 인쇄·내보내기, 모든 기록 내려받기, 데이터 JSON 백업·복원이 열립니다.</p>
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 PRO 코드 구매 문의 ↗</a>
     </div>
 
     <div class="notice">
@@ -893,7 +973,10 @@
 
   <footer class="foot">
     <div class="row" style="justify-content:center;margin-bottom:12px">
-      <button class="mini" id="exportAll" type="button">모든 기록 텍스트로 내려받기</button>
+      <button class="mini" id="exportAll" type="button">PRO · 모든 기록 내려받기</button>
+      <button class="mini" id="btnBackup" type="button">PRO · 데이터 백업(JSON)</button>
+      <button class="mini" id="btnRestore" type="button">PRO · 백업 복원</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
     </div>
     <p class="mark">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</p>
     <div class="links">
@@ -907,6 +990,31 @@
   </footer>
 
 </div>
+
+<div class="modal" id="proModal" hidden role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+  <div class="modal-back" data-proclose="1"></div>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-proclose="1" aria-label="닫기">✕</button>
+    <span class="modal-k">WINSOME PRO</span>
+    <h3 id="proModalTitle">PRO 코드 입력</h3>
+    <p class="modal-desc" id="proModalDesc">PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.</p>
+    <ul class="modal-list">
+      <li>돌봄 일지 무제한 저장 (무료는 5일분)</li>
+      <li>병원·복지관 제출용 요약 리포트 인쇄 / 텍스트 저장</li>
+      <li>모든 기록 텍스트로 내려받기</li>
+      <li>데이터 JSON 백업 · 복원</li>
+    </ul>
+    <form class="pform" id="proForm" autocomplete="off">
+      <input id="proInput" type="text" placeholder="PRO 코드 입력 (예: WINSOME-CARE-PRO)" aria-label="PRO 코드" spellcheck="false">
+      <p class="perr" id="proErr" hidden></p>
+      <button class="primary" type="submit" id="proSubmit">PRO 활성화</button>
+    </form>
+    <p class="pbuy">아직 코드가 없나요? <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 PRO 구매 문의 ↗</a></p>
+    <button class="poff" type="button" id="proOff" hidden>이 기기에서 PRO 해제</button>
+  </div>
+</div>
+<div id="printRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
   "use strict";
@@ -938,6 +1046,131 @@
     el.classList.add('on');
     clearTimeout(el._t);
     el._t = setTimeout(function(){ el.classList.remove('on'); }, 1600);
+  }
+
+  /* ── 알림 토스트 ───────────────────── */
+  var toastT = null;
+  function toast(msg){
+    var el = $('toast'); if(!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ el.classList.remove('on'); }, 2400);
+  }
+
+  /* ── PRO 잠금 해제 ─────────────────── */
+  var PRO_KEY = 'cn.pro.v1';
+  var PRO_CODES = ['WINSOME-SHUTTLE-PRO', 'WINSOME-SW-PRO', 'WINSOME-CARE-PRO', 'WINSOME-ALL-2026'];
+  var FREE_MAX_DAYS = 5;
+  var proState = { active:false, code:'' };
+  function normPro(v){ return String(v == null ? '' : v).trim().toUpperCase(); }
+  function validPro(v){ return PRO_CODES.indexOf(normPro(v)) >= 0; }
+  function isPro(){ return proState.active; }
+  function loadPro(){
+    try{
+      var c = LS.getItem(PRO_KEY);
+      if(c && validPro(c)){ proState.active = true; proState.code = normPro(c); }
+    }catch(e){}
+  }
+  function syncProUI(){
+    var strip = $('proStrip'), badge = $('proBadge'), msg = $('proMsg'), btn = $('btnPro'), off = $('proOff');
+    if(!strip) return;
+    strip.classList.toggle('on', proState.active);
+    if(proState.active){
+      badge.textContent = 'PRO 활성화';
+      msg.innerHTML = '모든 기능이 열려 있어요 · <b>돌봄 기록 무제한</b> · 요약 리포트 · 백업·복원';
+      btn.textContent = 'PRO 관리';
+      if(off) off.hidden = false;
+    }else{
+      badge.textContent = '무료 체험 중';
+      msg.innerHTML = '돌봄 일지 <b>5일분</b>까지 저장 · 지원제도 체크리스트 열람';
+      btn.textContent = 'PRO 코드 입력';
+      if(off) off.hidden = true;
+    }
+  }
+  function savePro(code){
+    proState.active = true;
+    proState.code = normPro(code);
+    try{ LS.setItem(PRO_KEY, proState.code); }catch(e){}
+    syncProUI();
+    toast('PRO가 활성화됐어요 · 모든 기능이 열렸습니다');
+  }
+  function clearPro(){
+    proState.active = false;
+    proState.code = '';
+    try{ LS.removeItem(PRO_KEY); }catch(e){}
+    syncProUI();
+  }
+  var proModal = $('proModal');
+  function openProModal(msg){
+    if(!proModal) return;
+    $('proModalDesc').textContent = msg || 'PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.';
+    if(!proModal.hidden) return;
+    $('proErr').hidden = true;
+    $('proInput').value = '';
+    proModal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function(){ try{ $('proInput').focus(); }catch(e){} }, 40);
+  }
+  function closeProModal(){
+    if(!proModal) return;
+    proModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  function requirePro(feature){
+    if(proState.active) return true;
+    openProModal(feature + '은(는) PRO 기능이에요. PRO 코드를 입력하면 바로 열려요.');
+    return false;
+  }
+  if($('btnPro')) $('btnPro').addEventListener('click', function(){ openProModal(); });
+  if(proModal){
+    proModal.addEventListener('click', function(e){
+      if(e.target && e.target.getAttribute && e.target.getAttribute('data-proclose')) closeProModal();
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !proModal.hidden) closeProModal(); });
+  }
+  if($('proForm')) $('proForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var raw = $('proInput').value, err = $('proErr');
+    if(!normPro(raw)){ err.textContent = 'PRO 코드를 입력해 주세요.'; err.hidden = false; return; }
+    if(!validPro(raw)){ err.textContent = '코드가 맞지 않아요. 받으신 PRO 코드의 오타·기호를 확인해 주세요.'; err.hidden = false; return; }
+    savePro(raw);
+    closeProModal();
+  });
+  if($('proOff')) $('proOff').addEventListener('click', function(){
+    clearPro();
+    closeProModal();
+    toast('이 기기에서 PRO를 해제했습니다 · 무료 체험 상태로 돌아갔어요');
+  });
+  function recordedDates(){
+    var set = {}, i;
+    for(i = 0; i < LS.length; i++){
+      var k = LS.key(i);
+      if(k && k.indexOf('cn.d.') === 0){
+        var p = k.split('.');
+        if(p[2] && /^\d{4}-\d{2}-\d{2}$/.test(p[2])) set[p[2]] = 1;
+      }
+    }
+    return Object.keys(set);
+  }
+  function canWriteDate(date){
+    if(isPro()) return true;
+    var dates = recordedDates();
+    if(dates.indexOf(date) >= 0) return true;
+    if(dates.length < FREE_MAX_DAYS) return true;
+    openProModal('무료 체험에서는 돌봄 일지가 5일분까지 저장돼요. PRO 코드를 입력하면 날짜 제한 없이 기록할 수 있어요.');
+    return false;
+  }
+  function downloadTextFile(name, text){
+    try{
+      var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 1200);
+      return true;
+    }catch(e){ toast('파일 저장이 막혔어요'); return false; }
   }
 
   /* ── 머리말 ─────────────────────────── */
@@ -1038,6 +1271,7 @@
         b.textContent = o.n;
         b.setAttribute('aria-pressed', cur === o.v ? 'true' : 'false');
         b.addEventListener('click', function(){
+          if(!canWriteDate(dailyDate.value)) return;
           var now = S.get(dk('meal.' + m.k), '');
           var next = now === o.v ? '' : o.v;
           S.set(dk('meal.' + m.k), next);
@@ -1062,6 +1296,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.innerHTML = '<span class="ck">' + (on ? '✓' : '○') + '</span>' + esc(m.n);
       b.addEventListener('click', function(){
+        if(!canWriteDate(dailyDate.value)) return;
         var next = S.get(dk('med.' + m.k), 0) === 1 ? 0 : 1;
         S.set(dk('med.' + m.k), next);
         b.setAttribute('aria-pressed', next ? 'true' : 'false');
@@ -1079,6 +1314,7 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-water]'), function(b){
     b.addEventListener('click', function(){
+      if(!canWriteDate(dailyDate.value)) return;
       var n = parseInt(S.get(dk('water'), 0), 10) || 0;
       n += parseInt(b.getAttribute('data-water'), 10);
       if(n < 0) n = 0;
@@ -1091,6 +1327,7 @@
 
   $('condSeg').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
+    if(!canWriteDate(dailyDate.value)) return;
     var v = b.getAttribute('data-v');
     var cur = S.get(dk('cond'), 0);
     var next = String(cur) === v ? 0 : parseInt(v, 10);
@@ -1104,6 +1341,10 @@
   function bindText(id, key, flagId){
     var el = $(id);
     el.addEventListener('input', function(){
+      if(!canWriteDate(dailyDate.value)){
+        el.value = S.get(key(), '');
+        return;
+      }
       S.set(key(), el.value);
       flag(flagId);
     });
@@ -1639,6 +1880,7 @@
 
   /* ══ 내려받기 ═════════════════════════ */
   $('exportAll').addEventListener('click', function(){
+    if(!requirePro('모든 기록 내려받기')) return;
     var out = [];
     out.push('돌봄 노트 기록');
     out.push('내려받은 날: ' + todayStr() + ' ' + nowTime());
@@ -1707,7 +1949,170 @@
     downloadText('돌봄노트-' + todayStr() + '.txt', out.join('\n'));
   });
 
+  /* ══ PRO: 요약 리포트 · 체크리스트 · 백업 ══ */
+  var SUP_ITEMS = [
+    { id:'act',  name:'장애인 활동지원', sub:'만 6~65세 미만 등록 장애인 · 소득과 무관하게 신청' },
+    { id:'tot',  name:'최중증 발달장애인 통합돌봄', sub:'18~65세 미만 지적·자폐성 장애 · 1:1 돌봄' },
+    { id:'emer', name:'발달장애인 긴급돌봄', sub:'보호자 입원·경조사·소진 때 24시간 · 1회 7일' },
+    { id:'pay',  name:'장애인연금 · 장애수당 · 장애아동수당', sub:'소득 기준 있는 현금 지원' },
+    { id:'ltc',  name:'노인장기요양보험', sub:'65세 이상, 또는 65세 미만 노인성 질병' },
+    { id:'med',  name:'만성질환 의료비 부담 낮추기', sub:'산정특례 · 재난적의료비 · 희귀질환 의료비' },
+    { id:'hos',  name:'호스피스·완화의료', sub:'입원형 · 가정형 · 자문형, 가족 돌봄 포함' },
+    { id:'wel',  name:'긴급복지지원', sub:'생계·의료·주거 · 129로 24시간 상담' }
+  ];
+  function renderSupChecklist(){
+    var host = $('supChecklist');
+    if(!host) return;
+    host.innerHTML = '';
+    SUP_ITEMS.forEach(function(it){
+      var lab = document.createElement('label');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = S.get('cn.sup.' + it.id, 0) === 1;
+      cb.addEventListener('change', function(){
+        S.set('cn.sup.' + it.id, cb.checked ? 1 : 0);
+        toast(cb.checked ? '‘' + it.name + '’ 확인 완료로 체크했어요' : '체크를 해제했어요');
+      });
+      lab.appendChild(cb);
+      var sp = document.createElement('span');
+      sp.innerHTML = esc(it.name) + '<small>' + esc(it.sub) + '</small>';
+      lab.appendChild(sp);
+      host.appendChild(lab);
+    });
+  }
+
+  var reportDays = 14, lastReportText = '';
+  function reportFromStr(days){
+    var from = new Date(); from.setDate(from.getDate() - days + 1);
+    return from.getFullYear() + '-' + p2(from.getMonth()+1) + '-' + p2(from.getDate());
+  }
+  function buildReport(days){
+    var out = [];
+    out.push('돌봄 노트 요약 리포트');
+    out.push('기간: ' + (days ? '최근 ' + days + '일' : '전체 기간'));
+    out.push('작성일: ' + todayStr() + ' ' + nowTime());
+    out.push('════════════════════');
+    out.push('');
+    out.push('[1] 돌봄 기록 요약');
+    var dates = recordedDates().sort();
+    if(days){
+      var fromStr = reportFromStr(days);
+      dates = dates.filter(function(d){ return d >= fromStr; });
+    }
+    if(!dates.length){ out.push('· 기간 안에 기록된 돌봄 일지가 없어요.'); }
+    dates.slice().reverse().forEach(function(date){
+      out.push('');
+      out.push('■ ' + date + ' (' + wd(date) + ')');
+      out.push('  식사: ' + MEALS.map(function(m){ return m.n + ' ' + mealText(date, m.k); }).join(' / '));
+      var w = parseInt(S.get('cn.d.' + date + '.water', 0), 10) || 0;
+      out.push('  수분: ' + (w ? w + '컵 (약 ' + (w*200) + 'ml)' : '기록 없음'));
+      out.push('  투약: ' + MEDS.map(function(m){
+        var v = S.get('cn.d.' + date + '.med.' + m.k, -1);
+        return m.n + ' ' + (v === 1 ? '✓' : (v === 0 ? '아직' : '-'));
+      }).join(' / '));
+      var mm = S.get('cn.d.' + date + '.medmemo', '');
+      if(mm.trim()) out.push('  투약 메모: ' + mm.trim().replace(/\n/g, ' / '));
+      var cond = S.get('cn.d.' + date + '.cond', 0);
+      out.push('  배변: ' + (S.get('cn.d.' + date + '.bowel', '') || '-') + '회 · 수면: ' + (S.get('cn.d.' + date + '.sleep', '') || '-') + ' · 컨디션: ' + (cond ? COND[cond] : '-'));
+      var memo = S.get('cn.d.' + date + '.memo', '');
+      if(memo.trim()) out.push('  특이사항: ' + memo.trim().replace(/\n/g, ' / '));
+    });
+    out.push('');
+    out.push('[2] 수치 기록');
+    out.push(vitalExport(days));
+    out.push('');
+    out.push('[3] 진료 준비');
+    var vv = S.get('cn.visit', {d:'', where:''});
+    out.push('  다음 진료: ' + (vv.d || '미정') + ' ' + (vv.where || ''));
+    var qs = listQuestions();
+    if(!qs.length) out.push('  질문 없음');
+    qs.forEach(function(q){
+      out.push('  ' + (q.asked ? '[✓] ' : '[ ] ') + q.text + (q.answer ? '\n      답: ' + q.answer.replace(/\n/g, ' / ') : ''));
+    });
+    out.push('');
+    out.push('[4] 최근 남긴 순간');
+    var ms = listMoments();
+    if(days){ var fs2 = reportFromStr(days); ms = ms.filter(function(m){ return m.d >= fs2; }); }
+    if(!ms.length) out.push('  기록 없음');
+    ms.slice(-5).forEach(function(m){ out.push('  · ' + m.d + ' [' + (m.kind || '') + '] ' + m.text.replace(/\n/g, ' / ')); });
+    out.push('');
+    out.push('────────────────────');
+    out.push('※ 이 리포트는 보호자가 기록한 내용을 정리한 참고 자료이며 진단이 아닙니다.');
+    out.push('© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)');
+    return out.join('\n');
+  }
+  function showReport(){
+    lastReportText = buildReport(reportDays);
+    $('reportText').value = lastReportText;
+    $('reportBox').hidden = false;
+    $('reportState').textContent = (reportDays ? '최근 ' + reportDays + '일' : '전체 기간') + ' 요약 리포트를 만들었어요. 인쇄하거나 텍스트로 저장하세요.';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-report]'), function(b){
+    b.addEventListener('click', function(){
+      if(!requirePro('요약 리포트')) return;
+      reportDays = parseInt(b.getAttribute('data-report'), 10) || 0;
+      showReport();
+    });
+  });
+  $('btnReportPrint').addEventListener('click', function(){
+    if(!requirePro('요약 리포트 인쇄 / PDF')) return;
+    if(!lastReportText) showReport();
+    var root = $('printRoot');
+    root.innerHTML = '<h1>돌봄 노트 요약 리포트</h1><div class="pr-doc">' + esc(lastReportText) + '</div>';
+    try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했어요'); }
+  });
+  $('btnReportSave').addEventListener('click', function(){
+    if(!requirePro('요약 리포트 텍스트 저장')) return;
+    if(!lastReportText) showReport();
+    if(downloadTextFile('돌봄요약리포트-' + todayStr() + '.txt', lastReportText)) toast('요약 리포트를 내려받았어요');
+  });
+
+  $('btnBackup').addEventListener('click', function(){
+    if(!requirePro('데이터 JSON 백업')) return;
+    var data = {};
+    for(var i = 0; i < LS.length; i++){
+      var k = LS.key(i);
+      if(k && k.indexOf('cn.') === 0 && k !== PRO_KEY) data[k] = LS.getItem(k);
+    }
+    var payload = { app:'winsome-care', version:1, exportedAt:new Date().toISOString(), data:data };
+    if(downloadTextFile('돌봄노트_백업_' + todayStr() + '.json', JSON.stringify(payload, null, 2))) toast('JSON 백업 파일을 내려받았어요');
+  });
+  $('btnRestore').addEventListener('click', function(){
+    if(!requirePro('JSON 백업 복원')) return;
+    $('restoreFile').value = '';
+    $('restoreFile').click();
+  });
+  $('restoreFile').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var obj = JSON.parse(String(reader.result));
+        if(!obj || obj.app !== 'winsome-care' || !obj.data || typeof obj.data !== 'object') throw new Error('bad');
+        var keys = [];
+        for(var i = 0; i < LS.length; i++){
+          var k = LS.key(i);
+          if(k && k.indexOf('cn.') === 0 && k !== PRO_KEY) keys.push(k);
+        }
+        keys.forEach(function(k){ try{ LS.removeItem(k); }catch(e){} });
+        Object.keys(obj.data).forEach(function(k){
+          if(k.indexOf('cn.') !== 0 || k === PRO_KEY) return;
+          try{ LS.setItem(k, String(obj.data[k])); }catch(e){}
+        });
+        toast('백업을 복원했어요 · 잠시 뒤 새로고침됩니다');
+        setTimeout(function(){ location.reload(); }, 900);
+      }catch(e){
+        toast('백업 파일을 읽지 못했어요 · 이 앱에서 내려받은 JSON인지 확인해 주세요');
+      }
+    };
+    reader.readAsText(f);
+  });
+
   /* ── 시작 ───────────────────────────── */
+  loadPro();
+  syncProUI();
+  renderSupChecklist();
   renderMeals();
   renderMeds();
   loadDailyText();
