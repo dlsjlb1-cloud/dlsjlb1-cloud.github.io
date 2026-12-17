@@ -820,7 +820,7 @@
   }
   function requirePro(feature){
     if(proState.active) return true;
-    openProModal(feature + '은(는) PRO 기능이에요. PRO 코드를 입력하면 바로 열려요.');
+    openProModal(feature + ' 기능은 PRO에서 열려요. PRO 코드를 입력하면 바로 사용할 수 있어요.');
     return false;
   }
   if($('#btnPro')) $('#btnPro').addEventListener('click', function(){ openProModal(); });
@@ -1751,7 +1751,7 @@
     renderAll();
     $('#bulkPanel').hidden = true;
     $('#btnBulkToggle').setAttribute('aria-expanded','false');
-    toast('무료 체험용 예시 ' + S.stops.length + '곳(' + totalPeople() + '명)을 불러왔습니다 · PRO에서는 10곳·27명 전체 예시를 쓸 수 있어요');
+    toast('무료 체험용 예시 ' + S.stops.length + '곳(' + totalPeople() + '명)을 불러왔습니다 · PRO에서는 예시 정류장 10곳 전체를 불러올 수 있어요');
   });
   $('#btnReset').addEventListener('click', function(){
     var btn = this;

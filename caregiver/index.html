@@ -815,6 +815,14 @@
       </div>
     </div>
 
+    <div class="card span">
+      <h2>지원제도 체크리스트 <span class="tag">해당되는 것에 체크</span></h2>
+      <p class="hint">우리 가족에게 해당될 수 있는 제도를 하나씩 확인해 보세요. 체크한 내용은 이 브라우저에만 저장돼요.</p>
+      <div class="body">
+        <div class="rep-list" id="supChecklist"></div>
+      </div>
+    </div>
+
     <div class="notice">
       <strong>제도 안내는 참고용이에요.</strong> 대상·금액·절차는 매년 보건복지부 사업 안내와 지자체 조례에 따라 달라져요. 최종 확인은 <a href="tel:129">129</a>, 복지로(bokjiro.go.kr), 거주지 주민센터에서 해 주세요. 이 노트는 어떤 신청도 대신하지 않아요.
     </div>
@@ -946,14 +954,6 @@
           <a href="tel:18005921"><strong>발달장애인 긴급돌봄</strong><span>1800-5921</span></a>
         </div>
         <p class="hint">호스피스 기관은 <strong>사별가족 돌봄</strong>을 제공해요. 돌봄이 끝난 뒤에도 상담과 모임을 이어갈 수 있으니, 담당 호스피스 팀에 물어보세요. 지역 정신건강복지센터에서도 무료 상담을 받을 수 있어요.</p>
-      </div>
-    </div>
-
-    <div class="card span">
-      <h2>지원제도 체크리스트 <span class="tag">해당되는 것에 체크</span></h2>
-      <p class="hint">우리 가족에게 해당될 수 있는 제도를 하나씩 확인해 보세요. 체크한 내용은 이 브라우저에만 저장돼요.</p>
-      <div class="body">
-        <div class="rep-list" id="supChecklist"></div>
       </div>
     </div>
 
@@ -1119,7 +1119,7 @@
   }
   function requirePro(feature){
     if(proState.active) return true;
-    openProModal(feature + '은(는) PRO 기능이에요. PRO 코드를 입력하면 바로 열려요.');
+    openProModal(feature + ' 기능은 PRO에서 열려요. PRO 코드를 입력하면 바로 사용할 수 있어요.');
     return false;
   }
   if($('btnPro')) $('btnPro').addEventListener('click', function(){ openProModal(); });
