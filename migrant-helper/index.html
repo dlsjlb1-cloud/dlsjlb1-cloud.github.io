@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>이주외국인 비자·퇴직금·병원 10초 카드 | WINSOME STUDIO</title>
+<meta name="description" content="이주외국인·외국인 근로자를 위한 무료 웹앱. 비자·외국인등록증 만료 D-day와 서류 체크리스트, 퇴직금·주휴수당·최저임금 10초 계산기, 모국어로 누르고 한국어 큰 글씨 카드로 보여 주는 병원·약국 진료 카드, 119·1345·1350·1577-1366 긴급 연락처와 SOS 문구를 한국어·English·Tiếng Việt·中文 4개 언어로. 입력한 내용은 기기 브라우저에만 저장됩니다.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="이주외국인 비자·퇴직금·병원 10초 카드 | WINSOME STUDIO">
+<meta property="og:description" content="비자 D-day·서류 체크리스트, 퇴직금·주휴수당 계산, 병원 한국어 진료 카드, 긴급·노동상담 SOS. 한국어·English·Tiếng Việt·中文.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsjlb1-cloud.github.io/migrant-helper/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173B6C'/%3E%3Crect x='13' y='15' width='38' height='34' rx='5' fill='%23F6F1E4'/%3E%3Ccircle cx='32' cy='30' r='7' fill='%23C08A2E'/%3E%3Crect x='20' y='41' width='24' height='4' rx='2' fill='%23173B6C'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F1EEE6">
+<style>
+  :root{
+    --bg:#F1EEE6; --bg2:#E8E2D4; --card:#FFFFFF; --paper:#FFFDF7;
+    --ink:#17212E; --ink2:#4D5B6C; --ink3:#7E8B9B;
+    --line:#DED8CB; --line2:#EDE9DF;
+    --navy:#173B6C; --navy2:#0E2A51; --navy-l:#E7EEF9; --navy-t:#D6E4F7;
+    --gold:#B98524; --gold-d:#8E6413; --gold-l:#FBF1DC;
+    --red:#C63F2E; --red-d:#9E2D1F; --red-l:#FBE9E5;
+    --green:#0F7A62; --green-d:#0B5C4A; --green-l:#E2F3EE;
+    --sky:#2468B4; --violet:#5B46B0; --violet-l:#ECE8F8;
+    --shadow:0 18px 44px -30px rgba(18,32,52,.55);
+    --shadow-s:0 6px 18px -12px rgba(18,32,52,.35);
+    --r:20px;
+    --f:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); font-family:var(--f); font-size:15px; line-height:1.62;
+    background:
+      radial-gradient(900px 420px at 15% -8%, #E4ECF8 0%, transparent 68%),
+      radial-gradient(700px 380px at 95% 2%, #F6EBD3 0%, transparent 66%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:env(safe-area-inset-bottom);
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--navy)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  :focus-visible{outline:3px solid #6EA1E8;outline-offset:2px;border-radius:8px}
+
+  /* ── 헤더 ─────────────────────────────── */
+  .hdr{position:sticky;top:0;z-index:40;background:rgba(249,247,241,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .hdr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;padding-bottom:7px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
+  .logo{width:36px;height:36px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:19px;flex:0 0 auto;box-shadow:var(--shadow-s)}
+  .bt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .be{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--gold-d)}
+  .bs{font-size:14px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lang{display:flex;background:#E9E4D8;border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
+  .lang button{border:0;background:transparent;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800;color:var(--ink2);min-height:32px;line-height:1}
+  .lang button.on{background:var(--navy);color:#fff;box-shadow:0 4px 10px -6px rgba(15,42,81,.8)}
+  .prostrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;font-size:12px;color:var(--ink2)}
+  .prostrip.on .pbadge{background:var(--green);color:#fff}
+  .pbadge{background:var(--gold-l);color:var(--gold-d);border:1px solid #EBD49E;border-radius:999px;padding:2px 9px;font-weight:800;font-size:11px;white-space:nowrap}
+  .pmsg{flex:1 1 200px;min-width:0;line-height:1.45}
+  .pmsg b{color:var(--ink)}
+  .pbtn{border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:12px;border-radius:999px;padding:5px 12px;min-height:32px;white-space:nowrap}
+  .pbtn:hover{background:var(--navy);color:#fff}
+
+  /* ── 히어로 ───────────────────────────── */
+  .hero{padding:26px 4px 14px}
+  .kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold-d);margin:0 0 8px}
+  .hero h1{font-size:clamp(24px,4.4vw,38px);line-height:1.24;letter-spacing:-.035em;margin:0 0 10px;font-weight:900;word-break:keep-all}
+  .hsub{font-size:15px;color:var(--ink2);margin:0 0 13px;max-width:62ch}
+  .chips-info{display:flex;flex-wrap:wrap;gap:7px}
+  .chips-info span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;box-shadow:var(--shadow-s)}
+
+  /* ── 탭 ───────────────────────────────── */
+  .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 18px}
+  .tab{display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 8px;font-weight:900;font-size:14px;letter-spacing:-.02em;color:var(--ink2);min-height:50px;box-shadow:var(--shadow-s);transition:transform .12s ease, background .12s ease}
+  .tab .ti{font-size:18px;line-height:1}
+  .tab:hover{transform:translateY(-1px)}
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media(min-width:760px){ .tabs{grid-template-columns:repeat(4,1fr)} }
+
+  /* ── 패널·카드 ────────────────────────── */
+  .panel{display:none}
+  .panel.on{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+  .phead{margin:0 4px 14px}
+  .phead h2{font-size:clamp(19px,3vw,24px);letter-spacing:-.03em;margin:0 0 5px;font-weight:900;line-height:1.3}
+  .phead p{margin:0;color:var(--ink2);font-size:14px}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  @media(min-width:900px){ .grid2{grid-template-columns:1fr 1fr;gap:16px} }
+  .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px 17px 16px;box-shadow:var(--shadow);min-width:0}
+  .cht{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14.5px;font-weight:900;letter-spacing:-.02em;margin:0 0 11px;line-height:1.35}
+  .cht.mt{margin-top:16px}
+  .tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.08em;background:var(--gold-l);color:var(--gold-d);border:1px solid #EBD49E;border-radius:999px;padding:2px 7px;vertical-align:middle}
+  .tag.on{background:var(--green-l);color:var(--green-d);border-color:#BFE0D6}
+  .cnt{font-size:11.5px;font-weight:800;color:var(--ink3);margin-left:auto}
+  .help{font-size:12px;color:var(--ink3);margin:6px 0 0;line-height:1.55}
+  .help.small{font-size:11.5px}
+  .disc{font-size:11.5px;color:var(--ink3);line-height:1.6;margin:14px 4px 0}
+  .mt8{margin-top:8px}
+
+  /* ── 입력 ─────────────────────────────── */
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;min-width:0}
+  .field:last-child{margin-bottom:0}
+  .field label{font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-.01em}
+  .field input[type=date],.field input[type=number],.field input[type=text],.field select,.field textarea{
+    width:100%;min-height:48px;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:600;color:var(--ink)
+  }
+  .field textarea{resize:vertical;min-height:64px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px var(--navy-t);background:#fff}
+  .field.inline{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .field.inline input{width:96px}
+  .unit{font-size:13px;font-weight:700;color:var(--ink2)}
+  .frow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:380px){ .frow2{grid-template-columns:1fr} }
+  .cbr{display:flex;align-items:center;gap:9px;padding:9px 2px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.4}
+  .cbr input{width:21px;height:21px;accent-color:var(--navy);flex:0 0 auto;margin:0}
+  .qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .qchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:800;color:var(--ink2);min-height:36px}
+  .qchip.on,.qchip:hover{border-color:var(--navy);color:var(--navy);background:var(--navy-l)}
+
+  /* ── 버튼 ─────────────────────────────── */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid transparent;border-radius:12px;padding:11px 16px;font-weight:800;font-size:14px;text-decoration:none;min-height:48px;line-height:1.25;text-align:center;letter-spacing:-.01em}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy2)}
+  .btn.gold{background:var(--gold);color:#fff}
+  .btn.gold:hover{background:var(--gold-d)}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--navy);color:var(--navy)}
+  .btn.ghostlight{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);color:#fff}
+  .btn.ghostlight:hover{background:rgba(255,255,255,.22)}
+  .btn.sml{padding:8px 12px;font-size:12.5px;min-height:42px;border-radius:11px}
+  .btn.full{width:100%}
+  .linkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;color:var(--ink2);min-height:32px}
+  .mini:hover{border-color:var(--navy);color:var(--navy)}
+
+  /* ── 비자 D-day ───────────────────────── */
+  .ddaycard{padding:18px}
+  .dday-empty{font-size:13.5px;color:var(--ink3);padding:14px 2px;text-align:center;line-height:1.6}
+  .dday-flex{display:flex;align-items:center;gap:16px}
+  .stamp{width:112px;height:112px;flex:0 0 auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px double currentColor;transform:rotate(-7deg);line-height:1.05;color:var(--green)}
+  .stamp .sl{font-size:10.5px;font-weight:800;letter-spacing:.04em;opacity:.85;text-align:center;padding:0 6px}
+  .stamp .sn{font-size:31px;font-weight:900;letter-spacing:-.04em}
+  .stamp .su{font-size:11px;font-weight:800}
+  .stamp.ok{color:var(--green)}
+  .stamp.soon{color:var(--gold-d)}
+  .stamp.low{color:#B85C12}
+  .stamp.urgent,.stamp.expired{color:var(--red)}
+  .stamp.expired{border-style:solid}
+  .dday-txt{min-width:0}
+  .dday-txt .dt{font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
+  .dday-txt .dd{font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.3;margin:3px 0 5px}
+  .dday-txt .ds{font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .dday-txt .base{font-size:11px;color:var(--ink3);margin-top:6px}
+  .statusline{margin-top:13px;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.5}
+  .statusline.ok{background:var(--green-l);color:var(--green-d)}
+  .statusline.soon{background:var(--gold-l);color:var(--gold-d)}
+  .statusline.low{background:#FDEFDC;color:#8A4510}
+  .statusline.urgent,.statusline.expired{background:var(--red-l);color:var(--red-d)}
+  .ms{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line2)}
+  .ms:last-of-type{border-bottom:0}
+  .msdot{width:34px;height:34px;flex:0 0 auto;border-radius:10px;background:var(--navy-l);color:var(--navy);font-size:11px;font-weight:900;display:grid;place-items:center;letter-spacing:-.02em}
+  .ms.passed .msdot{background:var(--line2);color:var(--ink3)}
+  .ms.urgent .msdot{background:var(--red-l);color:var(--red-d)}
+  .msbody{flex:1;min-width:0}
+  .msbody b{display:block;font-size:13px;letter-spacing:-.01em}
+  .msbody span{display:block;font-size:11.5px;color:var(--ink2);line-height:1.45;margin-top:1px}
+  .msdate{flex:0 0 auto;text-align:right;font-size:11px;color:var(--ink3);line-height:1.4}
+  .msdate b{display:block;font-size:11.5px;color:var(--ink2)}
+  .msdate .done{color:var(--green-d);font-weight:800}
+  .msdate .today{color:var(--red-d);font-weight:800}
+  .msdate .left{color:var(--navy);font-weight:800}
+
+  .vinfo{display:flex;flex-direction:column;gap:10px}
+  .vinfo-row{border-left:3px solid var(--navy);padding:2px 0 2px 11px}
+  .vinfo-row.tip{border-left-color:var(--gold)}
+  .vinfo-row .k{font-size:10.5px;font-weight:900;letter-spacing:.06em;color:var(--ink3);margin-bottom:2px}
+  .vinfo-row .v{font-size:13px;font-weight:600;line-height:1.55;color:var(--ink)}
+
+  .chkcard{margin-top:14px}
+  .chkhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .chkhead .cht{margin:0}
+  .chksub{font-size:11.5px;color:var(--ink3);font-weight:700;padding-top:2px}
+  .bar{height:8px;border-radius:999px;background:var(--line2);overflow:hidden;margin:8px 0 12px}
+  .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--navy),var(--sky));border-radius:999px;transition:width .25s ease}
+  .chklist{display:grid;gap:7px}
+  @media(min-width:760px){ .chklist{grid-template-columns:1fr 1fr;gap:7px 14px} }
+  .chkitem{display:flex;align-items:flex-start;gap:9px;border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;background:var(--paper);cursor:pointer;line-height:1.45;font-size:13px;font-weight:600;text-align:left;width:100%;min-height:48px}
+  .chkitem .box{width:21px;height:21px;flex:0 0 auto;border-radius:6px;border:2px solid #B9B3A4;background:#fff;display:grid;place-items:center;margin-top:1px;font-size:13px;font-weight:900;color:#fff}
+  .chkitem.done{border-color:#9FD0C2;background:var(--green-l)}
+  .chkitem.done .box{background:var(--green);border-color:var(--green)}
+  .chkitem .lk{margin-left:auto;font-size:10px;font-weight:900;color:var(--gold-d);background:var(--gold-l);border-radius:999px;padding:1px 6px;flex:0 0 auto;margin-top:2px}
+  .chkfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  #chkProg{font-size:12px;font-weight:800;color:var(--ink2)}
+
+  /* ── 계산 결과 ────────────────────────── */
+  .amount{font-size:clamp(28px,4.4vw,36px);font-weight:900;letter-spacing:-.035em;color:var(--navy);line-height:1.15}
+  .amount small{font-size:15px;font-weight:800;letter-spacing:0;margin-left:2px}
+  .reslabel{font-size:11.5px;font-weight:900;letter-spacing:.05em;color:var(--ink3);margin-bottom:2px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line2);font-size:13px}
+  .kv:last-child{border-bottom:0}
+  .kv .k{color:var(--ink2);font-weight:600}
+  .kv .v{font-weight:800;text-align:right;letter-spacing:-.01em}
+  .kv.big .v{color:var(--navy);font-size:15px}
+  .note{border-radius:12px;padding:9px 11px;font-size:12.5px;font-weight:700;line-height:1.5;margin-top:10px}
+  .note.ok{background:var(--green-l);color:var(--green-d)}
+  .note.warn{background:var(--gold-l);color:var(--gold-d)}
+  .note.bad{background:var(--red-l);color:var(--red-d)}
+  .note.plain{background:var(--navy-l);color:var(--navy)}
+  .wresult-empty{font-size:13px;color:var(--ink3);padding:8px 0;line-height:1.6}
+  .lockbox{border:1.5px dashed #D9C28F;background:var(--gold-l);border-radius:14px;padding:14px;text-align:center}
+  .lockbox .lkico{font-size:22px}
+  .lockbox h4{margin:4px 0 4px;font-size:15px;font-weight:900}
+  .lockbox p{margin:0 0 10px;font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .rp-table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:12.5px}
+  .rp-table th,.rp-table td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .rp-table th{width:42%;background:var(--paper);font-weight:800;color:var(--ink2);font-size:12px}
+  .rp-table td{font-weight:700}
+  .rp-h{font-size:14px;font-weight:900;margin:0 0 2px}
+  .rp-sub{font-size:11.5px;color:var(--ink3);margin:0 0 8px}
+  .condrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+  .cond{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--green-l);color:var(--green-d)}
+  .cond.no{background:var(--line2);color:var(--ink3)}
+  .rp-basis{font-size:11.5px;color:var(--ink2);line-height:1.55;background:var(--paper);border-radius:10px;padding:8px 10px;margin:6px 0 0}
+
+  /* ── 칩 (진료 카드) ───────────────────── */
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:700;color:var(--ink);min-height:42px;line-height:1.25;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:5px}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip.on:hover{color:#fff}
+  .chip .co{font-size:11px;opacity:.75}
+  .subhead{font-size:12.5px;font-weight:900;color:var(--ink2);margin:12px 0 6px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+  .subhead:first-child{margin-top:0}
+  .locked-chip{border-style:dashed;background:var(--gold-l);color:#8C6A22;border-color:#DCC38C}
+  .locked-chip.on{background:var(--gold);border-color:var(--gold);color:#fff}
+  .medminifield{margin-top:8px}
+  .medminifield input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper);padding:8px 11px;font-size:15px}
+
+  /* ── 진료 카드 ────────────────────────── */
+  .medpreview{background:linear-gradient(180deg,#F7F4EC,#FFFFFF);}
+  .mcactions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .medcard{background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--navy);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow-s)}
+  .mc-top{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:900;letter-spacing:.09em;color:var(--navy);margin-bottom:9px}
+  .mc-intro{font-size:16px;font-weight:800;line-height:1.5;margin:0 0 11px;letter-spacing:-.02em}
+  .mc-row{padding:9px 0;border-top:1px dashed var(--line)}
+  .mc-k{display:block;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--ink3);margin-bottom:1px}
+  .mc-v{display:block;font-size:21px;font-weight:900;line-height:1.35;letter-spacing:-.02em;color:#0F1B2B}
+  .mc-sub{display:block;font-size:11.5px;color:var(--ink3);margin-top:1px;font-weight:600}
+  .mc-foot{font-size:10.5px;color:var(--ink3);margin:11px 0 0;padding-top:8px;border-top:1px solid var(--line2);letter-spacing:.01em}
+  .medcard.ph{border-left-color:var(--line);box-shadow:none;background:var(--paper)}
+  .medcard.ph .phmsg{font-size:13.5px;color:var(--ink3);line-height:1.6}
+  .saveditem{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px dashed var(--line2);flex-wrap:wrap}
+  .saveditem:last-child{border-bottom:0}
+  .si-main{flex:1;min-width:150px}
+  .si-main b{display:block;font-size:13px;font-weight:800}
+  .si-main span{display:block;font-size:11px;color:var(--ink3)}
+  .si-btns{display:flex;gap:5px}
+  .si-btns button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800;color:var(--ink2);min-height:34px}
+  .si-btns button:hover{border-color:var(--navy);color:var(--navy)}
+  .si-btns button.del:hover{border-color:var(--red);color:var(--red)}
+  .savedempty{font-size:12.5px;color:var(--ink3);padding:4px 0}
+
+  /* ── SOS ──────────────────────────────── */
+  .calls{display:grid;grid-template-columns:1fr;gap:9px}
+  @media(min-width:560px){ .calls{grid-template-columns:1fr 1fr} }
+  @media(min-width:920px){ .calls{grid-template-columns:repeat(3,1fr)} }
+  .call{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:15px;padding:12px 13px;background:var(--paper);min-height:104px;transition:transform .12s ease,border-color .12s ease}
+  .call:hover{transform:translateY(-1px);border-color:var(--navy)}
+  .call .num{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1.15}
+  .call .num .go{font-size:11px;font-weight:800;background:var(--navy);color:#fff;border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .call.red .num{color:var(--red)}
+  .call.red .num .go{background:var(--red)}
+  .call .nm{font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .call .nt{font-size:11px;color:var(--ink3);line-height:1.4}
+  .soschips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+  .soscard{border:1.5px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:15px 15px 13px;background:var(--paper)}
+  .sos-lbl{font-size:11px;font-weight:900;letter-spacing:.07em;color:var(--red-d);margin-bottom:6px}
+  .sos-kr{font-size:clamp(20px,3.2vw,25px);font-weight:900;letter-spacing:-.025em;line-height:1.45;color:#0F1B2B;margin:0 0 8px}
+  .sos-tr{font-size:13px;color:var(--ink2);line-height:1.55;margin:0 0 11px;font-weight:600}
+  .sos-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .sos-rel{font-size:11.5px;color:var(--ink3);margin-left:auto;font-weight:700}
+  .sos-rel a{display:inline-block;margin-left:4px;font-weight:900;color:var(--navy);text-decoration:none;border-bottom:1px solid currentColor}
+
+  /* ── PRO 카드 ─────────────────────────── */
+  .procard{margin:26px 0 0;border-radius:22px;padding:22px 18px;background:linear-gradient(140deg,#173B6C 0%,#0E2244 60%,#1B2F55 100%);color:#fff;box-shadow:0 24px 50px -30px rgba(10,30,60,.8);position:relative;overflow:hidden}
+  .procard::after{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;border:28px solid rgba(255,255,255,.06)}
+  .procard .k{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:#EBC97C}
+  .procard h2{font-size:clamp(19px,3vw,24px);font-weight:900;letter-spacing:-.03em;margin:6px 0 5px;line-height:1.3}
+  .procard .lead{font-size:13px;color:#C9D6EA;margin:0;line-height:1.55}
+  .procols{display:grid;grid-template-columns:1fr;gap:10px;margin:15px 0 0;position:relative;z-index:1}
+  @media(min-width:680px){ .procols{grid-template-columns:1fr 1fr} }
+  .pc{border-radius:14px;padding:12px 13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13)}
+  .pc.pro{background:rgba(235,201,124,.14);border-color:rgba(235,201,124,.45)}
+  .pc h4{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.08em;color:#EBC97C}
+  .pc.free h4{color:#B9C8DF}
+  .pc ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+  .pc li{font-size:12.5px;line-height:1.5;color:#E7EDF7;padding-left:14px;position:relative}
+  .pc li::before{content:"·";position:absolute;left:3px;font-weight:900;color:#EBC97C}
+  .profoot{margin-top:15px;display:flex;flex-direction:column;gap:9px;position:relative;z-index:1}
+  .profoot .price{font-size:12.5px;color:#D8E2F2}
+  .profoot .linkrow{margin-top:0}
+  .procard .btn.gold{background:#E9BE63;color:#2B1D00}
+  .procard .btn.gold:hover{background:#F3D086}
+
+  /* ── 푸터 ─────────────────────────────── */
+  .foot{margin:26px 0 0;padding:18px 4px 30px;border-top:1px solid var(--line)}
+  .foot p{margin:0 0 8px;font-size:11.5px;color:var(--ink3);line-height:1.65}
+  .foot .fp{color:var(--ink2);font-weight:700}
+  .foot .fb{font-weight:800;color:var(--ink2);margin-top:12px}
+
+  /* ── 모달·오버레이·토스트 ─────────────── */
+  .modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal-back{position:absolute;inset:0;background:rgba(12,22,38,.55)}
+  .modal-card{position:relative;background:#fff;border-radius:20px;padding:22px 20px 18px;width:100%;max-width:420px;box-shadow:0 30px 70px -25px rgba(0,0,0,.6);max-height:88vh;overflow:auto}
+  .mx{position:absolute;top:10px;right:10px;border:0;background:var(--line2);width:34px;height:34px;border-radius:50%;font-size:14px;color:var(--ink2)}
+  .mk{font-size:10px;font-weight:900;letter-spacing:.2em;color:var(--gold-d)}
+  .modal-card h3{margin:5px 0 6px;font-size:19px;font-weight:900;letter-spacing:-.02em}
+  .mdesc{font-size:13px;color:var(--ink2);line-height:1.55;margin:0 0 12px}
+  .pform input,.modal-card form input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;background:var(--paper)}
+  .pform input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-t);background:#fff}
+  .modal-card form{display:flex;flex-direction:column;gap:9px}
+  .perr{font-size:12px;font-weight:700;color:var(--red);margin:0}
+  .linkbtn{border:0;background:none;color:var(--ink3);font-size:12px;font-weight:700;text-decoration:underline;padding:10px 0 0;display:block}
+  .mbuy{margin:12px 0 0;font-size:12px;color:var(--ink3)}
+  .mbuy a{font-weight:800;color:var(--navy);text-decoration:none;border-bottom:1px solid currentColor}
+  body.modal-open{overflow:hidden}
+
+  .bigview{position:fixed;inset:0;z-index:90;background:#fff;overflow:auto;padding:56px 18px 30px}
+  .bigx{position:fixed;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;color:var(--ink)}
+  .bigbody{max-width:900px;margin:0 auto}
+  .bigview .medcard{border:none;box-shadow:none;padding:0}
+  .bigview .mc-intro{font-size:clamp(20px,3.4vw,28px)}
+  .bigview .mc-k{font-size:15px}
+  .bigview .mc-v{font-size:clamp(30px,5.6vw,54px);line-height:1.3}
+  .bigview .mc-sub{font-size:16px}
+  .bigview .sos-kr{font-size:clamp(30px,5.6vw,54px)}
+  .bigview .sos-tr{font-size:18px}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#12213A;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .22s ease;z-index:95;max-width:92vw;text-align:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 좁은 화면 보정 ───────────────────── */
+  @media(max-width:520px){
+    .wrap{padding:0 12px}
+    .card{padding:15px 14px;border-radius:17px}
+    .logo{width:32px;height:32px;font-size:17px;border-radius:10px}
+    .bs{font-size:12.5px;max-width:37vw}
+    .be{font-size:8.5px}
+    .lang button{padding:6px 8px;font-size:12px}
+    .prostrip{flex-wrap:nowrap;gap:6px;padding-bottom:6px}
+    .pmsg{display:none}
+    .pbtn{margin-left:auto}
+    .hero{padding:18px 2px 10px}
+    .stamp{width:96px;height:96px}
+    .stamp .sn{font-size:27px}
+    .dday-txt .dd{font-size:18px}
+    .mc-v{font-size:20px}
+  }
+
+  /* ── 인쇄 ─────────────────────────────── */
+  #printArea{display:none}
+  @media print{
+    body{background:#fff !important;padding:0}
+    body > *:not(#printArea){display:none !important}
+    #printArea{display:block !important}
+    @page{size:A4;margin:14mm}
+    .pr-doc{font-family:var(--f);color:#111;font-size:12pt;line-height:1.55}
+    .pr-doc h1{font-size:21pt;letter-spacing:-.02em;margin:0 0 2mm;line-height:1.25}
+    .pr-doc .pr-sub{font-size:10.5pt;color:#555;margin:0 0 5mm}
+    .pr-doc .pr-k{font-size:9pt;font-weight:800;letter-spacing:.16em;color:#8E6413;margin:0 0 1.5mm}
+    .pr-doc table{width:100%;border-collapse:collapse;margin:0 0 5mm}
+    .pr-doc th,.pr-doc td{border:1px solid #b9b9b9;padding:2.4mm 3mm;text-align:left;vertical-align:top;font-size:11pt}
+    .pr-doc th{width:38%;background:#f1f1f1;font-weight:700}
+    .pr-doc .pr-foot{font-size:9.5pt;color:#555;border-top:1px solid #ccc;padding-top:3mm;margin-top:5mm;line-height:1.55}
+    .pr-med .pr-intro{font-size:17pt;font-weight:800;margin:0 0 5mm;line-height:1.45}
+    .pr-med .pr-row{padding:3.4mm 0;border-top:1px dashed #aaa}
+    .pr-med .pr-row:first-of-type{border-top:1px solid #333}
+    .pr-med .pr-k2{font-size:10pt;font-weight:800;color:#555;letter-spacing:.04em;display:block;margin-bottom:.6mm}
+    .pr-med .pr-v{font-size:21pt;font-weight:900;line-height:1.32;display:block}
+    .pr-med .pr-subline{font-size:10pt;color:#666;display:block;margin-top:.5mm}
+  }
+</style>
+</head>
+<body>
+<div id="printArea" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="wrap hdr-row">
+    <a class="brand" href="#top">
+      <span class="logo" aria-hidden="true">🛂</span>
+      <span class="bt"><span class="be">WINSOME STUDIO</span><strong class="bs" data-i18n="brandSub">이주 생활 10초 카드</strong></span>
+    </a>
+    <div class="lang" id="langGroup" role="group" data-i18n-aria="langAria" aria-label="언어 선택">
+      <button type="button" class="lg on" data-lang="ko" lang="ko" title="한국어">KO</button>
+      <button type="button" class="lg" data-lang="en" lang="en" title="English">EN</button>
+      <button type="button" class="lg" data-lang="vi" lang="vi" title="Tiếng Việt">VI</button>
+      <button type="button" class="lg" data-lang="zh" lang="zh-CN" title="中文">中文</button>
+    </div>
+  </div>
+  <div class="wrap prostrip" id="proStrip">
+    <span class="pbadge" id="proBadge" data-i18n="proBadgeFree">무료 체험 중</span>
+    <span class="pmsg" id="proMsg" data-i18n="proMsgFree">무료: 비자 D-day 조회 · 병원 카드 기본 증상 3개 · 긴급 연락처</span>
+    <button class="pbtn" id="btnPro" type="button" data-i18n="btnProFree">PRO 코드 입력</button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">FOR MIGRANT WORKERS &amp; FAMILIES IN KOREA · WINSOME STUDIO</p>
+    <h1 data-i18n="heroTitle">이주외국인 비자·퇴직금·병원 10초 카드</h1>
+    <p class="hsub" data-i18n="heroSub">모국어로 입력하고, 한국어 큰 글씨 카드로 의사·고용주·공무원에게 바로 보여 주세요. 설치도 로그인도 필요 없어요.</p>
+    <div class="chips-info">
+      <span data-i18n="chip1">🔒 입력은 이 기기에만 저장</span>
+      <span data-i18n="chip2">🌐 한국어 · English · Tiếng Việt · 中文</span>
+      <span data-i18n="chip3">⚡ 설치·로그인 없이 바로</span>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" data-i18n-aria="tabAria" aria-label="기능 선택">
+    <button class="tab on" type="button" role="tab" id="tab-visa" data-tab="visa" aria-selected="true" aria-controls="p-visa"><span class="ti" aria-hidden="true">🛂</span><span data-i18n="tabVisa">비자·등록증</span></button>
+    <button class="tab" type="button" role="tab" id="tab-wage" data-tab="wage" aria-selected="false" aria-controls="p-wage"><span class="ti" aria-hidden="true">💴</span><span data-i18n="tabWage">퇴직금·주휴수당</span></button>
+    <button class="tab" type="button" role="tab" id="tab-med" data-tab="med" aria-selected="false" aria-controls="p-med"><span class="ti" aria-hidden="true">🏥</span><span data-i18n="tabMed">병원·약국 카드</span></button>
+    <button class="tab" type="button" role="tab" id="tab-sos" data-tab="sos" aria-selected="false" aria-controls="p-sos"><span class="ti" aria-hidden="true">🆘</span><span data-i18n="tabSos">긴급·노동상담</span></button>
+  </nav>
+
+  <!-- ══════════ 1. 비자 ══════════ -->
+  <section class="panel on" id="p-visa" role="tabpanel" aria-labelledby="tab-visa">
+    <div class="phead">
+      <h2 data-i18n="visaTitle">비자·외국인등록증 만료 D-day</h2>
+      <p data-i18n="visaSub">비자 유형과 외국인등록증 만료일을 넣으면 남은 날짜와 지금 해야 할 일을 알려 드려요.</p>
+    </div>
+    <div class="grid2">
+      <div class="col">
+        <div class="card">
+          <div class="field">
+            <label for="visaType" data-i18n="lblVisaType">비자 유형</label>
+            <select id="visaType">
+              <option value="E-9" data-i18n="visaTypeE9">E-9 비전문취업 (고용허가제)</option>
+              <option value="F-6" data-i18n="visaTypeF6">F-6 결혼이민</option>
+              <option value="D-2" data-i18n="visaTypeD2">D-2 유학</option>
+              <option value="F-2" data-i18n="visaTypeF2">F-2 거주</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="visaExpiry" data-i18n="lblExpiry">외국인등록증 체류 만료일</label>
+            <input id="visaExpiry" type="date">
+            <p class="help" data-i18n="expiryHelp">외국인등록증 앞면 아래 '체류기간'의 마지막 날짜를 입력하세요.</p>
+          </div>
+          <div class="linkrow">
+            <a class="btn ghost sml" href="tel:1345" data-i18n="btnCall1345">📞 1345 전화</a>
+            <a class="btn ghost sml" href="https://www.hikorea.go.kr" target="_blank" rel="noopener" data-i18n="btnHikorea">하이코리아 열기 ↗</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="cht">📌 <span data-i18n="vtypeTitle">내 비자 안내</span></h3>
+          <div class="vinfo" id="visaInfo"></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card ddaycard" id="ddayCard">
+          <div id="ddayBox"></div>
+        </div>
+        <div class="card">
+          <h3 class="cht">⏰ <span data-i18n="msTitle">알림 기준일</span></h3>
+          <div id="milestones"></div>
+          <p class="help small mt8" data-i18n="applyWindow">신청 가능: 만료 4개월 전 ~ 만료일 (전자민원은 만료일 전날까지 · 평일 07:00~22:00)</p>
+        </div>
+      </div>
+    </div>
+    <div class="card chkcard">
+      <div class="chkhead">
+        <h3 class="cht">📋 <span data-i18n="chkTitle">필수 구비서류 체크리스트</span> <span class="tag" id="chkTag">PRO</span></h3>
+        <span class="chksub" id="chkSub"></span>
+      </div>
+      <div class="bar"><i id="chkBar"></i></div>
+      <div class="chklist" id="visaChecklist"></div>
+      <div class="chkfoot">
+        <span id="chkProg"></span>
+        <button type="button" class="mini" id="chkReset" data-i18n="chkReset">체크 초기화</button>
+      </div>
+    </div>
+    <p class="disc" data-i18n="visaDisc">서류·기간·수수료는 2026년 공개 안내 기준의 참고용 정보예요. 세부 자격과 관할 관서에 따라 달라질 수 있으니 신청 전 1345 또는 관할 출입국·외국인관서에서 꼭 확인하세요.</p>
+  </section>
+
+  <!-- ══════════ 2. 퇴직금 ══════════ -->
+  <section class="panel" id="p-wage" role="tabpanel" aria-labelledby="tab-wage">
+    <div class="phead">
+      <h2 data-i18n="wageTitle">퇴직금·주휴수당·최저임금 10초 계산기</h2>
+      <p data-i18n="wageSub">입사일·퇴사일·월급·주 근무시간만 넣으면 예상 퇴직금, 주휴수당, 최저임금 미달 여부를 참고 계산해요.</p>
+    </div>
+    <div class="grid2">
+      <div class="col">
+        <div class="card">
+          <div class="frow2">
+            <div class="field"><label for="wHire" data-i18n="lblHire">입사일</label><input id="wHire" type="date"></div>
+            <div class="field"><label for="wLeave" data-i18n="lblLeave">퇴사일 (예정일도 가능)</label><input id="wLeave" type="date"></div>
+          </div>
+          <div class="field"><label for="wMonthly" data-i18n="lblMonthly">월급 (세전, 원)</label><input id="wMonthly" type="number" inputmode="numeric" min="0" step="10000" placeholder="3000000"></div>
+          <div class="field">
+            <label for="wHours" data-i18n="lblHours">주 근무시간 (시간)</label>
+            <input id="wHours" type="number" inputmode="decimal" min="0" max="168" step="0.5" placeholder="40">
+            <div class="qchips" id="hourQuick" aria-label="빠른 선택">
+              <button type="button" class="qchip" data-h="15">15</button>
+              <button type="button" class="qchip" data-h="20">20</button>
+              <button type="button" class="qchip" data-h="30">30</button>
+              <button type="button" class="qchip" data-h="40">40</button>
+            </div>
+          </div>
+          <label class="cbr"><input type="checkbox" id="wHolIncl" checked><span data-i18n="lblHolIncl">월급에 주휴수당이 포함되어 있어요</span></label>
+          <label class="cbr"><input type="checkbox" id="wFive" checked><span data-i18n="lblFive">5인 이상 사업장이에요</span></label>
+          <div class="field"><label for="wPaid" data-i18n="lblPaidSev">실제 받은 퇴직금 (선택, 원)</label><input id="wPaid" type="number" inputmode="numeric" min="0" step="10000"></div>
+          <div class="linkrow">
+            <a class="btn ghost sml" href="tel:1350" data-i18n="btnCall1350">📞 1350 임금 상담 전화</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card" id="wageResult"></div>
+        <div class="card" id="wageReport"></div>
+      </div>
+    </div>
+    <p class="disc" data-i18n="wageDisc">※ 참고용 간이 계산이에요. 실제 퇴직금은 최근 3개월 임금(수당·상여 포함), 평균임금 산정 방식, 근로계약·취업규칙에 따라 달라질 수 있어요. 정확한 확인은 고용노동부 1350 또는 노무사 상담을 받아 보세요.</p>
+  </section>
+
+  <!-- ══════════ 3. 병원 카드 ══════════ -->
+  <section class="panel" id="p-med" role="tabpanel" aria-labelledby="tab-med">
+    <div class="phead">
+      <h2 data-i18n="medTitle">병원·약국 10초 진료 카드</h2>
+      <p data-i18n="medSub">모국어로 아픈 곳과 증상을 터치하면, 의사·약사에게 그대로 보여 줄 수 있는 한국어 큰 글씨 카드가 만들어져요.</p>
+    </div>
+    <div class="grid2">
+      <div class="col">
+        <div class="card">
+          <h3 class="cht">🩹 <span data-i18n="secBody">아픈 곳 (여러 개 선택)</span></h3>
+          <div class="chips" id="bodyChips"></div>
+          <h3 class="cht mt">🤒 <span data-i18n="secSym">증상</span> <span class="cnt" id="symCnt"></span></h3>
+          <div class="chips" id="symChips"></div>
+          <h3 class="cht mt">🕒 <span data-i18n="secOnset">언제부터?</span></h3>
+          <div class="chips" id="onsetChips"></div>
+        </div>
+        <div class="card">
+          <h3 class="cht">🛡 <span data-i18n="secProfile">알레르기·임신·복용약 프로필</span> <span class="tag" id="profTag">PRO</span></h3>
+          <div id="profileArea"></div>
+        </div>
+        <div class="card">
+          <h3 class="cht">🏥 <span data-i18n="secInsurance">건강보험</span></h3>
+          <div class="chips" id="insChips"></div>
+          <h3 class="cht mt">👤 <span data-i18n="secBasic">성별·나이 (선택)</span></h3>
+          <div class="chips" id="sexChips"></div>
+          <div class="field inline"><label for="medAge" data-i18n="secAge">나이</label><input id="medAge" type="number" min="0" max="120" inputmode="numeric"><span class="unit" data-i18n="ageUnit">세</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card medpreview">
+          <div class="mcactions">
+            <button class="btn primary sml" type="button" id="btnBigCard" data-i18n="btnBigView">🔍 크게 보여 주기</button>
+            <button class="btn ghost sml" type="button" id="btnPrintCard" data-i18n="btnPrintCard">🖨 인쇄 / PDF 저장</button>
+            <button class="btn gold sml" type="button" id="btnSaveCard" data-i18n="btnSaveCard">💾 카드 저장</button>
+          </div>
+          <div id="medCardWrap"></div>
+        </div>
+        <div class="card">
+          <h3 class="cht">🗂 <span data-i18n="savedTitle">저장한 진료 카드</span> <span class="cnt" id="savedCnt"></span></h3>
+          <div id="savedList"></div>
+        </div>
+      </div>
+    </div>
+    <p class="disc" data-i18n="medDisc">이 카드는 환자가 증상을 전달하기 위한 도구이며 의료진의 진단을 대신하지 않아요. 응급 상황이면 바로 119에 전화하세요.</p>
+  </section>
+
+  <!-- ══════════ 4. 긴급 ══════════ -->
+  <section class="panel" id="p-sos" role="tabpanel" aria-labelledby="tab-sos">
+    <div class="phead">
+      <h2 data-i18n="sosTitle">긴급·노동상담 1초 전화 카드</h2>
+      <p data-i18n="sosSub">번호를 눌러 바로 전화하고, 상황을 고르면 한국어 SOS 문구가 크게 나와요.</p>
+    </div>
+    <div class="card">
+      <h3 class="cht">📞 <span data-i18n="sosCallTitle">바로 전화</span></h3>
+      <div class="calls" id="calls"></div>
+    </div>
+    <div class="card mt8">
+      <h3 class="cht">🆘 <span data-i18n="sosSitTitle">상황을 고르세요</span></h3>
+      <div class="soschips" id="sosChips"></div>
+      <div id="sosCard"></div>
+      <p class="help small mt8" data-i18n="sosTip">통역이 급히 필요하면 1330(24시간 통역안내) 또는 1345를 누르세요. 급한 위험이면 119·112.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ PRO ══════════ -->
+  <section class="procard" id="proCard">
+    <span class="k">WINSOME PRO</span>
+    <h2 data-i18n="proCardTitle">무료로 충분히 쓰고, 더 필요할 때 PRO</h2>
+    <p class="lead" data-i18n="proCardSub">PRO 코드를 한 번 입력하면 이 기기에서 아래 기능이 열려요.</p>
+    <div class="procols">
+      <div class="pc free">
+        <h4 data-i18n="proColFree">무료</h4>
+        <ul>
+          <li data-i18n="proFree1">비자 D-day 조회 · 서류 목록 보기</li>
+          <li data-i18n="proFree2">병원 진료 카드 기본 증상 3개 · 인쇄</li>
+          <li data-i18n="proFree3">퇴직금·주휴수당 간이 계산</li>
+          <li data-i18n="proFree4">긴급 연락처 · SOS 문구</li>
+        </ul>
+      </div>
+      <div class="pc pro">
+        <h4 data-i18n="proColPro">PRO</h4>
+        <ul>
+          <li data-i18n="proPro1">비자 서류 체크리스트 체크·저장</li>
+          <li data-i18n="proPro2">퇴직금·주휴수당 상세 계산 리포트 인쇄·PDF</li>
+          <li data-i18n="proPro3">병원 진료 카드 무제한 저장</li>
+          <li data-i18n="proPro4">알레르기·복용약·임신 프로필 보관</li>
+        </ul>
+      </div>
+    </div>
+    <div class="profoot">
+      <span class="price" data-i18n="proPriceNote">개인 9,900원 · PRO 코드는 스토어·블로그에서 안내받을 수 있어요.</span>
+      <div class="linkrow">
+        <button class="btn gold" type="button" id="btnPro2" data-i18n="proCta">PRO 코드 입력</button>
+        <a class="btn ghostlight" href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener" data-i18n="proBuyLink">블로그에서 PRO 코드 구매 문의 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="fp" data-i18n="footPrivacy">🔒 모든 입력 기록은 외부 서버로 전송되지 않고 이 기기 브라우저(localStorage)에만 저장됩니다.</p>
+    <p data-i18n="footDisclaimer">이 도구는 일반 안내·참고 계산용이며 법률·의료·행정 판단을 대신하지 않아요. 최종 확인은 1345(외국인종합안내센터), 1350(고용노동부), 119 또는 담당 기관에 문의하세요.</p>
+    <button type="button" class="mini" id="btnClearAll" data-i18n="footClear">이 기기에 저장된 기록 모두 지우기</button>
+    <p class="fb" data-i18n="footBrand">© 2026 WINSOME STUDIO · 이주 생활 10초 카드</p>
+  </footer>
+</main>
+
+<div class="modal" id="proModal" hidden role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+  <div class="modal-back" data-proclose="1"></div>
+  <div class="modal-card" role="document">
+    <button class="mx" type="button" data-proclose="1" data-i18n-aria="closeAria" aria-label="닫기">✕</button>
+    <span class="mk">WINSOME PRO</span>
+    <h3 id="proModalTitle" data-i18n="proModalTitle">PRO 코드 입력</h3>
+    <p class="mdesc" id="proModalDesc" data-i18n="proModalDesc">PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.</p>
+    <form id="proForm" autocomplete="off">
+      <input id="proInput" type="text" data-i18n-ph="proModalPh" placeholder="PRO 코드 입력" aria-label="PRO 코드" spellcheck="false" autocapitalize="characters">
+      <p class="perr" id="proErr" hidden></p>
+      <button class="btn primary full" type="submit" id="proSubmit" data-i18n="proModalSubmit">PRO 활성화</button>
+    </form>
+    <button class="linkbtn" id="proOff" type="button" hidden data-i18n="proModalOff">이 기기에서 PRO 해제</button>
+    <p class="mbuy"><a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener" data-i18n="proBuyLink">블로그에서 PRO 코드 구매 문의 ↗</a></p>
+  </div>
+</div>
+
+<div class="bigview" id="bigView" hidden role="dialog" aria-modal="true">
+  <button class="bigx" id="bigClose" type="button" data-i18n-aria="closeAria" aria-label="닫기">✕</button>
+  <div class="bigbody" id="bigBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var LS = window.localStorage;
+
+/* ════════════════ 1. 다국어 사전 (KO · EN · VI · ZH) ════════════════ */
+var STR = {
+ko:{
+  closeAria:"닫기", langAria:"언어 선택", tabAria:"기능 선택", brandSub:"이주 생활 10초 카드",
+  docTitle:"이주외국인 비자·퇴직금·병원 10초 카드 | WINSOME STUDIO",
+  proBadgeFree:"무료 체험 중", proBadgeOn:"PRO 활성화",
+  proMsgFree:"무료: 비자 D-day 조회 · 병원 카드 기본 증상 3개 · 긴급 연락처",
+  proMsgOn:"모든 기능 열림 · 비자 서류 체크리스트 저장 · 퇴직금 상세 리포트 · 진료 카드 무제한 저장·프로필",
+  btnProFree:"PRO 코드 입력", btnProOn:"PRO 관리",
+  heroTitle:"이주외국인 비자·퇴직금·병원 10초 카드",
+  heroSub:"모국어로 입력하고, 한국어 큰 글씨 카드로 의사·고용주·공무원에게 바로 보여 주세요. 설치도 로그인도 필요 없어요.",
+  chip1:"🔒 입력은 이 기기에만 저장", chip2:"🌐 한국어 · English · Tiếng Việt · 中文", chip3:"⚡ 설치·로그인 없이 바로",
+  tabVisa:"비자·등록증", tabWage:"퇴직금·주휴수당", tabMed:"병원·약국 카드", tabSos:"긴급·노동상담",
+
+  visaTitle:"비자·외국인등록증 만료 D-day",
+  visaSub:"비자 유형과 외국인등록증 만료일을 넣으면 남은 날짜와 지금 해야 할 일을 알려 드려요.",
+  lblVisaType:"비자 유형", lblExpiry:"외국인등록증 체류 만료일",
+  expiryHelp:"외국인등록증 앞면 아래 '체류기간'의 마지막 날짜를 입력하세요.",
+  visaTypeE9:"E-9 비전문취업 (고용허가제)", visaTypeF6:"F-6 결혼이민", visaTypeD2:"D-2 유학", visaTypeF2:"F-2 거주",
+  resNoDate:"만료일을 입력하면 D-day와 할 일을 바로 계산해요.",
+  ddayLeft:"만료까지", ddayUnit:"일", ddayToday:"오늘이 만료일이에요!", ddayExpired:"만료일이 지났어요",
+  ddayExpiredSub:"지금 바로 1345에 전화해 신청 방법을 확인하세요. 기간이 지나면 범칙금 등 불이익이 있을 수 있어요.",
+  ddayStatusOk:"아직 여유가 있어요. 연장 신청은 만료 4개월(약 120일) 전부터 할 수 있어요.",
+  ddayStatusSoon:"연장 준비를 시작하세요. 지금부터 서류를 모으면 충분해요.",
+  ddayStatusLow:"곧 만료예요. 지금 바로 서류를 준비하고 신청하세요.",
+  ddayStatusUrgent:"마감 임박! 오늘 1345 또는 하이코리아에서 신청 방법을 확인하세요.",
+  ddayStatusExpired:"만료일이 지났어요. 오늘 1345에 전화해 바로 상담받으세요.",
+  ddayBaseNote:"오늘 날짜 기준",
+  msTitle:"알림 기준일", ms90:"D-90 · 준비 시작", ms30:"D-30 · 신청 권장", ms7:"D-7 · 마감 임박",
+  ms90Desc:"서류를 확인하고 고용주·학교·배우자에게 필요한 서류를 요청하세요.",
+  ms30Desc:"하이코리아에서 방문예약을 하거나 전자민원으로 접수하세요.",
+  ms7Desc:"아직 신청하지 않았다면 오늘 바로 1345에 전화하세요.",
+  msPassed:"지남", msToday:"오늘", msLeft:"일 남음", msDate:"기준일",
+  vtypeTitle:"내 비자 안내", vtypeStay:"체류·연장", vtypeHow:"신청 방법·수수료", vtypeTip:"꼭 기억하세요",
+  visaE9Stay:"최초 최대 3년 + 재고용 시 최대 1년 10개월 (최초 입국일부터 최대 4년 10개월)",
+  visaE9How:"하이코리아 전자민원 또는 방문예약 · 수수료 60,000원(온라인 50,000원)",
+  visaE9Tip:"고용주가 취업활동 기간 만료 7일 전까지 고용센터에 재고용 연장을 신청해야 해요. '취업활동기간 연장확인서'를 받은 뒤 만료 전에 출입국에 체류기간 연장을 신청하세요.",
+  visaF6Stay:"1회 최대 3년 · 연장 시 원칙 1년, 한국인 배우자와의 자녀를 양육하면 최대 3년",
+  visaF6How:"하이코리아 방문예약 후 관할 출입국·외국인관서 접수(전자민원 불가) · 수수료 30,000원",
+  visaF6Tip:"혼인관계 유지가 핵심이에요. 배우자의 혼인관계증명서(상세)와 주민등록등본을 최근 것으로 준비하세요. 심사 중 추가 서류를 요청받을 수 있어요.",
+  visaD2Stay:"학업 기간에 맞춰 부여 · 학교 단체접수 가능",
+  visaD2How:"하이코리아 전자민원(만료일 전날까지) 또는 방문예약 · 수수료 온라인 50,000원 / 방문 60,000원",
+  visaD2Tip:"재학증명서·성적증명서·등록금 납부 확인이 기본이에요. 성적이 C학점(2.0) 미만이면 재정입증서류(잔고증명 약 10,000달러)가 추가로 필요할 수 있어요.",
+  visaF2Stay:"세부 자격에 따라 1~3년 (F-2-7 점수제는 점수·소득에 따라 1·2·3·5년)",
+  visaF2How:"하이코리아 방문예약 후 관할 출입국·외국인관서 접수 · 수수료 60,000원",
+  visaF2Tip:"소득·생계유지능력 입증서류와 세부 자격별 서류(F-2-7은 점수표·소득금액증명)를 준비하세요. 실직이나 최저임금 이하 소득이면 6개월씩 2회 연장될 수 있어요.",
+  chkTitle:"필수 구비서류 체크리스트", chkSubFree:"무료: 목록 보기 · PRO: 체크하고 저장", chkSubPro:"체크한 내용은 이 기기에 자동 저장돼요",
+  chkProgress:"완료", chkLockToast:"체크리스트 체크·저장은 PRO에서 열려요.", chkReset:"체크 초기화",
+  btnCall1345:"📞 1345 전화", btnHikorea:"하이코리아 열기 ↗",
+  visaDisc:"서류·기간·수수료는 2026년 공개 안내 기준의 참고용 정보예요. 세부 자격과 관할 관서에 따라 달라질 수 있으니 신청 전 1345 또는 관할 출입국·외국인관서에서 꼭 확인하세요.",
+  applyWindow:"신청 가능: 만료 4개월 전 ~ 만료일 (전자민원은 만료일 전날까지 · 평일 07:00~22:00)",
+
+  wageTitle:"퇴직금·주휴수당·최저임금 10초 계산기",
+  wageSub:"입사일·퇴사일·월급·주 근무시간만 넣으면 예상 퇴직금, 주휴수당, 최저임금 미달 여부를 참고 계산해요.",
+  lblHire:"입사일", lblLeave:"퇴사일 (예정일도 가능)", lblMonthly:"월급 (세전, 원)", lblHours:"주 근무시간 (시간)",
+  lblHolIncl:"월급에 주휴수당이 포함되어 있어요", lblPaidSev:"실제 받은 퇴직금 (선택, 원)", lblFive:"5인 이상 사업장이에요", quickHours:"빠른 선택",
+  wageEmpty:"값을 입력하면 바로 계산돼요. (모든 계산은 이 기기 안에서만 이뤄져요)",
+  resSeverance:"예상 퇴직금", resMonthlyTotal:"주휴 포함 월 환산 임금", resDaily:"1일 평균임금(추정)", resWeekly:"주휴수당 (월 예상)", resHourly:"환산 시급", resWorkPeriod:"근속기간",
+  unitY:"년", unitM:"개월", unitD:"일", unitTotal:"총 {n}일",
+  resMinRate:"2026년 최저임금 10,320원/시간 · 월 환산 2,156,880원(주 40시간)",
+  resMinOK:"최저임금 이상이에요 ✓", resMinShort:"최저임금 미달 — 월 약 {n}원 부족해요", resMinShortReport:"최저임금 미달",
+  resUnpaidWeekly:"받지 못한 주휴수당 참고액 (근속 기간 전체)", resSevDiff:"덜 받은 퇴직금 참고액",
+  resSevPaidNote:"이미 받은 퇴직금보다 예상 퇴직금이 {n}원 많아요.",
+  resSevNone:"근속 1년 미만 — 법정 퇴직금 대상이 아니에요. 1년 이상이면 지급 대상이에요.",
+  resUnder5:"5인 미만 사업장은 법정 퇴직금 의무가 없어 참고 금액만 보여 드려요.",
+  resUnder15:"주 15시간 미만 — 주휴수당과 법정 퇴직금 대상이 아니에요.",
+  resSevOK:"받은 퇴직금이 예상 퇴직금 이상이에요.",
+  wageDisc:"※ 참고용 간이 계산이에요. 실제 퇴직금은 최근 3개월 임금(수당·상여 포함), 평균임금 산정 방식, 근로계약·취업규칙에 따라 달라질 수 있어요. 정확한 확인은 고용노동부 1350 또는 노무사 상담을 받아 보세요.",
+  btnCall1350:"📞 1350 임금 상담 전화",
+  reportTitle:"상세 계산 리포트", reportLockTitle:"상세 계산 리포트 · PRO",
+  reportLockDesc:"항목별 계산 근거와 법정 요건 체크, 미지급 참고액을 담은 리포트를 인쇄하거나 PDF로 저장할 수 있어요.",
+  reportUnlock:"PRO로 상세 리포트 열기", reportPrint:"🖨 상세 리포트 인쇄 / PDF",
+  reportHeading:"퇴직금·주휴수당 상세 계산 리포트", reportSubtitle:"참고용 간이 계산 · 법적 확정액 아님",
+  rpDate:"계산일", rpPeriod:"근속기간", rpDays:"재직일수", rpWage:"월급(세전)", rpHolIncl:"주휴수당 포함 여부", rpHolInclYes:"포함", rpHolInclNo:"미포함",
+  rpHolMonthly:"주휴수당 (월)", rpMonthlyTotal:"주휴 포함 월 환산 임금", rpHourly:"환산 시급", rpDaily:"1일 평균임금(추정)", rpSeverance:"예상 퇴직금",
+  rpMinRate:"2026년 최저시급", rpLegalMin:"최저임금 기준 월 환산액", rpShortfall:"최저임금 미달 차액 (월)", rpUnpaidHol:"못 받은 주휴수당 (근속 전체 참고)", rpSevDiff:"덜 받은 퇴직금 참고액",
+  rpConditions:"법정 요건", rpCond5:"5인 이상 사업장", rpCond15:"주 15시간 이상", rpCond1y:"1년 이상 근속", rpCondYes:"충족", rpCondNo:"미충족",
+  rpBasis:"계산 방식", rpBasisText:"1일 평균임금(추정) = 주휴 포함 월 임금 × 12 ÷ 365 / 예상 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365) / 월 평균 주수 4.345주 기준",
+  rpFoot:"이 리포트는 입력값을 바탕으로 한 참고용 간이 계산이며 법적 확정액이 아닙니다. 실제 퇴직금은 평균임금·근로계약·취업규칙에 따라 달라질 수 있으니 1350 또는 노무사에게 확인하세요.",
+
+  medTitle:"병원·약국 10초 진료 카드",
+  medSub:"모국어로 아픈 곳과 증상을 터치하면, 의사·약사에게 그대로 보여 줄 수 있는 한국어 큰 글씨 카드가 만들어져요.",
+  secBody:"아픈 곳 (여러 개 선택)", secSym:"증상", secOnset:"언제부터?", secProfile:"알레르기·임신·복용약 프로필", secInsurance:"건강보험", secBasic:"성별·나이 (선택)",
+  secSex:"성별", secAge:"나이", ageUnit:"세", sexMale:"남성", sexFemale:"여성", sexNone:"선택 안 함",
+  symCounterFree:"무료 {n}/3", symCounterPro:"선택 {n}개", pregMonths:"개월", allergyOtherPh:"알레르기 약 이름", medsPh:"복용 중인 약 이름 (예: 혈압약)",
+  proMsgSym:"무료 버전은 증상 3개까지 선택할 수 있어요. PRO에서는 제한 없이 저장할 수 있어요.",
+  proMsgProfile:"알레르기·임신·앓고 있는 병·복용약 프로필 보관은 PRO에서 열려요.",
+  proMsgSave:"무료 버전은 진료 카드 1개까지 저장할 수 있어요. PRO에서는 무제한으로 저장하고 다시 꺼내 볼 수 있어요.",
+  cardKicker:"진료 카드 · 한국어로 보여 주세요", cardIntro:"안녕하세요. 통역이 없어서 이 카드로 말씀드립니다.",
+  cardLabelBody:"아픈 곳", cardLabelSym:"증상", cardLabelOnset:"언제부터", cardLabelAllergy:"약물 알레르기", cardLabelPreg:"임신·수유", cardLabelChronic:"앓고 있는 병", cardLabelMeds:"복용 중인 약", cardLabelIns:"건강보험", cardLabelSexAge:"성별·나이",
+  cardPlaceholder:"아픈 곳이나 증상을 선택하면 한국어 진료 카드가 바로 만들어져요.",
+  cardFoot:"WINSOME STUDIO · 환자가 직접 만들었습니다",
+  cardPregNone:"해당 없음", cardPregYes:"임신 {n}개월", cardPregYesNoMonth:"임신 중", cardBreastfeeding:"수유 중",
+  medNone:"—",
+  btnBigView:"🔍 크게 보여 주기", btnPrintCard:"🖨 인쇄 / PDF 저장", btnSaveCard:"💾 카드 저장",
+  savedTitle:"저장한 진료 카드", savedEmpty:"아직 저장한 카드가 없어요.", savedView:"불러오기", savedDel:"삭제", savedDate:"저장",
+  toastCardSaved:"진료 카드를 저장했어요.", toastCardDeleted:"저장한 카드를 삭제했어요.", toastProfileSaved:"프로필을 저장했어요.",
+  medDisc:"이 카드는 환자가 증상을 전달하기 위한 도구이며 의료진의 진단을 대신하지 않아요. 응급 상황이면 바로 119에 전화하세요.",
+  savedLimitNote:"무료 저장 1개 · PRO 무제한",
+
+  sosTitle:"긴급·노동상담 1초 전화 카드",
+  sosSub:"번호를 눌러 바로 전화하고, 상황을 고르면 한국어 SOS 문구가 크게 나와요.",
+  sosCallTitle:"바로 전화", sosSitTitle:"상황을 고르세요", sosPhraseTitle:"한국어 SOS 문구 — 이 화면을 보여 주세요", sosEmpty:"상황을 선택하면 문구가 나와요.",
+  sosTip:"통역이 급히 필요하면 1330(24시간 통역안내) 또는 1345를 누르세요. 급한 위험이면 119·112.",
+  btnCopy:"복사", btnShowBig:"🔍 크게 보여 주기", callBtn:"📞 전화하기",
+  toastCopied:"복사했어요.", toastCopyFail:"자동 복사가 안 됐어요. 문구를 길게 눌러 복사하세요.", sosRelated:"관련 번호",
+
+  proCardTitle:"무료로 충분히 쓰고, 더 필요할 때 PRO",
+  proCardSub:"PRO 코드를 한 번 입력하면 이 기기에서 아래 기능이 열려요.",
+  proColFree:"무료", proColPro:"PRO",
+  proFree1:"비자 D-day 조회 · 서류 목록 보기", proFree2:"병원 진료 카드 기본 증상 3개 · 인쇄", proFree3:"퇴직금·주휴수당 간이 계산", proFree4:"긴급 연락처 · SOS 문구",
+  proPro1:"비자 서류 체크리스트 체크·저장", proPro2:"퇴직금·주휴수당 상세 계산 리포트 인쇄·PDF", proPro3:"병원 진료 카드 무제한 저장", proPro4:"알레르기·복용약·임신 프로필 보관",
+  proPriceNote:"개인 9,900원 · PRO 코드는 스토어·블로그에서 안내받을 수 있어요.",
+  proCta:"PRO 코드 입력", proBuyLink:"블로그에서 PRO 코드 구매 문의 ↗",
+  proModalTitle:"PRO 코드 입력", proModalDesc:"PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.",
+  proModalPh:"PRO 코드 입력", proModalSubmit:"PRO 활성화",
+  proModalErrEmpty:"PRO 코드를 입력해 주세요.", proModalErrWrong:"코드가 맞지 않아요. 받으신 PRO 코드의 오타·기호를 확인해 주세요.",
+  proModalOff:"이 기기에서 PRO 해제", toastProOn:"PRO가 활성화됐어요 · 모든 기능이 열렸습니다", toastProOff:"PRO를 해제했어요",
+
+  footPrivacy:"🔒 모든 입력 기록은 외부 서버로 전송되지 않고 이 기기 브라우저(localStorage)에만 저장됩니다.",
+  footDisclaimer:"이 도구는 일반 안내·참고 계산용이며 법률·의료·행정 판단을 대신하지 않아요. 최종 확인은 1345(외국인종합안내센터), 1350(고용노동부), 119 또는 담당 기관에 문의하세요.",
+  footClear:"이 기기에 저장된 기록 모두 지우기",
+  footClearConfirm:"이 기기에 저장된 비자·계산·진료 카드·프로필·PRO 설정을 모두 지울까요?", footCleared:"저장된 기록을 모두 지웠어요.",
+  footBrand:"© 2026 WINSOME STUDIO · 이주 생활 10초 카드"
+},
+
+en:{
+  closeAria:"Close", langAria:"Choose language", tabAria:"Choose a tool", brandSub:"Migrant 10-Second Cards",
+  docTitle:"Visa, Severance & Hospital 10-Second Cards for Migrants in Korea | WINSOME STUDIO",
+  proBadgeFree:"Free trial", proBadgeOn:"PRO active",
+  proMsgFree:"Free: visa D-day lookup · hospital card up to 3 symptoms · emergency contacts",
+  proMsgOn:"Everything unlocked · saved visa checklist · detailed severance report · unlimited hospital cards & profile",
+  btnProFree:"Enter PRO code", btnProOn:"Manage PRO",
+  heroTitle:"Visa, Severance & Hospital — 10-Second Cards for Migrants in Korea",
+  heroSub:"Type in your own language, then show a big Korean card to your doctor, employer or official. No install, no login.",
+  chip1:"🔒 Everything stays on this device", chip2:"🌐 한국어 · English · Tiếng Việt · 中文", chip3:"⚡ Works instantly, no sign-up",
+  tabVisa:"Visa & ARC", tabWage:"Severance & Weekly Pay", tabMed:"Hospital Card", tabSos:"Emergency & Labor",
+
+  visaTitle:"Visa & ARC expiry D-day",
+  visaSub:"Enter your visa type and ARC expiry date. We will show the days left and what to do now.",
+  lblVisaType:"Visa type", lblExpiry:"ARC stay expiry date",
+  expiryHelp:"Enter the last date of the “Period of Stay” at the bottom of the front of your Alien Registration Card.",
+  visaTypeE9:"E-9 Non-professional Employment (EPS)", visaTypeF6:"F-6 Marriage Migrant", visaTypeD2:"D-2 Study", visaTypeF2:"F-2 Residence",
+  resNoDate:"Enter your expiry date to see the D-day countdown and what to do.",
+  ddayLeft:"Expires in", ddayUnit:"days", ddayToday:"Today is your expiry date!", ddayExpired:"Your stay has expired",
+  ddayExpiredSub:"Call 1345 right now to ask how to apply. Overstaying can lead to fines and other penalties.",
+  ddayStatusOk:"You have time. You can apply for an extension from 4 months (about 120 days) before expiry.",
+  ddayStatusSoon:"Start preparing your documents now — you have enough time if you begin today.",
+  ddayStatusLow:"Expiring soon. Prepare your documents and apply now.",
+  ddayStatusUrgent:"Almost out of time! Call 1345 or check HiKorea today for how to apply.",
+  ddayStatusExpired:"Your stay has expired. Call 1345 today for immediate help.",
+  ddayBaseNote:"as of today",
+  msTitle:"Alert milestones", ms90:"D-90 · Start preparing", ms30:"D-30 · Apply now", ms7:"D-7 · Last days",
+  ms90Desc:"Check your documents and ask your employer, school or spouse for what you need.",
+  ms30Desc:"Book a visit on HiKorea or apply online (e-Civil).",
+  ms7Desc:"If you have not applied yet, call 1345 today.",
+  msPassed:"Passed", msToday:"Today", msLeft:"days left", msDate:"Date",
+  vtypeTitle:"About your visa", vtypeStay:"Stay & extension", vtypeHow:"How to apply & fee", vtypeTip:"Remember",
+  visaE9Stay:"Up to 3 years initially + up to 1 year 10 months upon re-employment (max 4 years 10 months from first entry)",
+  visaE9How:"HiKorea online e-Civil or visit booking · Fee 60,000 won (50,000 won online)",
+  visaE9Tip:"Your employer must apply to the Employment Center for re-employment extension by 7 days before your work period ends. After getting the work period extension confirmation, apply to Immigration for a stay extension before expiry.",
+  visaF6Stay:"Up to 3 years per grant · extension is usually 1 year, or up to 3 years if raising a child with your Korean spouse",
+  visaF6How:"Book a visit on HiKorea and apply in person at your local immigration office (not available online) · Fee 30,000 won",
+  visaF6Tip:"Keeping your marriage valid is key. Prepare a recent detailed marriage certificate and resident registration certificate of your spouse. Additional documents may be requested during review.",
+  visaD2Stay:"Granted for your study period · school group application available",
+  visaD2How:"HiKorea online e-Civil (until the day before expiry) or visit booking · Fee 50,000 won online / 60,000 won in person",
+  visaD2Tip:"Enrollment certificate, transcript and tuition payment confirmation are basic. If your GPA is below C (2.0), proof of finances (bank balance of about USD 10,000) may also be required.",
+  visaF2Stay:"1–3 years depending on sub-type (F-2-7 points system: 1, 2, 3 or 5 years by score/income)",
+  visaF2How:"Book a visit on HiKorea and apply at your local immigration office · Fee 60,000 won",
+  visaF2Tip:"Prepare income/livelihood documents and sub-type documents (F-2-7: score sheet and income certificate). If you are unemployed or earning below minimum wage, extensions may be granted 6 months at a time, twice.",
+  chkTitle:"Required document checklist", chkSubFree:"Free: view list · PRO: check and save", chkSubPro:"Your checks are saved automatically on this device",
+  chkProgress:"done", chkLockToast:"Checking and saving the checklist is available with PRO.", chkReset:"Reset checks",
+  btnCall1345:"📞 Call 1345", btnHikorea:"Open HiKorea ↗",
+  visaDisc:"Documents, periods and fees are reference information based on 2026 public guidance. They may vary by sub-type and office — confirm with 1345 or your local immigration office before applying.",
+  applyWindow:"When to apply: 4 months before expiry to the expiry date (online until the day before · weekdays 07:00–22:00)",
+
+  wageTitle:"Severance, weekly holiday pay & minimum wage calculator",
+  wageSub:"Enter your start date, end date, monthly wage and weekly hours. We will estimate severance pay, weekly holiday pay and any minimum-wage shortfall.",
+  lblHire:"Start date", lblLeave:"End date (future date OK)", lblMonthly:"Monthly wage (before tax, KRW)", lblHours:"Weekly working hours",
+  lblHolIncl:"My monthly wage includes weekly holiday pay", lblPaidSev:"Severance pay already received (optional, KRW)", lblFive:"Workplace has 5 or more employees", quickHours:"Quick select",
+  wageEmpty:"Enter your details to calculate instantly. (All calculations stay on this device.)",
+  resSeverance:"Estimated severance pay", resMonthlyTotal:"Monthly wage incl. holiday pay", resDaily:"Estimated daily average wage", resWeekly:"Weekly holiday pay (monthly est.)", resHourly:"Hourly rate (converted)", resWorkPeriod:"Length of service",
+  unitY:"y", unitM:"mo", unitD:"d", unitTotal:"{n} days total",
+  resMinRate:"2026 minimum wage: 10,320 won/hour · 2,156,880 won/month (40h/week)",
+  resMinOK:"At or above minimum wage ✓", resMinShort:"Below minimum wage — short about {n} won per month", resMinShortReport:"Below minimum wage",
+  resUnpaidWeekly:"Unpaid weekly holiday pay (whole period, reference)", resSevDiff:"Underpaid severance (reference)",
+  resSevPaidNote:"Estimated severance is {n} won more than what you received.",
+  resSevNone:"Less than 1 year — not eligible for statutory severance. You qualify from 1 year of service.",
+  resUnder5:"Workplaces with fewer than 5 employees have no statutory severance duty — reference only.",
+  resUnder15:"Under 15 hours/week — not eligible for weekly holiday pay or statutory severance.",
+  resSevOK:"The amount received is at least the estimated severance.",
+  wageDisc:"※ This is a simplified reference calculation. Actual severance depends on your last 3 months' wages (including allowances and bonuses), how average wage is calculated, your contract and workplace rules. Confirm with the Labor Ministry 1350 or a labor attorney.",
+  btnCall1350:"📞 Call 1350 labor counseling",
+  reportTitle:"Detailed calculation report", reportLockTitle:"Detailed report · PRO",
+  reportLockDesc:"Unlock a printable/PDF report with item-by-item basis, legal requirement checks and unpaid reference amounts.",
+  reportUnlock:"Unlock detailed report with PRO", reportPrint:"🖨 Print / Save PDF report",
+  reportHeading:"Severance & Weekly Holiday Pay Report", reportSubtitle:"Simplified reference calculation · not a legally binding amount",
+  rpDate:"Calculated on", rpPeriod:"Length of service", rpDays:"Service days", rpWage:"Monthly wage (before tax)", rpHolIncl:"Weekly holiday pay included", rpHolInclYes:"Included", rpHolInclNo:"Not included",
+  rpHolMonthly:"Weekly holiday pay (monthly)", rpMonthlyTotal:"Monthly wage incl. holiday pay", rpHourly:"Converted hourly rate", rpDaily:"Estimated daily average wage", rpSeverance:"Estimated severance pay",
+  rpMinRate:"2026 minimum hourly wage", rpLegalMin:"Monthly minimum wage (converted)", rpShortfall:"Minimum wage shortfall (per month)", rpUnpaidHol:"Unpaid weekly holiday pay (whole period, ref.)", rpSevDiff:"Underpaid severance (reference)",
+  rpConditions:"Legal requirements", rpCond5:"5 or more employees", rpCond15:"15+ hours per week", rpCond1y:"1+ year of service", rpCondYes:"Met", rpCondNo:"Not met",
+  rpBasis:"Formula", rpBasisText:"Daily average wage (est.) = monthly wage incl. holiday pay × 12 ÷ 365 / Severance = daily average × 30 days × (service days ÷ 365) / Using 4.345 weeks per month on average",
+  rpFoot:"This report is a simplified reference based on your inputs, not a legally fixed amount. Actual severance may differ. Confirm with 1350 or a labor attorney.",
+
+  medTitle:"Hospital & pharmacy 10-second medical card",
+  medSub:"Tap where it hurts and your symptoms in your language. Get a big Korean card you can show directly to a doctor or pharmacist.",
+  secBody:"Where it hurts (select any)", secSym:"Symptoms", secOnset:"Since when?", secProfile:"Allergy, pregnancy & medication profile", secInsurance:"Health insurance", secBasic:"Sex & age (optional)",
+  secSex:"Sex", secAge:"Age", ageUnit:"yrs", sexMale:"Male", sexFemale:"Female", sexNone:"Not selected",
+  symCounterFree:"Free {n}/3", symCounterPro:"{n} selected", pregMonths:"months", allergyOtherPh:"Allergy medicine name", medsPh:"Medicine you take (e.g. blood pressure pill)",
+  proMsgSym:"The free version lets you select up to 3 symptoms. With PRO you can save without limits.",
+  proMsgProfile:"Saving your allergy, pregnancy, condition and medication profile is available with PRO.",
+  proMsgSave:"The free version saves 1 medical card. With PRO you can save unlimited cards and bring them back anytime.",
+  cardKicker:"MEDICAL CARD · PLEASE SHOW THIS IN KOREAN", cardIntro:"Hello. I do not have an interpreter, so I am explaining with this card.",
+  cardLabelBody:"Where it hurts", cardLabelSym:"Symptoms", cardLabelOnset:"Since when", cardLabelAllergy:"Drug allergy", cardLabelPreg:"Pregnancy / breastfeeding", cardLabelChronic:"Medical conditions", cardLabelMeds:"Medications", cardLabelIns:"Health insurance", cardLabelSexAge:"Sex / age",
+  cardPlaceholder:"Select where it hurts or your symptoms to build the Korean medical card instantly.",
+  cardFoot:"WINSOME STUDIO · Made by the patient",
+  cardPregNone:"Not applicable", cardPregYes:"Pregnant, {n} months", cardPregYesNoMonth:"Pregnant", cardBreastfeeding:"Breastfeeding",
+  medNone:"—",
+  btnBigView:"🔍 Show large", btnPrintCard:"🖨 Print / Save PDF", btnSaveCard:"💾 Save card",
+  savedTitle:"Saved medical cards", savedEmpty:"No saved cards yet.", savedView:"View", savedDel:"Delete", savedDate:"Saved",
+  toastCardSaved:"Medical card saved.", toastCardDeleted:"Saved card deleted.", toastProfileSaved:"Profile saved.",
+  medDisc:"This card helps you describe symptoms; it does not replace a doctor's diagnosis. In an emergency call 119 right away.",
+  savedLimitNote:"Free 1 card · Unlimited with PRO",
+
+  sosTitle:"Emergency & labor counseling — 1-second call card",
+  sosSub:"Tap a number to call. Pick your situation to get a big Korean SOS message.",
+  sosCallTitle:"Call now", sosSitTitle:"Choose your situation", sosPhraseTitle:"Korean SOS message — show this screen", sosEmpty:"Choose a situation to see the message.",
+  sosTip:"Need an interpreter urgently? Call 1330 (24h interpretation) or 1345. In immediate danger call 119 or 112.",
+  btnCopy:"Copy", btnShowBig:"🔍 Show large", callBtn:"📞 Call",
+  toastCopied:"Copied.", toastCopyFail:"Auto copy failed. Press and hold the text to copy.", sosRelated:"Related number",
+
+  proCardTitle:"Use it free — go PRO when you need more",
+  proCardSub:"Enter a PRO code once and the features below open on this device.",
+  proColFree:"Free", proColPro:"PRO",
+  proFree1:"Visa D-day lookup · view document list", proFree2:"Hospital card with up to 3 basic symptoms · print", proFree3:"Quick severance & weekly pay estimate", proFree4:"Emergency contacts · SOS messages",
+  proPro1:"Check & save the visa document checklist", proPro2:"Detailed severance report print/PDF", proPro3:"Unlimited saved hospital cards", proPro4:"Saved allergy, medication & pregnancy profile",
+  proPriceNote:"9,900 won personal · Ask for a PRO code at the store or blog.",
+  proCta:"Enter PRO code", proBuyLink:"Ask about PRO codes on the blog ↗",
+  proModalTitle:"Enter PRO code", proModalDesc:"Once entered, the PRO code is saved in this browser and unlocks every feature on this device.",
+  proModalPh:"Enter PRO code", proModalSubmit:"Activate PRO",
+  proModalErrEmpty:"Please enter your PRO code.", proModalErrWrong:"That code does not match. Check your PRO code for typos or symbols.",
+  proModalOff:"Turn off PRO on this device", toastProOn:"PRO activated · everything is unlocked", toastProOff:"PRO turned off",
+
+  footPrivacy:"🔒 Nothing you enter is sent to a server. It is stored only in this browser on this device (localStorage).",
+  footDisclaimer:"This tool provides general guidance and reference calculations and does not replace legal, medical or administrative advice. Confirm with 1345 (Foreigner Contact Center), 1350 (Ministry of Employment and Labor), 119 or the responsible office.",
+  footClear:"Erase everything stored on this device",
+  footClearConfirm:"Erase all visa, calculation, medical card, profile and PRO settings stored on this device?", footCleared:"All saved data has been erased.",
+  footBrand:"© 2026 WINSOME STUDIO · Migrant Life 10-Second Cards"
+},
+
+vi:{
+  closeAria:"Đóng", langAria:"Chọn ngôn ngữ", tabAria:"Chọn tính năng", brandSub:"Thẻ 10 giây nhập cư",
+  docTitle:"Thẻ 10 giây: Visa · Trợ cấp thôi việc · Bệnh viện cho người nước ngoài | WINSOME STUDIO",
+  proBadgeFree:"Đang dùng thử miễn phí", proBadgeOn:"Đã kích hoạt PRO",
+  proMsgFree:"Miễn phí: xem D-day visa · thẻ bệnh viện 3 triệu chứng cơ bản · danh bạ khẩn cấp",
+  proMsgOn:"Mở khóa tất cả · lưu checklist giấy tờ visa · báo cáo trợ cấp chi tiết · lưu thẻ bệnh viện không giới hạn & hồ sơ",
+  btnProFree:"Nhập mã PRO", btnProOn:"Quản lý PRO",
+  heroTitle:"Thẻ 10 giây: Visa · Trợ cấp thôi việc · Bệnh viện cho người nhập cư",
+  heroSub:"Nhập bằng tiếng mẹ đẻ, rồi đưa thẻ chữ Hàn cỡ lớn cho bác sĩ, chủ lao động hoặc viên chức xem ngay. Không cần cài đặt hay đăng nhập.",
+  chip1:"🔒 Dữ liệu chỉ lưu trên thiết bị này", chip2:"🌐 한국어 · English · Tiếng Việt · 中文", chip3:"⚡ Dùng ngay, không cần cài đặt",
+  tabVisa:"Visa · Thẻ cư trú", tabWage:"Trợ cấp · Lương tuần", tabMed:"Thẻ khám bệnh", tabSos:"Khẩn cấp · Lao động",
+
+  visaTitle:"Ngày hết hạn visa & thẻ cư trú (D-day)",
+  visaSub:"Nhập loại visa và ngày hết hạn thẻ cư trú để biết còn bao nhiêu ngày và cần làm gì ngay.",
+  lblVisaType:"Loại visa", lblExpiry:"Ngày hết hạn thẻ cư trú",
+  expiryHelp:"Nhập ngày cuối cùng của “Thời hạn cư trú” ở mặt trước thẻ cư trú (ARC).",
+  visaTypeE9:"E-9 Lao động phổ thông (EPS)", visaTypeF6:"F-6 Kết hôn di trú", visaTypeD2:"D-2 Du học", visaTypeF2:"F-2 Cư trú",
+  resNoDate:"Nhập ngày hết hạn để tính D-day và danh sách cần làm.",
+  ddayLeft:"Còn", ddayUnit:"ngày", ddayToday:"Hôm nay là ngày hết hạn!", ddayExpired:"Đã quá hạn cư trú",
+  ddayExpiredSub:"Gọi 1345 ngay để hỏi cách nộp đơn. Quá hạn có thể bị phạt và gặp bất lợi.",
+  ddayStatusOk:"Bạn còn thời gian. Có thể xin gia hạn từ 4 tháng (khoảng 120 ngày) trước ngày hết hạn.",
+  ddayStatusSoon:"Hãy bắt đầu chuẩn bị giấy tờ ngay bây giờ.",
+  ddayStatusLow:"Sắp hết hạn. Hãy chuẩn bị giấy tờ và nộp đơn ngay.",
+  ddayStatusUrgent:"Sắp hết thời gian! Hôm nay hãy gọi 1345 hoặc kiểm tra HiKorea.",
+  ddayStatusExpired:"Đã quá hạn. Hãy gọi 1345 ngay hôm nay để được hướng dẫn.",
+  ddayBaseNote:"tính đến hôm nay",
+  msTitle:"Các mốc nhắc việc", ms90:"D-90 · Bắt đầu chuẩn bị", ms30:"D-30 · Nên nộp đơn", ms7:"D-7 · Gấp",
+  ms90Desc:"Kiểm tra giấy tờ và nhờ chủ lao động, trường học hoặc vợ/chồng chuẩn bị giấy tờ cần thiết.",
+  ms30Desc:"Đặt lịch trên HiKorea hoặc nộp trực tuyến (e-Civil).",
+  ms7Desc:"Nếu chưa nộp, hãy gọi 1345 ngay hôm nay.",
+  msPassed:"Đã qua", msToday:"Hôm nay", msLeft:"ngày nữa", msDate:"Ngày",
+  vtypeTitle:"Thông tin visa của bạn", vtypeStay:"Thời hạn & gia hạn", vtypeHow:"Cách nộp & lệ phí", vtypeTip:"Cần nhớ",
+  visaE9Stay:"Tối đa 3 năm lần đầu + tối đa 1 năm 10 tháng khi được tái tuyển dụng (tối đa 4 năm 10 tháng kể từ ngày nhập cảnh đầu tiên)",
+  visaE9How:"HiKorea trực tuyến hoặc đặt lịch đến · Lệ phí 60.000 won (trực tuyến 50.000 won)",
+  visaE9Tip:"Chủ lao động phải xin gia hạn tái tuyển dụng tại Trung tâm Việc làm chậm nhất 7 ngày trước khi hết thời gian làm việc. Sau khi có giấy xác nhận gia hạn, xin gia hạn cư trú tại Cơ quan Xuất nhập cảnh trước ngày hết hạn.",
+  visaF6Stay:"Tối đa 3 năm mỗi lần · gia hạn thường 1 năm, tối đa 3 năm nếu đang nuôi con với vợ/chồng Hàn Quốc",
+  visaF6How:"Đặt lịch trên HiKorea rồi nộp trực tiếp tại cơ quan xuất nhập cảnh (không làm trực tuyến) · Lệ phí 30.000 won",
+  visaF6Tip:"Duy trì hôn nhân là điều quan trọng nhất. Chuẩn bị giấy chứng nhận kết hôn (chi tiết) và sổ đăng ký cư trú mới nhất của vợ/chồng. Có thể bị yêu cầu bổ sung giấy tờ khi xét duyệt.",
+  visaD2Stay:"Cấp theo thời gian học · Có thể nộp theo trường",
+  visaD2How:"HiKorea trực tuyến (đến ngày trước khi hết hạn) hoặc đặt lịch · Lệ phí trực tuyến 50.000 won / trực tiếp 60.000 won",
+  visaD2Tip:"Giấy xác nhận đang học, bảng điểm và xác nhận nộp học phí là cơ bản. Nếu điểm dưới C (2.0), có thể cần giấy chứng minh tài chính (số dư khoảng 10.000 USD).",
+  visaF2Stay:"1–3 năm tùy diện (F-2-7 tính điểm: 1, 2, 3 hoặc 5 năm theo điểm/thu nhập)",
+  visaF2How:"Đặt lịch trên HiKorea rồi nộp tại cơ quan xuất nhập cảnh · Lệ phí 60.000 won",
+  visaF2Tip:"Chuẩn bị giấy chứng minh thu nhập/khả năng mưu sinh và giấy tờ theo diện (F-2-7: bảng điểm và chứng nhận thu nhập). Nếu thất nghiệp hoặc thu nhập dưới lương tối thiểu, có thể được gia hạn 6 tháng mỗi lần, tối đa 2 lần.",
+  chkTitle:"Checklist giấy tờ cần chuẩn bị", chkSubFree:"Miễn phí: xem danh sách · PRO: tích và lưu", chkSubPro:"Nội dung đã tích được lưu tự động trên thiết bị này",
+  chkProgress:"hoàn thành", chkLockToast:"Tích và lưu checklist có trong PRO.", chkReset:"Xóa tích",
+  btnCall1345:"📞 Gọi 1345", btnHikorea:"Mở HiKorea ↗",
+  visaDisc:"Giấy tờ, thời hạn và lệ phí là thông tin tham khảo theo hướng dẫn công khai năm 2026. Có thể khác theo diện và cơ quan — hãy xác nhận với 1345 hoặc cơ quan xuất nhập cảnh trước khi nộp.",
+  applyWindow:"Thời gian nộp: từ 4 tháng trước ngày hết hạn đến ngày hết hạn (trực tuyến đến ngày trước · ngày thường 07:00–22:00)",
+
+  wageTitle:"Máy tính 10 giây: trợ cấp thôi việc · tiền nghỉ tuần · lương tối thiểu",
+  wageSub:"Nhập ngày vào làm, ngày nghỉ việc, lương tháng và giờ làm mỗi tuần để ước tính trợ cấp thôi việc, tiền nghỉ hằng tuần và mức thiếu so với lương tối thiểu.",
+  lblHire:"Ngày vào làm", lblLeave:"Ngày nghỉ việc (có thể là ngày dự kiến)", lblMonthly:"Lương tháng (trước thuế, KRW)", lblHours:"Giờ làm mỗi tuần",
+  lblHolIncl:"Lương tháng đã bao gồm tiền nghỉ hằng tuần", lblPaidSev:"Trợ cấp thôi việc đã nhận (không bắt buộc, KRW)", lblFive:"Nơi làm việc có từ 5 người trở lên", quickHours:"Chọn nhanh",
+  wageEmpty:"Nhập thông tin để tính ngay. (Mọi phép tính chỉ chạy trên thiết bị này.)",
+  resSeverance:"Trợ cấp thôi việc dự kiến", resMonthlyTotal:"Lương tháng quy đổi (gồm tiền nghỉ tuần)", resDaily:"Lương bình quân ngày (ước tính)", resWeekly:"Tiền nghỉ hằng tuần (ước tính/tháng)", resHourly:"Lương giờ quy đổi", resWorkPeriod:"Thời gian làm việc",
+  unitY:"năm", unitM:"tháng", unitD:"ngày", unitTotal:"tổng {n} ngày",
+  resMinRate:"Lương tối thiểu 2026: 10.320 won/giờ · 2.156.880 won/tháng (40 giờ/tuần)",
+  resMinOK:"Bằng hoặc trên lương tối thiểu ✓", resMinShort:"Dưới lương tối thiểu — thiếu khoảng {n} won/tháng", resMinShortReport:"Dưới lương tối thiểu",
+  resUnpaidWeekly:"Tiền nghỉ tuần chưa được trả (cả thời gian làm việc, tham khảo)", resSevDiff:"Trợ cấp thôi việc còn thiếu (tham khảo)",
+  resSevPaidNote:"Trợ cấp dự kiến cao hơn số đã nhận {n} won.",
+  resSevNone:"Chưa đủ 1 năm — chưa thuộc diện trợ cấp thôi việc theo luật. Từ đủ 1 năm sẽ được hưởng.",
+  resUnder5:"Nơi làm dưới 5 người không bắt buộc trả trợ cấp theo luật — chỉ mang tính tham khảo.",
+  resUnder15:"Dưới 15 giờ/tuần — không thuộc diện tiền nghỉ tuần và trợ cấp thôi việc theo luật.",
+  resSevOK:"Số đã nhận bằng hoặc cao hơn trợ cấp dự kiến.",
+  wageDisc:"※ Đây là phép tính tham khảo đơn giản. Trợ cấp thôi việc thực tế phụ thuộc vào lương 3 tháng gần nhất (gồm phụ cấp, thưởng), cách tính lương bình quân, hợp đồng và nội quy nơi làm. Hãy xác nhận với 1350 hoặc chuyên gia lao động.",
+  btnCall1350:"📞 Gọi 1350 tư vấn lao động",
+  reportTitle:"Báo cáo tính toán chi tiết", reportLockTitle:"Báo cáo chi tiết · PRO",
+  reportLockDesc:"Mở khóa báo cáo có căn cứ tính từng mục, kiểm tra điều kiện luật và số tiền còn thiếu, có thể in hoặc lưu PDF.",
+  reportUnlock:"Mở báo cáo chi tiết với PRO", reportPrint:"🖨 In / Lưu PDF báo cáo",
+  reportHeading:"Báo cáo trợ cấp thôi việc & tiền nghỉ hằng tuần", reportSubtitle:"Tính toán tham khảo đơn giản · không phải số tiền có giá trị pháp lý",
+  rpDate:"Ngày tính", rpPeriod:"Thời gian làm việc", rpDays:"Số ngày làm việc", rpWage:"Lương tháng (trước thuế)", rpHolIncl:"Đã gồm tiền nghỉ tuần", rpHolInclYes:"Có", rpHolInclNo:"Không",
+  rpHolMonthly:"Tiền nghỉ hằng tuần (tháng)", rpMonthlyTotal:"Lương tháng quy đổi (gồm nghỉ tuần)", rpHourly:"Lương giờ quy đổi", rpDaily:"Lương bình quân ngày (ước tính)", rpSeverance:"Trợ cấp thôi việc dự kiến",
+  rpMinRate:"Lương giờ tối thiểu 2026", rpLegalMin:"Mức lương tối thiểu tháng (quy đổi)", rpShortfall:"Thiếu so với lương tối thiểu (tháng)", rpUnpaidHol:"Tiền nghỉ tuần chưa trả (cả kỳ, tham khảo)", rpSevDiff:"Trợ cấp thôi việc còn thiếu (tham khảo)",
+  rpConditions:"Điều kiện luật", rpCond5:"Từ 5 người trở lên", rpCond15:"Từ 15 giờ/tuần", rpCond1y:"Từ 1 năm làm việc", rpCondYes:"Đạt", rpCondNo:"Chưa đạt",
+  rpBasis:"Cách tính", rpBasisText:"Lương bình quân ngày (ước tính) = lương tháng gồm nghỉ tuần × 12 ÷ 365 / Trợ cấp = lương bình quân ngày × 30 ngày × (số ngày làm việc ÷ 365) / Dùng trung bình 4,345 tuần/tháng",
+  rpFoot:"Báo cáo này là phép tính tham khảo đơn giản từ dữ liệu bạn nhập, không phải số tiền cố định theo luật. Trợ cấp thực tế có thể khác. Hãy xác nhận với 1350 hoặc chuyên gia lao động.",
+
+  medTitle:"Thẻ khám bệnh 10 giây cho bệnh viện & nhà thuốc",
+  medSub:"Chạm chọn chỗ đau và triệu chứng bằng tiếng mẹ đẻ. Nhận thẻ chữ Hàn cỡ lớn để đưa trực tiếp cho bác sĩ hoặc dược sĩ.",
+  secBody:"Chỗ đau (chọn nhiều)", secSym:"Triệu chứng", secOnset:"Từ khi nào?", secProfile:"Hồ sơ dị ứng · thai kỳ · thuốc", secInsurance:"Bảo hiểm y tế", secBasic:"Giới tính & tuổi (không bắt buộc)",
+  secSex:"Giới tính", secAge:"Tuổi", ageUnit:"tuổi", sexMale:"Nam", sexFemale:"Nữ", sexNone:"Không chọn",
+  symCounterFree:"Miễn phí {n}/3", symCounterPro:"Đã chọn {n}", pregMonths:"tháng", allergyOtherPh:"Tên thuốc bị dị ứng", medsPh:"Thuốc đang dùng (vd: thuốc huyết áp)",
+  proMsgSym:"Bản miễn phí cho chọn tối đa 3 triệu chứng. Với PRO bạn có thể lưu không giới hạn.",
+  proMsgProfile:"Lưu hồ sơ dị ứng, thai kỳ, bệnh nền và thuốc đang dùng có trong PRO.",
+  proMsgSave:"Bản miễn phí lưu được 1 thẻ khám bệnh. Với PRO bạn lưu không giới hạn và mở lại bất cứ lúc nào.",
+  cardKicker:"THẺ KHÁM BỆNH · HÃY ĐƯA XEM BẰNG TIẾNG HÀN", cardIntro:"Xin chào. Tôi không có phiên dịch nên xin trình bày bằng thẻ này.",
+  cardLabelBody:"Chỗ đau", cardLabelSym:"Triệu chứng", cardLabelOnset:"Từ khi nào", cardLabelAllergy:"Dị ứng thuốc", cardLabelPreg:"Thai kỳ / cho con bú", cardLabelChronic:"Bệnh đang mắc", cardLabelMeds:"Thuốc đang dùng", cardLabelIns:"Bảo hiểm y tế", cardLabelSexAge:"Giới tính / tuổi",
+  cardPlaceholder:"Chọn chỗ đau hoặc triệu chứng để tạo ngay thẻ khám bệnh bằng tiếng Hàn.",
+  cardFoot:"WINSOME STUDIO · Do bệnh nhân tự tạo",
+  cardPregNone:"Không", cardPregYes:"Mang thai {n} tháng", cardPregYesNoMonth:"Đang mang thai", cardBreastfeeding:"Đang cho con bú",
+  medNone:"—",
+  btnBigView:"🔍 Xem cỡ lớn", btnPrintCard:"🖨 In / Lưu PDF", btnSaveCard:"💾 Lưu thẻ",
+  savedTitle:"Thẻ khám bệnh đã lưu", savedEmpty:"Chưa có thẻ nào được lưu.", savedView:"Mở", savedDel:"Xóa", savedDate:"Đã lưu",
+  toastCardSaved:"Đã lưu thẻ khám bệnh.", toastCardDeleted:"Đã xóa thẻ đã lưu.", toastProfileSaved:"Đã lưu hồ sơ.",
+  medDisc:"Thẻ này giúp bạn truyền đạt triệu chứng, không thay thế chẩn đoán của bác sĩ. Trường hợp khẩn cấp hãy gọi 119 ngay.",
+  savedLimitNote:"Miễn phí 1 thẻ · PRO không giới hạn",
+
+  sosTitle:"Thẻ gọi 1 giây: khẩn cấp & tư vấn lao động",
+  sosSub:"Chạm số để gọi ngay. Chọn tình huống để hiện câu SOS tiếng Hàn cỡ lớn.",
+  sosCallTitle:"Gọi ngay", sosSitTitle:"Chọn tình huống", sosPhraseTitle:"Câu SOS tiếng Hàn — hãy đưa xem màn hình này", sosEmpty:"Chọn tình huống để xem câu.",
+  sosTip:"Cần phiên dịch gấp? Gọi 1330 (phiên dịch 24/7) hoặc 1345. Nguy hiểm ngay lập tức hãy gọi 119 · 112.",
+  btnCopy:"Sao chép", btnShowBig:"🔍 Xem cỡ lớn", callBtn:"📞 Gọi",
+  toastCopied:"Đã sao chép.", toastCopyFail:"Không tự sao chép được. Hãy nhấn giữ văn bản để sao chép.", sosRelated:"Số liên quan",
+
+  proCardTitle:"Dùng miễn phí thoải mái, cần thêm thì dùng PRO",
+  proCardSub:"Nhập mã PRO một lần là các tính năng dưới đây mở trên thiết bị này.",
+  proColFree:"Miễn phí", proColPro:"PRO",
+  proFree1:"Xem D-day visa · danh sách giấy tờ", proFree2:"Thẻ bệnh viện 3 triệu chứng cơ bản · in", proFree3:"Tính nhanh trợ cấp thôi việc · tiền nghỉ tuần", proFree4:"Danh bạ khẩn cấp · câu SOS",
+  proPro1:"Tích & lưu checklist giấy tờ visa", proPro2:"In / PDF báo cáo tính toán chi tiết", proPro3:"Lưu thẻ khám bệnh không giới hạn", proPro4:"Lưu hồ sơ dị ứng · thuốc · thai kỳ",
+  proPriceNote:"Cá nhân 9.900 won · Hỏi mã PRO tại cửa hàng hoặc blog.",
+  proCta:"Nhập mã PRO", proBuyLink:"Hỏi mua mã PRO tại blog ↗",
+  proModalTitle:"Nhập mã PRO", proModalDesc:"Nhập mã PRO để lưu vào trình duyệt này và mở mọi tính năng trên thiết bị này.",
+  proModalPh:"Nhập mã PRO", proModalSubmit:"Kích hoạt PRO",
+  proModalErrEmpty:"Vui lòng nhập mã PRO.", proModalErrWrong:"Mã không đúng. Hãy kiểm tra lỗi gõ hoặc ký tự của mã PRO bạn nhận được.",
+  proModalOff:"Hủy PRO trên thiết bị này", toastProOn:"Đã kích hoạt PRO · mở khóa mọi tính năng", toastProOff:"Đã hủy PRO",
+
+  footPrivacy:"🔒 Mọi dữ liệu bạn nhập không được gửi ra máy chủ mà chỉ lưu trong trình duyệt thiết bị này (localStorage).",
+  footDisclaimer:"Công cụ này mang tính hướng dẫn và tính toán tham khảo, không thay thế quyết định pháp lý · y tế · hành chính. Hãy xác nhận cuối với 1345 (Tổng đài người nước ngoài), 1350 (Bộ Lao động), 119 hoặc cơ quan phụ trách.",
+  footClear:"Xóa toàn bộ dữ liệu lưu trên thiết bị này",
+  footClearConfirm:"Xóa toàn bộ dữ liệu visa, tính toán, thẻ bệnh viện, hồ sơ và cài đặt PRO lưu trên thiết bị này?", footCleared:"Đã xóa toàn bộ dữ liệu đã lưu.",
+  footBrand:"© 2026 WINSOME STUDIO · Thẻ 10 giây cho người nhập cư"
+},
+
+zh:{
+  closeAria:"关闭", langAria:"选择语言", tabAria:"选择功能", brandSub:"移民生活10秒卡片",
+  docTitle:"在韩移居者签证·退职金·医院10秒卡片 | WINSOME STUDIO",
+  proBadgeFree:"免费试用中", proBadgeOn:"PRO 已激活",
+  proMsgFree:"免费：签证 D-day 查询 · 医院卡基本症状3个 · 紧急联系方式",
+  proMsgOn:"全部功能已解锁 · 保存签证材料清单 · 退职金详细报告 · 就诊卡无限保存·个人档案",
+  btnProFree:"输入 PRO 代码", btnProOn:"管理 PRO",
+  heroTitle:"在韩移居者签证·退职金·医院10秒卡片",
+  heroSub:"用母语输入，再把韩语大字卡片直接给医生、雇主或公务员看。无需安装，无需登录。",
+  chip1:"🔒 输入内容只保存在本机", chip2:"🌐 한국어 · English · Tiếng Việt · 中文", chip3:"⚡ 无需安装·登录即可使用",
+  tabVisa:"签证·登录证", tabWage:"退职金·周休津贴", tabMed:"医院·药店卡", tabSos:"紧急·劳动咨询",
+
+  visaTitle:"签证·外国人登录证到期 D-day",
+  visaSub:"输入签证类型和外国人登录证到期日，马上告诉你剩余天数与现在该做的事。",
+  lblVisaType:"签证类型", lblExpiry:"外国人登录证居留到期日",
+  expiryHelp:"请填写外国人登录证正面下方“居留期间”的最后一天。",
+  visaTypeE9:"E-9 非专业就业（雇佣许可制）", visaTypeF6:"F-6 结婚移民", visaTypeD2:"D-2 留学", visaTypeF2:"F-2 居住",
+  resNoDate:"输入到期日，立即计算 D-day 和待办事项。",
+  ddayLeft:"距到期", ddayUnit:"天", ddayToday:"今天就是到期日！", ddayExpired:"居留期限已过",
+  ddayExpiredSub:"请立刻拨打 1345 询问申请方法。逾期可能被罚款或受到不利影响。",
+  ddayStatusOk:"还有时间。到期前4个月（约120天）起可以申请延期。",
+  ddayStatusSoon:"现在开始准备材料吧，时间还够。",
+  ddayStatusLow:"即将到期。请马上准备材料并申请。",
+  ddayStatusUrgent:"时间紧迫！今天请拨打 1345 或在 HiKorea 确认申请方法。",
+  ddayStatusExpired:"已过到期日。今天请拨打 1345 立即咨询。",
+  ddayBaseNote:"以今天为准",
+  msTitle:"提醒节点", ms90:"D-90 · 开始准备", ms30:"D-30 · 建议申请", ms7:"D-7 · 即将截止",
+  ms90Desc:"检查材料，并向雇主、学校或配偶索取所需材料。",
+  ms30Desc:"在 HiKorea 预约到访，或通过电子民愿在线申请。",
+  ms7Desc:"如果还没申请，今天请马上拨打 1345。",
+  msPassed:"已过", msToday:"今天", msLeft:"天后", msDate:"日期",
+  vtypeTitle:"我的签证说明", vtypeStay:"居留·延期", vtypeHow:"申请方法·手续费", vtypeTip:"请记住",
+  visaE9Stay:"首次最长3年 + 再雇佣最长1年10个月（自首次入境起最长4年10个月）",
+  visaE9How:"HiKorea 电子民愿或预约到访 · 手续费 60,000韩元（线上 50,000韩元）",
+  visaE9Tip:"雇主须在就业活动期满前7天前向雇佣中心申请再雇佣延期。拿到《就业活动期间延长确认书》后，到期前向出入境申请居留延期。",
+  visaF6Stay:"每次最长3年 · 延期原则上1年，与韩国配偶共同抚养子女时最长3年",
+  visaF6How:"在 HiKorea 预约后到管辖出入境·外国人厅现场申请（不可线上办理）· 手续费 30,000韩元",
+  visaF6Tip:"维持婚姻关系是关键。请准备配偶最新的婚姻关系证明书（详细）和居民登录誊本。审查中可能被要求补交材料。",
+  visaD2Stay:"按学业期间发放 · 可由学校团体申请",
+  visaD2How:"HiKorea 电子民愿（截至到期日前一天）或预约到访 · 手续费 线上 50,000韩元 / 现场 60,000韩元",
+  visaD2Tip:"在学证明书、成绩证明书、学费缴纳确认是基本材料。成绩低于C（2.0）时可能还需财政能力证明（约10,000美元存款证明）。",
+  visaF2Stay:"按细分类别1~3年（F-2-7 积分制按分数·收入为1·2·3·5年）",
+  visaF2How:"在 HiKorea 预约后到管辖出入境·外国人厅申请 · 手续费 60,000韩元",
+  visaF2Tip:"请准备收入·生计维持能力证明和细分类别材料（F-2-7：分数表·所得金额证明）。失业或收入低于最低工资时，可能每次延长6个月、最多2次。",
+  chkTitle:"必备材料清单", chkSubFree:"免费：查看列表 · PRO：勾选并保存", chkSubPro:"勾选内容会自动保存在本机",
+  chkProgress:"已完成", chkLockToast:"勾选并保存清单属于 PRO 功能。", chkReset:"清空勾选",
+  btnCall1345:"📞 拨打 1345", btnHikorea:"打开 HiKorea ↗",
+  visaDisc:"材料·期间·手续费是基于2026年公开指南的参考信息。按细分类别和管辖机关可能不同，申请前请务必向 1345 或管辖出入境·外国人机关确认。",
+  applyWindow:"申请期间：到期前4个月 ~ 到期日（电子民愿截至到期前一天 · 工作日 07:00~22:00）",
+
+  wageTitle:"退职金·周休津贴·最低工资 10秒计算器",
+  wageSub:"只需输入入职日、离职日、月薪和每周工时，即可参考计算预计退职金、周休津贴和是否低于最低工资。",
+  lblHire:"入职日", lblLeave:"离职日（可填预计日）", lblMonthly:"月薪（税前，韩元）", lblHours:"每周工作时间（小时）",
+  lblHolIncl:"月薪中已包含周休津贴", lblPaidSev:"已领取的退职金（选填，韩元）", lblFive:"工作单位为5人以上", quickHours:"快速选择",
+  wageEmpty:"输入数值后立即计算。（所有计算只在本机进行。）",
+  resSeverance:"预计退职金", resMonthlyTotal:"含周休津贴的月折算工资", resDaily:"日均工资（估算）", resWeekly:"周休津贴（月估算）", resHourly:"折算时薪", resWorkPeriod:"工作年限",
+  unitY:"年", unitM:"个月", unitD:"天", unitTotal:"共 {n} 天",
+  resMinRate:"2026年最低工资 10,320韩元/小时 · 月折算 2,156,880韩元（每周40小时）",
+  resMinOK:"达到最低工资 ✓", resMinShort:"低于最低工资 — 每月约少 {n} 韩元", resMinShortReport:"低于最低工资",
+  resUnpaidWeekly:"未领取的周休津贴参考额（整个在职期间）", resSevDiff:"少领的退职金参考额",
+  resSevPaidNote:"预计退职金比已领取金额多 {n} 韩元。",
+  resSevNone:"工作不满1年 — 不属于法定退职金对象。满1年即可领取。",
+  resUnder5:"5人以下单位没有法定退职金义务 — 仅供参考。",
+  resUnder15:"每周不足15小时 — 不属于周休津贴和法定退职金对象。",
+  resSevOK:"已领取金额达到或超过预计退职金。",
+  wageDisc:"※ 本工具为简单参考计算。实际退职金会因最近3个月工资（含津贴·奖金）、平均工资计算方式、劳动合同和工作规则而不同。准确确认请拨打雇佣劳动部 1350 或咨询劳动律师。",
+  btnCall1350:"📞 拨打 1350 工资咨询",
+  reportTitle:"详细计算报告", reportLockTitle:"详细计算报告 · PRO",
+  reportLockDesc:"可打印或保存为 PDF 的分项计算依据、法定条件检查和未支付参考额报告。",
+  reportUnlock:"用 PRO 解锁详细报告", reportPrint:"🖨 打印 / 保存 PDF 报告",
+  reportHeading:"退职金·周休津贴详细计算报告", reportSubtitle:"简单参考计算 · 不具法律效力",
+  rpDate:"计算日", rpPeriod:"工作年限", rpDays:"在职天数", rpWage:"月薪（税前）", rpHolIncl:"是否含周休津贴", rpHolInclYes:"包含", rpHolInclNo:"不包含",
+  rpHolMonthly:"周休津贴（月）", rpMonthlyTotal:"含周休津贴月折算工资", rpHourly:"折算时薪", rpDaily:"日均工资（估算）", rpSeverance:"预计退职金",
+  rpMinRate:"2026年最低时薪", rpLegalMin:"最低工资月折算额", rpShortfall:"低于最低工资差额（每月）", rpUnpaidHol:"未领取的周休津贴（整个在职期参考）", rpSevDiff:"少领的退职金参考额",
+  rpConditions:"法定条件", rpCond5:"5人以上单位", rpCond15:"每周15小时以上", rpCond1y:"工作满1年", rpCondYes:"满足", rpCondNo:"不满足",
+  rpBasis:"计算方式", rpBasisText:"日均工资（估算）= 含周休津贴月工资 × 12 ÷ 365 / 预计退职金 = 日均工资 × 30天 × (在职天数 ÷ 365) / 按月平均 4.345 周计算",
+  rpFoot:"本报告是根据输入值生成的参考性简单计算，不具法律效力。实际退职金可能不同，请向 1350 或劳动律师确认。",
+
+  medTitle:"医院·药店 10秒就诊卡",
+  medSub:"用母语点选疼痛部位和症状，立即生成可直接给医生、药师看的韩语大字卡片。",
+  secBody:"疼痛部位（可多选）", secSym:"症状", secOnset:"从什么时候开始？", secProfile:"过敏·怀孕·用药档案", secInsurance:"健康保险", secBasic:"性别·年龄（选填）",
+  secSex:"性别", secAge:"年龄", ageUnit:"岁", sexMale:"男", sexFemale:"女", sexNone:"不选择",
+  symCounterFree:"免费 {n}/3", symCounterPro:"已选 {n} 个", pregMonths:"个月", allergyOtherPh:"过敏药名", medsPh:"正在吃的药（例：降压药）",
+  proMsgSym:"免费版最多选择3个症状。使用 PRO 可无限保存。",
+  proMsgProfile:"保存过敏、怀孕、疾病、用药档案属于 PRO 功能。",
+  proMsgSave:"免费版可保存1张就诊卡。使用 PRO 可无限保存并随时调出。",
+  cardKicker:"就诊卡 · 请用韩语给医生看", cardIntro:"您好。我没有翻译，所以用这张卡说明。",
+  cardLabelBody:"疼痛部位", cardLabelSym:"症状", cardLabelOnset:"从何时起", cardLabelAllergy:"药物过敏", cardLabelPreg:"怀孕·哺乳", cardLabelChronic:"正在患的病", cardLabelMeds:"正在服用的药", cardLabelIns:"健康保险", cardLabelSexAge:"性别·年龄",
+  cardPlaceholder:"选择疼痛部位或症状，立即生成韩语就诊卡。",
+  cardFoot:"WINSOME STUDIO · 患者本人制作",
+  cardPregNone:"不适用", cardPregYes:"怀孕 {n} 个月", cardPregYesNoMonth:"怀孕中", cardBreastfeeding:"哺乳中",
+  medNone:"—",
+  btnBigView:"🔍 大字显示", btnPrintCard:"🖨 打印 / 保存 PDF", btnSaveCard:"💾 保存卡片",
+  savedTitle:"已保存的就诊卡", savedEmpty:"还没有保存的卡片。", savedView:"调出", savedDel:"删除", savedDate:"保存",
+  toastCardSaved:"已保存就诊卡。", toastCardDeleted:"已删除保存的卡片。", toastProfileSaved:"已保存档案。",
+  medDisc:"本卡用于向医疗人员传达症状，不能代替医生的诊断。紧急情况请立即拨打 119。",
+  savedLimitNote:"免费保存1张 · PRO 无限",
+
+  sosTitle:"紧急·劳动咨询 1秒电话卡",
+  sosSub:"点击号码直接拨打；选择情况，显示韩语 SOS 大字句子。",
+  sosCallTitle:"立即拨打", sosSitTitle:"选择情况", sosPhraseTitle:"韩语 SOS 句子 — 请出示此画面", sosEmpty:"选择情况即可显示句子。",
+  sosTip:"急需翻译请拨打 1330（24小时翻译）或 1345。紧急危险请拨打 119·112。",
+  btnCopy:"复制", btnShowBig:"🔍 大字显示", callBtn:"📞 拨打",
+  toastCopied:"已复制。", toastCopyFail:"自动复制失败。请长按文字复制。", sosRelated:"相关号码",
+
+  proCardTitle:"免费也够用，需要更多时用 PRO",
+  proCardSub:"输入一次 PRO 代码，即可在本机解锁以下功能。",
+  proColFree:"免费", proColPro:"PRO",
+  proFree1:"签证 D-day 查询 · 查看材料清单", proFree2:"医院就诊卡基本症状3个 · 打印", proFree3:"退职金·周休津贴简算", proFree4:"紧急联系方式 · SOS 句子",
+  proPro1:"签证材料清单勾选·保存", proPro2:"退职金·周休津贴详细报告 打印·PDF", proPro3:"就诊卡无限保存", proPro4:"保存过敏·用药·怀孕档案",
+  proPriceNote:"个人 9,900韩元 · PRO 代码可在商店或博客咨询。",
+  proCta:"输入 PRO 代码", proBuyLink:"在博客咨询购买 PRO 代码 ↗",
+  proModalTitle:"输入 PRO 代码", proModalDesc:"输入 PRO 代码后会保存在此浏览器，并在这台设备上解锁所有功能。",
+  proModalPh:"输入 PRO 代码", proModalSubmit:"激活 PRO",
+  proModalErrEmpty:"请输入 PRO 代码。", proModalErrWrong:"代码不正确。请检查收到的 PRO 代码是否有错字或符号。",
+  proModalOff:"在本机取消 PRO", toastProOn:"PRO 已激活 · 所有功能已解锁", toastProOff:"已取消 PRO",
+
+  footPrivacy:"🔒 所有输入记录不会发送到外部服务器，只保存在本机浏览器(localStorage)中。",
+  footDisclaimer:"本工具仅供一般说明和参考计算，不能代替法律·医疗·行政判断。最终确认请咨询 1345(外国人综合咨询中心)、1350(雇佣劳动部)、119 或主管机关。",
+  footClear:"清除本机保存的所有记录",
+  footClearConfirm:"要清除本机保存的签证、计算、就诊卡、档案和 PRO 设置吗？", footCleared:"已清除所有保存的记录。",
+  footBrand:"© 2026 WINSOME STUDIO · 移民生活10秒卡片"
+}
+};
+
+/* ════════════════ 2. 번역 데이터 (칩·문서·연락처·SOS) ════════════════ */
+var BODIES = [
+ {id:"head", ko:"머리", en:"Head", vi:"Đầu", zh:"头"},
+ {id:"eye", ko:"눈", en:"Eyes", vi:"Mắt", zh:"眼睛"},
+ {id:"ear", ko:"귀", en:"Ear", vi:"Tai", zh:"耳朵"},
+ {id:"throat", ko:"목(인후)", en:"Throat", vi:"Cổ họng", zh:"喉咙"},
+ {id:"chest", ko:"가슴·심장", en:"Chest / heart", vi:"Ngực / tim", zh:"胸·心脏"},
+ {id:"belly", ko:"배", en:"Abdomen", vi:"Bụng", zh:"肚子"},
+ {id:"waist", ko:"허리", en:"Lower back", vi:"Thắt lưng", zh:"腰"},
+ {id:"back", ko:"등", en:"Back", vi:"Lưng", zh:"背"},
+ {id:"shoulder", ko:"어깨·팔", en:"Shoulder / arm", vi:"Vai / cánh tay", zh:"肩·手臂"},
+ {id:"hand", ko:"손·손목", en:"Hand / wrist", vi:"Bàn tay / cổ tay", zh:"手·手腕"},
+ {id:"knee", ko:"무릎·다리", en:"Knee / leg", vi:"Đầu gối / chân", zh:"膝盖·腿"},
+ {id:"foot", ko:"발·발목", en:"Foot / ankle", vi:"Bàn chân / mắt cá", zh:"脚·脚踝"},
+ {id:"teeth", ko:"치아·잇몸", en:"Teeth / gums", vi:"Răng / nướu", zh:"牙齿·牙龈"},
+ {id:"skin", ko:"피부", en:"Skin", vi:"Da", zh:"皮肤"},
+ {id:"urine", ko:"소변·생식기", en:"Urination / genital area", vi:"Tiểu tiện / vùng kín", zh:"小便·生殖器"},
+ {id:"whole", ko:"전신·기운 없음", en:"Whole body / fatigue", vi:"Toàn thân / mệt mỏi", zh:"全身·乏力"}
+];
+var SYMS = [
+ {id:"fever", ko:"열이 남", en:"Fever", vi:"Sốt", zh:"发烧"},
+ {id:"chill", ko:"오한", en:"Chills", vi:"Ớn lạnh", zh:"发冷"},
+ {id:"cough", ko:"기침", en:"Cough", vi:"Ho", zh:"咳嗽"},
+ {id:"runny", ko:"콧물·코막힘", en:"Runny / stuffy nose", vi:"Sổ mũi / nghẹt mũi", zh:"流鼻涕·鼻塞"},
+ {id:"sorethroat", ko:"목이 아픔", en:"Sore throat", vi:"Đau họng", zh:"喉咙痛"},
+ {id:"headache", ko:"두통", en:"Headache", vi:"Đau đầu", zh:"头痛"},
+ {id:"dizzy", ko:"어지러움", en:"Dizziness", vi:"Chóng mặt", zh:"头晕"},
+ {id:"vomit", ko:"메스꺼움·구토", en:"Nausea / vomiting", vi:"Buồn nôn / nôn", zh:"恶心·呕吐"},
+ {id:"diarrhea", ko:"설사", en:"Diarrhea", vi:"Tiêu chảy", zh:"腹泻"},
+ {id:"constipation", ko:"변비", en:"Constipation", vi:"Táo bón", zh:"便秘"},
+ {id:"bellyache", ko:"배가 아픔", en:"Stomach ache", vi:"Đau bụng", zh:"腹痛"},
+ {id:"chesttight", ko:"가슴이 답답함", en:"Chest tightness", vi:"Tức ngực", zh:"胸闷"},
+ {id:"breathless", ko:"숨이 가쁨", en:"Shortness of breath", vi:"Khó thở", zh:"呼吸困难"},
+ {id:"rash", ko:"피부 발진·가려움", en:"Rash / itching", vi:"Phát ban / ngứa", zh:"皮疹·瘙痒"},
+ {id:"swelling", ko:"몸이 붓음", en:"Swelling", vi:"Phù nề", zh:"浮肿"},
+ {id:"ache", ko:"쑤시는 통증", en:"Aching pain", vi:"Đau nhức", zh:"酸痛"},
+ {id:"bleeding", ko:"피가 남", en:"Bleeding", vi:"Chảy máu", zh:"出血"},
+ {id:"tired", ko:"기운이 없음", en:"Fatigue / no energy", vi:"Mệt mỏi, không có sức", zh:"乏力"},
+ {id:"insomnia", ko:"잠이 오지 않음", en:"Trouble sleeping", vi:"Khó ngủ", zh:"失眠"},
+ {id:"appetite", ko:"식욕이 없음", en:"No appetite", vi:"Chán ăn", zh:"食欲不振"}
+];
+var ONSETS = [
+ {id:"today", ko:"오늘부터", en:"Since today", vi:"Từ hôm nay", zh:"从今天开始"},
+ {id:"d12", ko:"1~2일 전부터", en:"1–2 days ago", vi:"Từ 1–2 ngày trước", zh:"1~2天前开始"},
+ {id:"d36", ko:"3~6일 전부터", en:"3–6 days ago", vi:"Từ 3–6 ngày trước", zh:"3~6天前开始"},
+ {id:"week", ko:"1주일 이상 전부터", en:"More than a week ago", vi:"Hơn 1 tuần trước", zh:"1周以上前开始"}
+];
+var ALLERGIES = [
+ {id:"none", ko:"없음", en:"None", vi:"Không có", zh:"无"},
+ {id:"penicillin", ko:"페니실린", en:"Penicillin", vi:"Penicillin", zh:"青霉素"},
+ {id:"aspirin", ko:"아스피린", en:"Aspirin", vi:"Aspirin", zh:"阿司匹林"},
+ {id:"nsaid", ko:"소염진통제 (이부프로펜 등)", en:"NSAIDs (ibuprofen, etc.)", vi:"Thuốc giảm đau kháng viêm (ibuprofen...)", zh:"消炎止痛药（布洛芬等）"},
+ {id:"sulfa", ko:"설파제", en:"Sulfa drugs", vi:"Thuốc sulfa", zh:"磺胺类"},
+ {id:"anesthesia", ko:"마취제", en:"Anesthetics", vi:"Thuốc gây mê", zh:"麻醉药"},
+ {id:"contrast", ko:"조영제", en:"Contrast dye", vi:"Thuốc cản quang", zh:"造影剂"},
+ {id:"other", ko:"기타", en:"Other", vi:"Khác", zh:"其他"}
+];
+var CHRONICS = [
+ {id:"hypertension", ko:"고혈압", en:"Hypertension", vi:"Cao huyết áp", zh:"高血压"},
+ {id:"diabetes", ko:"당뇨", en:"Diabetes", vi:"Tiểu đường", zh:"糖尿病"},
+ {id:"asthma", ko:"천식", en:"Asthma", vi:"Hen suyễn", zh:"哮喘"},
+ {id:"heart", ko:"심장질환", en:"Heart disease", vi:"Bệnh tim", zh:"心脏病"},
+ {id:"liver", ko:"간질환", en:"Liver disease", vi:"Bệnh gan", zh:"肝病"},
+ {id:"kidney", ko:"신장질환", en:"Kidney disease", vi:"Bệnh thận", zh:"肾病"},
+ {id:"tb", ko:"결핵", en:"Tuberculosis", vi:"Lao", zh:"结核"},
+ {id:"thyroid", ko:"갑상선질환", en:"Thyroid disease", vi:"Bệnh tuyến giáp", zh:"甲状腺疾病"},
+ {id:"stomach", ko:"위장질환", en:"Stomach disease", vi:"Bệnh dạ dày", zh:"胃肠疾病"},
+ {id:"mental", ko:"우울·불안", en:"Depression / anxiety", vi:"Trầm cảm / lo âu", zh:"抑郁·焦虑"},
+ {id:"cancer", ko:"암", en:"Cancer", vi:"Ung thư", zh:"癌症"},
+ {id:"other", ko:"기타", en:"Other", vi:"Khác", zh:"其他"}
+];
+var INSS = [
+ {id:"yes", ko:"있음", en:"Yes", vi:"Có", zh:"有"},
+ {id:"no", ko:"없음", en:"No", vi:"Không", zh:"没有"},
+ {id:"unknown", ko:"모름", en:"Not sure", vi:"Không rõ", zh:"不清楚"}
+];
+var SEXES = [
+ {id:"male", ko:"남성", en:"Male", vi:"Nam", zh:"男"},
+ {id:"female", ko:"여성", en:"Female", vi:"Nữ", zh:"女"}
+];
+var PREGS = [
+ {id:"none", ko:"해당 없음", en:"Not applicable", vi:"Không", zh:"不适用"},
+ {id:"pregnant", ko:"임신 중", en:"Pregnant", vi:"Đang mang thai", zh:"怀孕中"},
+ {id:"breastfeeding", ko:"수유 중", en:"Breastfeeding", vi:"Đang cho con bú", zh:"哺乳中"}
+];
+
+var DOCS = {
+ form:{ko:"통합신청서 (별지 제34호 서식)", en:"Integrated application form (Form 34)", vi:"Tờ khai tổng hợp (Mẫu số 34)", zh:"综合申请表（第34号表格）"},
+ passport:{ko:"여권 원본", en:"Passport (original)", vi:"Hộ chiếu (bản gốc)", zh:"护照原件"},
+ arc:{ko:"외국인등록증", en:"Alien registration card", vi:"Thẻ cư trú người nước ngoài", zh:"外国人登录证"},
+ residence:{ko:"체류지 입증서류 (임대차계약서·숙소제공확인서 등)", en:"Proof of residence (lease, accommodation confirmation, etc.)", vi:"Giấy tờ chứng minh nơi ở (hợp đồng thuê nhà, xác nhận chỗ ở...)", zh:"居住地证明（租赁合同、住宿确认书等）"},
+ fee60:{ko:"수수료 60,000원 (온라인 50,000원)", en:"Fee 60,000 won (50,000 won online)", vi:"Lệ phí 60.000 won (trực tuyến 50.000 won)", zh:"手续费6万韩元（线上5万韩元）"},
+ feeD2:{ko:"수수료 온라인 50,000원 / 방문 60,000원", en:"Fee 50,000 won online / 60,000 won in person", vi:"Lệ phí trực tuyến 50.000 won / trực tiếp 60.000 won", zh:"手续费 线上5万韩元 / 现场6万韩元"},
+ feeF6:{ko:"수수료 30,000원 (결혼이민)", en:"Fee 30,000 won (marriage migrant)", vi:"Lệ phí 30.000 won (diện kết hôn)", zh:"手续费3万韩元（结婚移民）"},
+ workpermit:{ko:"고용허가서 사본", en:"Copy of employment permit", vi:"Bản sao giấy phép tuyển dụng lao động", zh:"雇佣许可证复印件"},
+ contract:{ko:"표준근로계약서 사본", en:"Copy of standard labor contract", vi:"Bản sao hợp đồng lao động tiêu chuẩn", zh:"标准劳动合同复印件"},
+ bizreg:{ko:"사업자등록증 사본", en:"Copy of business registration", vi:"Bản sao giấy đăng ký kinh doanh", zh:"营业执照复印件"},
+ reemploy:{ko:"취업활동기간 연장확인서 (재고용 시)", en:"Work period extension confirmation (for re-employment)", vi:"Giấy xác nhận gia hạn thời gian làm việc (khi tái tuyển dụng)", zh:"就业活动期间延长确认书（再雇佣时）"},
+ marriage:{ko:"배우자 혼인관계증명서(상세)", en:"Spouse's marriage certificate (detailed)", vi:"Giấy chứng nhận kết hôn (chi tiết) của vợ/chồng", zh:"配偶婚姻关系证明书（详细）"},
+ spouseRRN:{ko:"배우자 주민등록등본", en:"Spouse's resident registration certificate", vi:"Sổ đăng ký cư trú của vợ/chồng", zh:"配偶居民登录誊本"},
+ childFamily:{ko:"자녀 가족관계증명서 (자녀가 있는 경우)", en:"Child's family relationship certificate (if any)", vi:"Giấy chứng nhận quan hệ gia đình của con (nếu có)", zh:"子女家族关系证明书（有子女时）"},
+ jobreport:{ko:"외국인 직업 신고서", en:"Foreigner employment report form", vi:"Tờ khai nghề nghiệp của người nước ngoài", zh:"外国人职业申报书"},
+ enrollment:{ko:"재학(연구)증명서", en:"Certificate of enrollment (or research)", vi:"Giấy xác nhận đang học (hoặc nghiên cứu)", zh:"在学（研究）证明书"},
+ transcript:{ko:"성적증명서", en:"Transcript", vi:"Bảng điểm", zh:"成绩证明书"},
+ tuition:{ko:"등록금 납부 확인서", en:"Tuition payment confirmation", vi:"Giấy xác nhận đã nộp học phí", zh:"学费缴纳确认书"},
+ finance:{ko:"재정입증서류 (해당 시)", en:"Proof of finances (if required)", vi:"Giấy tờ chứng minh tài chính (nếu cần)", zh:"财政能力证明（必要时）"},
+ income:{ko:"소득금액증명 등 소득·생계유지능력 입증서류", en:"Income certificate etc. (proof of livelihood)", vi:"Giấy chứng minh thu nhập, khả năng mưu sinh", zh:"所得金额证明等收入·生计能力证明"},
+ subtype:{ko:"세부 자격별 증빙서류 (F-2-7: 점수표·점수 입증서류)", en:"Proof by sub-type (F-2-7: score sheet & evidence)", vi:"Giấy tờ theo diện cụ thể (F-2-7: bảng điểm và giấy tờ chứng minh)", zh:"各细分类别证明（F-2-7：分数表及加分证明）"},
+ kiip:{ko:"사회통합프로그램 이수증 등 한국어·기본소양 증빙 (F-2-99 등 해당 시)", en:"KIIP completion or Korean proficiency proof (F-2-99 etc.)", vi:"Chứng chỉ chương trình hội nhập xã hội hoặc năng lực tiếng Hàn (F-2-99...)", zh:"社会统合项目结业证等韩语·基本素养证明（F-2-99等）"}
+};
+var VISA_TYPES = {
+ "E-9":{docs:["form","passport","arc","residence","workpermit","contract","bizreg","reemploy","fee60"], info:"visaE9"},
+ "F-6":{docs:["form","passport","arc","residence","marriage","spouseRRN","childFamily","jobreport","feeF6"], info:"visaF6"},
+ "D-2":{docs:["form","passport","arc","residence","enrollment","transcript","tuition","finance","feeD2"], info:"visaD2"},
+ "F-2":{docs:["form","passport","arc","residence","income","subtype","kiip","jobreport","fee60"], info:"visaF2"}
+};
+
+var CONTACTS = [
+ {num:"119", tel:"119", red:true, nm:{ko:"화재·구급 (앰뷸런스)", en:"Fire & ambulance", vi:"Cứu hỏa & cấp cứu", zh:"火警·急救（救护车）"}, nt:{ko:"24시간 · 생명이 위험할 때", en:"24h · life-threatening emergency", vi:"24/7 · nguy hiểm tính mạng", zh:"24小时 · 生命危险时"}},
+ {num:"112", tel:"112", red:true, nm:{ko:"경찰 (범죄·폭행·위험)", en:"Police (crime, assault, danger)", vi:"Cảnh sát (tội phạm, hành hung, nguy hiểm)", zh:"警察（犯罪·暴力·危险）"}, nt:{ko:"24시간 · 범죄·폭력·위험", en:"24h · crime, violence, danger", vi:"24/7 · tội phạm, bạo lực, nguy hiểm", zh:"24小时 · 犯罪·暴力·危险"}},
+ {num:"1345", tel:"1345", nm:{ko:"외국인종합안내센터", en:"Foreigner Contact Center", vi:"Tổng đài hỗ trợ người nước ngoài", zh:"外国人综合咨询中心"}, nt:{ko:"법무부 · 비자·체류 · 20개 언어 상담", en:"Immigration · visa & stay · 20 languages", vi:"Xuất nhập cảnh · visa, cư trú · 20 thứ tiếng", zh:"法务部 · 签证·居留 · 20种语言"}},
+ {num:"1350", tel:"1350", nm:{ko:"고용노동부 상담센터", en:"Labor Ministry Counseling Center", vi:"Tổng đài tư vấn Bộ Lao động", zh:"雇佣劳动部咨询中心"}, nt:{ko:"임금체불·퇴직금·해고·산재 상담", en:"Unpaid wages, severance, dismissal, injury", vi:"Nợ lương, trợ cấp, sa thải, tai nạn lao động", zh:"欠薪·退职金·解雇·工伤咨询"}},
+ {num:"1577-1366", tel:"15771366", nm:{ko:"다누리콜센터", en:"Danuri Helpline", vi:"Đường dây Danuri", zh:"DANURI热线"}, nt:{ko:"여성가족부 · 결혼이민·가정폭력 · 24시간", en:"Family Ministry · marriage migrants, domestic violence · 24h", vi:"Bộ Gia đình · kết hôn di trú, bạo lực gia đình · 24/7", zh:"女性家族部 · 结婚移民·家庭暴力 · 24小时"}},
+ {num:"1330", tel:"1330", nm:{ko:"관광통역안내", en:"Korea Travel Hotline", vi:"Tổng đài phiên dịch du lịch", zh:"旅游翻译咨询"}, nt:{ko:"24시간 · 통역 연결", en:"24h · interpretation support", vi:"24/7 · hỗ trợ phiên dịch", zh:"24小时 · 口译支援"}}
+];
+
+var SOS = [
+ {id:"wage", rel:["1350"], label:{ko:"월급을 못 받았어요", en:"I have not been paid", vi:"Chưa được trả lương", zh:"没拿到工资"}, kr:"사장님이 월급을 주지 않고 있습니다. 임금 체불 상담을 받고 싶습니다.", tr:{en:"My employer has not paid my wages. I would like counseling on unpaid wages.", vi:"Chủ không trả lương cho tôi. Tôi muốn được tư vấn về việc nợ lương.", zh:"老板没有给我发工资。我想咨询拖欠工资的问题。"}},
+ {id:"dismiss", rel:["1350"], label:{ko:"갑자기 해고됐어요", en:"I was suddenly fired", vi:"Bị sa thải đột ngột", zh:"突然被解雇了"}, kr:"갑자기 해고 통보를 받았습니다. 부당해고인지 확인하고 싶습니다.", tr:{en:"I was suddenly told I am fired. I want to check whether it is unfair dismissal.", vi:"Tôi đột ngột bị thông báo nghỉ việc. Tôi muốn biết đó có phải sa thải trái pháp luật không.", zh:"我突然被通知解雇了。我想确认这是否属于不当解雇。"}},
+ {id:"injury", rel:["1350"], label:{ko:"일하다 다쳤어요", en:"I got hurt at work", vi:"Bị thương khi làm việc", zh:"工作时受伤了"}, kr:"일하다가 다쳤습니다. 산업재해 처리를 받고 싶습니다.", tr:{en:"I was injured at work. I want to apply for industrial accident compensation.", vi:"Tôi bị thương khi đang làm việc. Tôi muốn được xử lý tai nạn lao động.", zh:"我在工作时受伤了。我想申请工伤（产业灾害）处理。"}},
+ {id:"abuse", rel:["1350","112"], label:{ko:"사장님에게 폭언·폭행을 당했어요", en:"My boss abused or hit me", vi:"Bị chủ mắng chửi, đánh đập", zh:"被老板辱骂·殴打"}, kr:"사장님에게 폭언과 폭행을 당했습니다. 도와주세요.", tr:{en:"My boss verbally abused me and hit me. Please help me.", vi:"Chủ đã mắng chửi và đánh tôi. Xin hãy giúp tôi.", zh:"老板辱骂并殴打了我。请帮帮我。"}},
+ {id:"contract", rel:["1350"], label:{ko:"근로계약·초과근무 문제", en:"Contract, overtime, leave issues", vi:"Vấn đề hợp đồng, làm thêm giờ, nghỉ phép", zh:"劳动合同·加班·休假问题"}, kr:"근로계약서를 쓰지 않았고, 초과근무 수당도 받지 못했습니다. 상담을 받고 싶습니다.", tr:{en:"I have no written labor contract and have not received overtime pay. I would like counseling.", vi:"Tôi không được ký hợp đồng lao động và không được trả tiền làm thêm giờ. Tôi muốn được tư vấn.", zh:"没有签劳动合同，也没拿到加班费。我想咨询。"}},
+ {id:"visa", rel:["1345"], label:{ko:"비자·체류 문제", en:"Visa or stay issues", vi:"Vấn đề visa, cư trú", zh:"签证·居留问题"}, kr:"비자 연장과 체류 문제로 상담하고 싶습니다. 통역이 필요합니다.", tr:{en:"I would like counseling on visa extension and stay. I need interpretation.", vi:"Tôi muốn được tư vấn về gia hạn visa và cư trú. Tôi cần phiên dịch.", zh:"我想咨询签证延期和居留问题。我需要翻译。"}},
+ {id:"noinsurance", rel:["1330","1345"], label:{ko:"건강보험이 없는데 아파요", en:"I am sick and have no health insurance", vi:"Tôi bị ốm nhưng không có bảo hiểm y tế", zh:"没有健康保险但生病了"}, kr:"몸이 아픈데 건강보험이 없습니다. 진료 받는 방법을 알려 주세요.", tr:{en:"I am sick but have no health insurance. Please tell me how I can get medical care.", vi:"Tôi bị ốm nhưng không có bảo hiểm y tế. Xin cho tôi biết cách đi khám bệnh.", zh:"我生病了但没有健康保险。请告诉我怎样看病。"}},
+ {id:"violence", rel:["1577-1366","112"], label:{ko:"가정폭력·위험해요", en:"Domestic violence — I am in danger", vi:"Bạo lực gia đình — nguy hiểm", zh:"家庭暴力·有危险"}, kr:"가정폭력으로 위험합니다. 안전한 곳으로 도움이 필요합니다.", tr:{en:"I am in danger from domestic violence. I need help getting to a safe place.", vi:"Tôi đang gặp nguy hiểm vì bạo lực gia đình. Tôi cần được giúp đến nơi an toàn.", zh:"我正遭受家庭暴力，有危险。我需要帮助去安全的地方。"}},
+ {id:"passport", rel:["1345"], label:{ko:"여권을 잃어버렸어요", en:"I lost my passport", vi:"Tôi bị mất hộ chiếu", zh:"护照丢了"}, kr:"여권을 잃어버렸습니다. 어떻게 해야 하나요?", tr:{en:"I lost my passport. What should I do?", vi:"Tôi bị mất hộ chiếu. Tôi phải làm gì?", zh:"我的护照丢了。我该怎么办？"}},
+ {id:"interpret", rel:["1330","1345"], label:{ko:"통역이 필요해요", en:"I need an interpreter", vi:"Tôi cần phiên dịch", zh:"我需要翻译"}, kr:"한국어를 잘하지 못합니다. 통역 지원을 받을 수 있나요?", tr:{en:"I do not speak Korean well. Can I get interpretation support?", vi:"Tôi không giỏi tiếng Hàn. Tôi có thể được hỗ trợ phiên dịch không?", zh:"我韩语说得不好。可以得到翻译支援吗？"}}
+];
+var TEL = { "119":"119", "112":"112", "1345":"1345", "1350":"1350", "1577-1366":"15771366", "1330":"1330" };
+
+/* ════════════════ 3. 기본 도우미 ════════════════ */
+var $ = function(id){ return document.getElementById(id); };
+var state = {
+  lang:"ko", tab:"visa",
+  pro:{active:false, code:""},
+  visa:{type:"E-9", expiry:"", checks:{}},
+  wage:{hire:"", leave:"", monthly:"", hours:"", holIncl:true, paid:"", five:true},
+  med:{bodies:[], syms:[], onset:"", allergy:[], allergyOther:"", preg:"none", pregMonths:"", chronic:[], meds:"", ins:"", sex:"", age:""},
+  cards:[], sos:"wage"
+};
+function T(k){ return (STR[state.lang] && STR[state.lang][k]) || STR.ko[k] || k; }
+function K(k){ return STR.ko[k] || k; }
+function L(o){ return o ? (o[state.lang] || o.ko || "") : ""; }
+function byId(arr, id){ for(var i=0;i<arr.length;i++){ if(arr[i].id === id) return arr[i]; } return null; }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+var CUR = {ko:"원", en:"won", vi:"won", zh:"韩元"};
+function won(n){ return state.lang === "ko" ? (fmt(n) + "원") : (fmt(n) + " " + CUR[state.lang]); }
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function todayStr(){ var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+function parseISO(s){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||"")); if(!m) return null; var t = Date.UTC(+m[1], +m[2]-1, +m[3]); return isNaN(t) ? null : t; }
+function msToISO(ms){ var d = new Date(ms); return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth()+1) + "-" + pad2(d.getUTCDate()); }
+function addDays(s, n){ var t = parseISO(s); if(t === null) return ""; return msToISO(t + n*86400000); }
+function daysBetweenISO(a, b){ var x = parseISO(a), y = parseISO(b); if(x === null || y === null) return null; return Math.round((y - x)/86400000); }
+function fmtDate(s){ var t = parseISO(s); if(t === null) return s || ""; var d = new Date(t); return d.getUTCFullYear() + ". " + (d.getUTCMonth()+1) + ". " + d.getUTCDate() + "."; }
+function ymdDiff(fromMs, toMs){
+  if(toMs < fromMs) return null;
+  var a = new Date(fromMs), b = new Date(toMs);
+  var y = b.getUTCFullYear() - a.getUTCFullYear();
+  var m = b.getUTCMonth() - a.getUTCMonth();
+  var d = b.getUTCDate() - a.getUTCDate();
+  if(d < 0){ m--; d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate(); }
+  if(m < 0){ y--; m += 12; }
+  return {y:y, m:m, d:d};
+}
+function unitVal(n, key){ var u = T(key); return state.lang === "vi" ? (n + " " + u) : (n + u); }
+function periodStr(ym, days){
+  if(!ym) return "";
+  var parts = [];
+  if(ym.y) parts.push(unitVal(ym.y, "unitY"));
+  if(ym.m) parts.push(unitVal(ym.m, "unitM"));
+  if(ym.d) parts.push(unitVal(ym.d, "unitD"));
+  if(!parts.length) parts.push(unitVal(0, "unitD"));
+  return parts.join(state.lang === "zh" ? "" : " ") + " · " + T("unitTotal").replace("{n}", days);
+}
+function lsGet(k){ try{ return LS.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ LS.setItem(k, v); }catch(e){} }
+function lsDel(k){ try{ LS.removeItem(k); }catch(e){} }
+function lsJSON(k){ try{ var v = LS.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function arr(v){ return Array.isArray(v) ? v.filter(function(x){ return typeof x === "string"; }) : []; }
+
+var toastT = null;
+function toast(msg){
+  var el = $("toast"); if(!el) return;
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ el.classList.remove("on"); }, 2600);
+}
+
+/* ════════════════ 4. PRO 잠금 해제 ════════════════ */
+var PRO_KEY = "mh.pro.v1";
+var PRO_CODES = ["WINSOME-MIGRANT-PRO", "WINSOME-SEIZURE-PRO", "WINSOME-SHUTTLE-PRO", "WINSOME-SW-PRO", "WINSOME-CARE-PRO", "WINSOME-ALL-2026"];
+var OTHER_PRO_KEYS = ["cn.pro.v1", "sw.pro.v1", "shuttle.v1.pro", "sr.pro.v1"];
+var FREE_SYM_MAX = 3, FREE_CARD_MAX = 1;
+function normPro(v){ return String(v == null ? "" : v).trim().toUpperCase(); }
+function validPro(v){ return PRO_CODES.indexOf(normPro(v)) >= 0; }
+function isPro(){ return state.pro.active; }
+function loadPro(){
+  var keys = [PRO_KEY].concat(OTHER_PRO_KEYS);
+  for(var i=0;i<keys.length;i++){
+    var c = lsGet(keys[i]);
+    if(c && validPro(c)){
+      state.pro.active = true; state.pro.code = normPro(c);
+      if(i > 0){ lsSet(PRO_KEY, state.pro.code); }
+      break;
+    }
+  }
+}
+function syncProUI(){
+  var strip = $("proStrip"), badge = $("proBadge"), msg = $("proMsg"), btn = $("btnPro");
+  if(strip) strip.classList.toggle("on", state.pro.active);
+  if(state.pro.active){
+    if(badge) badge.textContent = T("proBadgeOn");
+    if(msg) msg.textContent = T("proMsgOn");
+    if(btn) btn.textContent = T("btnProOn");
+  }else{
+    if(badge) badge.textContent = T("proBadgeFree");
+    if(msg) msg.textContent = T("proMsgFree");
+    if(btn) btn.textContent = T("btnProFree");
+  }
+  var off = $("proOff"); if(off) off.hidden = !state.pro.active;
+}
+function savePro(code){
+  state.pro.active = true; state.pro.code = normPro(code);
+  lsSet(PRO_KEY, state.pro.code);
+  renderAll();
+  toast(T("toastProOn"));
+}
+function clearPro(){
+  state.pro.active = false; state.pro.code = "";
+  lsDel(PRO_KEY);
+  if(state.med.syms.length > FREE_SYM_MAX) state.med.syms = state.med.syms.slice(0, FREE_SYM_MAX);
+  renderAll();
+  toast(T("toastProOff"));
+}
+var proModal = $("proModal");
+function openProModal(msg){
+  if(!proModal) return;
+  $("proModalDesc").textContent = msg || T("proModalDesc");
+  if(!proModal.hidden) return;
+  $("proErr").hidden = true; $("proInput").value = "";
+  proModal.hidden = false;
+  document.body.classList.add("modal-open");
+  setTimeout(function(){ try{ $("proInput").focus(); }catch(e){} }, 40);
+}
+function closeProModal(){
+  if(!proModal) return;
+  proModal.hidden = true;
+  if($("bigView").hidden) document.body.classList.remove("modal-open");
+}
+
+/* ════════════════ 5. 상태 불러오기·저장 ════════════════ */
+var LANG_OK = ["ko","en","vi","zh"];
+function defMed(){ return {bodies:[], syms:[], onset:"", allergy:[], allergyOther:"", preg:"none", pregMonths:"", chronic:[], meds:"", ins:"", sex:"", age:""}; }
+function loadState(){
+  var lg = lsGet("mh.lang.v1"); if(LANG_OK.indexOf(lg) >= 0) state.lang = lg;
+  var v = lsJSON("mh.visa.v1");
+  if(v){
+    if(VISA_TYPES[v.type]) state.visa.type = v.type;
+    if(typeof v.expiry === "string") state.visa.expiry = v.expiry;
+    if(v.checks && typeof v.checks === "object"){
+      Object.keys(v.checks).forEach(function(k){
+        if(VISA_TYPES[k] && v.checks[k] && typeof v.checks[k] === "object"){
+          var o = {}; Object.keys(v.checks[k]).forEach(function(d){ if(v.checks[k][d]) o[d] = true; });
+          state.visa.checks[k] = o;
+        }
+      });
+    }
+  }
+  var w = lsJSON("mh.wage.v1");
+  if(w){
+    ["hire","leave","monthly","hours","paid"].forEach(function(k){ if(typeof w[k] === "string" || typeof w[k] === "number") state.wage[k] = String(w[k]); });
+    state.wage.holIncl = w.holIncl !== false;
+    state.wage.five = w.five !== false;
+  }
+  var p = lsJSON("mh.medprofile.v1");
+  if(p){
+    state.med.allergy = arr(p.allergy); state.med.allergyOther = String(p.allergyOther||"");
+    state.med.preg = ["none","pregnant","breastfeeding"].indexOf(p.preg) >= 0 ? p.preg : "none";
+    state.med.pregMonths = String(p.pregMonths||"");
+    state.med.chronic = arr(p.chronic); state.med.meds = String(p.meds||"");
+  }
+  var c = lsJSON("mh.cards.v1");
+  if(Array.isArray(c)){
+    state.cards = c.filter(function(x){ return x && x.data && typeof x.data === "object"; }).map(function(x){
+      return {id:String(x.id||("c"+Math.random())), ts:+x.ts||Date.now(), date:String(x.date||""), data:normCardData(x.data)};
+    });
+  }
+  loadPro();
+}
+function normCardData(d){
+  var o = defMed();
+  o.bodies = arr(d.bodies); o.syms = arr(d.syms); o.onset = String(d.onset||"");
+  o.allergy = arr(d.allergy); o.allergyOther = String(d.allergyOther||"");
+  o.preg = ["none","pregnant","breastfeeding"].indexOf(d.preg) >= 0 ? d.preg : "";
+  o.pregMonths = String(d.pregMonths||""); o.chronic = arr(d.chronic); o.meds = String(d.meds||"");
+  o.ins = String(d.ins||""); o.sex = String(d.sex||""); o.age = String(d.age||"");
+  return o;
+}
+function saveVisa(){ lsSet("mh.visa.v1", JSON.stringify(state.visa)); }
+function saveWage(){ lsSet("mh.wage.v1", JSON.stringify(state.wage)); }
+function saveProfile(){
+  if(!isPro()) return;
+  lsSet("mh.medprofile.v1", JSON.stringify({allergy:state.med.allergy, allergyOther:state.med.allergyOther, preg:state.med.preg, pregMonths:state.med.pregMonths, chronic:state.med.chronic, meds:state.med.meds}));
+}
+function saveCards(){ lsSet("mh.cards.v1", JSON.stringify(state.cards)); }
+
+/* ════════════════ 6. 탭 ════════════════ */
+function switchTab(tab){
+  if(["visa","wage","med","sos"].indexOf(tab) < 0) tab = "visa";
+  state.tab = tab;
+  var tabs = document.querySelectorAll("#tabs .tab");
+  for(var i=0;i<tabs.length;i++){
+    var on = tabs[i].getAttribute("data-tab") === tab;
+    tabs[i].classList.toggle("on", on);
+    tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+  }
+  ["visa","wage","med","sos"].forEach(function(t){ var p = $("p-" + t); if(p) p.classList.toggle("on", t === tab); });
+}
+
+/* ════════════════ 7. 비자 D-day & 체크리스트 ════════════════ */
+function visaTypeLabel(){ var s = $("visaType"); if(!s) return ""; var o = s.options[s.selectedIndex]; return o ? o.textContent : state.visa.type; }
+function renderVisa(){
+  var box = $("ddayBox"), msBox = $("milestones"), info = $("visaInfo");
+  var exp = state.visa.expiry;
+  var tExp = parseISO(exp);
+  var tToday = parseISO(todayStr());
+  if(tExp === null){
+    box.innerHTML = "<div class=\"dday-empty\">🛂 " + esc(T("resNoDate")) + "</div>";
+    msBox.innerHTML = "<p class=\"help\">" + esc(T("resNoDate")) + "</p>";
+  }else{
+    var diff = Math.round((tExp - tToday) / 86400000);
+    var cls, stKey;
+    if(diff < 0){ cls = "expired"; stKey = "ddayStatusExpired"; }
+    else if(diff <= 7){ cls = "urgent"; stKey = "ddayStatusUrgent"; }
+    else if(diff <= 30){ cls = "low"; stKey = "ddayStatusLow"; }
+    else if(diff <= 90){ cls = "soon"; stKey = "ddayStatusSoon"; }
+    else { cls = "ok"; stKey = "ddayStatusOk"; }
+    var stamp = diff < 0
+      ? "<span class=\"sl\">" + esc(T("ddayExpired")) + "</span><span class=\"sn\">D+" + Math.abs(diff) + "</span><span class=\"su\">" + esc(T("ddayUnit")) + "</span>"
+      : "<span class=\"sl\">" + esc(T("ddayLeft")) + "</span><span class=\"sn\">D-" + diff + "</span><span class=\"su\">" + esc(T("ddayUnit")) + "</span>";
+    var statusTxt = (diff === 0) ? T("ddayToday") + " " + T(stKey) : T(stKey);
+    box.innerHTML = "<div class=\"dday-flex\"><div class=\"stamp \"" + cls + "\" aria-hidden=\"true\">" + stamp + "</div>" +
+      "<div class=\"dday-txt\"><div class=\"dt\">" + esc(T("lblExpiry")) + " · " + esc(visaTypeLabel()) + "</div>" +
+      "<div class=\"dd\">" + esc(fmtDate(exp)) + "</div>" +
+      "<div class=\"base\">" + esc(T("ddayBaseNote")) + " · " + todayStr() + "</div></div></div>" +
+      "<div class=\"statusline " + cls + "\">" + esc(statusTxt) + "</div>";
+    var ms = [
+      {d:90, t:"ms90", desc:"ms90Desc"},
+      {d:30, t:"ms30", desc:"ms30Desc"},
+      {d:7,  t:"ms7",  desc:"ms7Desc"}
+    ];
+    var html = "";
+    ms.forEach(function(m){
+      var dStr = addDays(exp, -m.d);
+      var left = daysBetweenISO(todayStr(), dStr);
+      var passed = left < 0, today = left === 0;
+      var mcls = passed ? "passed" : (left <= 7 ? "urgent" : "");
+      var stat = passed ? T("msPassed") : (today ? T("msToday") : (left + (state.lang === "en" ? " " : state.lang === "vi" || state.lang === "zh" ? " " : "") + T("msLeft")));
+      html += "<div class=\"ms " + mcls + "\"><div class=\"msdot\">D-" + m.d + "</div>" +
+        "<div class=\"msbody\"><b>" + esc(T(m.t)) + "</b><span>" + esc(T(m.desc)) + "</span></div>" +
+        "<div class=\"msdate\"><b>" + fmtDate(dStr) + "</b><span class=\"" + (passed ? "done" : today ? "today" : "left") + "\">" + esc(stat) + "</span></div></div>";
+    });
+    msBox.innerHTML = html;
+  }
+  var vt = VISA_TYPES[state.visa.type] || VISA_TYPES["E-9"];
+  info.innerHTML = "<div class=\"vinfo-row\"><div class=\"k\">" + esc(T("vtypeStay")) + "</div><div class=\"v\">" + esc(T(vt.info + "Stay")) + "</div></div>" +
+    "<div class=\"vinfo-row\"><div class=\"k\">" + esc(T("vtypeHow")) + "</div><div class=\"v\">" + esc(T(vt.info + "How")) + "</div></div>" +
+    "<div class=\"vinfo-row tip\"><div class=\"k\">" + esc(T("vtypeTip")) + "</div><div class=\"v\">" + esc(T(vt.info + "Tip")) + "</div></div>";
+  renderChecklist();
+}
+function checksFor(type){ if(!state.visa.checks[type]) state.visa.checks[type] = {}; return state.visa.checks[type]; }
+function renderChecklist(){
+  var list = $("visaChecklist"); if(!list) return;
+  var type = state.visa.type;
+  var docs = (VISA_TYPES[type] || VISA_TYPES["E-9"]).docs;
+  var pro = isPro();
+  var ch = checksFor(type);
+  var done = 0, html = "";
+  docs.forEach(function(id){
+    var isDone = pro && !!ch[id]; if(isDone) done++;
+    var label = DOCS[id] ? L(DOCS[id]) : id;
+    html += "<button type=\"button\" class=\"chkitem" + (isDone ? " done" : "") + "\" data-doc=\"" + id + "\" aria-pressed=\"" + (isDone ? "true" : "false") + "\">" +
+      "<span class=\"box\" aria-hidden=\"true\">" + (isDone ? "✓" : "") + "</span><span>" + esc(label) + "</span>" + (pro ? "" : "<span class=\"lk\">PRO</span>") + "</button>";
+  });
+  list.innerHTML = html;
+  var tag = $("chkTag"); if(tag){ tag.textContent = "PRO"; tag.classList.toggle("on", pro); }
+  var sub = $("chkSub"); if(sub) sub.textContent = pro ? T("chkSubPro") : T("chkSubFree");
+  var bar = $("chkBar"); if(bar) bar.style.width = (docs.length ? Math.round(done / docs.length * 100) : 0) + "%";
+  var prog = $("chkProg"); if(prog) prog.textContent = done + " / " + docs.length + " " + T("chkProgress");
+  var reset = $("chkReset"); if(reset) reset.hidden = !pro;
+}
+
+/* ════════════════ 8. 퇴직금·주휴수당 계산 ════════════════ */
+var MIN_WAGE = 10320;
+function syncWageFromUI(){
+  state.wage.hire = $("wHire").value || "";
+  state.wage.leave = $("wLeave").value || "";
+  state.wage.monthly = $("wMonthly").value || "";
+  state.wage.hours = $("wHours").value || "";
+  state.wage.paid = $("wPaid").value || "";
+  state.wage.holIncl = !!$("wHolIncl").checked;
+  state.wage.five = !!$("wFive").checked;
+}
+function syncWageToUI(){
+  $("wHire").value = state.wage.hire || "";
+  $("wLeave").value = state.wage.leave || "";
+  $("wMonthly").value = state.wage.monthly || "";
+  $("wHours").value = state.wage.hours || "";
+  $("wPaid").value = state.wage.paid || "";
+  $("wHolIncl").checked = !!state.wage.holIncl;
+  $("wFive").checked = !!state.wage.five;
+}
+function calcWage(){
+  var t1 = parseISO(state.wage.hire), t2 = parseISO(state.wage.leave);
+  var monthly = parseFloat(state.wage.monthly), hours = parseFloat(state.wage.hours);
+  if(t1 === null || t2 === null || !isFinite(monthly) || monthly <= 0 || !isFinite(hours) || hours <= 0 || hours > 168) return null;
+  if(t2 <= t1) return null;
+  var days = Math.round((t2 - t1) / 86400000);
+  var holIncl = !!state.wage.holIncl, five = !!state.wage.five;
+  var holidayH = hours >= 15 ? (Math.min(hours, 40) / 40 * 8) : 0;
+  var WEEKS = (Math.abs(hours - 40) < 0.0001) ? (209 / 48) : 4.345;
+  var hourly, holMonthly, totalMonthly;
+  if(holIncl){
+    hourly = monthly / ((hours + holidayH) * WEEKS);
+    holMonthly = hourly * holidayH * WEEKS;
+    totalMonthly = monthly;
+  }else{
+    hourly = monthly / (hours * WEEKS);
+    holMonthly = hourly * holidayH * WEEKS;
+    totalMonthly = monthly + holMonthly;
+  }
+  var legalMonthlyMin = (hours + holidayH) * WEEKS * MIN_WAGE;
+  var shortfall = Math.max(0, legalMonthlyMin - totalMonthly);
+  var eligible15 = hours >= 15;
+  var overYear = days >= 365;
+  var daily = totalMonthly * 12 / 365;
+  var severance = daily * 30 * (days / 365);
+  var eligible = eligible15 && overYear && five;
+  var unpaidHol = (eligible15 && !holIncl) ? holMonthly * (days / (365/12)) : 0;
+  var paidRaw = state.wage.paid;
+  var paid = parseFloat(paidRaw);
+  var paidValid = (String(paidRaw).trim() !== "" && isFinite(paid) && paid >= 0);
+  var sevDiff = (paidValid && eligible && severance - paid > 1) ? severance - paid : 0;
+  return {
+    days:days, ymd:ymdDiff(t1, t2), monthly:monthly, hours:hours, holIncl:holIncl, five:five,
+    holidayH:holidayH, holMonthly:holMonthly, hourly:hourly, totalMonthly:totalMonthly,
+    legalMonthlyMin:legalMonthlyMin, shortfall:shortfall, underMin:shortfall > 1,
+    eligible15:eligible15, overYear:overYear, eligible:eligible,
+    daily:daily, severance:severance, unpaidHol:unpaidHol, paidValid:paidValid, paid:paidValid ? paid : 0, sevDiff:sevDiff
+  };
+}
+function wageText(k){ return T(k); }
+function renderWage(){
+  var box = $("wageResult"), rep = $("wageReport"); if(!box) return;
+  var hours = parseFloat(state.wage.hours);
+  var qs = document.querySelectorAll("#hourQuick .qchip");
+  for(var i=0;i<qs.length;i++) qs[i].classList.toggle("on", parseFloat(qs[i].getAttribute("data-h")) === hours);
+  var r = calcWage();
+  if(!r){
+    box.innerHTML = "<div class=\"reslabel\">" + esc(T("wageTitle")) + "</div><div class=\"wresult-empty\">🧮 " + esc(T("wageEmpty")) + "</div><p class=\"help\">" + esc(T("resMinRate")) + "</p>";
+    if(rep) rep.hidden = true;
+    return;
+  }
+  var eligibleAmount = r.eligible15 && r.overYear;
+  var h = "";
+  if(eligibleAmount){
+    h += "<div class=\"reslabel\">" + esc(T("resSeverance")) + "</div><div class=\"amount\">" + fmt(r.severance) + "<small>" + (state.lang === "ko" ? "" : "&nbsp;") + esc(CUR[state.lang]) + "</small></div>";
+  }else{
+    h += "<div class=\"reslabel\">" + esc(T("resSeverance")) + "</div><div class=\"note warn\">" + esc(T(r.eligible15 ? "resSevNone" : "resUnder15")) + "</div>";
+  }
+  h += "<div class=\"kv\"><span class=\"k\">" + esc(T("resWorkPeriod")) + "</span><span class=\"v\">" + esc(periodStr(r.ymd, r.days)) + "</span></div>";
+  h += "<div class=\"kv\"><span class=\"k\">" + esc(T("resMonthlyTotal")) + "</span><span class=\"v\">" + esc(won(r.totalMonthly)) + "</span></div>";
+  h += "<div class=\"kv\"><span class=\"k\">" + esc(T("resDaily")) + "</span><span class=\"v\">" + esc(won(r.daily)) + "</span></div>";
+  if(r.eligible15) h += "<div class=\"kv\"><span class=\"k\">" + esc(T("resWeekly")) + "</span><span class=\"v\">" + esc(won(r.holMonthly)) + "</span></div>";
+  h += "<div class=\"kv\"><span class=\"k\">" + esc(T("resHourly")) + "</span><span class=\"v\">" + esc(won(r.hourly)) + "</span></div>";
+  if(r.eligible15 && !r.holIncl && r.unpaidHol > 1) h += "<div class=\"kv big\"><span class=\"k\">" + esc(T("resUnpaidWeekly")) + "</span><span class=\"v\">" + esc(won(r.unpaidHol)) + "</span></div>";
+  h += "<p class=\"help\">" + esc(T("resMinRate")) + "</p>";
+  if(!r.eligible15){
+    h += "<div class=\"note warn\">" + esc(T("resUnder15")) + "</div>";
+  }else if(r.underMin){
+    h += "<div class=\"note bad\">" + esc(T("resMinShort").replace("{n}", fmt(r.shortfall))) + "</div>";
+  }else{
+    h += "<div class=\"note ok\">" + esc(T("resMinOK")) + "</div>";
+  }
+  if(r.eligible15 && r.overYear && !r.five) h += "<div class=\"note warn\">" + esc(T("resUnder5")) + "</div>";
+  if(r.paidValid && r.eligible){
+    if(r.sevDiff > 0) h += "<div class=\"note bad\">" + esc(T("resSevPaidNote").replace("{n}", fmt(r.sevDiff))) + "</div>";
+    else h += "<div class=\"note ok\">" + esc(T("resSevOK")) + "</div>";
+  }
+  box.innerHTML = h;
+  renderWageReport(r);
+}
+function reportVals(r){
+  var eligibleAmount = r.eligible15 && r.overYear;
+  return {
+    date: todayStr(),
+    period: periodStr(r.ymd, r.days),
+    days: unitVal(r.days, "unitD"),
+    wage: won(r.monthly),
+    holIncl: T(r.holIncl ? "rpHolInclYes" : "rpHolInclNo"),
+    holMonthly: won(r.holMonthly),
+    totalMonthly: won(r.totalMonthly),
+    hourly: won(r.hourly),
+    daily: won(r.daily),
+    severance: eligibleAmount ? won(r.severance) : T(r.eligible15 ? "resSevNone" : "resUnder15"),
+    minRate: won(MIN_WAGE),
+    legalMin: won(r.legalMonthlyMin),
+    shortfall: r.underMin ? won(r.shortfall) : T("resMinOK"),
+    unpaidHol: (r.eligible15 && !r.holIncl) ? won(r.unpaidHol) : "—",
+    sevDiff: r.paidValid ? (r.eligible ? (r.sevDiff > 0 ? won(r.sevDiff) : T("resSevOK")) : "—") : "—"
+  };
+}
+var RP_ROWS = ["date","period","days","wage","holIncl","holMonthly","totalMonthly","hourly","daily","severance","minRate","legalMin","shortfall","unpaidHol","sevDiff"];
+var RP_LABELS = {date:"rpDate", period:"rpPeriod", days:"rpDays", wage:"rpWage", holIncl:"rpHolIncl", holMonthly:"rpHolMonthly", totalMonthly:"rpMonthlyTotal", hourly:"rpHourly", daily:"rpDaily", severance:"rpSeverance", minRate:"rpMinRate", legalMin:"rpLegalMin", shortfall:"rpShortfall", unpaidHol:"rpUnpaidHol", sevDiff:"rpSevDiff"};
+function reportTableHTML(r){
+  var v = reportVals(r), html = "<table class=\"rp-table\"><tbody>";
+  RP_ROWS.forEach(function(k){ html += "<tr><th>" + esc(T(RP_LABELS[k])) + "</th><td>" + esc(v[k]) + "</td></tr>"; });
+  html += "</tbody></table>";
+  return html;
+}
+function reportCondsHTML(r){
+  var c = [
+    {ok:r.five, k:"rpCond5"},
+    {ok:r.eligible15, k:"rpCond15"},
+    {ok:r.overYear, k:"rpCond1y"}
+  ];
+  return c.map(function(x){ return "<span class=\"cond" + (x.ok ? "" : " no") + "\">" + (x.ok ? "✓ " : "✕ ") + esc(T(x.k)) + "</span>"; }).join("");
+}
+function renderWageReport(r){
+  var rep = $("wageReport"); if(!rep) return;
+  if(!r){ rep.hidden = true; return; }
+  rep.hidden = false;
+  if(!isPro()){
+    rep.innerHTML = "<div class=\"lockbox\"><div class=\"lkico\">🔒</div><h4>" + esc(T("reportLockTitle")) + "</h4><p>" + esc(T("reportLockDesc")) + "</p>" +
+      "<button type=\"button\" class=\"btn gold sml\" data-report-unlock=\"1\">" + esc(T("reportUnlock")) + "</button></div>";
+    return;
+  }
+  rep.innerHTML = "<p class=\"rp-h\">📄 " + esc(T("reportHeading")) + "</p><p class=\"rp-sub\">" + esc(T("reportSubtitle")) + "</p>" +
+    reportTableHTML(r) +
+    "<div class=\"subhead\">" + esc(T("rpConditions")) + "</div><div class=\"condrow\">" + reportCondsHTML(r) + "</div>" +
+    "<div class=\"rp-basis\"><b>" + esc(T("rpBasis")) + "</b><br>" + esc(T("rpBasisText")) + "</div>" +
+    "<div class=\"linkrow\"><button type=\"button\" class=\"btn primary sml\" data-report-print=\"1\">" + esc(T("reportPrint")) + "</button></div>" +
+    "<p class=\"help small\">" + esc(T("wageDisc")) + "</p>";
+}
+function printWageReport(){
+  var r = calcWage(); if(!r) return;
+  var v = reportVals(r);
+  var rows = "";
+  RP_ROWS.forEach(function(k){ rows += "<tr><th>" + esc(T(RP_LABELS[k])) + "</th><td>" + esc(v[k]) + "</td></tr>"; });
+  var conds = reportCondsHTML(r).replace(/<[^>]+>/g, " ");
+  var html = "<div class=\"pr-doc\"><p class=\"pr-k\">WINSOME STUDIO</p><h1>" + esc(T("reportHeading")) + "</h1>" +
+    "<p class=\"pr-sub\">" + esc(T("reportSubtitle")) + " · " + esc(T("rpDate")) + " " + todayStr() + "</p>" +
+    "<table><tbody>" + rows + "</tbody></table>" +
+    "<p><b>" + esc(T("rpConditions")) + ":</b> " + esc(conds) + "</p>" +
+    "<p><b>" + esc(T("rpBasis")) + ":</b> " + esc(T("rpBasisText")) + "</p>" +
+    "<p class=\"pr-foot\">" + esc(T("rpFoot")) + "<br>" + esc(T("footPrivacy")) + "</p></div>";
+  runPrint(html);
+}
+
+/* ════════════════ 9. 병원·약국 진료 카드 ════════════════ */
+function renderChips(el, items, kind, selectedFn){
+  if(!el) return;
+  el.innerHTML = items.map(function(o){
+    var on = selectedFn(o.id);
+    return "<button type=\"button\" class=\"chip" + (on ? " on" : "") + "\" data-kind=\"" + kind + "\" data-id=\"" + o.id + "\" aria-pressed=\"" + (on ? "true" : "false") + "\">" + esc(L(o)) + "</button>";
+  }).join("");
+}
+function renderProfChips(el, items, kind, selectedFn){
+  if(!el) return;
+  el.innerHTML = items.map(function(o){
+    var on = selectedFn(o.id);
+    return "<button type=\"button\" class=\"chip locked-chip" + (on ? " on" : "") + "\" data-kind=\"" + kind + "\" data-id=\"" + o.id + "\" aria-pressed=\"" + (on ? "true" : "false") + "\">" + esc(L(o)) + "</button>";
+  }).join("");
+}
+function renderProfileArea(){
+  var el = $("profileArea"); if(!el) return;
+  if(!isPro()){
+    el.innerHTML = "<div class=\"lockbox\"><div class=\"lkico\">🔒</div><h4>" + esc(T("secProfile")) + " · PRO</h4><p>" + esc(T("proMsgProfile")) + "</p>" +
+      "<button type=\"button\" class=\"btn gold sml\" data-pro-open=\"1\">" + esc(T("proCta")) + "</button></div>";
+    return;
+  }
+  var m = state.med;
+  var h = "";
+  h += "<div class=\"subhead\">💊 " + esc(T("cardLabelAllergy")) + "</div>";
+  var allergyItems = ALLERGIES.map(function(a){ return {id:a.id, ko:a.ko, en:a.en, vi:a.vi, zh:a.zh}; });
+  h += "<div class=\"chips\" id=\"allergyChips\"></div>";
+  if(m.allergy.indexOf("other") >= 0) h += "<div class=\"medminifield\"><input id=\"medAllergyOther\" type=\"text\" maxlength=\"40\" placeholder=\"" + esc(T("allergyOtherPh")) + "\" value=\"" + esc(m.allergyOther) + "\"></div>";
+  h += "<div class=\"subhead\">🤰 " + esc(T("cardLabelPreg")) + "</div><div class=\"chips\" id=\"pregChips\"></div>";
+  if(m.preg === "pregnant") h += "<div class=\"field inline\"><input id=\"medPregMonths\" type=\"number\" min=\"1\" max=\"10\" inputmode=\"numeric\" value=\"" + esc(m.pregMonths) + "\"><span class=\"unit\">" + esc(T("pregMonths")) + "</span></div>";
+  h += "<div class=\"subhead\">🩺 " + esc(T("cardLabelChronic")) + "</div><div class=\"chips\" id=\"chronicChips\"></div>";
+  h += "<div class=\"subhead\">💉 " + esc(T("cardLabelMeds")) + "</div><div class=\"medminifield\"><input id=\"medMeds\" type=\"text\" maxlength=\"80\" placeholder=\"" + esc(T("medsPh")) + "\" value=\"" + esc(m.meds) + "\"></div>";
+  el.innerHTML = h;
+  renderProfChips($("allergyChips"), allergyItems, "allergy", function(id){ return m.allergy.indexOf(id) >= 0; });
+  renderProfChips($("pregChips"), PREGS, "preg", function(id){ return m.preg === id; });
+  renderProfChips($("chronicChips"), CHRONICS, "chronic", function(id){ return m.chronic.indexOf(id) >= 0; });
+}
+function renderMedBuilder(){
+  var m = state.med;
+  renderChips($("bodyChips"), BODIES, "body", function(id){ return m.bodies.indexOf(id) >= 0; });
+  renderChips($("symChips"), SYMS, "sym", function(id){ return m.syms.indexOf(id) >= 0; });
+  renderChips($("onsetChips"), ONSETS, "onset", function(id){ return m.onset === id; });
+  renderChips($("insChips"), INSS, "ins", function(id){ return m.ins === id; });
+  renderChips($("sexChips"), SEXES, "sex", function(id){ return m.sex === id; });
+  var cnt = $("symCnt");
+  if(cnt) cnt.textContent = isPro() ? T("symCounterPro").replace("{n}", m.syms.length) : T("symCounterFree").replace("{n}", m.syms.length);
+  var age = $("medAge"); if(age && document.activeElement !== age) age.value = m.age || "";
+  var tag = $("profTag"); if(tag) tag.classList.toggle("on", isPro());
+  renderProfileArea();
+}
+function handleChip(kind, id){
+  var m = state.med;
+  function toggle(arrName){ var a = m[arrName]; var i = a.indexOf(id); if(i >= 0) a.splice(i,1); else a.push(id); }
+  if(kind === "body"){ toggle("bodies"); }
+  else if(kind === "sym"){
+    var i = m.syms.indexOf(id);
+    if(i >= 0){ m.syms.splice(i,1); }
+    else{
+      if(!isPro() && m.syms.length >= FREE_SYM_MAX){ openProModal(T("proMsgSym")); return; }
+      m.syms.push(id);
+    }
+  }
+  else if(kind === "onset"){ m.onset = (m.onset === id) ? "" : id; }
+  else if(kind === "ins"){ m.ins = (m.ins === id) ? "" : id; }
+  else if(kind === "sex"){ m.sex = (m.sex === id) ? "" : id; }
+  else if(kind === "allergy"){
+    if(!isPro()){ openProModal(T("proMsgProfile")); return; }
+    if(id === "none"){ m.allergy = (m.allergy.length === 1 && m.allergy[0] === "none") ? [] : ["none"]; }
+    else{
+      m.allergy = m.allergy.filter(function(x){ return x !== "none"; });
+      var j = m.allergy.indexOf(id); if(j >= 0) m.allergy.splice(j,1); else m.allergy.push(id);
+    }
+    saveProfile();
+  }
+  else if(kind === "preg"){
+    if(!isPro()){ openProModal(T("proMsgProfile")); return; }
+    m.preg = (m.preg === id) ? "none" : id;
+    saveProfile();
+  }
+  else if(kind === "chronic"){
+    if(!isPro()){ openProModal(T("proMsgProfile")); return; }
+    toggle("chronic"); saveProfile();
+  }
+  else return;
+  renderMedBuilder();
+  renderMedCard();
+}
+function medData(){
+  var m = state.med, pro = isPro();
+  return {
+    bodies:m.bodies.slice(), syms:m.syms.slice(), onset:m.onset || "", ins:m.ins || "", sex:m.sex || "", age:String(m.age || "").trim(),
+    allergy: pro ? m.allergy.slice() : [], allergyOther: pro ? (m.allergyOther || "") : "",
+    preg: pro ? (m.preg || "none") : "", pregMonths: pro ? (m.pregMonths || "") : "",
+    chronic: pro ? m.chronic.slice() : [], meds: pro ? (m.meds || "") : ""
+  };
+}
+var AGE_UNIT = {ko:"세", en:"yrs", vi:"tuổi", zh:"岁"};
+function cardRows(d){
+  var lang = state.lang, showSub = lang !== "ko";
+  var rows = [];
+  var bs = [], bn = [];
+  (d.bodies || []).forEach(function(id){ var o = byId(BODIES, id); if(o){ bs.push(o.ko); bn.push(L(o)); } });
+  if(bs.length) rows.push({k:"cardLabelBody", v:bs.join(", "), sub: showSub ? bn.join(", ") : ""});
+  var ss = [], sn = [];
+  (d.syms || []).forEach(function(id){ var o = byId(SYMS, id); if(o){ ss.push(o.ko); sn.push(L(o)); } });
+  if(ss.length) rows.push({k:"cardLabelSym", v:ss.join(", "), sub: showSub ? sn.join(", ") : ""});
+  if(d.onset){
+    var on = byId(ONSETS, d.onset); if(on) rows.push({k:"cardLabelOnset", v:on.ko, sub: showSub ? L(on) : ""});
+  }
+  if(d.allergy && d.allergy.length){
+    var ak = [], an = [];
+    var ids = d.allergy.filter(function(x){ return x !== "none"; });
+    if(!ids.length) ids = ["none"];
+    ids.forEach(function(id){
+      if(id === "none"){ var n0 = byId(ALLERGIES, "none"); ak.push(n0.ko); an.push(L(n0)); }
+      else if(id === "other"){
+        var oo = byId(ALLERGIES, "other"); var other = String(d.allergyOther || "").trim();
+        ak.push(oo.ko + (other ? " (" + other + ")" : "")); an.push(L(oo) + (other ? " (" + other + ")" : ""));
+      }else{ var o = byId(ALLERGIES, id); if(o){ ak.push(o.ko); an.push(L(o)); } }
+    });
+    rows.push({k:"cardLabelAllergy", v:ak.join(", "), sub: showSub ? an.join(", ") : ""});
+  }
+  if(d.preg){
+    var pk, pn;
+    if(d.preg === "pregnant"){
+      var mo = String(d.pregMonths || "").trim();
+      pk = mo ? K("cardPregYes").replace("{n}", mo) : K("cardPregYesNoMonth");
+      pn = mo ? T("cardPregYes").replace("{n}", mo) : T("cardPregYesNoMonth");
+    }else if(d.preg === "breastfeeding"){ pk = K("cardBreastfeeding"); pn = T("cardBreastfeeding"); }
+    else{ pk = K("cardPregNone"); pn = T("cardPregNone"); }
+    rows.push({k:"cardLabelPreg", v:pk, sub: showSub ? pn : ""});
+  }
+  if(d.chronic && d.chronic.length){
+    var ck = [], cn = [];
+    d.chronic.forEach(function(id){ var o = byId(CHRONICS, id); if(o){ ck.push(o.ko); cn.push(L(o)); } });
+    if(ck.length) rows.push({k:"cardLabelChronic", v:ck.join(", "), sub: showSub ? cn.join(", ") : ""});
+  }
+  if(d.meds && String(d.meds).trim()) rows.push({k:"cardLabelMeds", v:String(d.meds).trim(), sub:""});
+  if(d.ins){ var io = byId(INSS, d.ins); if(io) rows.push({k:"cardLabelIns", v:io.ko, sub: showSub ? L(io) : ""}); }
+  var sexO = d.sex ? byId(SEXES, d.sex) : null;
+  var age = String(d.age || "").trim();
+  if(sexO || age){
+    var partsK = [], partsN = [];
+    if(sexO){ partsK.push(sexO.ko); partsN.push(L(sexO)); }
+    if(age){ partsK.push(age + "세"); partsN.push(age + " " + AGE_UNIT[lang]); }
+    rows.push({k:"cardLabelSexAge", v:partsK.join(", "), sub: showSub ? partsN.join(", ") : ""});
+  }
+  return rows.length ? rows : null;
+}
+function renderCardHTML(d){
+  var rows = cardRows(d);
+  if(!rows){
+    return "<div class=\"medcard ph\"><div class=\"mc-top\">🏥 <span>" + esc(K("cardKicker")) + "</span></div><p class=\"phmsg\">" + esc(T("cardPlaceholder")) + "</p></div>";
+  }
+  var h = "<div class=\"medcard\"><div class=\"mc-top\">🏥 <span>" + esc(K("cardKicker")) + "</span></div>" +
+    "<p class=\"mc-intro\">" + esc(K("cardIntro")) + "</p>";
+  rows.forEach(function(r){
+    h += "<div class=\"mc-row\"><span class=\"mc-k\">" + esc(K(r.k)) + "</span><span class=\"mc-v\">" + esc(r.v) + "</span>" +
+      (r.sub ? "<span class=\"mc-sub\">" + esc(r.sub) + "</span>" : "") + "</div>";
+  });
+  h += "<p class=\"mc-foot\">" + esc(K("cardFoot")) + "</p></div>";
+  return h;
+}
+function renderMedCard(){
+  var wrap = $("medCardWrap"); if(!wrap) return;
+  wrap.innerHTML = renderCardHTML(medData());
+}
+function renderSaved(){
+  var list = $("savedList"), cnt = $("savedCnt"); if(!list) return;
+  if(cnt) cnt.textContent = state.cards.length + (isPro() ? "" : " / " + FREE_CARD_MAX);
+  if(!state.cards.length){ list.innerHTML = "<p class=\"savedempty\">" + esc(T("savedEmpty")) + "</p>"; return; }
+  var h = "";
+  state.cards.forEach(function(c){
+    var rows = cardRows(c.data);
+    var summary = rows ? rows.map(function(r){ return r.v; }).slice(0,3).join(" · ") : "—";
+    h += "<div class=\"saveditem\"><div class=\"si-main\"><b>" + esc(summary) + "</b><span>" + esc(T("savedDate")) + " " + esc(c.date || "") + "</span></div>" +
+      "<div class=\"si-btns\"><button type=\"button\" data-act=\"view\" data-id=\"" + esc(c.id) + "\">" + esc(T("savedView")) + "</button>" +
+      "<button type=\"button\" data-act=\"print\" data-id=\"" + esc(c.id) + "\">🖨</button>" +
+      "<button type=\"button\" class=\"del\" data-act=\"del\" data-id=\"" + esc(c.id) + "\">" + esc(T("savedDel")) + "</button></div></div>";
+  });
+  list.innerHTML = h;
+}
+function printCardData(d){
+  var rows = cardRows(d); if(!rows) return;
+  var h = "<div class=\"pr-doc pr-med\"><p class=\"pr-k\">WINSOME STUDIO · 진료 카드</p><h1>진료 카드</h1>" +
+    "<p class=\"pr-sub\">" + esc(K("cardKicker")) + " · " + todayStr() + "</p>" +
+    "<p class=\"pr-intro\">" + esc(K("cardIntro")) + "</p>";
+  rows.forEach(function(r){
+    h += "<div class=\"pr-row\"><span class=\"pr-k2\">" + esc(K(r.k)) + "</span><span class=\"pr-v\">" + esc(r.v) + "</span>" +
+      (r.sub ? "<span class=\"pr-subline\">" + esc(r.sub) + "</span>" : "") + "</div>";
+  });
+  h += "<p class=\"pr-foot\">" + esc(K("cardFoot")) + " · " + esc(T("footPrivacy")) + "</p></div>";
+  runPrint(h);
+}
+
+/* ════════════════ 10. 긴급·노동상담 ════════════════ */
+function renderSOS(){
+  var calls = $("calls"), chips = $("sosChips"), card = $("sosCard");
+  if(!calls) return;
+  calls.innerHTML = CONTACTS.map(function(c){
+    return "<a class=\"call" + (c.red ? " red" : "") + "\" href=\"tel:" + c.tel + "\"><span class=\"num\">" + esc(c.num) + "<span class=\"go\">" + esc(T("callBtn")) + "</span></span>" +
+      "<span class=\"nm\">" + esc(L(c.nm)) + "</span><span class=\"nt\">" + esc(L(c.nt)) + "</span></a>";
+  }).join("");
+  var cur = null;
+  for(var i=0;i<SOS.length;i++){ if(SOS[i].id === state.sos){ cur = SOS[i]; break; } }
+  if(!cur) cur = SOS[0];
+  chips.innerHTML = SOS.map(function(s){
+    var on = s.id === cur.id;
+    return "<button type=\"button\" class=\"chip" + (on ? " on" : "") + "\" data-sos=\"" + s.id + "\" aria-pressed=\"" + (on ? "true" : "false") + "\">" + esc(L(s.label)) + "</button>";
+  }).join("");
+  var trText = (state.lang === "ko") ? "" : (cur.tr[state.lang] || "");
+  var rels = (cur.rel || []).map(function(n){ return "<a href=\"tel:" + (TEL[n] || n) + "\">" + esc(n) + "</a>"; }).join(" ");
+  card.innerHTML = "<div class=\"soscard\"><div class=\"sos-lbl\">" + esc(T("sosPhraseTitle")) + "</div>" +
+    "<p class=\"sos-kr\" lang=\"ko\">" + esc(cur.kr) + "</p>" +
+    (trText ? "<p class=\"sos-tr\">" + esc(trText) + "</p>" : "") +
+    "<div class=\"sos-actions\"><button type=\"button\" class=\"btn primary sml\" data-sos-copy=\"1\">" + esc(T("btnCopy")) + "</button>" +
+    "<button type=\"button\" class=\"btn ghost sml\" data-sos-big=\"1\">" + esc(T("btnShowBig")) + "</button>" +
+    (rels ? "<span class=\"sos-rel\">" + esc(T("sosRelated")) + " " + rels + "</span>" : "") + "</div></div>";
+}
+function copyText(txt){
+  function fallback(){
+    try{
+      var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand("copy"); document.body.removeChild(ta);
+      toast(ok ? T("toastCopied") : T("toastCopyFail"));
+    }catch(e){ toast(T("toastCopyFail")); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast(T("toastCopied")); }, fallback);
+  }else fallback();
+}
+
+/* ════════════════ 11. 큰 화면·인쇄 ════════════════ */
+function openBig(html){
+  $("bigBody").innerHTML = html;
+  $("bigView").hidden = false;
+  document.body.classList.add("modal-open");
+  try{ $("bigClose").focus(); }catch(e){}
+}
+function closeBig(){
+  $("bigView").hidden = true;
+  if(!proModal || proModal.hidden) document.body.classList.remove("modal-open");
+}
+function runPrint(html){
+  $("printArea").innerHTML = html;
+  window.print();
+}
+if(window.addEventListener){ window.addEventListener("afterprint", function(){ $("printArea").innerHTML = ""; }); }
+
+/* ════════════════ 12. 전체 렌더·언어 적용 ════════════════ */
+function renderAll(){
+  syncProUI();
+  renderVisa();
+  renderWage();
+  renderMedBuilder();
+  renderMedCard();
+  renderSaved();
+  renderSOS();
+}
+function applyLang(){
+  document.documentElement.lang = (state.lang === "zh") ? "zh-CN" : state.lang;
+  document.title = T("docTitle");
+  var els = document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<els.length;i++) els[i].textContent = T(els[i].getAttribute("data-i18n"));
+  var ars = document.querySelectorAll("[data-i18n-aria]");
+  for(var j=0;j<ars.length;j++) ars[j].setAttribute("aria-label", T(ars[j].getAttribute("data-i18n-aria")));
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  for(var k=0;k<phs.length;k++) phs[k].setAttribute("placeholder", T(phs[k].getAttribute("data-i18n-ph")));
+  var hq = $("hourQuick"); if(hq) hq.setAttribute("aria-label", T("quickHours"));
+  var lgs = document.querySelectorAll("#langGroup .lg");
+  for(var m=0;m<lgs.length;m++) lgs[m].classList.toggle("on", lgs[m].getAttribute("data-lang") === state.lang);
+  if($("bigView") && !$("bigView").hidden) closeBig();
+  renderAll();
+}
+function setLang(lang){
+  if(LANG_OK.indexOf(lang) < 0) return;
+  state.lang = lang;
+  lsSet("mh.lang.v1", lang);
+  applyLang();
+}
+
+/* ════════════════ 13. 이벤트 연결 ════════════════ */
+function bindEvents(){
+  $("langGroup").addEventListener("click", function(e){
+    var b = e.target.closest(".lg"); if(!b) return;
+    setLang(b.getAttribute("data-lang"));
+  });
+  $("tabs").addEventListener("click", function(e){
+    var b = e.target.closest(".tab"); if(!b) return;
+    switchTab(b.getAttribute("data-tab"));
+  });
+  $("btnPro").addEventListener("click", function(){ openProModal(); });
+  if($("btnPro2")) $("btnPro2").addEventListener("click", function(){ openProModal(); });
+  proModal.addEventListener("click", function(e){
+    if(e.target && e.target.getAttribute && e.target.getAttribute("data-proclose")) closeProModal();
+  });
+  $("proForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var raw = $("proInput").value, err = $("proErr");
+    if(!normPro(raw)){ err.textContent = T("proModalErrEmpty"); err.hidden = false; return; }
+    if(!validPro(raw)){ err.textContent = T("proModalErrWrong"); err.hidden = false; return; }
+    savePro(raw);
+    closeProModal();
+  });
+  $("proOff").addEventListener("click", function(){ clearPro(); closeProModal(); });
+  $("bigClose").addEventListener("click", closeBig);
+  document.addEventListener("keydown", function(e){
+    if(e.key !== "Escape") return;
+    if(!$("bigView").hidden){ closeBig(); return; }
+    if(proModal && !proModal.hidden) closeProModal();
+  });
+
+  /* 비자 */
+  $("visaType").addEventListener("change", function(){ state.visa.type = this.value; saveVisa(); renderVisa(); });
+  $("visaExpiry").addEventListener("input", function(){ state.visa.expiry = this.value; saveVisa(); renderVisa(); });
+  $("visaExpiry").addEventListener("change", function(){ state.visa.expiry = this.value; saveVisa(); renderVisa(); });
+  $("visaChecklist").addEventListener("click", function(e){
+    var b = e.target.closest(".chkitem"); if(!b) return;
+    var id = b.getAttribute("data-doc");
+    if(!isPro()){ openProModal(T("chkLockToast")); return; }
+    var ch = checksFor(state.visa.type);
+    if(ch[id]) delete ch[id]; else ch[id] = true;
+    saveVisa(); renderChecklist();
+  });
+  $("chkReset").addEventListener("click", function(){
+    if(!isPro()){ openProModal(T("chkLockToast")); return; }
+    state.visa.checks[state.visa.type] = {};
+    saveVisa(); renderChecklist();
+  });
+
+  /* 퇴직금 */
+  ["wHire","wLeave","wMonthly","wHours","wPaid"].forEach(function(id){
+    $(id).addEventListener("input", function(){ syncWageFromUI(); saveWage(); renderWage(); });
+    $(id).addEventListener("change", function(){ syncWageFromUI(); saveWage(); renderWage(); });
+  });
+  $("wHolIncl").addEventListener("change", function(){ syncWageFromUI(); saveWage(); renderWage(); });
+  $("wFive").addEventListener("change", function(){ syncWageFromUI(); saveWage(); renderWage(); });
+  $("hourQuick").addEventListener("click", function(e){
+    var b = e.target.closest(".qchip"); if(!b) return;
+    $("wHours").value = b.getAttribute("data-h");
+    syncWageFromUI(); saveWage(); renderWage();
+  });
+  $("wageReport").addEventListener("click", function(e){
+    if(e.target.closest("[data-report-unlock]")){ openProModal(T("reportLockDesc")); return; }
+    if(e.target.closest("[data-report-print]")){ if(!isPro()){ openProModal(T("reportLockDesc")); return; } printWageReport(); }
+  });
+
+  /* 병원 카드 */
+  $("p-med").addEventListener("click", function(e){
+    var chip = e.target.closest(".chip");
+    if(chip){ handleChip(chip.getAttribute("data-kind"), chip.getAttribute("data-id")); return; }
+    var po = e.target.closest("[data-pro-open]");
+    if(po){ openProModal(T("proMsgProfile")); return; }
+  });
+  $("medAge").addEventListener("input", function(){ state.med.age = this.value; renderMedCard(); });
+  $("profileArea").addEventListener("input", function(e){
+    var id = e.target && e.target.id;
+    if(id === "medAllergyOther"){ state.med.allergyOther = e.target.value; saveProfile(); renderMedCard(); }
+    else if(id === "medPregMonths"){ state.med.pregMonths = e.target.value; saveProfile(); renderMedCard(); }
+    else if(id === "medMeds"){ state.med.meds = e.target.value; saveProfile(); renderMedCard(); }
+  });
+  $("profileArea").addEventListener("change", function(e){
+    if(e.target && e.target.id === "medPregMonths"){ state.med.pregMonths = e.target.value; saveProfile(); renderMedCard(); }
+  });
+  $("btnBigCard").addEventListener("click", function(){ openBig(renderCardHTML(medData())); });
+  $("btnPrintCard").addEventListener("click", function(){ printCardData(medData()); });
+  $("btnSaveCard").addEventListener("click", function(){
+    if(!cardRows(medData())){ toast(T("cardPlaceholder")); return; }
+    if(!isPro() && state.cards.length >= FREE_CARD_MAX){ openProModal(T("proMsgSave")); return; }
+    var d = medData();
+    state.cards.unshift({id:"c" + Date.now(), ts:Date.now(), date:todayStr(), data:{bodies:d.bodies, syms:d.syms, onset:d.onset, allergy:d.allergy, allergyOther:d.allergyOther, preg:d.preg, pregMonths:d.pregMonths, chronic:d.chronic, meds:d.meds, ins:d.ins, sex:d.sex, age:d.age}});
+    saveCards(); renderSaved(); toast(T("toastCardSaved"));
+  });
+  $("savedList").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]"); if(!b) return;
+    var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
+    var idx = -1; for(var i=0;i<state.cards.length;i++){ if(state.cards[i].id === id){ idx = i; break; } }
+    if(idx < 0) return;
+    var card = state.cards[idx];
+    if(act === "view"){
+      var d = normCardData(card.data);
+      state.med.bodies = d.bodies; state.med.syms = d.syms; state.med.onset = d.onset;
+      state.med.ins = d.ins; state.med.sex = d.sex; state.med.age = d.age;
+      if(isPro()){ state.med.allergy = d.allergy; state.med.allergyOther = d.allergyOther; state.med.preg = d.preg || "none"; state.med.pregMonths = d.pregMonths; state.med.chronic = d.chronic; state.med.meds = d.meds; }
+      renderMedBuilder(); renderMedCard();
+    }else if(act === "print"){
+      printCardData(normCardData(card.data));
+    }else if(act === "del"){
+      state.cards.splice(idx, 1); saveCards(); renderSaved(); toast(T("toastCardDeleted"));
+    }
+  });
+
+  /* 긴급 */
+  $("sosChips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-sos]"); if(!b) return;
+    state.sos = b.getAttribute("data-sos"); renderSOS();
+  });
+  $("sosCard").addEventListener("click", function(e){
+    var cur = null; for(var i=0;i<SOS.length;i++){ if(SOS[i].id === state.sos){ cur = SOS[i]; break; } }
+    if(!cur) cur = SOS[0];
+    if(e.target.closest("[data-sos-copy]")){ copyText(cur.kr); return; }
+    if(e.target.closest("[data-sos-big]")){
+      var tr = (state.lang === "ko") ? "" : (cur.tr[state.lang] || "");
+      openBig("<div class=\"soscard\"><div class=\"sos-lbl\">" + esc(T("sosPhraseTitle")) + "</div><p class=\"sos-kr\">" + esc(cur.kr) + "</p>" + (tr ? "<p class=\"sos-tr\">" + esc(tr) + "</p>" : "") + "</div>");
+      return;
+    }
+  });
+
+  /* 전체 삭제 */
+  $("btnClearAll").addEventListener("click", function(){
+    if(!window.confirm(T("footClearConfirm"))) return;
+    ["mh.visa.v1","mh.wage.v1","mh.medprofile.v1","mh.cards.v1","mh.pro.v1"].forEach(lsDel);
+    state.visa = {type:"E-9", expiry:"", checks:{}};
+    state.wage = {hire:"", leave:todayStr(), monthly:"", hours:"", holIncl:true, paid:"", five:true};
+    state.med = defMed();
+    state.cards = []; state.pro = {active:false, code:""};
+    $("visaType").value = "E-9"; $("visaExpiry").value = "";
+    syncWageToUI();
+    renderAll();
+    toast(T("footCleared"));
+  });
+}
+
+/* ════════════════ 14. 시작 ════════════════ */
+function init(){
+  loadState();
+  $("visaType").value = state.visa.type;
+  $("visaExpiry").value = state.visa.expiry || "";
+  if(!state.wage.leave) state.wage.leave = todayStr();
+  syncWageToUI();
+  bindEvents();
+  applyLang();
+  switchTab("visa");
+}
+init();
+})();
+</script>
+</body>
+</html>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WINSOME STUDIO · 디지털 실용 웹앱 스토어</title>
-<meta name="description" content="갓생 일기장 | WINSOME STUDIO가 직접 만든 실용 웹앱 19종. 건강·돌봄, 교육·환경, 실무·운송, 글로벌·수익화 카테고리별 무료 체험과 PRO 이용 안내.">
+<meta name="description" content="갓생 일기장 | WINSOME STUDIO가 직접 만든 실용 웹앱 24종. 건강·돌봄, 교육·환경, 실무·운송, 글로벌·수익화 카테고리별 무료 체험과 PRO 이용 안내.">
 <meta property="og:title" content="WINSOME STUDIO · 디지털 실용 웹앱 스토어">
-<meta property="og:description" content="설치 없이 링크 하나로 쓰는 실용 웹앱 19종. 무료로 체험하고, 필요한 앱만 PRO로 업그레이드하세요.">
+<meta property="og:description" content="설치 없이 링크 하나로 쓰는 실용 웹앱 24종. 무료로 체험하고, 필요한 앱만 PRO로 업그레이드하세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dlsjlb1-cloud.github.io/">
 <meta property="og:image" content="https://dlsjlb1-cloud.github.io/store-preview.png">
@@ -358,16 +358,19 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
     grid-column:1 / -1; border:2px solid var(--teal); box-shadow:var(--shadow-lg);
     background:linear-gradient(135deg,var(--teal-l),var(--paper) 58%);
   }
-  .card.featured .c-ribbon{
+  .card.featured .c-ribbon, .card.is-new .c-ribbon{
     position:absolute; top:-11px; left:18px; background:var(--teal); color:#FCF9F0;
     font-family:var(--fm); font-size:10px; font-weight:700; letter-spacing:.08em;
     padding:4px 10px; border-radius:999px;
   }
-  :root[data-theme="dark"] .card.featured .c-ribbon{color:#161A15}
+  :root[data-theme="dark"] .card.featured .c-ribbon, :root[data-theme="dark"] .card.is-new .c-ribbon{color:#161A15}
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) .card.featured .c-ribbon{color:#161A15}
+    :root:not([data-theme="light"]) .card.featured .c-ribbon, :root:not([data-theme="light"]) .card.is-new .c-ribbon{color:#161A15}
   }
+  .card.is-new{border-color:var(--teal); box-shadow:var(--shadow-lg)}
   .card.featured .c-desc{max-width:74ch}
+  .c-prev{display:block; margin-bottom:12px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--tile); aspect-ratio:1200 / 630}
+  .c-prev img{display:block; width:100%; height:100%; object-fit:cover}
   .c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
   .c-ico{
     width:42px;height:42px;border-radius:13px;background:var(--cat-l);display:grid;place-items:center;
@@ -524,7 +527,7 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
       </span>
     </a>
     <nav class="head-nav" aria-label="스토어 바로가기">
-      <a href="#apps">전체 앱 19</a>
+      <a href="#apps">전체 앱 24</a>
       <a href="#pricing">가격표</a>
       <a href="#order">구매 신청</a>
     </nav>
@@ -541,14 +544,14 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
   <section class="hero wrap" aria-label="WINSOME STUDIO 디지털 실용 웹앱 스토어 소개">
     <div class="hero-copy">
       <p class="kicker"><span class="ln" aria-hidden="true"></span>WINSOME STUDIO · DIGITAL TOOLKIT STORE</p>
-      <h1>설치 없이, 링크 하나로<br>바로 쓰는 <em>실용 웹앱</em> 19종</h1>
+      <h1>설치 없이, 링크 하나로<br>바로 쓰는 <em>실용 웹앱</em> 24종</h1>
       <p class="lead">갓생 일기장 | WINSOME STUDIO가 직접 만들어 현장에서 쓰는 디지털 도구 모음입니다. 모든 앱을 먼저 <b>무료로 체험</b>해 보고, 마음에 드는 앱만 <b>PRO</b>로 가볍게 업그레이드하세요.</p>
       <div class="hero-acts">
         <a class="btn primary lg" href="#apps">무료 체험부터 해 보기 <span class="arr" aria-hidden="true">↓</span></a>
         <a class="btn ghost lg" href="#pricing">가격표 보기</a>
       </div>
       <ul class="hero-facts" aria-label="스토어 특징">
-        <li><b>19</b>종 웹앱</li>
+        <li><b>24</b>종 웹앱</li>
         <li>설치·회원가입 없음</li>
         <li>기록은 내 브라우저에만</li>
         <li>1회 결제 · 평생 이용</li>
@@ -557,7 +560,7 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
     <div class="seal" aria-hidden="true">
       <div class="seal-in">
         <span>WINSOME STUDIO</span>
-        <strong>19</strong>
+        <strong>24</strong>
         <span>HANDMADE WEB APPS · 2026</span>
       </div>
     </div>
@@ -574,14 +577,14 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
   <!-- ══════════ APPS ══════════ -->
   <section class="apps wrap" id="apps" aria-labelledby="apps-title">
     <div class="sec-head">
-      <p class="sec-kicker">ALL APPS · 19</p>
-      <h2 id="apps-title">전체 웹앱 19종</h2>
+      <p class="sec-kicker">ALL APPS · 24</p>
+      <h2 id="apps-title">전체 웹앱 24종</h2>
       <p class="sec-desc">네 가지 카테고리로 묶었어요. 무료 버전은 계속 무료이고, 기록은 보는 사람의 브라우저에만 저장됩니다. 카드를 눌러 먼저 체험해 보세요.</p>
       <div class="quicknav" aria-label="카테고리 바로가기">
-        <a class="cat-health" href="#cat-health"><span class="dot" aria-hidden="true"></span>건강·돌봄 <b>6</b></a>
-        <a class="cat-learn" href="#cat-learn"><span class="dot" aria-hidden="true"></span>교육·환경 <b>6</b></a>
-        <a class="cat-work" href="#cat-work"><span class="dot" aria-hidden="true"></span>실무·운송 <b>3</b></a>
-        <a class="cat-global" href="#cat-global"><span class="dot" aria-hidden="true"></span>글로벌·수익화 <b>4</b></a>
+        <a class="cat-health" href="#cat-health"><span class="dot" aria-hidden="true"></span>건강·돌봄 <b>7</b></a>
+        <a class="cat-learn" href="#cat-learn"><span class="dot" aria-hidden="true"></span>교육·환경 <b>8</b></a>
+        <a class="cat-work" href="#cat-work"><span class="dot" aria-hidden="true"></span>실무·운송 <b>4</b></a>
+        <a class="cat-global" href="#cat-global"><span class="dot" aria-hidden="true"></span>글로벌·수익화 <b>5</b></a>
       </div>
     </div>
 
@@ -591,9 +594,9 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
         <span class="cat-idx">01</span>
         <div>
           <h3 class="cat-title">건강·돌봄 <span class="cat-en">CARE &amp; HEALTH</span></h3>
-          <p class="cat-desc">매일의 몸과 마음을 천천히 돌보는 앱 — 환우·보호자·돌봄 근무자·어르신을 위한 6종</p>
+          <p class="cat-desc">매일의 몸과 마음을 천천히 돌보는 앱 — 환우·보호자·돌봄 근무자·어르신을 위한 7종</p>
         </div>
-        <span class="cat-count">6종</span>
+        <span class="cat-count">7종</span>
       </div>
       <div class="grid">
 
@@ -610,6 +613,23 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
           <div class="c-acts">
             <a class="btn ghost" href="./seizure-report/">무료 체험</a>
             <a class="btn primary" href="#order" data-buy data-app="진료실 10초 리포트 — 발작·복약 PDF 요약" data-price="9,900원">구매 신청하기</a>
+          </div>
+        </article>
+
+        <article class="card is-new" id="app-social-skills">
+          <span class="c-ribbon">NEW · 실전 추천</span>
+          <div class="c-top"><span class="c-ico" aria-hidden="true">🧠</span><span class="c-code">CARE · 20 · NEW</span></div>
+          <a class="c-prev" href="./social-skills/" tabindex="-1" aria-hidden="true"><img src="./social-skills/preview.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <h4 class="c-title">한걸음 사회생활 연습 — 인지장애인 실전 사회적 능력 개발 툴</h4>
+          <p class="c-desc">인지장애·발달장애인이 거절·부탁 같은 대화, 장보기·사기 예방, 감정 신호등, 하루 루틴을 큰 버튼과 음성 읽어주기(🔊)로 하나씩 연습하는 실전 툴. 교사·지원자가 바로 인쇄하는 A4 성장 리포트까지.</p>
+          <ul class="c-tags" aria-label="주요 기능"><li>큰 버튼 AAC</li><li>음성 읽어주기</li><li>대화·장보기 연습</li><li>감정 신호등</li><li>교사용 A4 리포트</li></ul>
+          <div class="c-pro">
+            <div class="c-pro-head"><span class="pro-badge">PRO</span><span class="c-price">개인 <b>9,900원</b> · 기관·팀 49,000원~</span></div>
+            <p class="c-pro-note">모든 대화·장보기·감정·루틴 코스 무제한 · 교사·보호자용 성장 리포트 A4 인쇄/PDF · JSON 백업 (무료: 2개 맛보기)</p>
+          </div>
+          <div class="c-acts">
+            <a class="btn ghost" href="./social-skills/">무료 체험</a>
+            <a class="btn primary" href="#order" data-buy data-app="한걸음 사회생활 연습 — 인지장애인 실전 사회적 능력 개발 툴" data-price="9,900원">구매 신청하기</a>
           </div>
         </article>
 
@@ -697,11 +717,45 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
         <span class="cat-idx">02</span>
         <div>
           <h3 class="cat-title">교육·환경 <span class="cat-en">LEARN &amp; EARTH</span></h3>
-          <p class="cat-desc">배우고 체험하며 지구를 지키는 앱 — 환경교육사·교실·홈스쿨을 위한 6종</p>
+          <p class="cat-desc">배우고 체험하며 지구를 지키는 앱 — 환경교육사·교실·홈스쿨을 위한 8종</p>
         </div>
-        <span class="cat-count">6종</span>
+        <span class="cat-count">8종</span>
       </div>
       <div class="grid">
+
+        <article class="card is-new" id="app-climate-cash">
+          <span class="c-ribbon">NEW · 실전 추천</span>
+          <div class="c-top"><span class="c-ico" aria-hidden="true">🌱</span><span class="c-code">LEARN · 23 · NEW</span></div>
+          <a class="c-prev" href="./climate-cash/" tabindex="-1" aria-hidden="true"><img src="./climate-cash/preview.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <h4 class="c-title">기후행동으로 용돈벌기 계산기</h4>
+          <p class="c-desc">탄소중립포인트·경기 기후행동(2026-12-31 종료 예정 안내 반영)·서울 에코마일리지 3대 제도를 한 화면에서 통합 계산. 연간 한도 게이지와 가족 합산, A4 리포트까지.</p>
+          <ul class="c-tags" aria-label="주요 기능"><li>3대 제도 통합</li><li>연간 한도 게이지</li><li>가족 합산</li><li>A4 리포트</li></ul>
+          <div class="c-pro">
+            <div class="c-pro-head"><span class="pro-badge">PRO</span><span class="c-price">개인 <b>9,900원</b> · 기관·팀 49,000원~</span></div>
+            <p class="c-pro-note">연간 한도 최적화 시뮬레이션 · 월별 적립 리포트 A4 인쇄/PDF · 가족·다인 가구 합산 · JSON 백업 (무료 체험 중)</p>
+          </div>
+          <div class="c-acts">
+            <a class="btn ghost" href="./climate-cash/">무료 체험</a>
+            <a class="btn primary" href="#order" data-buy data-app="기후행동으로 용돈벌기 계산기" data-price="9,900원">구매 신청하기</a>
+          </div>
+        </article>
+
+        <article class="card is-new" id="app-plastic-cash">
+          <span class="c-ribbon">NEW · 실전 추천</span>
+          <div class="c-top"><span class="c-ico" aria-hidden="true">♻️</span><span class="c-code">LEARN · 24 · NEW</span></div>
+          <a class="c-prev" href="./plastic-cash/" tabindex="-1" aria-hidden="true"><img src="./plastic-cash/preview.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <h4 class="c-title">플라스틱·공병으로 돈벌기 계산기</h4>
+          <p class="c-desc">수퍼빈 네프론·빈용기 보증금·공병/다회용기·지자체 교환을 한 번에 계산. 반납처와 3초 통과 팁, 월간 장부, A4 PDF 리포트까지.</p>
+          <ul class="c-tags" aria-label="주요 기능"><li>수퍼빈 네프론</li><li>빈용기 보증금</li><li>반납처·3초 팁</li><li>월간 장부</li><li>A4 PDF</li></ul>
+          <div class="c-pro">
+            <div class="c-pro-head"><span class="pro-badge">PRO</span><span class="c-price">개인 <b>9,900원</b> · 기관·팀 49,000원~</span></div>
+            <p class="c-pro-note">무제한 수익 계산 · 무제한 월간 장부 · 통합 최적화 리포트 · A4 인쇄/PDF · JSON 백업 (무료: 계산 1회 · 기록 최근 7일)</p>
+          </div>
+          <div class="c-acts">
+            <a class="btn ghost" href="./plastic-cash/">무료 체험</a>
+            <a class="btn primary" href="#order" data-buy data-app="플라스틱·공병으로 돈벌기 계산기" data-price="9,900원">구매 신청하기</a>
+          </div>
+        </article>
 
         <article class="card">
           <div class="c-top"><span class="c-ico" aria-hidden="true">👓</span><span class="c-code">LEARN · 06</span></div>
@@ -802,11 +856,28 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
         <span class="cat-idx">03</span>
         <div>
           <h3 class="cat-title">실무·운송 <span class="cat-en">WORK &amp; FIELD</span></h3>
-          <p class="cat-desc">현장에서 바로 복사해 쓰는 실무 도구 — 학원·복지·배송 현장을 위한 3종</p>
+          <p class="cat-desc">현장에서 바로 복사해 쓰는 실무 도구 — 학원·복지·배송·프리랜서 현장을 위한 4종</p>
         </div>
-        <span class="cat-count">3종</span>
+        <span class="cat-count">4종</span>
       </div>
       <div class="grid">
+
+        <article class="card is-new" id="app-freelance-ledger">
+          <span class="c-ribbon">NEW · 실전 추천</span>
+          <div class="c-top"><span class="c-ico" aria-hidden="true">📒</span><span class="c-code">WORK · 22 · NEW</span></div>
+          <a class="c-prev" href="./freelance-ledger/" tabindex="-1" aria-hidden="true"><img src="./freelance-ledger/preview.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <h4 class="c-title">프리랜서 통합 장부 + 마감 일정표</h4>
+          <p class="c-desc">크몽·숨고·탈잉·직접계약 수입을 한 장부에 모아 플랫폼 수수료와 원천징수 3.3%를 자동 계산. 같은 날·48시간 안에 마감이 겹치면 경고하는 캘린더, 연간·월간 세금 표, A4 PDF·CSV 내보내기까지.</p>
+          <ul class="c-tags" aria-label="주요 기능"><li>수수료 자동 계산</li><li>원천징수 3.3%</li><li>마감 겹침 경고</li><li>세금 요약표</li><li>PDF·CSV</li></ul>
+          <div class="c-pro">
+            <div class="c-pro-head"><span class="pro-badge">PRO</span><span class="c-price">개인 <b>9,900원</b> · 기관·팀 49,000원~</span></div>
+            <p class="c-pro-note">무제한 프로젝트 장부 · 플랫폼별 순수익 차트 · 연간·월간 세금 표 · A4 PDF/CSV · JSON 백업 (무료: 장부 5건 · 이번 달)</p>
+          </div>
+          <div class="c-acts">
+            <a class="btn ghost" href="./freelance-ledger/">무료 체험</a>
+            <a class="btn primary" href="#order" data-buy data-app="프리랜서 통합 장부 + 마감 일정표" data-price="9,900원">구매 신청하기</a>
+          </div>
+        </article>
 
         <article class="card">
           <div class="c-top"><span class="c-ico" aria-hidden="true">🚌</span><span class="c-code">WORK · 12</span></div>
@@ -862,11 +933,28 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
         <span class="cat-idx">04</span>
         <div>
           <h3 class="cat-title">글로벌·수익화 <span class="cat-en">GLOBAL &amp; GROW</span></h3>
-          <p class="cat-desc">국경을 넘는 안내와 매일의 수익 루틴 — 외국인·여행자·N잡러를 위한 4종</p>
+          <p class="cat-desc">국경을 넘는 안내와 매일의 수익 루틴 — 외국인·여행자·N잡러를 위한 5종</p>
         </div>
-        <span class="cat-count">4종</span>
+        <span class="cat-count">5종</span>
       </div>
       <div class="grid">
+
+        <article class="card is-new" id="app-migrant-helper">
+          <span class="c-ribbon">NEW · 실전 추천</span>
+          <div class="c-top"><span class="c-ico" aria-hidden="true">🛂</span><span class="c-code">GLOBAL · 21 · NEW</span></div>
+          <a class="c-prev" href="./migrant-helper/" tabindex="-1" aria-hidden="true"><img src="./migrant-helper/preview.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <h4 class="c-title">이주외국인 비자·퇴직금·병원 10초 카드</h4>
+          <p class="c-desc">4개 언어(KO·EN·VI·中文) 원클릭 전환. 모국어로 입력하면 한국어 큰 글씨 진료·SOS 카드를 만들어 의사·고용주·공무원에게 바로 보여 주고, 2026 최저임금 기준 퇴직금·주휴수당을 계산. 비자 D-day와 필수 서류 체크리스트까지.</p>
+          <ul class="c-tags" aria-label="주요 기능"><li>4개 언어 전환</li><li>진료·SOS 카드</li><li>퇴직금·주휴수당</li><li>비자 D-day</li><li>서류 체크리스트</li></ul>
+          <div class="c-pro">
+            <div class="c-pro-head"><span class="pro-badge">PRO</span><span class="c-price">개인 <b>9,900원</b> · 기관·팀 49,000원~</span></div>
+            <p class="c-pro-note">비자 서류 체크리스트 저장 · 퇴직금·주휴수당 상세 리포트 인쇄/PDF · 진료 카드 무제한 저장·프로필 (무료: 진료 카드 1개 저장)</p>
+          </div>
+          <div class="c-acts">
+            <a class="btn ghost" href="./migrant-helper/">무료 체험</a>
+            <a class="btn primary" href="#order" data-buy data-app="이주외국인 비자·퇴직금·병원 10초 카드" data-price="9,900원">구매 신청하기</a>
+          </div>
+        </article>
 
         <article class="card">
           <div class="c-top"><span class="c-ico" aria-hidden="true">🗺️</span><span class="c-code">GLOBAL · 15</span></div>
@@ -947,7 +1035,7 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
         <p class="p-price"><strong>0</strong><span>원</span></p>
         <p class="p-sub">먼저 써 보고 결정하세요</p>
         <ul class="p-list">
-          <li>19종 앱 무료 버전 전부</li>
+          <li>24종 앱 무료 버전 전부</li>
           <li>설치·회원가입 없음</li>
           <li>기록은 내 브라우저에만 저장</li>
         </ul>
@@ -970,15 +1058,15 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
       <article class="p-card featured">
         <span class="p-ribbon">가장 인기</span>
         <p class="p-kicker">ALL-IN-ONE</p>
-        <h3 class="p-name">올인원 패키지 <span>19종 전체</span></h3>
+        <h3 class="p-name">올인원 패키지 <span>24종 전체</span></h3>
         <p class="p-price"><strong>29,000</strong><span>원</span></p>
-        <p class="p-sub">19종 전체 PRO · 1회 결제</p>
+        <p class="p-sub">24종 전체 PRO · 1회 결제</p>
         <ul class="p-list">
-          <li>19종 웹앱 PRO 전부 개방</li>
+          <li>24종 웹앱 PRO 전부 개방</li>
           <li>신규 앱 평생 업데이트</li>
           <li>개인 1인 라이선스</li>
         </ul>
-        <a class="btn primary full" href="#order" data-buy data-app="올인원 패키지 (19종 전체 PRO)" data-price="29,000원">구매 신청하기</a>
+        <a class="btn primary full" href="#order" data-buy data-app="올인원 패키지 (24종 전체 PRO)" data-price="29,000원">구매 신청하기</a>
       </article>
 
       <article class="p-card">
