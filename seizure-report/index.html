@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>진료실 10초 리포트 · 발작·복약 PDF 요약 | WINSOME STUDIO</title>
+<meta name="description" content="1초 터치로 발작·전조·복약·수면·컨디션을 기록하고 외래 진료 당일 의사에게 바로 보여 주거나 A4 한 장으로 인쇄하는 자가 기록 리포트. 입력한 기록은 외부 서버로 전송되지 않고 내 브라우저에만 저장됩니다.">
+<meta property="og:title" content="진료실 10초 리포트 · 발작·복약 PDF 요약">
+<meta property="og:description" content="발작·전조·복약·수면을 1초 터치로 기록하고, 진료실에서 10초 요약과 A4 리포트로 보여 주세요. 기록은 내 브라우저에만 저장됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsjlb1-cloud.github.io/seizure-report/">
+<meta property="og:image" content="https://dlsjlb1-cloud.github.io/seizure-report/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F564D'/%3E%3Cpath d='M10 34h12l4-12 6 24 5-16 4 4h13' fill='none' stroke='%23F7F2E7' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F5F0E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121814" media="(prefers-color-scheme: dark)">
+<style>
+  :root{
+    --paper:#F5F0E4; --paper2:#FBF8F0; --card:#FFFDF7; --card2:#F2ECDD;
+    --ink:#24302B; --ink2:#55615A; --ink3:#86908A;
+    --line:#E2DAC8; --line2:#EEE8DA;
+    --teal:#3F6E63; --teal-d:#2F564D; --teal-l:#E3EEE9; --teal-ink:#24463E;
+    --clay:#B0603F; --clay-d:#8E462B; --clay-l:#F8E7DD;
+    --amber:#B98532; --amber-l:#F7EDD8;
+    --gold:#BE9655;
+    --alarm:#B3402F; --alarm-d:#93311F; --alarm-l:#FBE6E1;
+    --violet:#6B5B95; --violet-l:#ECE8F5;
+    --shadow:0 12px 30px -24px rgba(36,48,43,.6);
+    --r:18px;
+    --f:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --fd:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+    --fm:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121814; --paper2:#161D18; --card:#1A221C; --card2:#222B24;
+      --ink:#E9E7DB; --ink2:#B4BCB2; --ink3:#89928A;
+      --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.055);
+      --teal:#8FB9AA; --teal-d:#A9CDBF; --teal-l:#233229; --teal-ink:#D2E6D9;
+      --clay:#D09676; --clay-d:#D9A88F; --clay-l:#33261F;
+      --amber:#D6AE6A; --amber-l:#332B1C;
+      --gold:#D2AE73;
+      --alarm:#E39A8B; --alarm-d:#F0B3A5; --alarm-l:#3A211D;
+      --violet:#A99BD0; --violet-l:#28243A;
+      --shadow:0 14px 34px -26px rgba(0,0,0,.85);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); font-family:var(--f); font-size:15px; line-height:1.6;
+    background:
+      radial-gradient(1100px 520px at 50% -12%, var(--paper2), transparent 70%),
+      repeating-linear-gradient(180deg, transparent 0 31px, rgba(120,110,90,.045) 31px 32px),
+      var(--paper);
+    background-attachment:fixed;
+    padding-bottom:env(safe-area-inset-bottom);
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  @media (prefers-color-scheme: dark){
+    body{background:
+      radial-gradient(1100px 520px at 50% -12%, #1A231C, transparent 70%),
+      repeating-linear-gradient(180deg, transparent 0 31px, rgba(255,255,255,.022) 31px 32px),
+      var(--paper);}
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:0 16px calc(30px + env(safe-area-inset-bottom));min-width:0}
+  a{color:var(--teal-d)}
+
+  /* ── 머리 ─────────────────────────── */
+  .hero{position:relative;padding:calc(22px + env(safe-area-inset-top)) 0 4px;overflow:hidden}
+  .hero .pulse{position:absolute;right:-34px;top:20px;width:270px;height:84px;color:var(--teal);opacity:.28;pointer-events:none}
+  .kicker{margin:0;font:600 10.5px/1 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--teal-d)}
+  .hero h1{font-family:var(--fd);font-weight:700;font-size:31px;line-height:1.2;letter-spacing:-.015em;margin:9px 0 0;position:relative}
+  .hero .lede{margin:7px 0 0;font-size:13.5px;color:var(--ink2);max-width:34em;position:relative}
+  .todayline{display:flex;align-items:baseline;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .todayline strong{font-family:var(--fd);font-size:15px;font-weight:700}
+  .todayline span{font-size:12px;color:var(--ink3)}
+  .privacy-chip{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--teal-ink);background:var(--teal-l);border:1px solid rgba(63,110,99,.28);border-radius:999px;padding:6px 11px;line-height:1.3}
+  .hero-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:relative}
+  .hero-fine{margin:7px 0 0;font-size:11px;color:var(--ink3);position:relative}
+
+  /* ── 탭 ───────────────────────────── */
+  .tabs{position:sticky;top:0;z-index:30;display:flex;gap:6px;overflow-x:auto;min-width:0;padding:11px 0 9px;margin:4px 0 2px;background:var(--paper);box-shadow:0 12px 14px -18px rgba(36,48,43,.55);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:9px 13px;font:600 13px/1 var(--f);white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+  .tab .dot{width:6px;height:6px;border-radius:50%;background:var(--c,var(--teal));opacity:.85}
+  .tab[aria-selected="true"]{background:var(--c,var(--teal-d));border-color:transparent;color:#fff}
+  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#101610} }
+  .tab[aria-selected="true"] .dot{background:#fff;opacity:.9}
+
+  /* ── 카드 ─────────────────────────── */
+  .panel{display:none}
+  .panel.on{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 17px;box-shadow:var(--shadow);margin:12px 0;min-width:0}
+  .card h2{font-family:var(--fd);font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h2 .tag{font-family:var(--f);font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--teal-d);background:var(--teal-l);border-radius:999px;padding:4px 8px}
+  .hint{margin:7px 0 0;font-size:12.5px;line-height:1.62;color:var(--ink3)}
+  .hint em{font-style:normal;color:var(--clay-d);font-weight:600}
+
+  /* ── 입력 ─────────────────────────── */
+  input[type="date"],input[type="text"],input[type="number"],input[type="time"],textarea{
+    width:100%;min-width:0;font-family:var(--f);color:var(--ink);background:var(--card2);
+    border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;line-height:1.55;
+    -webkit-appearance:none;appearance:none;
+  }
+  input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  textarea{resize:vertical;min-height:64px}
+  ::placeholder{color:var(--ink3);opacity:.75}
+  .lbl{display:block;font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--ink3);margin:0 0 5px}
+  .lbl .opt{font-weight:500;opacity:.75;margin-left:3px;letter-spacing:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{min-width:0}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  /* 칩·버튼 */
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chipbtn{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--ink2);border-radius:999px;padding:9px 13px;font:600 12.5px/1.1 var(--f)}
+  .chipbtn[aria-pressed="true"]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-ink)}
+  .chipbtn.danger[aria-pressed="true"]{background:var(--alarm-l);border-color:var(--alarm);color:var(--alarm-d)}
+  .chipbtn.small{padding:7px 11px;font-size:11.5px}
+  .primary{width:100%;cursor:pointer;border:0;border-radius:14px;padding:13px 16px;background:var(--teal-d);color:#fff;font:700 15px/1.2 var(--f);box-shadow:0 10px 22px -16px rgba(36,48,43,.9);transition:transform .12s,filter .15s}
+  @media (prefers-color-scheme: dark){ .primary{color:#101610} }
+  .primary:active{transform:translateY(1px);filter:brightness(.97)}
+  .mini{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--ink2);border-radius:11px;padding:9px 13px;font:600 12.5px/1.15 var(--f)}
+  .mini:active{background:var(--teal-l)}
+  .mini.solid{background:var(--teal-d);border-color:transparent;color:#fff}
+  @media (prefers-color-scheme: dark){ .mini.solid{color:#101610} }
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+  /* 저장 표시 */
+  .saveflag{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--teal-d);border:1px solid var(--teal);border-radius:6px;padding:3px 7px;opacity:0;transform:rotate(-4deg);transition:opacity .3s;white-space:nowrap}
+  .saveflag.on{animation:stamp .7s ease forwards}
+  @keyframes stamp{0%{opacity:0;transform:scale(1.3) rotate(-9deg)}45%{opacity:1;transform:scale(1) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+  .savebar{display:flex;align-items:center;gap:10px;margin-top:13px}
+  .savebar .primary{flex:1 1 auto}
+  .flagrow{display:flex;justify-content:flex-end;height:14px;margin-top:6px}
+
+  /* ── 1초 기록 ─────────────────────── */
+  .typegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .typebtn{cursor:pointer;border:1.5px solid var(--line);background:var(--card2);border-radius:14px;padding:12px 12px 11px;text-align:left;font-family:var(--f);color:var(--ink);display:flex;flex-direction:column;gap:2px;min-width:0;transition:background .15s,border-color .15s}
+  .typebtn .sym{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block;margin-bottom:5px}
+  .typebtn b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .typebtn span{font-size:11px;color:var(--ink3);line-height:1.4}
+  .typebtn[data-type="general"] .sym{background:var(--alarm)}
+  .typebtn[data-type="focal"] .sym{background:var(--clay)}
+  .typebtn[data-type="aura"] .sym{background:var(--gold)}
+  .typebtn[data-type="none"] .sym{background:var(--teal)}
+  .typebtn[data-type="general"][aria-pressed="true"]{border-color:var(--alarm);background:var(--alarm-l)}
+  .typebtn[data-type="focal"][aria-pressed="true"]{border-color:var(--clay);background:var(--clay-l)}
+  .typebtn[data-type="aura"][aria-pressed="true"]{border-color:var(--gold);background:var(--amber-l)}
+  .typebtn[data-type="none"][aria-pressed="true"]{border-color:var(--teal);background:var(--teal-l)}
+  .typebtn[aria-pressed="true"] span{color:var(--ink2)}
+  .warn{margin-top:11px;background:var(--alarm-l);border:1px solid var(--alarm);color:var(--alarm-d);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.6}
+  .warn strong{display:block;font-size:12.5px;margin-bottom:2px}
+
+  .recs{margin-top:6px}
+  .rec{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--line)}
+  .rec:first-child{border-top:0;padding-top:2px}
+  .rec-main{flex:1 1 auto;min-width:0}
+  .rec-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .type-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:7px;padding:4px 8px;line-height:1}
+  .type-badge.general{background:var(--alarm-l);color:var(--alarm-d);border:1px solid var(--alarm)}
+  .type-badge.focal{background:var(--clay-l);color:var(--clay-d);border:1px solid var(--clay)}
+  .type-badge.aura{background:var(--amber-l);color:var(--amber);border:1px solid var(--gold)}
+  .type-badge.none{background:var(--teal-l);color:var(--teal-ink);border:1px solid var(--teal)}
+  .when{font:600 11.5px/1 var(--fm);color:var(--ink3);letter-spacing:.01em}
+  .rec-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .mchip{font-size:10.5px;font-weight:600;color:var(--ink2);background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:3px 6px;line-height:1.3}
+  .mchip.soso{color:var(--alarm-d);border-color:var(--alarm);background:var(--alarm-l)}
+  .tchip{font-size:10.5px;font-weight:600;color:var(--teal-ink);background:var(--teal-l);border-radius:6px;padding:3px 6px;line-height:1.3}
+  .rec-note{font-size:12.5px;color:var(--ink2);margin-top:5px;white-space:pre-wrap}
+  .rec-x{flex:0 0 auto;cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--ink3);border-radius:9px;width:30px;height:30px;font-size:13px;line-height:1}
+  .empty{font-size:12.5px;color:var(--ink3);padding:10px 0 2px;margin:0}
+
+  /* ── 데일리 ───────────────────────── */
+  .datebar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);margin-top:12px}
+  .datebar .dmain{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .datebar .dmain strong{font-family:var(--fd);font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .datebar .dmain span{font-size:11.5px;color:var(--ink3)}
+  .datebar .mini{flex:0 0 auto;white-space:nowrap}
+  .dpick{position:relative;flex:0 0 auto}
+  .dpick > span{display:inline-block;border:1px solid var(--line);background:var(--card2);color:var(--ink2);border-radius:11px;padding:9px 13px;font:600 12.5px/1 var(--f);white-space:nowrap}
+  .dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
+  .medrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .medbtn{cursor:pointer;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;padding:13px 12px;text-align:left;font-family:var(--f);min-width:0}
+  .medbtn .ck{font-size:19px;font-weight:800;display:block;margin-bottom:4px;color:var(--ink3);line-height:1}
+  .medbtn b{display:block;font-size:14px;font-weight:700}
+  .medbtn small{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;font-family:var(--f)}
+  .medbtn[aria-pressed="true"]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-ink)}
+  .medbtn[aria-pressed="true"] .ck{color:var(--teal-d)}
+  .medbtn.missed{border-style:dashed;background:var(--card2)}
+  .medbtn.missed .ck{color:var(--clay-d)}
+  .sleeprow{display:flex;align-items:center;gap:8px}
+  .sleeprow input{max-width:120px;text-align:center;font-family:var(--fd);font-size:20px;font-weight:700;padding:8px 10px}
+  .sleeprow span{font-size:12.5px;color:var(--ink2);font-weight:600}
+  .condrow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .condbtn{cursor:pointer;border:1.5px solid var(--line);background:var(--card2);color:var(--ink2);border-radius:12px;padding:9px 2px;text-align:center;font-family:var(--f)}
+  .condbtn b{display:block;font-family:var(--fd);font-size:17px;line-height:1.2}
+  .condbtn span{font-size:9.5px;color:var(--ink3);letter-spacing:-.02em}
+  .condbtn[data-v="1"][aria-pressed="true"],.condbtn[data-v="2"][aria-pressed="true"]{background:var(--clay-l);border-color:var(--clay);color:var(--clay-d)}
+  .condbtn[data-v="3"][aria-pressed="true"]{background:var(--amber-l);border-color:var(--gold);color:var(--amber)}
+  .condbtn[data-v="4"][aria-pressed="true"],.condbtn[data-v="5"][aria-pressed="true"]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-ink)}
+  .condbtn[aria-pressed="true"] span{color:inherit}
+  .dayhead,.dayrow{display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr .7fr;gap:6px;align-items:center}
+  .dayhead{padding:10px 0 4px;font-size:10.5px;font-weight:600;color:var(--ink3)}
+  .dayrow{font-size:11.5px;padding:8px 0;border-top:1px dashed var(--line);color:var(--ink2)}
+  .dayrow.cur{font-weight:700}
+  .dayname{font-family:var(--fm);font-size:11px;white-space:nowrap}
+  .pill{display:inline-block;font-size:10px;font-weight:700;border-radius:6px;padding:2px 5px;line-height:1.35;white-space:nowrap;justify-self:start}
+  .pill.ok{background:var(--teal-l);color:var(--teal-ink)}
+  .pill.miss{background:var(--clay-l);color:var(--clay-d)}
+  .pill.none{color:var(--ink3)}
+  .dayv{font-size:11px;white-space:nowrap}
+
+  /* ── 진료실 요약 ──────────────────── */
+  .pseg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin:12px 0;box-shadow:var(--shadow);display:flex;gap:4px}
+  .pseg button{flex:1 1 0;min-width:0;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--ink2);border-radius:10px;padding:10px 4px;font:600 12.5px/1.1 var(--f)}
+  .pseg button i{font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.06em;border:1px solid currentColor;border-radius:4px;padding:1px 3px;margin-left:3px;opacity:.7;vertical-align:1px}
+  .pseg button[aria-pressed="true"]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-ink)}
+  .dash-hero{background:linear-gradient(150deg,#1F4038,#2F564D 58%,#3B675C);color:#F8F3E7;border-radius:22px;padding:20px 18px 18px;box-shadow:0 20px 40px -28px rgba(24,45,39,.9);position:relative;overflow:hidden;margin:0 0 12px}
+  .dash-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 190px at 92% 0%, rgba(255,255,255,.10), transparent 70%);pointer-events:none}
+  .dash-hero .ecg{position:absolute;right:-20px;bottom:26px;width:240px;height:70px;opacity:.16;color:#F8F3E7;pointer-events:none}
+  .dash-kicker{margin:0;font:700 10.5px/1 var(--f);letter-spacing:.18em;color:#C9DCCB;position:relative}
+  .dash-hero h2{font-family:var(--fd);font-size:22px;margin:8px 0 0;color:#FBF7EC;letter-spacing:-.01em;position:relative}
+  .dash-range{font-size:12px;color:#C9DCCB;margin:4px 0 0;position:relative}
+  .dh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;position:relative}
+  .dh-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:12px 13px 11px;min-width:0}
+  .dh-stat .lbl{font-size:11px;color:#C9DCCB;font-weight:600;margin:0}
+  .dh-stat .num{font-family:var(--fd);font-size:31px;font-weight:700;line-height:1.15;margin-top:4px;color:#FBF7EC}
+  .dh-stat .num small{font-family:var(--f);font-size:12px;font-weight:600;margin-left:3px;color:#C9DCCB}
+  .dh-stat .num.txt{font-size:22px;line-height:1.25;word-break:keep-all}
+  .dh-stat .sub{font-size:11px;color:#B7CDBB;margin-top:3px;line-height:1.45}
+  .dh-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative}
+  .btn-light{background:#F6F0E1;color:#22463C;border:0;border-radius:12px;padding:11px 15px;font:700 13px/1.2 var(--f);cursor:pointer}
+  .btn-ghostlight{background:rgba(255,255,255,.08);color:#F1EBDD;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:11px 15px;font:600 13px/1.2 var(--f);cursor:pointer}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow);min-width:0}
+  .stat .l{font-size:11px;color:var(--ink3);font-weight:600}
+  .stat .v{font-family:var(--fd);font-size:22px;font-weight:700;line-height:1.2;margin-top:3px}
+  .stat .v small{font-family:var(--f);font-size:11px;color:var(--ink2);font-weight:600;margin-left:2px}
+  .stat .s{font-size:10.5px;color:var(--ink3);margin-top:2px;line-height:1.4}
+  .stat.general{border-top:3px solid var(--alarm)}
+  .stat.focal{border-top:3px solid var(--clay)}
+  .stat.aura{border-top:3px solid var(--gold)}
+
+  .dash-2{display:grid;gap:12px;margin:0 0 12px}
+  .dash-2 > .card{margin:0}
+  .dash-2 h2{font-size:16px}
+  .tl-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--ink2);font-weight:600}
+  .tl-legend span{display:inline-flex;align-items:center;gap:5px}
+  .tl-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .tl{display:flex;align-items:flex-end;gap:3px;height:124px;padding-top:8px;border-bottom:1px solid var(--line);margin-top:6px}
+  .tl-col{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:1px}
+  .tl-seg{width:100%;border-radius:2px}
+  .tl-seg.general{background:var(--alarm);border-radius:3px 3px 0 0}
+  .tl-seg.focal{background:var(--clay)}
+  .tl-seg.aura{background:var(--gold);opacity:.9}
+  .tl-zero{width:100%;height:2px;background:var(--line2);border-radius:2px}
+  .tl-labels{display:flex;gap:3px;margin-top:5px}
+  .tl-labels span{flex:1 1 0;min-width:0;text-align:center;font-size:9.5px;color:var(--ink3);font-family:var(--fm);white-space:nowrap;overflow:visible}
+  .tl-cap{margin:8px 0 0;font-size:11.5px;color:var(--ink3)}
+  .tl-cap b{color:var(--ink2)}
+
+  .donutwrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+  .donut{width:118px;height:118px;border-radius:50%;position:relative;flex:0 0 auto}
+  .donut:after{content:"";position:absolute;inset:17px;background:var(--card);border-radius:50%}
+  .donut .mid{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center}
+  .donut .mid b{font-family:var(--fd);font-size:22px;display:block;line-height:1.05}
+  .donut .mid span{font-size:10px;color:var(--ink3)}
+  .legend{flex:1 1 130px;display:grid;gap:6px;min-width:0}
+  .leg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2)}
+  .leg i{width:10px;height:10px;border-radius:3px;flex:none}
+  .leg b{margin-left:auto;color:var(--ink);font-weight:700;font-family:var(--fm);font-size:11.5px}
+
+  .trig{margin-top:12px;display:grid;gap:9px}
+  .trig-row{display:grid;grid-template-columns:18px 80px 1fr 46px;align-items:center;gap:8px;font-size:12.5px}
+  .trig-rank{font:700 11px var(--fm);color:var(--teal-d)}
+  .trig-name{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trig-bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+  .trig-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--clay))}
+  .trig-n{text-align:right;font-family:var(--fm);font-size:10.5px;color:var(--ink3);white-space:nowrap}
+
+  .sc{display:flex;gap:4px;align-items:flex-end;margin-top:12px}
+  .sc-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .sc-barslot{height:46px;display:flex;align-items:flex-end;width:100%;justify-content:center}
+  .sc-bar{width:100%;max-width:16px;border-radius:4px 4px 2px 2px;background:var(--violet);opacity:.85}
+  .sc-dot{width:8px;height:8px;border-radius:50%}
+  .sc-lbl{font-size:9px;color:var(--ink3);font-family:var(--fm);white-space:nowrap;min-height:12px}
+  .sc-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--ink3)}
+  .sc-legend span{display:inline-flex;align-items:center;gap:5px}
+  .sc-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+  .cta{text-align:center}
+  .cta b{font-family:var(--fd);font-size:16px;display:block}
+  .cta p{font-size:12.5px;color:var(--ink2);margin:5px 0 12px}
+
+  /* ── 리포트 ───────────────────────── */
+  .medrows{margin-top:8px}
+  .medrow-edit{display:grid;grid-template-columns:1fr 1fr 34px;gap:6px;margin-top:8px;align-items:center}
+  .medrow-edit:first-child{margin-top:0}
+  .med-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink3);cursor:pointer;font-size:13px}
+  @media (max-width:560px){
+    .medrow-edit{grid-template-columns:1fr 34px}
+    .medrow-edit .med-name{grid-column:1;grid-row:1}
+    .medrow-edit .med-dose{grid-column:1;grid-row:2}
+    .medrow-edit .med-x{grid-column:2;grid-row:1 / 3;height:100%;align-self:stretch}
+  }
+  .rp-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .rp-acts .primary{flex:1 1 100%}
+  .sheet-card .hint{margin-bottom:12px}
+
+  .sheet{background:#FFFEFA;color:#1F2421;border:1px solid var(--line);border-radius:10px;padding:24px 22px;box-shadow:0 20px 40px -30px rgba(0,0,0,.5);font-size:12.5px;line-height:1.55;min-width:0}
+  .sheet .rp-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;border-bottom:2px solid #2F564D;padding-bottom:10px}
+  .sheet .rp-kicker{margin:0;font-size:9.5px;letter-spacing:.14em;font-weight:700;color:#3F6E63;font-family:var(--f)}
+  .sheet h1{font-family:var(--fd);font-size:21px;margin:4px 0 0;letter-spacing:-.01em;color:#1F2421;line-height:1.25}
+  .sheet .rp-meta{font-size:10.5px;color:#5B665F;text-align:right;line-height:1.5;white-space:nowrap}
+  .rp-patient{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;background:#F5F1E6;border-radius:8px;padding:9px 11px;margin-top:11px;font-size:11.5px}
+  .rp-patient b{color:#2F564D;font-weight:700;margin-right:6px;font-size:10.5px}
+  .sheet h2{font-family:var(--fd);font-size:13.5px;margin:14px 0 5px;padding-left:8px;border-left:3px solid #3F6E63;line-height:1.3;color:#1F2421;display:block}
+  .sheet .rp-h2sub{font-family:var(--f);font-size:9.5px;font-weight:600;color:#6B756F;margin-left:6px}
+  .rp-sec{min-width:0}
+  .rp-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rp-table{width:100%;border-collapse:collapse;font-size:11px;color:#1F2421}
+  .rp-table th{background:#EFEADD;color:#33403A;font-weight:700;text-align:left;padding:5px 6px;border:1px solid #DCD4C2;white-space:nowrap}
+  .rp-table td{padding:4px 6px;border:1px solid #E2DAC8;vertical-align:top}
+  .rp-table tbody tr:nth-child(even) td{background:#FBF8F0}
+  .rp-table tr.cur td{background:#E8F0EA;font-weight:700}
+  .rp-empty{font-size:11px;color:#6B756F;padding:6px 0;margin:0}
+  .rp-subnote{font-size:10px;color:#5B665F;margin:4px 0 0}
+  .rp-q{background:#F5F1E6;border-radius:8px;padding:8px 11px;font-size:11.5px;white-space:pre-wrap;color:#1F2421}
+  .rp-note{margin-top:12px;padding-top:8px;border-top:1px dashed #CFC7B4;font-size:10px;color:#5B665F;line-height:1.6}
+  @media (max-width:560px){
+    .sheet{padding:18px 14px;font-size:11.5px}
+    .sheet h1{font-size:18px}
+    .sheet .rp-head{flex-direction:column;align-items:flex-start;gap:6px}
+    .sheet .rp-meta{text-align:left;white-space:normal}
+    .rp-patient{grid-template-columns:1fr}
+    .rp-table{min-width:470px}
+  }
+
+  /* PRO */
+  .pro{border:1px solid var(--clay);background:var(--clay-l);border-radius:16px;padding:14px 15px;margin:12px 0;color:var(--clay-d)}
+  .pro .k{font:700 10.5px/1 var(--f);letter-spacing:.16em}
+  .pro h3{font-family:var(--fd);font-size:16px;margin:6px 0 4px;color:var(--ink)}
+  .pro p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+  .pro a{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:700;color:var(--clay-d);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+
+  /* 안내 */
+  .notice{font-size:12px;line-height:1.65;color:var(--ink3);background:var(--card2);border:1px dashed var(--line);border-radius:13px;padding:11px 13px;margin-top:12px}
+  .notice strong{color:var(--ink2)}
+  .notice a{color:var(--teal-d);font-weight:700}
+
+  /* 바닥 */
+  .foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+  .foot .mark{font:600 11.5px/1.6 var(--f);color:var(--ink3);letter-spacing:.02em;text-align:center}
+  .foot .links{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+  .foot .links a{font-size:11.5px;font-weight:600;text-decoration:none;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--card)}
+
+  /* PRO 배너 · 모달 */
+  .pstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:10px 13px;box-shadow:var(--shadow)}
+  .pstrip.on{border-left-color:var(--teal);background:linear-gradient(90deg,var(--teal-l),var(--card) 65%)}
+  .pstrip .pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1 1 200px}
+  .pbadge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:var(--clay-l);color:var(--clay-d);border:1px solid var(--clay);white-space:nowrap}
+  .pstrip.on .pbadge{background:var(--teal-l);color:var(--teal-ink);border-color:var(--teal)}
+  .pstrip .pm{font-size:12px;color:var(--ink2);font-weight:600;line-height:1.5}
+  .pstrip .pm b{font-weight:700}
+  .pstrip .mini{padding:8px 12px}
+  .modal[hidden]{display:none !important}
+  .modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+  @media (min-width:600px){ .modal{align-items:center;padding:20px} }
+  .modal-back{position:absolute;inset:0;background:rgba(20,32,27,.58);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .modal-card{position:relative;z-index:1;width:100%;max-width:440px;max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  @media (min-width:600px){ .modal-card{border-radius:20px;padding:24px 22px 22px} }
+  .modal-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);color:var(--ink3);font-size:14px;background:var(--card)}
+  .modal-k{display:inline-flex;font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:4px 9px;border-radius:999px;background:var(--teal-d);color:#fff}
+  @media (prefers-color-scheme: dark){ .modal-k{color:#101610} }
+  .modal-card h3{margin:10px 0 0;font-family:var(--fd);font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .modal-desc{margin-top:7px;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+  .modal-list{margin:12px 0 0;padding:11px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:12px;line-height:1.75;color:var(--ink2);list-style:none}
+  .modal-list li{display:flex;gap:7px}
+  .modal-list li::before{content:"✓";color:var(--teal-d);font-weight:800;flex:none}
+  .pform{margin-top:14px;display:grid;gap:8px}
+  .pform input[type="text"]{width:100%;font-family:var(--fm);font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:14px;color:var(--ink)}
+  .perr{font-size:12px;font-weight:700;color:var(--alarm);margin:0}
+  .pbuy{margin-top:11px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+  .pbuy a{font-weight:700}
+  .poff{margin-top:10px;font-size:11.5px;color:var(--ink3);text-decoration:underline;background:none;border:0;padding:0}
+  body.modal-open{overflow:hidden}
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:95;background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:min(92vw,440px);text-align:center}
+  @media (prefers-color-scheme: dark){ .toast{background:#E9E7DB;color:#131712} }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* 진료실 큰 화면 */
+  .doctor{position:fixed;inset:0;z-index:80;background:#142B25;color:#F8F3E7;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:auto;display:flex;flex-direction:column}
+  .doctor[hidden]{display:none !important}
+  .doctor-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .doctor-k{font:700 11px var(--f);letter-spacing:.18em;color:#9FC0AD}
+  .doctor-close{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#F8F3E7;border-radius:12px;padding:9px 14px;font:600 13px var(--f);cursor:pointer}
+  .doctor h2{font-family:var(--fd);font-size:26px;margin:12px 0 0;line-height:1.25}
+  .doctor-range{color:#A9C6B4;font-size:13px;margin-top:4px}
+  .doctor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .doctor-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:15px 14px;min-width:0}
+  .doctor-stat .l{font-size:12px;color:#A9C6B4;font-weight:600}
+  .doctor-stat .n{font-family:var(--fd);font-size:38px;line-height:1.15;font-weight:700;margin-top:6px}
+  .doctor-stat .n.txt{font-size:24px;line-height:1.3}
+  .doctor-stat .n small{font-family:var(--f);font-size:14px;color:#B9D2C1;margin-left:3px}
+  .doctor-stat .s{font-size:12px;color:#A9C6B4;margin-top:4px}
+  .doctor-lines{margin-top:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:6px 14px}
+  .doctor-lines div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.13);font-size:14px}
+  .doctor-lines div:last-child{border-bottom:0}
+  .doctor-lines span{color:#A9C6B4;flex:none}
+  .doctor-lines b{font-weight:700;text-align:right;min-width:0}
+  .doctor-ev{margin-top:12px;font-size:13px;color:#D6E4DA;line-height:1.7}
+  .doctor-ev b{color:#F8F3E7}
+  .doctor-foot{margin-top:auto;padding-top:16px;font-size:11.5px;color:#8FB0A0;line-height:1.6}
+  @media (min-width:700px){ .doctor{align-items:center} .doctor > *{width:100%;max-width:620px} }
+
+  /* 인쇄 */
+  #printRoot{display:none}
+  @media print{
+    @page{size:A4;margin:10mm 11mm}
+    html,body{background:#fff !important;padding:0 !important;margin:0 !important;color:#000}
+    body > *:not(#printRoot){display:none !important}
+    #printRoot{display:block !important}
+    #printRoot .sheet{border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;border-radius:0 !important;font-size:8.3pt;line-height:1.42}
+    #printRoot .rp-head{padding-bottom:5pt;margin-bottom:5pt}
+    #printRoot h1{font-size:15.5pt}
+    #printRoot .rp-kicker{font-size:6.6pt}
+    #printRoot .rp-meta{font-size:6.9pt}
+    #printRoot .rp-patient{font-size:7.3pt;padding:4pt 6pt;margin-top:5pt;border-radius:3pt;gap:2pt 10pt}
+    #printRoot .rp-patient b{font-size:6.8pt}
+    #printRoot h2{font-size:9.2pt;margin:6.5pt 0 2.5pt;padding-left:5pt;border-left-width:2pt}
+    #printRoot .rp-h2sub{font-size:6.6pt}
+    #printRoot .rp-table{font-size:7.1pt;min-width:0 !important}
+    #printRoot .rp-tblwrap{overflow:visible}
+    #printRoot .rp-table th{padding:2.2pt 3.2pt}
+    #printRoot .rp-table td{padding:1.9pt 3.2pt}
+    #printRoot tr{page-break-inside:avoid}
+    #printRoot thead{display:table-header-group}
+    #printRoot h2{page-break-after:avoid;break-after:avoid}
+    #printRoot .rp-head{page-break-after:avoid;break-after:avoid}
+    #printRoot .rp-keep{page-break-inside:avoid;break-inside:avoid}
+    #printRoot .rp-subnote{font-size:6.4pt;margin-top:2pt}
+    #printRoot .rp-empty{font-size:7pt}
+    #printRoot .rp-q{font-size:7.4pt;padding:4pt 6pt}
+    #printRoot .rp-note{font-size:6.3pt;margin-top:6pt;padding-top:4pt}
+  }
+
+  @media (max-width:430px){
+    .tabs{gap:4px}
+    .tab{padding:9px 9px;font-size:11.5px;gap:4px}
+  }
+  @media (max-width:360px){
+    .hero h1{font-size:27px}
+    .condrow{grid-template-columns:repeat(5,1fr)}
+    .condbtn span{font-size:8.5px}
+    .dh-stat .num{font-size:27px}
+  }
+  @media (max-width:479px){
+    .grid2.stack{grid-template-columns:1fr}
+  }
+  @media (min-width:700px){
+    .hero h1{font-size:35px}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .dash-2{grid-template-columns:1fr 1fr}
+    .dash-2 > .card.wide{grid-column:1 / -1}
+    .tabs{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="pulse" viewBox="0 0 260 80" fill="none" aria-hidden="true"><path d="M0 44h70l10-22 14 44 12-32 9 10h43l8-14 10 28 8-14h76" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="kicker">WINSOME STUDIO · SEIZURE &amp; MED NOTE</p>
+    <h1>진료실 10초 리포트</h1>
+    <p class="lede">발작·전조·복약·수면을 1초 터치로 쌓고, 외래 진료 당일에 의사 선생님께 바로 보여 주거나 A4 한 장으로 인쇄하는 자가 기록 리포트.</p>
+    <div class="todayline">
+      <strong id="heroDate">—</strong>
+      <span id="heroWeekday"></span>
+    </div>
+    <span class="privacy-chip">기록은 이 기기 브라우저에만 저장 · 서버 전송 없음</span>
+    <div class="hero-acts">
+      <button class="mini solid" type="button" id="btnSample">샘플 데이터로 1초 체험하기</button>
+      <button class="mini" type="button" id="btnClearSample" hidden>샘플 비우기</button>
+    </div>
+    <p class="hero-fine">샘플은 가명(홍길동) 예시 데이터예요 · 입력한 모든 기록은 외부 서버로 전송되지 않고 이 기기(브라우저) 안에만 저장돼요</p>
+  </header>
+
+  <div class="pstrip" id="proStrip" aria-label="PRO 이용 상태">
+    <div class="pt"><span class="pbadge" id="proBadge">무료 체험 중</span><span class="pm" id="proMsg">최근 7일 기록 · 기록 <b>5건</b>까지 저장</span></div>
+    <button class="mini solid" id="btnPro" type="button">PRO 코드 입력</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="리포트 갈래" id="tabs">
+    <button class="tab" role="tab" data-tab="log" data-c="#2F564D" aria-selected="true" aria-controls="p-log" id="t-log"><span class="dot"></span>1초 기록</button>
+    <button class="tab" role="tab" data-tab="daily" data-c="#6B5B95" aria-selected="false" aria-controls="p-daily" id="t-daily"><span class="dot"></span>복약·컨디션</button>
+    <button class="tab" role="tab" data-tab="dash" data-c="#B0603F" aria-selected="false" aria-controls="p-dash" id="t-dash"><span class="dot"></span>진료실 요약</button>
+    <button class="tab" role="tab" data-tab="report" data-c="#37608A" aria-selected="false" aria-controls="p-report" id="t-report"><span class="dot"></span>리포트·인쇄</button>
+  </nav>
+
+  <main>
+
+  <!-- ══ 1. 1초 기록 ═══════════════════════════════ -->
+  <section class="panel on" id="p-log" data-panel="log" role="tabpanel" aria-labelledby="t-log">
+
+    <div class="card" style="margin-top:12px">
+      <h2>1초 기록 <span class="tag">지금 있었던 일</span></h2>
+      <p class="hint">유형을 고르고 <em>저장</em>만 누르면 돼요. 지속 시간·의식·트리거는 아는 만큼만 골라도 됩니다.</p>
+      <form id="quickForm" autocomplete="off">
+        <div class="grid2" style="margin-top:12px">
+          <div class="field"><label class="lbl" for="qDate">날짜</label><input type="date" id="qDate"></div>
+          <div class="field"><label class="lbl" for="qTime">시간</label><input type="time" id="qTime"></div>
+        </div>
+        <label class="lbl" style="margin-top:12px">어떤 일이 있었나요?</label>
+        <div class="typegrid" id="qTypeGrid">
+          <button class="typebtn" type="button" data-type="general" aria-pressed="false"><span class="sym"></span><b>전신발작</b><span>몸 전체에 힘이 빠지거나 떨림</span></button>
+          <button class="typebtn" type="button" data-type="focal" aria-pressed="false"><span class="sym"></span><b>부분·초점발작</b><span>몸 한쪽·감각 이상 등</span></button>
+          <button class="typebtn" type="button" data-type="aura" aria-pressed="false"><span class="sym"></span><b>전조증상만</b><span>어지럼·시야 흐림 등 전조 느낌</span></button>
+          <button class="typebtn" type="button" data-type="none" aria-pressed="false"><span class="sym"></span><b>이상 없음</b><span>오늘은 증상이 없었어요</span></button>
+        </div>
+        <div id="qDetail">
+          <label class="lbl" style="margin-top:13px">지속 시간</label>
+          <div class="chips" id="qDur"></div>
+          <label class="lbl" style="margin-top:12px">의식 소실 여부</label>
+          <div class="chips" id="qConsc"></div>
+          <div class="warn" id="qWarn" hidden><strong>지금 발작 중이라면 119가 먼저예요.</strong> 5분 이상 이어지거나, 짧은 발작이 반복되거나, 의식이 잘 돌아오지 않거나, 호흡이 힘들어 보이면 즉시 119에 연락하세요. 발작 중에는 억지로 잡거나 입에 물건을 넣지 말고, 안전한 곳에 옆으로 눕히고 곁에 있어 주세요.</div>
+          <label class="lbl" style="margin-top:12px">추정 트리거 <span class="opt">여러 개 선택 가능</span></label>
+          <div class="chips" id="qTrig"></div>
+        </div>
+        <label class="lbl" style="margin-top:12px" for="qMemo">메모 <span class="opt">선택</span></label>
+        <textarea id="qMemo" rows="2" placeholder="예: 전날 잠을 늦게 잤음 / 약을 거른 날"></textarea>
+        <div class="savebar">
+          <button class="primary" type="submit">1초 기록 저장</button>
+          <span class="saveflag" id="flag-quick">저장됨</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>최근 기록 <span class="tag" id="evMeta">—</span></h2>
+      <div class="recs" id="evList"></div>
+    </div>
+
+    <div class="notice">
+      <strong>이 앱은 진단·처방 도구가 아니에요.</strong> 환자 본인의 자가 기록과 진료 상담 참고용이며, 의학적 진단이나 처방을 대신하지 않습니다. 응급 상황 — 5분 이상 지속, 반복 발작, 의식 회복 지연, 호흡 곤란 — 이라면 지금 바로 <a href="tel:119">119</a>에 연락하세요. 입력한 기록은 외부 서버로 전송되지 않고 이 기기(브라우저)에만 저장됩니다.
+    </div>
+  </section>
+
+  <!-- ══ 2. 복약·컨디션 ════════════════════════════ -->
+  <section class="panel" id="p-daily" data-panel="daily" role="tabpanel" aria-labelledby="t-daily">
+
+    <div class="datebar">
+      <div class="dmain"><strong id="dDateKo">—</strong><span id="dDateMeta"></span></div>
+      <button class="mini" id="dToday" type="button">오늘</button>
+      <div class="dpick"><span aria-hidden="true">날짜 ▾</span><input type="date" id="dDate" aria-label="기록할 날짜"></div>
+    </div>
+    <div class="flagrow"><span class="saveflag" id="flag-daily">자동 저장됨</span></div>
+
+    <div class="card">
+      <h2>오늘의 복약 <span class="tag" id="dMedStatus">—</span></h2>
+      <p class="hint">복용했으면 한 번 눌러 <em>✓ 복용</em>, 건너뛴 날은 한 번 더 눌러 <em>– 건너뜀</em>으로 표시돼요. 바꿀 때마다 자동 저장됩니다.</p>
+      <div class="medrow2" style="margin-top:12px">
+        <button class="medbtn" type="button" id="medAm" aria-pressed="false"><span class="ck">○</span><b>아침 복약</b><small id="medAmT">08:00 · 눌러서 체크</small></button>
+        <button class="medbtn" type="button" id="medPm" aria-pressed="false"><span class="ck">○</span><b>저녁 복약</b><small id="medPmT">20:00 · 눌러서 체크</small></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>수면 &amp; 컨디션</h2>
+      <label class="lbl" for="dSleep" style="margin-top:10px">어젯밤 수면 시간</label>
+      <div class="sleeprow">
+        <input type="number" id="dSleep" inputmode="decimal" step="0.5" min="0" max="14" placeholder="7" aria-label="수면 시간(시간)">
+        <span>시간</span>
+      </div>
+      <div class="chips" style="margin-top:8px" id="dSleepQuick">
+        <button type="button" class="chipbtn small" data-sl="5">5시간</button>
+        <button type="button" class="chipbtn small" data-sl="6">6시간</button>
+        <button type="button" class="chipbtn small" data-sl="7">7시간</button>
+        <button type="button" class="chipbtn small" data-sl="8">8시간</button>
+        <button type="button" class="chipbtn small" data-sl="9">9시간+</button>
+      </div>
+      <label class="lbl" style="margin-top:14px">오늘 컨디션</label>
+      <div class="condrow" id="dCond">
+        <button type="button" class="condbtn" data-v="1" aria-pressed="false"><b>1</b><span>매우 나쁨</span></button>
+        <button type="button" class="condbtn" data-v="2" aria-pressed="false"><b>2</b><span>나쁨</span></button>
+        <button type="button" class="condbtn" data-v="3" aria-pressed="false"><b>3</b><span>보통</span></button>
+        <button type="button" class="condbtn" data-v="4" aria-pressed="false"><b>4</b><span>좋음</span></button>
+        <button type="button" class="condbtn" data-v="5" aria-pressed="false"><b>5</b><span>아주 좋음</span></button>
+      </div>
+      <label class="lbl" style="margin-top:14px" for="dMemo">오늘 메모 <span class="opt">선택</span></label>
+      <input type="text" id="dMemo" placeholder="예: 어지러웠음 / 약 시간이 늦어짐">
+    </div>
+
+    <div class="card">
+      <h2>최근 7일 복약·컨디션</h2>
+      <div id="dList"></div>
+    </div>
+
+    <div class="notice" id="dailyFreeNote">무료 체험은 최근 7일만 기록할 수 있어요. PRO에서는 기간 제한 없이 쌓이고 A4 리포트에 함께 출력됩니다.</div>
+  </section>
+
+  <!-- ══ 3. 진료실 요약 ═════════════════════════════ -->
+  <section class="panel" id="p-dash" data-panel="dash" role="tabpanel" aria-labelledby="t-dash">
+    <div class="pseg" id="dashPeriodSeg" role="group" aria-label="요약 기간">
+      <button type="button" data-p="7">7일</button>
+      <button type="button" data-p="30" data-pro="1">30일<i>PRO</i></button>
+      <button type="button" data-p="90" data-pro="1">90일<i>PRO</i></button>
+      <button type="button" data-p="all" data-pro="1">전체<i>PRO</i></button>
+    </div>
+    <div id="dashBody"></div>
+  </section>
+
+  <!-- ══ 4. 리포트·인쇄 ═════════════════════════════ -->
+  <section class="panel" id="p-report" data-panel="report" role="tabpanel" aria-labelledby="t-report">
+
+    <div class="card" style="margin-top:12px">
+      <h2>환자·진료 정보 <span class="tag">선택 입력</span></h2>
+      <p class="hint">비워 두어도 리포트는 만들어져요. 입력한 내용은 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>
+      <div class="grid2" style="margin-top:12px">
+        <div class="field"><label class="lbl" for="pName">환자명</label><input type="text" id="pName" placeholder="예: 홍길동"></div>
+        <div class="field"><label class="lbl" for="pVisit">진료일</label><input type="date" id="pVisit"></div>
+        <div class="field"><label class="lbl" for="pClinic">병원 · 진료과</label><input type="text" id="pClinic" placeholder="예: ○○병원 신경과"></div>
+        <div class="field"><label class="lbl" for="pDoctor">담당 의사</label><input type="text" id="pDoctor" placeholder="예: 김○○"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>복용 중인 약물 <span class="tag">선택 입력</span></h2>
+      <div id="medRows" class="medrows"></div>
+      <div class="btnrow"><button class="mini" type="button" id="btnAddMed">+ 약물 추가</button></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="field"><label class="lbl" for="pAmTime">아침 복약 알림 시간</label><input type="time" id="pAmTime"></div>
+        <div class="field"><label class="lbl" for="pPmTime">저녁 복약 알림 시간</label><input type="time" id="pPmTime"></div>
+      </div>
+      <label class="lbl" style="margin-top:12px" for="pQuestions">진료 때 꼭 물어볼 것 <span class="opt">선택</span></label>
+      <textarea id="pQuestions" rows="2" placeholder="예: 최근 발작이 늘었는데 약 조정이 필요한지"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>리포트 기간과 내보내기</h2>
+      <div class="pseg" id="repPeriodSeg" role="group" aria-label="리포트 기간" style="margin-top:10px">
+        <button type="button" data-p="7">7일</button>
+        <button type="button" data-p="30" data-pro="1">30일<i>PRO</i></button>
+        <button type="button" data-p="90" data-pro="1">90일<i>PRO</i></button>
+        <button type="button" data-p="all" data-pro="1">전체<i>PRO</i></button>
+      </div>
+      <p class="hint" id="repFreeNote"></p>
+      <div class="rp-acts">
+        <button class="primary" type="button" id="btnPrint">A4 리포트 인쇄 · PDF로 저장</button>
+        <button class="mini" type="button" id="btnCopySummary">요약 문장 복사</button>
+        <button class="mini" type="button" id="btnIcs">PRO · 복약 알림 루틴(.ics)</button>
+        <button class="mini" type="button" id="btnRoutineCopy">PRO · 루틴 문구 복사</button>
+        <button class="mini" type="button" id="btnBackup">PRO · JSON 백업</button>
+        <button class="mini" type="button" id="btnRestore">PRO · JSON 복원</button>
+        <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+
+    <div class="card sheet-card">
+      <h2>리포트 미리보기 <span class="tag">A4 1~2장</span></h2>
+      <p class="hint">실제 인쇄는 A4 여백에 맞춰 글자가 촘촘하게 조정돼요. 브라우저 인쇄 창에서 ‘PDF로 저장’을 고르면 PDF 파일이 됩니다. 휴대폰에서는 표를 좌우로 넘겨 볼 수 있어요.</p>
+      <div class="sheet" id="reportPreview"></div>
+    </div>
+
+    <div class="pro">
+      <div class="k">WINSOME PRO</div>
+      <h3>무제한 기록 · 30/90/전체 리포트 · 백업</h3>
+      <p>PRO 코드를 입력하면 무제한 기록, 최근 30일·90일·전체 기간 진료실 요약, A4 리포트 인쇄·PDF 저장(30일·90일·전체), 데이터 JSON 백업·복원, 복약 알림 루틴(.ics) 내보내기가 열립니다.</p>
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 PRO 코드 구매 문의 ↗</a>
+    </div>
+
+    <div class="notice">
+      <strong>이 리포트는 진단·처방이 아니에요.</strong> 환자 본인이 입력한 자가 기록을 정리한 진료 상담 참고 자료입니다. 발작이 5분 이상 지속되거나 반복되면 즉시 <a href="tel:119">119</a>에 연락하세요. 입력한 모든 기록은 외부 서버로 전송되지 않고 이 기기(브라우저) 안에만 저장됩니다.
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="foot">
+    <p class="mark">© 갓생 일기장 | WINSOME STUDIO (@winsome_vlog)</p>
+    <div class="links">
+      <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.instagram.com/winsome_vlog" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://clip.naver.com/@winsome_vlog" target="_blank" rel="noopener">네이버 클립</a>
+      <a href="https://www.youtube.com/@winsome_vlog" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://www.threads.net/@winsome_vlog" target="_blank" rel="noopener">스레드</a>
+    </div>
+    <p class="mark" style="margin-top:12px">입력한 모든 기록은 외부 서버로 전송되지 않고 이 기기(브라우저) 안에만 저장돼요.<br>기기를 바꾸면 이어지지 않으니, 필요할 때 JSON 백업(PRO)으로 내려받아 두세요.</p>
+  </footer>
+</div>
+
+<div class="modal" id="proModal" hidden role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+  <div class="modal-back" data-proclose="1"></div>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-proclose="1" aria-label="닫기">✕</button>
+    <span class="modal-k">WINSOME PRO</span>
+    <h3 id="proModalTitle">PRO 코드 입력</h3>
+    <p class="modal-desc" id="proModalDesc">PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.</p>
+    <ul class="modal-list">
+      <li>무제한 기록 (무료는 최근 7일 · 5건까지)</li>
+      <li>최근 30일 / 90일 / 전체 기간 진료실 요약</li>
+      <li>A4 리포트 인쇄 · PDF 저장 (30일 · 90일 · 전체)</li>
+      <li>데이터 JSON 백업 · 복원</li>
+      <li>복약 알림 루틴(.ics) 내보내기</li>
+    </ul>
+    <form class="pform" id="proForm" autocomplete="off">
+      <input id="proInput" type="text" placeholder="PRO 코드 입력 (예: WINSOME-SEIZURE-PRO)" aria-label="PRO 코드" spellcheck="false">
+      <p class="perr" id="proErr" hidden></p>
+      <button class="primary" type="submit" id="proSubmit">PRO 활성화</button>
+    </form>
+    <p class="pbuy">아직 코드가 없나요? <a href="https://blog.naver.com/winsome95_" target="_blank" rel="noopener">블로그에서 PRO 구매 문의 ↗</a></p>
+    <button class="poff" type="button" id="proOff" hidden>이 기기에서 PRO 해제</button>
+  </div>
+</div>
+
+<div class="doctor" id="doctorView" hidden role="dialog" aria-modal="true" aria-label="진료실 10초 요약 큰 화면">
+  <div class="doctor-top">
+    <span class="doctor-k">WINSOME · 진료실 10초 요약</span>
+    <button class="doctor-close" type="button" id="doctorClose">닫기 ✕</button>
+  </div>
+  <div id="doctorBody"></div>
+</div>
+
+<div id="printRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 기본 도우미 ───────────────────────────── */
+  var LS = window.localStorage, SS = window.sessionStorage;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function ymd(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+  function todayStr(){ return ymd(new Date()); }
+  function nowTime(){ var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function parseD(s){ var p = String(s || '').split('-'); if(p.length !== 3) return new Date(); var d = new Date(+p[0], +p[1]-1, +p[2]); d.setHours(0,0,0,0); return d; }
+  function addDays(s, n){ var d = parseD(s); d.setDate(d.getDate() + n); return ymd(d); }
+  function diffDays(a, b){ return Math.round((parseD(a).getTime() - parseD(b).getTime()) / 86400000); }
+  var WEEK = ['일','월','화','수','목','금','토'];
+  function wd(s){ var d = parseD(s); return isNaN(d.getTime()) ? '' : WEEK[d.getDay()]; }
+  function fmtMD(s){ if(!s) return ''; var p = s.split('-'); return (+p[1]) + '/' + (+p[2]); }
+  function fmtDate(s){ return fmtMD(s) + ' (' + wd(s) + ')'; }
+  function fmtDot(s){ return String(s || '').replace(/-/g, '.'); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function toNum(v){ if(v === '' || v == null) return null; var n = Number(v); return isNaN(n) ? null : n; }
+  function loadJSON(k, d){ try{ var v = LS.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
+  function saveJSON(k, v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+  /* ── 데이터 상태 ───────────────────────────── */
+  var EVENTS = loadJSON('sr.events.v1', []);
+  if(!Array.isArray(EVENTS)) EVENTS = [];
+  var DAILY = loadJSON('sr.daily.v1', {});
+  if(!DAILY || typeof DAILY !== 'object' || Array.isArray(DAILY)) DAILY = {};
+  function normalizeProfile(p){
+    p = (p && typeof p === 'object') ? p : {};
+    var meds = (Array.isArray(p.meds) && p.meds.length) ? p.meds.map(function(m){ return {name:String(m && m.name || ''), dose:String(m && m.dose || '')}; }) : [{name:'', dose:''}];
+    return {
+      name:String(p.name || ''), clinic:String(p.clinic || ''), visitDate:String(p.visitDate || ''), doctor:String(p.doctor || ''),
+      amTime:String(p.amTime || '08:00'), pmTime:String(p.pmTime || '20:00'),
+      meds:meds, questions:String(p.questions || '')
+    };
+  }
+  var PROFILE = normalizeProfile(loadJSON('sr.profile.v1', null));
+  function saveEvents(){ saveJSON('sr.events.v1', EVENTS); }
+  function saveDaily(){ saveJSON('sr.daily.v1', DAILY); }
+  function saveProfile(){ saveJSON('sr.profile.v1', PROFILE); }
+  function isDemo(){ try{ return LS.getItem('sr.demo.v1') === '1'; }catch(e){ return false; } }
+  function setDemo(v){ try{ if(v) LS.setItem('sr.demo.v1', '1'); else LS.removeItem('sr.demo.v1'); }catch(e){} }
+
+  /* ── 라벨 ──────────────────────────────────── */
+  var TYPE_LABEL = {general:'전신발작', focal:'부분·초점발작', aura:'전조증상만', none:'이상 없음'};
+  var TYPE_SHORT = {general:'전신', focal:'초점', aura:'전조', none:'이상 없음'};
+  var DUR_LABEL = {lt1:'1분 미만', '1to3':'1~3분', '3to5':'3~5분', '5plus':'5분 이상 (응급)'};
+  var CONSC_LABEL = {yes:'의식 소실 있음', no:'의식 소실 없음', unsure:'의식 모름'};
+  var TRIGGERS = ['수면부족','과로','스트레스','복약 누락','광자극','음주','감기·발열','공복','기타'];
+  var DURS = [{k:'lt1', n:'1분 미만'}, {k:'1to3', n:'1~3분'}, {k:'3to5', n:'3~5분'}, {k:'5plus', n:'5분 이상 · 응급'}];
+  var CONSC = [{k:'yes', n:'의식 소실 있음'}, {k:'no', n:'의식 소실 없음'}, {k:'unsure', n:'모름'}];
+
+  /* ── PRO 잠금 해제 ─────────────────────────── */
+  var PRO_KEY = 'sr.pro.v1';
+  var PRO_CODES = ['WINSOME-SEIZURE-PRO', 'WINSOME-SHUTTLE-PRO', 'WINSOME-SW-PRO', 'WINSOME-CARE-PRO', 'WINSOME-ALL-2026'];
+  var OTHER_PRO_KEYS = ['cn.pro.v1', 'sw.pro.v1', 'shuttle.v1.pro'];
+  var FREE_MAX_EVENTS = 5, FREE_DAYS = 7;
+  var proState = { active:false, code:'' };
+  function normPro(v){ return String(v == null ? '' : v).trim().toUpperCase(); }
+  function validPro(v){ return PRO_CODES.indexOf(normPro(v)) >= 0; }
+  function isPro(){ return proState.active; }
+  function loadPro(){
+    try{
+      var keys = [PRO_KEY].concat(OTHER_PRO_KEYS);
+      for(var i = 0; i < keys.length; i++){
+        var c = LS.getItem(keys[i]);
+        if(c && validPro(c)){
+          proState.active = true; proState.code = normPro(c);
+          if(i > 0){ try{ LS.setItem(PRO_KEY, proState.code); }catch(e){} }
+          break;
+        }
+      }
+    }catch(e){}
+  }
+  function syncProUI(){
+    var strip = $('proStrip'), badge = $('proBadge'), msg = $('proMsg'), btn = $('btnPro'), off = $('proOff');
+    if(!strip) return;
+    strip.classList.toggle('on', proState.active);
+    if(proState.active){
+      badge.textContent = 'PRO 활성화';
+      msg.innerHTML = '모든 기능이 열려 있어요 · <b>무제한 기록</b> · 30/90일 리포트 · 백업';
+      btn.textContent = 'PRO 관리';
+      if(off) off.hidden = false;
+    }else{
+      badge.textContent = '무료 체험 중';
+      msg.innerHTML = '최근 7일 기록 · 기록 <b>5건</b>까지 저장';
+      btn.textContent = 'PRO 코드 입력';
+      if(off) off.hidden = true;
+    }
+  }
+  function savePro(code){
+    proState.active = true; proState.code = normPro(code);
+    try{ LS.setItem(PRO_KEY, proState.code); }catch(e){}
+    syncProUI(); renderAll();
+    toast('PRO가 활성화됐어요 · 모든 기능이 열렸습니다');
+  }
+  function clearPro(){
+    proState.active = false; proState.code = '';
+    try{ LS.removeItem(PRO_KEY); }catch(e){}
+    if(dashPeriod !== '7') dashPeriod = '7';
+    if(reportPeriod !== '7') reportPeriod = '7';
+    syncProUI(); renderAll();
+  }
+  var proModal = $('proModal');
+  function openProModal(msg){
+    if(!proModal) return;
+    $('proModalDesc').textContent = msg || 'PRO 코드를 입력하면 이 브라우저에 저장되고, 이 기기에서 모든 기능이 열립니다.';
+    if(!proModal.hidden) return;
+    $('proErr').hidden = true; $('proInput').value = '';
+    proModal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function(){ try{ $('proInput').focus(); }catch(e){} }, 40);
+  }
+  function closeProModal(){
+    if(!proModal) return;
+    proModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  function requirePro(feature){
+    if(proState.active) return true;
+    openProModal(feature + ' 기능은 PRO에서 열려요. PRO 코드를 입력하면 바로 사용할 수 있어요.');
+    return false;
+  }
+
+  /* ── 토스트·저장 표시 ──────────────────────── */
+  var toastT = null;
+  function toast(msg){
+    var el = $('toast'); if(!el) return;
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ el.classList.remove('on'); }, 2600);
+  }
+  function flag(id){
+    var el = $(id); if(!el) return;
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove('on'); }, 1700);
+  }
+
+  /* ── 기간 도우미 ───────────────────────────── */
+  function periodDays(p){ return p === '7' ? 7 : p === '30' ? 30 : p === '90' ? 90 : null; }
+  function periodTitle(p){ return p === '7' ? '최근 7일' : p === '30' ? '최근 30일' : p === '90' ? '최근 90일' : '전체 기간'; }
+  function earliestRecordDate(){
+    var min = null, i;
+    for(i = 0; i < EVENTS.length; i++){ if(EVENTS[i].date && (!min || EVENTS[i].date < min)) min = EVENTS[i].date; }
+    var ks = Object.keys(DAILY);
+    for(i = 0; i < ks.length; i++){ if(/^\d{4}-\d{2}-\d{2}$/.test(ks[i]) && (!min || ks[i] < min)) min = ks[i]; }
+    return min;
+  }
+  function windowStart(p){
+    var n = periodDays(p), t = todayStr();
+    if(n) return addDays(t, -(n - 1));
+    var e = earliestRecordDate();
+    return e && e < t ? e : t;
+  }
+  function freeMinDate(){ return addDays(todayStr(), -(FREE_DAYS - 1)); }
+  function dateAllowed(date){
+    if(isPro()) return true;
+    var t = todayStr();
+    return !!date && date <= t && date >= freeMinDate();
+  }
+  function freeEventCount(){
+    var min = freeMinDate(), t = todayStr();
+    return EVENTS.filter(function(e){ return e.date >= min && e.date <= t; }).length;
+  }
+
+  /* ── 요약 계산 ─────────────────────────────── */
+  function computeSummary(period){
+    var end = todayStr();
+    var start = windowStart(period);
+    if(start > end) start = end;
+    var s = {
+      period:period, start:start, end:end, days:diffDays(end, start) + 1,
+      general:0, focal:0, aura:0, none:0, seizures:0, seizureDays:{},
+      maxFree:0, curFree:null, adh:null, adhDays:0, taken:0, denom:0,
+      sleepAvg:null, condAvg:null, recordDays:0, trigEvents:0, triggers:[]
+    };
+    var trigMap = {}, i, ev;
+    for(i = 0; i < EVENTS.length; i++){
+      ev = EVENTS[i];
+      if(!ev || ev.date < start || ev.date > end) continue;
+      if(ev.type === 'general'){ s.general++; s.seizures++; s.seizureDays[ev.date] = 1; }
+      else if(ev.type === 'focal'){ s.focal++; s.seizures++; s.seizureDays[ev.date] = 1; }
+      else if(ev.type === 'aura'){ s.aura++; }
+      else if(ev.type === 'none'){ s.none++; }
+      if(ev.type !== 'none' && ev.triggers && ev.triggers.length){
+        var has = false;
+        for(var t = 0; t < ev.triggers.length; t++){
+          var tg = String(ev.triggers[t] || ''); if(!tg) continue;
+          trigMap[tg] = (trigMap[tg] || 0) + 1; has = true;
+        }
+        if(has) s.trigEvents++;
+      }
+    }
+    // 최장 무발작 (기간 내)
+    var streak = 0, max = 0, cur = start, guard = 0;
+    while(cur <= end && guard < 4000){
+      if(s.seizureDays[cur]) streak = 0;
+      else { streak++; if(streak > max) max = streak; }
+      cur = addDays(cur, 1); guard++;
+    }
+    s.maxFree = max;
+    // 현재 무발작 (전체 기록 기준)
+    var lastSz = null;
+    for(i = 0; i < EVENTS.length; i++){
+      ev = EVENTS[i];
+      if((ev.type === 'general' || ev.type === 'focal') && ev.date <= end && (!lastSz || ev.date > lastSz)) lastSz = ev.date;
+    }
+    if(lastSz) s.curFree = Math.max(0, diffDays(end, lastSz));
+    else { var e0 = earliestRecordDate(); s.curFree = e0 && e0 <= end ? Math.max(0, diffDays(end, e0)) : null; }
+    // 데일리 통계
+    var sleepSum = 0, sleepN = 0, condSum = 0, condN = 0, medDay = false;
+    var keys = Object.keys(DAILY);
+    for(i = 0; i < keys.length; i++){
+      var k = keys[i];
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k) || k < start || k > end) continue;
+      var rec = DAILY[k]; if(!rec || typeof rec !== 'object') continue;
+      s.recordDays++; medDay = false;
+      if(rec.am === 1 || rec.am === 0){ s.denom++; if(rec.am === 1) s.taken++; medDay = true; }
+      if(rec.pm === 1 || rec.pm === 0){ s.denom++; if(rec.pm === 1) s.taken++; medDay = true; }
+      if(medDay) s.adhDays++;
+      var sl = toNum(rec.sleep); if(sl != null && sl >= 0 && sl <= 24){ sleepSum += sl; sleepN++; }
+      var c = parseInt(rec.cond, 10); if(c >= 1 && c <= 5){ condSum += c; condN++; }
+    }
+    s.adh = s.denom ? Math.round(s.taken / s.denom * 100) : null;
+    s.sleepAvg = sleepN ? Math.round(sleepSum / sleepN * 10) / 10 : null;
+    s.condAvg = condN ? Math.round(condSum / condN * 10) / 10 : null;
+    // 트리거 순위
+    var arr = Object.keys(trigMap).map(function(name){ return {name:name, count:trigMap[name]}; });
+    arr.sort(function(a, b){ return b.count - a.count || a.name.localeCompare(b.name); });
+    arr.forEach(function(x){ x.share = s.trigEvents ? Math.round(x.count / s.trigEvents * 100) : 0; });
+    s.triggers = arr;
+    return s;
+  }
+  function hasAnyData(){ return EVENTS.length > 0 || Object.keys(DAILY).length > 0; }
+
+  /* ══ 탭 ═══════════════════════════════════════ */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var tabStrip = $('tabs');
+  function selectTab(name){
+    tabs.forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var c = b.getAttribute('data-c'); if(c) b.style.setProperty('--c', c);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){
+      p.classList.toggle('on', p.getAttribute('data-panel') === name);
+    });
+    try{ SS.setItem('sr.tab', name); }catch(e){}
+    if(name === 'dash') renderDashboard();
+    if(name === 'report') renderReportPreview();
+    if(name === 'daily') paintDaily();
+  }
+
+  /* ══ 1. 1초 기록 ═════════════════════════════ */
+  var Q = { type:'', dur:'', consc:'', triggers:[] };
+  function renderQuickStatic(){
+    // 유형·기간 칩은 한 번만 생성
+    var dur = $('qDur'), consc = $('qConsc'), trig = $('qTrig');
+    dur.innerHTML = DURS.map(function(d){ return '<button type="button" class="chipbtn'+(d.k === '5plus' ? ' danger' : '')+'" data-dur="'+d.k+'" aria-pressed="false">'+esc(d.n)+'</button>'; }).join('');
+    consc.innerHTML = CONSC.map(function(c){ return '<button type="button" class="chipbtn" data-consc="'+c.k+'" aria-pressed="false">'+esc(c.n)+'</button>'; }).join('');
+    trig.innerHTML = TRIGGERS.map(function(t){ return '<button type="button" class="chipbtn small" data-trig="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>'; }).join('');
+  }
+  function renderQuick(){
+    Array.prototype.forEach.call(document.querySelectorAll('#qTypeGrid .typebtn'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-type') === Q.type ? 'true' : 'false');
+    });
+    var showDetail = Q.type !== '' && Q.type !== 'none';
+    $('qDetail').hidden = !showDetail;
+    Array.prototype.forEach.call($('qDur').children, function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-dur') === Q.dur ? 'true' : 'false'); });
+    Array.prototype.forEach.call($('qConsc').children, function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-consc') === Q.consc ? 'true' : 'false'); });
+    Array.prototype.forEach.call($('qTrig').children, function(b){ b.setAttribute('aria-pressed', Q.triggers.indexOf(b.getAttribute('data-trig')) >= 0 ? 'true' : 'false'); });
+    $('qWarn').hidden = !(showDetail && Q.dur === '5plus');
+  }
+  function addEvent(e){
+    e.preventDefault();
+    if(!Q.type){ toast('어떤 일이 있었는지 유형을 먼저 골라주세요'); return; }
+    var date = $('qDate').value || todayStr();
+    var time = $('qTime').value || nowTime();
+    if(date > todayStr()){ toast('오늘 이후 날짜는 기록할 수 없어요'); $('qDate').value = todayStr(); return; }
+    if(!isPro() && date < freeMinDate()){ toast('무료 체험은 최근 7일 기록만 저장할 수 있어요. PRO에서는 지난 날짜도 기록할 수 있어요.'); return; }
+    if(!isPro() && freeEventCount() >= FREE_MAX_EVENTS){
+      openProModal('무료 체험에서는 최근 7일 기록을 5건까지 저장할 수 있어요. PRO 코드를 입력하면 무제한으로 기록하고 30일·90일·전체 리포트를 인쇄할 수 있어요.');
+      return;
+    }
+    var ev = {
+      id:uid(), date:date, time:time, type:Q.type,
+      dur:(Q.type === 'none' ? '' : Q.dur), consc:(Q.type === 'none' ? '' : Q.consc),
+      triggers:(Q.type === 'none' ? [] : Q.triggers.slice()), memo:($('qMemo').value || '').trim()
+    };
+    EVENTS.push(ev); saveEvents();
+    Q = { type:'', dur:'', consc:'', triggers:[] };
+    $('qMemo').value = ''; $('qDate').value = todayStr(); $('qTime').value = nowTime();
+    renderQuick(); flag('flag-quick');
+    toast('기록을 저장했어요 · 진료실 요약에 바로 반영됐어요');
+    renderEvents(); renderDashboard(); renderReportPreview();
+  }
+  function renderEvents(){
+    var box = $('evList'); if(!box) return;
+    var t = todayStr(), min = isPro() ? '' : freeMinDate();
+    var list = EVENTS.filter(function(e){ return e.date <= t && (!min || e.date >= min); })
+      .slice().sort(function(a, b){ var A = a.date + ' ' + (a.time || ''), B = b.date + ' ' + (b.time || ''); return A < B ? 1 : A > B ? -1 : 0; });
+    var meta = $('evMeta');
+    if(meta) meta.innerHTML = isPro() ? ('전체 <b>' + EVENTS.length + '</b>건') : ('무료 · 최근 7일 <b>' + list.length + '</b>건 / ' + FREE_MAX_EVENTS + '건');
+    if(!list.length){
+      box.innerHTML = '<p class="empty">아직 기록이 없어요. 위에서 유형을 누르고 저장하면 바로 쌓여요. 샘플 데이터로 먼저 체험해 봐도 좋아요.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function(e){
+      var chips = '';
+      if(e.dur) chips += '<span class="mchip">' + esc(DUR_LABEL[e.dur] || e.dur) + '</span>';
+      if(e.consc) chips += '<span class="mchip' + (e.consc === 'yes' ? ' soso' : '') + '">' + esc(CONSC_LABEL[e.consc] || e.consc) + '</span>';
+      (e.triggers || []).forEach(function(tg){ chips += '<span class="tchip">' + esc(tg) + '</span>'; });
+      return '<div class="rec">' +
+        '<div class="rec-main">' +
+          '<div class="rec-head"><span class="type-badge ' + esc(e.type) + '">' + esc(TYPE_LABEL[e.type] || e.type) + '</span><span class="when">' + esc(fmtDate(e.date)) + ' ' + esc(e.time || '') + '</span></div>' +
+          (chips ? '<div class="rec-chips">' + chips + '</div>' : '') +
+          (e.memo ? '<div class="rec-note">' + esc(e.memo) + '</div>' : '') +
+        '</div>' +
+        '<button class="rec-x" type="button" data-del="' + esc(e.id) + '" aria-label="기록 삭제">✕</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ══ 2. 복약·컨디션 ══════════════════════════ */
+  var dailyDateEl = $('dDate');
+  dailyDateEl.value = todayStr(); dailyDateEl.max = todayStr();
+  function setMedUI(slot, v){
+    var b = $(slot === 'am' ? 'medAm' : 'medPm');
+    var ck = b.querySelector('.ck');
+    b.setAttribute('aria-pressed', v === 1 ? 'true' : 'false');
+    b.classList.toggle('missed', v === 0);
+    ck.textContent = v === 1 ? '✓' : (v === 0 ? '–' : '○');
+    var small = $(slot === 'am' ? 'medAmT' : 'medPmT');
+    var tm = slot === 'am' ? (PROFILE.amTime || '08:00') : (PROFILE.pmTime || '20:00');
+    small.textContent = tmsuffix(tm, v);
+  }
+  function tmsuffix(tm, v){ return tm + ' · ' + (v === 1 ? '복용 ✓' : (v === 0 ? '건너뜀 –' : '눌러서 체크')); }
+  function syncSleepQuick(val){
+    var n = toNum(val);
+    Array.prototype.forEach.call($('dSleepQuick').children, function(b){
+      var s = parseFloat(b.getAttribute('data-sl'));
+      var on = n != null && (s === 9 ? n >= 9 : Math.abs(n - s) < 0.25);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function paintDaily(){
+    var date = dailyDateEl.value || todayStr();
+    var rec = DAILY[date] || {};
+    $('dDateKo').textContent = (+date.slice(5,7)) + '월 ' + (+date.slice(8,10)) + '일';
+    $('dDateMeta').textContent = wd(date) + '요일 · ' + date.slice(0,4) + '년';
+    setMedUI('am', rec.am); setMedUI('pm', rec.pm);
+    $('dSleep').value = (rec.sleep === '' || rec.sleep == null) ? '' : rec.sleep;
+    syncSleepQuick(rec.sleep);
+    Array.prototype.forEach.call($('dCond').children, function(b){ b.setAttribute('aria-pressed', String(rec.cond || '') === b.getAttribute('data-v') ? 'true' : 'false'); });
+    $('dMemo').value = rec.memo || '';
+    var taken = (rec.am === 1 ? 1 : 0) + (rec.pm === 1 ? 1 : 0);
+    var checked = ((rec.am === 1 || rec.am === 0) ? 1 : 0) + ((rec.pm === 1 || rec.pm === 0) ? 1 : 0);
+    $('dMedStatus').textContent = checked ? ('복용 ' + taken + ' / 체크 ' + checked) : '아직 체크 전';
+    renderDailyList();
+  }
+  function renderDailyList(){
+    var box = $('dList'); if(!box) return;
+    var cur = dailyDateEl.value || todayStr(), rows = '';
+    for(var i = 0; i < 7; i++){
+      var d = addDays(todayStr(), -i), r = DAILY[d] || {};
+      var am = r.am === 1 ? '<span class="pill ok">✓ 복용</span>' : (r.am === 0 ? '<span class="pill miss">– 건너뜀</span>' : '<span class="pill none">·</span>');
+      var pm = r.pm === 1 ? '<span class="pill ok">✓ 복용</span>' : (r.pm === 0 ? '<span class="pill miss">– 건너뜀</span>' : '<span class="pill none">·</span>');
+      var sl = (r.sleep === '' || r.sleep == null) ? '—' : r.sleep + '시간';
+      var cd = r.cond ? r.cond + '/5' : '—';
+      rows += '<div class="dayrow' + (d === cur ? ' cur' : '') + '"><span class="dayname">' + esc(fmtDate(d)) + '</span>' + am + pm + '<span class="dayv">' + esc(sl) + '</span><span class="dayv">' + esc(cd) + '</span></div>';
+    }
+    box.innerHTML = '<div class="dayhead"><span>날짜</span><span>아침</span><span>저녁</span><span>수면</span><span>컨디션</span></div>' + rows;
+  }
+  function toggleMed(slot){
+    var date = dailyDateEl.value || todayStr();
+    if(!dateAllowed(date)){ toast('무료 체험은 최근 7일만 기록할 수 있어요. PRO에서는 지난 날짜도 기록할 수 있어요.'); paintDaily(); return; }
+    var rec = DAILY[date] || (DAILY[date] = {});
+    var cur = (rec[slot] === 1 || rec[slot] === 0) ? rec[slot] : null;
+    rec[slot] = cur === 1 ? 0 : 1;
+    saveDaily(); paintDaily(); flag('flag-daily');
+    renderDashboard(); renderReportPreview();
+  }
+
+  /* ══ 3. 진료실 요약 ══════════════════════════ */
+  var dashPeriod = '7', reportPeriod = '7';
+  function syncSeg(id, active){
+    var el = $(id); if(!el) return;
+    Array.prototype.forEach.call(el.querySelectorAll('button[data-p]'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-p') === active ? 'true' : 'false');
+    });
+  }
+  function dhStat(label, val, unit, sub){
+    return '<div class="dh-stat"><div class="lbl">' + label + '</div><div class="num">' + val + '<small>' + unit + '</small></div><div class="sub">' + sub + '</div></div>';
+  }
+  function dhStatTxt(label, val, sub){
+    return '<div class="dh-stat"><div class="lbl">' + label + '</div><div class="num txt">' + val + '</div><div class="sub">' + sub + '</div></div>';
+  }
+  function statCard(cls, label, val, unit, sub){
+    return '<div class="stat' + (cls ? ' ' + cls : '') + '"><div class="l">' + label + '</div><div class="v">' + val + (unit ? '<small>' + unit + '</small>' : '') + '</div><div class="s">' + sub + '</div></div>';
+  }
+  function periodRangeText(p){
+    var s = computeSummary(p);
+    return periodTitle(p) + ' · ' + fmtDot(s.start) + ' ~ ' + fmtDot(s.end);
+  }
+  function buildBuckets(period){
+    var end = todayStr(), start = windowStart(period), list = [];
+    if(period === '7' || period === '30'){
+      for(var d = start; d <= end; d = addDays(d, 1)) list.push({from:d, to:d, label:fmtMD(d), tip:fmtDate(d)});
+    }else if(period === '90'){
+      for(var i = 0; i < 13; i++){
+        var a = addDays(start, i * 7), b = addDays(a, 6);
+        if(b > end) b = end;
+        list.push({from:a, to:b, label:fmtMD(a), tip:fmtMD(a) + '~' + fmtMD(b)});
+      }
+    }else{
+      var sy = parseD(start), ey = parseD(end);
+      var y = sy.getFullYear(), m = sy.getMonth();
+      var em = ey.getFullYear() * 12 + ey.getMonth();
+      var total = em - (y * 12 + m) + 1;
+      if(total > 12){ m += (total - 12); while(m > 11){ m -= 12; y++; } total = 12; }
+      for(var k = 0; k < total; k++){
+        var mm = m + k, yy = y + Math.floor(mm / 12); mm = mm % 12;
+        list.push({from:ymd(new Date(yy, mm, 1)), to:ymd(new Date(yy, mm + 1, 0)), label:(mm + 1) + '월', tip:yy + '.' + pad2(mm + 1)});
+      }
+    }
+    list.forEach(function(b){ b.general = 0; b.focal = 0; b.aura = 0; });
+    EVENTS.forEach(function(ev){
+      if(!ev || ev.date > end) return;
+      if(period !== 'all' && ev.date < start) return;
+      for(var i = 0; i < list.length; i++){
+        if(ev.date >= list[i].from && ev.date <= list[i].to){
+          if(ev.type === 'general') list[i].general++;
+          else if(ev.type === 'focal') list[i].focal++;
+          else if(ev.type === 'aura') list[i].aura++;
+          break;
+        }
+      }
+    });
+    return list;
+  }
+  function timelineHTML(period){
+    var list = buildBuckets(period), max = 0;
+    list.forEach(function(b){ var tot = b.general + b.focal; if(tot > max) max = tot; });
+    if(max === 0) max = 1;
+    var H = 100, totalSz = 0, totalAura = 0;
+    var cols = list.map(function(b){
+      var tot = b.general + b.focal; totalSz += tot; totalAura += b.aura;
+      var segs = '';
+      if(tot > 0){
+        var h = Math.max(10, Math.round(tot / max * H));
+        var hg = Math.round(h * b.general / tot), hf = h - hg;
+        if(hf > 0) segs += '<div class="tl-seg focal" style="height:' + hf + 'px"></div>';
+        if(hg > 0) segs += '<div class="tl-seg general" style="height:' + hg + 'px"></div>';
+      }
+      if(b.aura > 0){
+        var ah = Math.min(9, 3 + b.aura * 2);
+        segs = '<div class="tl-seg aura" style="height:' + ah + 'px"></div>' + segs;
+      }
+      if(!segs) segs = '<div class="tl-zero"></div>';
+      var tip = b.tip + ' · 전신 ' + b.general + ' · 초점 ' + b.focal + ' · 전조 ' + b.aura;
+      return '<div class="tl-col" title="' + esc(tip) + '">' + segs + '</div>';
+    }).join('');
+    var every = list.length <= 13 ? 1 : Math.ceil(list.length / 7);
+    var labels = list.map(function(b, i){
+      var show = (i % every === 0) || i === list.length - 1;
+      return '<span>' + (show ? esc(b.label) : '') + '</span>';
+    }).join('');
+    return '<div class="tl-legend"><span><i style="background:var(--alarm)"></i>전신발작</span><span><i style="background:var(--clay)"></i>부분·초점</span><span><i style="background:var(--gold)"></i>전조증상</span></div>' +
+      '<div class="tl">' + cols + '</div><div class="tl-labels">' + labels + '</div>' +
+      '<p class="tl-cap">' + ((totalSz || totalAura) ? ('이 기간 발작 <b>' + totalSz + '회</b> · 전조 <b>' + totalAura + '회</b>') : '이 기간에 기록된 발작·전조가 없어요.') + '</p>';
+  }
+  function donutHTML(s){
+    var tot = s.general + s.focal + s.aura, ring;
+    if(!tot){
+      ring = 'conic-gradient(var(--card2) 0 100%)';
+    }else{
+      var a1 = s.general / tot * 100, a2 = (s.general + s.focal) / tot * 100;
+      ring = 'conic-gradient(var(--alarm) 0 ' + a1.toFixed(2) + '%, var(--clay) ' + a1.toFixed(2) + '% ' + a2.toFixed(2) + '%, var(--gold) ' + a2.toFixed(2) + '% 100%)';
+    }
+    function pct(n){ return tot ? Math.round(n / tot * 100) + '%' : '0%'; }
+    return '<div class="donutwrap">' +
+      '<div class="donut" style="background:' + ring + '"><div class="mid"><div><b>' + tot + '</b><span>증상 기록</span></div></div></div>' +
+      '<div class="legend">' +
+        '<div class="leg"><i style="background:var(--alarm)"></i>전신발작<b>' + s.general + '회 · ' + pct(s.general) + '</b></div>' +
+        '<div class="leg"><i style="background:var(--clay)"></i>부분·초점<b>' + s.focal + '회 · ' + pct(s.focal) + '</b></div>' +
+        '<div class="leg"><i style="background:var(--gold)"></i>전조증상<b>' + s.aura + '회 · ' + pct(s.aura) + '</b></div>' +
+      '</div></div>' +
+      (tot ? '' : '<p class="empty">이 기간에 기록된 발작·전조가 없어요.</p>');
+  }
+  function triggersHTML(s){
+    if(!s.triggers.length) return '<p class="empty">이 기간에 기록된 추정 트리거가 없어요. 기록할 때 트리거를 함께 골라 두면 여기에 순위로 쌓여요.</p>';
+    var top = s.triggers.slice(0, 3), max = top[0].count || 1;
+    return '<div class="trig">' + top.map(function(t, i){
+      return '<div class="trig-row"><span class="trig-rank">' + pad2(i + 1) + '</span><span class="trig-name">' + esc(t.name) + '</span>' +
+        '<span class="trig-bar"><i style="width:' + Math.max(8, Math.round(t.count / max * 100)) + '%"></i></span>' +
+        '<span class="trig-n">' + t.count + '회 · ' + t.share + '%</span></div>';
+    }).join('') + '</div>' +
+    (s.triggers.length > 3 ? '<p class="hint" style="margin-top:9px">그 밖에 ' + s.triggers.slice(3).map(function(t){ return esc(t.name) + ' ' + t.count + '회'; }).join(' · ') + '</p>' : '');
+  }
+  function flowHTML(){
+    var n = 14, end = todayStr(), cols = '';
+    for(var i = n - 1; i >= 0; i--){
+      var d = addDays(end, -i), r = DAILY[d] || {};
+      var sl = toNum(r.sleep), c = parseInt(r.cond, 10) || 0;
+      var h = (sl != null && sl > 0) ? Math.max(3, Math.min(46, Math.round(sl / 10 * 46))) : 0;
+      var dotC = c >= 4 ? 'var(--teal)' : c === 3 ? 'var(--gold)' : c >= 1 ? 'var(--clay)' : 'var(--line)';
+      var tip = fmtDate(d) + ' · 수면 ' + (sl == null ? '—' : sl + '시간') + ' · 컨디션 ' + (c ? c + '/5' : '—');
+      var showLbl = (i % 3 === 0) || i === 0;
+      cols += '<div class="sc-col" title="' + esc(tip) + '">' +
+        '<div class="sc-barslot">' + (h ? '<div class="sc-bar" style="height:' + h + 'px"></div>' : '') + '</div>' +
+        '<div class="sc-dot" style="background:' + dotC + '"></div>' +
+        '<div class="sc-lbl">' + (showLbl ? esc(fmtMD(d).replace('/', '.')) : '') + '</div></div>';
+    }
+    return '<div class="sc">' + cols + '</div>' +
+      '<div class="sc-legend"><span><i style="background:var(--violet)"></i>수면 시간(막대)</span><span><i style="background:var(--teal)"></i>컨디션 4~5</span><span><i style="background:var(--gold)"></i>3</span><span><i style="background:var(--clay)"></i>1~2</span></div>' +
+      '<p class="tl-cap">막대가 낮은 날과 컨디션 점수가 낮은 날을 나란히 놓고 보여 드릴 수 있어요.</p>';
+  }
+  function renderDashboard(){
+    if(!isPro() && dashPeriod !== '7') dashPeriod = '7';
+    syncSeg('dashPeriodSeg', dashPeriod);
+    var body = $('dashBody'); if(!body) return;
+    var s = computeSummary(dashPeriod);
+    var top = s.triggers[0];
+    var hero = '<section class="dash-hero">' +
+      '<svg class="ecg" viewBox="0 0 240 70" fill="none" aria-hidden="true"><path d="M0 38h58l9-20 13 40 11-30 8 10h34l8-12 9 24 8-12h82" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<p class="dash-kicker">진료실 10초 요약</p>' +
+      '<h2>의사 선생님께 보여드릴 숫자</h2>' +
+      '<p class="dash-range">' + esc(periodRangeText(dashPeriod)) + '</p>' +
+      '<div class="dh-grid">' +
+        dhStat('발작 횟수', s.seizures, '회', '전신 ' + s.general + ' · 초점 ' + s.focal) +
+        dhStat('최장 무발작', s.maxFree, '일', s.curFree == null ? '기록 전' : ('현재 ' + s.curFree + '일')) +
+        dhStat('복약 순응도', (s.adh == null ? '—' : s.adh), (s.adh == null ? '' : '%'), s.adh == null ? '복약 기록 없음' : ('복약 기록 ' + s.adhDays + '일')) +
+        dhStatTxt('가장 잦은 트리거', top ? esc(top.name) : '—', top ? ('총 ' + top.count + '회 · 이벤트의 ' + top.share + '%') : '기록 없음') +
+      '</div>' +
+      '<div class="dh-acts">' +
+        '<button class="btn-light" type="button" id="dashShowDoctor">크게 보여드리기</button>' +
+        '<button class="btn-ghostlight" type="button" id="dashGoReport">A4 리포트 보기</button>' +
+        (!isPro() ? '<button class="btn-ghostlight" type="button" id="dashUnlock">PRO 잠금 해제</button>' : '') +
+      '</div></section>';
+
+    var stats = '<div class="stats">' +
+      statCard('general', '전신발작', s.general, '회', '기간 내 기록') +
+      statCard('focal', '부분·초점발작', s.focal, '회', '기간 내 기록') +
+      statCard('aura', '전조증상만', s.aura, '회', '발작 전 느낌') +
+      statCard('', '현재 무발작', (s.curFree == null ? '—' : s.curFree), (s.curFree == null ? '' : '일'), s.curFree == null ? '기록을 시작하면 계산돼요' : '마지막 발작 이후') +
+      statCard('', '평균 수면', (s.sleepAvg == null ? '—' : s.sleepAvg), (s.sleepAvg == null ? '' : '시간'), '기록 ' + s.recordDays + '일 기준') +
+      statCard('', '평균 컨디션', (s.condAvg == null ? '—' : s.condAvg), (s.condAvg == null ? '' : '/ 5'), '1 매우 나쁨 ~ 5 아주 좋음') +
+    '</div>';
+
+    var chart = '<div class="card"><h2>발작 타임라인 <span class="tag">' + esc(periodTitle(dashPeriod)) + '</span></h2>' + timelineHTML(dashPeriod) + '</div>';
+
+    var two = '<div class="dash-2">' +
+      '<div class="card"><h2>발작 유형 분포</h2>' + donutHTML(s) + '</div>' +
+      '<div class="card"><h2>잦은 트리거 TOP 3</h2>' + triggersHTML(s) + '</div>' +
+      '</div>';
+
+    var flow = '<div class="card"><h2>수면 · 컨디션 흐름 <span class="tag">최근 14일</span></h2>' + flowHTML() + '</div>';
+
+    var cta = (!hasAnyData() ? '<div class="card cta"><b>아직 기록이 없어요</b><p>샘플 데이터를 불러오면 10초 요약과 A4 리포트가 어떻게 나오는지 바로 볼 수 있어요.</p><button class="mini solid" type="button" id="dashSample">샘플로 1초 체험하기</button></div>' : '');
+
+    var notice = '<div class="notice"><strong>진료실에서 이렇게 보여 주세요.</strong> 「크게 보여드리기」를 누르면 큰 숫자 화면이 열려 의사 선생님께 화면째 보여 줄 수 있어요. 출력은 「리포트·인쇄」 탭에서 A4로 인쇄하거나 PDF로 저장하세요. 이 요약은 환자 본인의 자가 기록 참고용이며 진단이 아닙니다.</div>';
+
+    body.innerHTML = hero + stats + cta + chart + two + flow + notice;
+  }
+  function openDoctor(){
+    var s = computeSummary(dashPeriod), top = s.triggers[0];
+    var evs = EVENTS.filter(function(e){ return e.date >= s.start && e.date <= s.end && e.type !== 'none'; })
+      .slice().sort(function(a, b){ var A = a.date + ' ' + (a.time || ''), B = b.date + ' ' + (b.time || ''); return A < B ? 1 : A > B ? -1 : 0; }).slice(0, 4);
+    var evHtml = evs.length ? evs.map(function(e){ return '<div>' + esc(fmtDate(e.date)) + ' ' + esc(e.time || '') + ' · <b>' + esc(TYPE_LABEL[e.type] || e.type) + '</b>' + (e.dur ? ' · ' + esc(DUR_LABEL[e.dur] || e.dur) : '') + ((e.triggers && e.triggers.length) ? ' · ' + esc(e.triggers.join(', ')) : '') + '</div>'; }).join('') : '<div>이 기간에 기록된 발작·전조가 없습니다.</div>';
+    $('doctorBody').innerHTML =
+      '<h2>진료실 10초 요약</h2>' +
+      '<p class="doctor-range">' + esc(periodRangeText(dashPeriod)) + '</p>' +
+      '<div class="doctor-grid">' +
+        '<div class="doctor-stat"><div class="l">발작 횟수</div><div class="n">' + s.seizures + '<small>회</small></div><div class="s">전신 ' + s.general + ' · 초점 ' + s.focal + '</div></div>' +
+        '<div class="doctor-stat"><div class="l">최장 무발작</div><div class="n">' + s.maxFree + '<small>일</small></div><div class="s">' + (s.curFree == null ? '기록 전' : '현재 ' + s.curFree + '일') + '</div></div>' +
+        '<div class="doctor-stat"><div class="l">복약 순응도</div><div class="n">' + (s.adh == null ? '—' : s.adh + '<small>%</small>') + '</div><div class="s">' + (s.adh == null ? '복약 기록 없음' : '복약 기록 ' + s.adhDays + '일') + '</div></div>' +
+        '<div class="doctor-stat"><div class="l">가장 잦은 트리거</div><div class="n txt">' + (top ? esc(top.name) : '—') + '</div><div class="s">' + (top ? top.count + '회 · 이벤트의 ' + top.share + '%' : '기록 없음') + '</div></div>' +
+      '</div>' +
+      '<div class="doctor-lines">' +
+        '<div><span>전조증상</span><b>' + s.aura + '회</b></div>' +
+        '<div><span>평균 수면</span><b>' + (s.sleepAvg == null ? '—' : s.sleepAvg + '시간') + '</b></div>' +
+        '<div><span>평균 컨디션</span><b>' + (s.condAvg == null ? '—' : s.condAvg + ' / 5') + '</b></div>' +
+        '<div><span>잦은 트리거</span><b>' + (s.triggers.length ? s.triggers.slice(0, 3).map(function(t){ return esc(t.name) + ' ' + t.count + '회'; }).join(', ') : '—') + '</b></div>' +
+      '</div>' +
+      '<div class="doctor-ev"><b>최근 기록</b>' + evHtml + '</div>' +
+      '<div class="doctor-foot">환자 본인 자가 기록 참고용 · 의학적 진단 아님 · 발작이 5분 이상 지속되거나 반복되면 즉시 119<br>입력한 기록은 외부 서버로 전송되지 않고 기기 브라우저에만 저장됩니다.</div>';
+    $('doctorView').hidden = false;
+    document.body.classList.add('modal-open');
+  }
+  function closeDoctor(){ $('doctorView').hidden = true; document.body.classList.remove('modal-open'); }
+
+  /* ══ 4. 리포트·인쇄 ══════════════════════════ */
+  function renderProfileInputs(){
+    $('pName').value = PROFILE.name || ''; $('pClinic').value = PROFILE.clinic || '';
+    $('pVisit').value = PROFILE.visitDate || ''; $('pDoctor').value = PROFILE.doctor || '';
+    $('pQuestions').value = PROFILE.questions || '';
+    $('pAmTime').value = PROFILE.amTime || '08:00'; $('pPmTime').value = PROFILE.pmTime || '20:00';
+  }
+  function renderMedRows(){
+    var box = $('medRows'); if(!box) return;
+    if(!PROFILE.meds || !PROFILE.meds.length) PROFILE.meds = [{name:'', dose:''}];
+    box.innerHTML = PROFILE.meds.map(function(m, i){
+      return '<div class="medrow-edit" data-mi="' + i + '">' +
+        '<input type="text" class="med-name" placeholder="약 이름 (예: ○○정 500mg)" value="' + esc(m.name || '') + '" aria-label="약물명 ' + (i + 1) + '">' +
+        '<input type="text" class="med-dose" placeholder="용량·복용법 (예: 아침·저녁 1정)" value="' + esc(m.dose || '') + '" aria-label="용량·복용법 ' + (i + 1) + '">' +
+        '<button type="button" class="med-x" data-meddel="' + i + '" aria-label="약물 삭제">✕</button></div>';
+    }).join('');
+  }
+  function medsForReport(){ return (PROFILE.meds || []).filter(function(m){ return (m.name || '').trim() || (m.dose || '').trim(); }); }
+  function buildReportInner(period){
+    var today = todayStr();
+    var s = computeSummary(period);
+    var start = s.start, end = s.end;
+    var name = (PROFILE.name || '').trim(), clinic = (PROFILE.clinic || '').trim();
+    var doctor = (PROFILE.doctor || '').trim(), visit = (PROFILE.visitDate || '').trim();
+    var meds = medsForReport(), qs = (PROFILE.questions || '').trim();
+    var html = '';
+    html += '<div class="rp-head"><div><p class="rp-kicker">WINSOME STUDIO · 자가 기록 리포트</p><h1>발작·복약 진료 리포트</h1></div>' +
+      '<div class="rp-meta">작성일 ' + fmtDot(today) + '<br>' + esc(periodTitle(period)) + ' · ' + fmtDot(start) + ' ~ ' + fmtDot(end) + '</div></div>';
+    html += '<div class="rp-patient">' +
+      '<span><b>환자명</b>' + esc(name || '미입력') + '</span>' +
+      '<span><b>병원·진료과</b>' + esc(clinic || '미입력') + '</span>' +
+      '<span><b>진료일</b>' + esc(visit ? fmtDot(visit) : '미입력') + '</span>' +
+      '<span><b>담당 의사</b>' + esc(doctor || '미입력') + '</span>' +
+      '</div>';
+    // 기간별 요약
+    html += '<div class="rp-sec rp-keep"><h2>기간별 요약</h2><div class="rp-tblwrap"><table class="rp-table"><thead><tr><th>기간</th><th>발작 (전신·초점)</th><th>전조</th><th>최장 무발작</th><th>복약 순응도</th><th>평균 수면</th><th>평균 컨디션</th></tr></thead><tbody>';
+    [['7','최근 7일'],['30','최근 30일'],['90','최근 90일'],['all','전체']].forEach(function(p){
+      var x = computeSummary(p[0]);
+      html += '<tr' + (p[0] === period ? ' class="cur"' : '') + '>' +
+        '<td>' + p[1] + '</td>' +
+        '<td>' + x.seizures + '회 (' + x.general + '·' + x.focal + ')</td>' +
+        '<td>' + x.aura + '회</td>' +
+        '<td>' + x.maxFree + '일</td>' +
+        '<td>' + (x.adh == null ? '—' : x.adh + '%') + '</td>' +
+        '<td>' + (x.sleepAvg == null ? '—' : x.sleepAvg + '시간') + '</td>' +
+        '<td>' + (x.condAvg == null ? '—' : x.condAvg + ' / 5') + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<p class="rp-subnote">이 기간 상세: 발작 ' + s.seizures + '회 · 전조 ' + s.aura + '회 · 무증상 기록 ' + s.none + '건 · 현재 무발작 ' + (s.curFree == null ? '—' : s.curFree + '일') + ' · 복약 기록 ' + s.adhDays + '일</p></div>';
+    // 약물
+    html += '<div class="rp-sec rp-keep"><h2>복용 중인 약물</h2>';
+    if(meds.length){
+      html += '<div class="rp-tblwrap"><table class="rp-table"><thead><tr><th style="width:34%">약물명</th><th>용량 · 복용법</th><th style="width:24%">복용 시간</th></tr></thead><tbody>';
+      meds.forEach(function(m){
+        html += '<tr><td>' + esc(m.name || '—') + '</td><td>' + esc(m.dose || '—') + '</td><td>아침 ' + esc(PROFILE.amTime || '—') + ' · 저녁 ' + esc(PROFILE.pmTime || '—') + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }else{
+      html += '<p class="rp-empty">복용 중인 약물이 입력되지 않았습니다. (선택 입력)</p>';
+    }
+    html += '</div>';
+    // 상세 기록
+    var evs = EVENTS.filter(function(e){ return e && e.type !== 'none' && e.date >= start && e.date <= end && e.date <= today; })
+      .slice().sort(function(a, b){ var A = a.date + ' ' + (a.time || ''), B = b.date + ' ' + (b.time || ''); return A < B ? 1 : A > B ? -1 : 0; });
+    var cap = 40, shown = evs.slice(0, cap);
+    html += '<div class="rp-sec"><h2>상세 기록 <span class="rp-h2sub">' + esc(periodTitle(period)) + ' · ' + evs.length + '건</span></h2>';
+    if(!shown.length){
+      html += '<p class="rp-empty">해당 기간에 기록된 발작·전조가 없습니다.</p>';
+    }else{
+      html += '<div class="rp-tblwrap"><table class="rp-table"><thead><tr><th>날짜</th><th>시간</th><th>유형</th><th>지속</th><th>의식 소실</th><th>추정 트리거</th><th>메모</th></tr></thead><tbody>';
+      shown.forEach(function(e){
+        html += '<tr><td>' + fmtDot(e.date) + ' (' + wd(e.date) + ')</td><td>' + esc(e.time || '—') + '</td><td>' + esc(TYPE_LABEL[e.type] || e.type) + '</td>' +
+          '<td>' + esc(e.dur ? (DUR_LABEL[e.dur] || e.dur) : '—') + '</td>' +
+          '<td>' + esc(e.consc ? (CONSC_LABEL[e.consc] || e.consc) : '—') + '</td>' +
+          '<td>' + esc((e.triggers || []).join(', ') || '—') + '</td>' +
+          '<td>' + esc(e.memo || '') + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      if(evs.length > cap) html += '<p class="rp-subnote">최근 ' + cap + '건만 표시 (전체 ' + evs.length + '건)</p>';
+    }
+    html += '</div>';
+    // 복약·컨디션 일지
+    var dk = Object.keys(DAILY).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k) && k >= start && k <= end && k <= today; }).sort().reverse();
+    var dcap = 31, dshown = dk.slice(0, dcap);
+    html += '<div class="rp-sec"><h2>복약·컨디션 일지 <span class="rp-h2sub">기록 ' + dk.length + '일</span></h2>';
+    if(!dshown.length){
+      html += '<p class="rp-empty">복약·컨디션 기록이 없습니다.</p>';
+    }else{
+      html += '<div class="rp-tblwrap"><table class="rp-table"><thead><tr><th>날짜</th><th>아침 복약</th><th>저녁 복약</th><th>수면</th><th>컨디션</th><th>메모</th></tr></thead><tbody>';
+      dshown.forEach(function(k){
+        var r = DAILY[k] || {};
+        var am = r.am === 1 ? '복용' : (r.am === 0 ? '건너뜀' : '—');
+        var pm = r.pm === 1 ? '복용' : (r.pm === 0 ? '건너뜀' : '—');
+        var sl = (r.sleep === '' || r.sleep == null) ? '—' : r.sleep + '시간';
+        var cd = r.cond ? r.cond + ' / 5' : '—';
+        html += '<tr><td>' + fmtDot(k) + ' (' + wd(k) + ')</td><td>' + am + '</td><td>' + pm + '</td><td>' + esc(sl) + '</td><td>' + esc(cd) + '</td><td>' + esc(r.memo || '') + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      if(dk.length > dcap) html += '<p class="rp-subnote">최근 ' + dcap + '일만 표시 (전체 기록 ' + dk.length + '일)</p>';
+    }
+    html += '</div>';
+    html += '<div class="rp-sec rp-keep">';
+    if(qs) html += '<h2>진료 때 물어볼 것</h2><div class="rp-q">' + esc(qs) + '</div>';
+    html += '<p class="rp-note">이 리포트는 환자 본인이 입력한 자가 기록을 정리한 진료 상담 참고 자료이며, 의학적 진단이나 처방이 아닙니다. 발작이 5분 이상 지속되거나 반복되면 즉시 119에 연락하세요. · 입력한 모든 기록은 외부 서버로 전송되지 않고 이 기기의 브라우저에만 저장됩니다. · WINSOME STUDIO</p></div>';
+    return html;
+  }
+  function renderReportPreview(){
+    if(!isPro() && reportPeriod !== '7') reportPeriod = '7';
+    syncSeg('repPeriodSeg', reportPeriod);
+    var note = $('repFreeNote');
+    if(note) note.innerHTML = isPro()
+      ? '기간을 고르면 아래 미리보기와 인쇄 내용이 바로 바뀌어요.'
+      : '무료 체험은 <em>최근 7일 미리보기</em>만 열려요. 30일·90일·전체 기간과 A4 인쇄·PDF 저장은 PRO에서 열립니다.';
+    var el = $('reportPreview');
+    if(el) el.innerHTML = buildReportInner(reportPeriod);
+  }
+  function doPrint(){
+    if(!requirePro('A4 리포트 인쇄·PDF 저장')) return;
+    $('printRoot').innerHTML = '<div class="sheet">' + buildReportInner(reportPeriod) + '</div>';
+    setTimeout(function(){ try{ window.print(); }catch(e){ toast('인쇄 창을 열 수 없어요'); } }, 60);
+  }
+  function summaryText(period){
+    var s = computeSummary(period);
+    var lines = [];
+    lines.push('[발작·복약 ' + periodTitle(period) + ' 요약 · ' + fmtDot(s.start) + ' ~ ' + fmtDot(s.end) + ']');
+    lines.push('· 발작 ' + s.seizures + '회 (전신 ' + s.general + ' · 부분/초점 ' + s.focal + ')' + (s.aura ? ' · 전조 ' + s.aura + '회' : ''));
+    lines.push('· 최장 무발작 ' + s.maxFree + '일' + (s.curFree != null ? ' · 현재 무발작 ' + s.curFree + '일' : ''));
+    lines.push('· 복약 순응도 ' + (s.adh == null ? '기록 없음' : s.adh + '% (복약 기록 ' + s.adhDays + '일)'));
+    if(s.sleepAvg != null) lines.push('· 평균 수면 ' + s.sleepAvg + '시간');
+    if(s.condAvg != null) lines.push('· 평균 컨디션 ' + s.condAvg + '/5');
+    lines.push('· 잦은 트리거: ' + (s.triggers.length ? s.triggers.slice(0, 3).map(function(t){ return t.name + ' ' + t.count + '회'; }).join(', ') : '기록 없음'));
+    lines.push('(환자 자가 기록 참고용 · 의학적 진단 아님)');
+    return lines.join('\n');
+  }
+  function fallbackCopy(txt, okMsg){
+    try{
+      var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      toast(okMsg);
+    }catch(e){ toast('복사가 막혔어요. 길게 눌러 복사해 주세요'); }
+  }
+  function copyText(txt, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast(okMsg); }, function(){ fallbackCopy(txt, okMsg); });
+    }else fallbackCopy(txt, okMsg);
+  }
+  function downloadFile(name, content, mime){
+    try{
+      var blob = new Blob([content], {type: mime || 'text/plain;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      return true;
+    }catch(e){ toast('파일 저장이 막혔어요'); return false; }
+  }
+  function doBackup(){
+    if(!requirePro('JSON 백업')) return;
+    var payload = {app:'winsome-seizure-report', version:1, exportedAt:new Date().toISOString(), data:{events:EVENTS, daily:DAILY, profile:PROFILE}};
+    if(downloadFile('winsome-seizure-report-backup-' + todayStr().replace(/-/g, '') + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8')) toast('백업 파일을 내려받았어요');
+  }
+  function doRestoreFile(file){
+    if(!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      try{
+        var obj = JSON.parse(fr.result);
+        var d = (obj && obj.data) ? obj.data : obj;
+        if(!d || !Array.isArray(d.events) || !d.daily || typeof d.daily !== 'object') throw new Error('bad');
+        if(!window.confirm('지금 기기의 기록을 백업 파일 내용으로 바꿉니다. 계속할까요?')) return;
+        EVENTS = d.events.map(function(e){
+          return { id:e.id || uid(), date:String(e.date || ''), time:String(e.time || ''), type:TYPE_LABEL[e.type] ? e.type : 'none',
+            dur:String(e.dur || ''), consc:String(e.consc || ''), triggers:Array.isArray(e.triggers) ? e.triggers.map(String) : [], memo:String(e.memo || '') };
+        }).filter(function(e){ return /^\d{4}-\d{2}-\d{2}$/.test(e.date); });
+        DAILY = d.daily;
+        if(d.profile) PROFILE = normalizeProfile(d.profile);
+        saveEvents(); saveDaily(); saveProfile(); setDemo(false);
+        renderAll(); renderProfileInputs(); renderMedRows();
+        toast('백업을 복원했어요 · ' + EVENTS.length + '건의 기록');
+      }catch(err){ toast('백업 파일을 읽을 수 없어요. 이 앱에서 내려받은 JSON인지 확인해 주세요'); }
+    };
+    fr.readAsText(file);
+  }
+  function padHHMM(t){ var m = /^(\d{2}):(\d{2})$/.exec(t || ''); return m ? m[1] + m[2] + '00' : '080000'; }
+  function icsDate(dateStr, timeStr){ return dateStr.replace(/-/g, '') + 'T' + padHHMM(timeStr); }
+  function doIcs(){
+    if(!requirePro('복약 알림 루틴(.ics) 내보내기')) return;
+    var names = medsForReport().map(function(m){ return (m.name || '').trim(); }).filter(Boolean).join(' / ') || '복약';
+    names = names.replace(/[,;\\]/g, ' ');
+    var startDate = todayStr();
+    var am = PROFILE.amTime || '08:00', pm = PROFILE.pmTime || '20:00';
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    var L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WINSOME STUDIO//Seizure Report//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+      'BEGIN:VEVENT','UID:sr-med-am-' + startDate + '@winsome.studio','DTSTAMP:' + stamp,'DTSTART:' + icsDate(addDays(startDate, 1), am),'RRULE:FREQ=DAILY','SUMMARY:아침 복약 — ' + names,'DESCRIPTION:진료실 10초 리포트 복약 루틴','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:아침 복약 시간입니다','END:VALARM','END:VEVENT',
+      'BEGIN:VEVENT','UID:sr-med-pm-' + startDate + '@winsome.studio','DTSTAMP:' + stamp,'DTSTART:' + icsDate(addDays(startDate, 1), pm),'RRULE:FREQ=DAILY','SUMMARY:저녁 복약 — ' + names,'DESCRIPTION:진료실 10초 리포트 복약 루틴','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:저녁 복약 시간입니다','END:VALARM','END:VEVENT',
+      'END:VCALENDAR'].join('\r\n');
+    if(downloadFile('winsome-med-routine.ics', L, 'text/calendar;charset=utf-8')) toast('복약 알림 루틴(.ics)을 내려받았어요 · 캘린더 앱에서 열어 가져오세요');
+  }
+  function routineText(){
+    var names = medsForReport().map(function(m){ return (m.name || '').trim(); }).filter(Boolean).join(', ') || '처방 약';
+    return '[복약 알림 루틴]\n· 아침 ' + (PROFILE.amTime || '08:00') + ' — ' + names + ' 복용 체크\n· 저녁 ' + (PROFILE.pmTime || '20:00') + ' — ' + names + ' 복용 체크\n· 복용한 날은 이 앱 「복약·컨디션」 탭에서 체크하면 순응도에 쌓여요.';
+  }
+
+  /* ══ 샘플 데이터 ═════════════════════════════ */
+  function makeSample(){
+    var today = todayStr();
+    var s = 20261218;
+    function rnd(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    var daily = {};
+    for(var i = 44; i >= 0; i--){
+      var d = addDays(today, -i);
+      var sleep = Math.round((6.6 + (rnd() * 2.8 - 1.4)) * 2) / 2;
+      if(sleep < 4) sleep = 4; if(sleep > 9.5) sleep = 9.5;
+      if(i === 1) sleep = 5; if(i === 2) sleep = 4.5; if(i === 3) sleep = 5.5; if(i === 4) sleep = 6;
+      var cond = sleep >= 8 ? 4 : sleep >= 6 ? 3 : 2;
+      if(rnd() > 0.78) cond = Math.max(1, Math.min(5, cond + (rnd() > 0.5 ? 1 : -1)));
+      if(i === 1 || i === 5) cond = 2;
+      var am = rnd() < 0.9 ? 1 : 0, pm = rnd() < 0.88 ? 1 : 0;
+      if(i === 5) pm = 0; if(i === 12) am = 0;
+      daily[d] = {am:am, pm:pm, sleep:sleep, cond:cond, memo:(i === 5 ? '저녁 약을 시간에 맞춰 먹지 못함' : (i === 1 ? '잠을 설쳤음' : ''))};
+    }
+    var specs = [
+      {o:1, t:'focal', dur:'1to3', consc:'no', trig:['수면부족','스트레스'], time:'07:40', memo:'전날 늦게 잤고 아침에 어지러움'},
+      {o:2, t:'none', dur:'', consc:'', trig:[], time:'21:10', memo:'특별한 증상 없이 하루 지남'},
+      {o:3, t:'aura', dur:'lt1', consc:'no', trig:['과로','수면부족'], time:'18:25', memo:'시야가 10초 정도 흐려짐'},
+      {o:5, t:'general', dur:'1to3', consc:'yes', trig:['수면부족','복약 누락'], time:'22:05', memo:'저녁 약을 거른 날'},
+      {o:12, t:'focal', dur:'lt1', consc:'no', trig:['스트레스'], time:'09:10', memo:''},
+      {o:18, t:'general', dur:'3to5', consc:'yes', trig:['과로','수면부족'], time:'20:40', memo:'야근 후 피로가 심했음'},
+      {o:27, t:'focal', dur:'1to3', consc:'no', trig:['복약 누락'], time:'08:15', memo:''},
+      {o:33, t:'aura', dur:'lt1', consc:'no', trig:['광자극'], time:'15:30', memo:'화면을 오래 본 날'},
+      {o:41, t:'focal', dur:'lt1', consc:'no', trig:['음주'], time:'23:20', memo:''}
+    ];
+    var events = specs.map(function(x, i){
+      return {id:'smp' + (i + 1), date:addDays(today, -x.o), time:x.time, type:x.t, dur:x.dur, consc:x.consc, triggers:x.trig.slice(), memo:x.memo};
+    });
+    return {events:events, daily:daily};
+  }
+  function loadSample(confirmNeeded){
+    if(confirmNeeded && hasAnyData()){
+      if(!window.confirm('샘플 데이터로 바꾸면 지금 기기에서 기록 중인 내용이 사라져요. 계속할까요?')) return;
+    }
+    var smp = makeSample();
+    EVENTS = smp.events; DAILY = smp.daily;
+    saveEvents(); saveDaily(); setDemo(true);
+    if(!(PROFILE.name || '').trim() && !(PROFILE.clinic || '').trim()){
+      PROFILE.name = '홍길동'; PROFILE.clinic = '○○병원 신경과'; PROFILE.doctor = '김○○';
+      PROFILE.visitDate = todayStr(); PROFILE.amTime = '08:00'; PROFILE.pmTime = '20:00';
+      PROFILE.meds = [{name:'○○정 500mg', dose:'아침·저녁 1정'}];
+      PROFILE.questions = '최근 2주 사이에 잦아진 발작과 수면 부족의 관련성';
+      saveProfile();
+    }
+    renderAll(); renderProfileInputs(); renderMedRows();
+    toast('샘플 데이터를 불러왔어요 · 진료실 요약과 리포트를 확인해 보세요');
+  }
+  function clearSample(){
+    if(!window.confirm('샘플 데이터를 지우고 빈 기록으로 돌아갈까요?')) return;
+    EVENTS = []; DAILY = {};
+    saveEvents(); saveDaily(); setDemo(false);
+    if((PROFILE.name || '').trim() === '홍길동'){ PROFILE = normalizeProfile(null); saveProfile(); renderProfileInputs(); renderMedRows(); }
+    renderAll();
+    toast('샘플을 지웠어요 · 이제 내 기록을 시작해 보세요');
+  }
+
+  /* ══ 공통 렌더 ═══════════════════════════════ */
+  function updateFreeBits(){
+    var t = todayStr();
+    var qd = $('qDate'); if(qd){ qd.min = isPro() ? '' : freeMinDate(); qd.max = t; }
+    var dd = $('dDate'); if(dd){ dd.min = isPro() ? '' : freeMinDate(); dd.max = t; }
+    var pv = $('pVisit'); if(pv) pv.max = addDays(t, 365);
+    var cs = $('btnClearSample'); if(cs) cs.hidden = !isDemo();
+    var dfn = $('dailyFreeNote'); if(dfn) dfn.hidden = isPro();
+  }
+  function renderAll(){
+    syncProUI(); updateFreeBits();
+    renderQuick(); renderEvents(); paintDaily();
+    renderDashboard(); renderReportPreview();
+  }
+
+  /* ══ 이벤트 바인딩 ═══════════════════════════ */
+  // PRO
+  $('btnPro').addEventListener('click', function(){ openProModal(); });
+  proModal.addEventListener('click', function(e){
+    if(e.target && e.target.getAttribute && e.target.getAttribute('data-proclose')) closeProModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(!proModal.hidden) closeProModal();
+      if(!$('doctorView').hidden) closeDoctor();
+    }
+  });
+  $('proForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var raw = $('proInput').value, err = $('proErr');
+    if(!normPro(raw)){ err.textContent = 'PRO 코드를 입력해 주세요.'; err.hidden = false; return; }
+    if(!validPro(raw)){ err.textContent = '코드가 맞지 않아요. 받으신 PRO 코드의 오타·기호를 확인해 주세요.'; err.hidden = false; return; }
+    savePro(raw); closeProModal();
+  });
+  $('proOff').addEventListener('click', function(){
+    clearPro(); closeProModal();
+    toast('이 기기에서 PRO를 해제했습니다 · 무료 체험 상태로 돌아갔어요');
+  });
+
+  // 머리말
+  (function(){
+    var t = todayStr();
+    $('heroDate').textContent = t.slice(0,4) + '년 ' + (+t.slice(5,7)) + '월 ' + (+t.slice(8,10)) + '일';
+    $('heroWeekday').textContent = wd(t) + '요일';
+  })();
+
+  // 탭
+  tabs.forEach(function(b){
+    var c = b.getAttribute('data-c'); if(c) b.style.setProperty('--c', c);
+    b.addEventListener('click', function(){ selectTab(b.getAttribute('data-tab')); });
+  });
+  try{ var savedTab = SS.getItem('sr.tab'); selectTab(savedTab && document.querySelector('.tab[data-tab="' + savedTab + '"]') ? savedTab : 'log'); }catch(e){ selectTab('log'); }
+
+  // 샘플
+  $('btnSample').addEventListener('click', function(){ loadSample(true); });
+  $('btnClearSample').addEventListener('click', clearSample);
+
+  // 1초 기록
+  renderQuickStatic();
+  $('qDate').value = todayStr(); $('qTime').value = nowTime();
+  $('qTypeGrid').addEventListener('click', function(e){
+    var b = e.target.closest('.typebtn'); if(!b) return;
+    var t = b.getAttribute('data-type');
+    Q.type = (Q.type === t) ? '' : t;
+    if(Q.type === 'none'){ Q.dur = ''; Q.consc = ''; Q.triggers = []; }
+    renderQuick();
+  });
+  $('qDur').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-dur]'); if(!b) return;
+    var k = b.getAttribute('data-dur');
+    Q.dur = (Q.dur === k) ? '' : k;
+    renderQuick();
+  });
+  $('qConsc').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-consc]'); if(!b) return;
+    var k = b.getAttribute('data-consc');
+    Q.consc = (Q.consc === k) ? '' : k;
+    renderQuick();
+  });
+  $('qTrig').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-trig]'); if(!b) return;
+    var k = b.getAttribute('data-trig'), i = Q.triggers.indexOf(k);
+    if(i >= 0) Q.triggers.splice(i, 1); else Q.triggers.push(k);
+    renderQuick();
+  });
+  $('quickForm').addEventListener('submit', addEvent);
+  $('evList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-del]'); if(!b) return;
+    var id = b.getAttribute('data-del');
+    if(!window.confirm('이 기록을 삭제할까요?')) return;
+    EVENTS = EVENTS.filter(function(x){ return x.id !== id; });
+    saveEvents(); renderEvents(); renderDashboard(); renderReportPreview();
+    toast('기록을 삭제했어요');
+  });
+
+  // 데일리
+  dailyDateEl.addEventListener('change', function(){
+    if(!dailyDateEl.value){ dailyDateEl.value = todayStr(); }
+    if(!dateAllowed(dailyDateEl.value)){
+      toast('무료 체험은 최근 7일만 기록할 수 있어요. PRO에서는 지난 날짜도 볼 수 있어요.');
+      dailyDateEl.value = isPro() ? todayStr() : freeMinDate();
+    }
+    paintDaily();
+  });
+  $('dToday').addEventListener('click', function(){ dailyDateEl.value = todayStr(); paintDaily(); });
+  $('medAm').addEventListener('click', function(){ toggleMed('am'); });
+  $('medPm').addEventListener('click', function(){ toggleMed('pm'); });
+  $('dSleep').addEventListener('input', function(){
+    var date = dailyDateEl.value || todayStr();
+    if(!dateAllowed(date)){ toast('무료 체험은 최근 7일만 기록할 수 있어요.'); paintDaily(); return; }
+    var v = this.value, rec = DAILY[date] || (DAILY[date] = {});
+    if(v === ''){ rec.sleep = ''; }
+    else { var n = parseFloat(v); if(isNaN(n)) return; if(n < 0) n = 0; if(n > 14) n = 14; rec.sleep = n; }
+    saveDaily(); flag('flag-daily'); syncSleepQuick(rec.sleep);
+    renderDailyList(); renderDashboard(); renderReportPreview();
+  });
+  $('dSleepQuick').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-sl]'); if(!b) return;
+    var date = dailyDateEl.value || todayStr();
+    if(!dateAllowed(date)){ toast('무료 체험은 최근 7일만 기록할 수 있어요.'); return; }
+    var rec = DAILY[date] || (DAILY[date] = {});
+    rec.sleep = parseFloat(b.getAttribute('data-sl'));
+    saveDaily(); $('dSleep').value = rec.sleep; syncSleepQuick(rec.sleep); flag('flag-daily');
+    renderDailyList(); renderDashboard(); renderReportPreview();
+  });
+  $('dCond').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-v]'); if(!b) return;
+    var date = dailyDateEl.value || todayStr();
+    if(!dateAllowed(date)){ toast('무료 체험은 최근 7일만 기록할 수 있어요.'); return; }
+    var rec = DAILY[date] || (DAILY[date] = {});
+    var v = parseInt(b.getAttribute('data-v'), 10);
+    rec.cond = (rec.cond === v) ? 0 : v;
+    saveDaily(); paintDaily(); flag('flag-daily');
+    renderDashboard(); renderReportPreview();
+  });
+  $('dMemo').addEventListener('input', function(){
+    var date = dailyDateEl.value || todayStr();
+    if(!dateAllowed(date)){ toast('무료 체험은 최근 7일만 기록할 수 있어요.'); this.value = (DAILY[date] && DAILY[date].memo) || ''; return; }
+    var rec = DAILY[date] || (DAILY[date] = {});
+    rec.memo = this.value; saveDaily(); flag('flag-daily');
+  });
+
+  // 대시보드 기간·버튼
+  $('dashPeriodSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-p]'); if(!b) return;
+    var p = b.getAttribute('data-p');
+    if(b.getAttribute('data-pro') && !isPro()){
+      openProModal((p === 'all' ? '전체 기간' : '최근 ' + p + '일') + ' 요약은 PRO에서 열려요. PRO 코드를 입력하면 30일·90일·전체 기간과 A4 리포트 인쇄가 열립니다.');
+      return;
+    }
+    dashPeriod = p; renderDashboard();
+  });
+  $('dashBody').addEventListener('click', function(e){
+    if(e.target.closest('#dashShowDoctor')) openDoctor();
+    else if(e.target.closest('#dashGoReport')) selectTab('report');
+    else if(e.target.closest('#dashSample')) loadSample(false);
+    else if(e.target.closest('#dashUnlock')) openProModal('PRO 코드를 입력하면 최근 30일·90일·전체 요약과 A4 리포트 인쇄·PDF 저장이 열립니다.');
+  });
+  $('doctorClose').addEventListener('click', closeDoctor);
+
+  // 리포트
+  function bindProfile(id, key){
+    $(id).addEventListener('input', function(){
+      PROFILE[key] = this.value; saveProfile(); renderReportPreview();
+      if(key === 'amTime' || key === 'pmTime') paintDaily();
+    });
+  }
+  bindProfile('pName', 'name'); bindProfile('pClinic', 'clinic'); bindProfile('pVisit', 'visitDate');
+  bindProfile('pDoctor', 'doctor'); bindProfile('pQuestions', 'questions');
+  bindProfile('pAmTime', 'amTime'); bindProfile('pPmTime', 'pmTime');
+  $('medRows').addEventListener('input', function(e){
+    var row = e.target.closest('.medrow-edit'); if(!row) return;
+    var i = parseInt(row.getAttribute('data-mi'), 10);
+    if(!PROFILE.meds[i]) return;
+    if(e.target.classList.contains('med-name')) PROFILE.meds[i].name = e.target.value;
+    else if(e.target.classList.contains('med-dose')) PROFILE.meds[i].dose = e.target.value;
+    saveProfile(); renderReportPreview();
+  });
+  $('medRows').addEventListener('click', function(e){
+    var b = e.target.closest('[data-meddel]'); if(!b) return;
+    var i = parseInt(b.getAttribute('data-meddel'), 10);
+    if(PROFILE.meds.length <= 1) PROFILE.meds = [{name:'', dose:''}];
+    else PROFILE.meds.splice(i, 1);
+    saveProfile(); renderMedRows(); renderReportPreview();
+  });
+  $('btnAddMed').addEventListener('click', function(){
+    PROFILE.meds.push({name:'', dose:''}); saveProfile(); renderMedRows();
+    var rows = $('medRows').querySelectorAll('.med-name');
+    if(rows.length) try{ rows[rows.length - 1].focus(); }catch(e){}
+  });
+  $('repPeriodSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-p]'); if(!b) return;
+    var p = b.getAttribute('data-p');
+    if(b.getAttribute('data-pro') && !isPro()){
+      openProModal((p === 'all' ? '전체 기간' : '최근 ' + p + '일') + ' 리포트는 PRO에서 열려요. PRO 코드를 입력하면 30일·90일·전체 기간 A4 리포트를 인쇄·PDF 저장할 수 있어요.');
+      return;
+    }
+    reportPeriod = p; renderReportPreview();
+  });
+  $('btnPrint').addEventListener('click', doPrint);
+  $('btnCopySummary').addEventListener('click', function(){ copyText(summaryText(reportPeriod), '요약 문장을 복사했어요 · 메시지에 붙여 넣어 보세요'); });
+  $('btnIcs').addEventListener('click', doIcs);
+  $('btnRoutineCopy').addEventListener('click', function(){
+    if(!requirePro('복약 알림 루틴 내보내기')) return;
+    copyText(routineText(), '복약 알림 루틴 문구를 복사했어요');
+  });
+  $('btnBackup').addEventListener('click', doBackup);
+  $('btnRestore').addEventListener('click', function(){
+    if(!requirePro('JSON 백업·복원')) return;
+    $('restoreFile').click();
+  });
+  $('restoreFile').addEventListener('change', function(){
+    doRestoreFile(this.files && this.files[0]);
+    this.value = '';
+  });
+
+  /* ══ 시작 ════════════════════════════════════ */
+  loadPro();
+  renderProfileInputs();
+  renderMedRows();
+  renderAll();
+})();
+</script>
+</body>
+</html>

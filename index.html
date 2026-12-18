@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WINSOME STUDIO · 디지털 실용 웹앱 스토어</title>
-<meta name="description" content="갓생 일기장 | WINSOME STUDIO가 직접 만든 실용 웹앱 18종. 건강·돌봄, 교육·환경, 실무·운송, 글로벌·수익화 카테고리별 무료 체험과 PRO 이용 안내.">
+<meta name="description" content="갓생 일기장 | WINSOME STUDIO가 직접 만든 실용 웹앱 19종. 건강·돌봄, 교육·환경, 실무·운송, 글로벌·수익화 카테고리별 무료 체험과 PRO 이용 안내.">
 <meta property="og:title" content="WINSOME STUDIO · 디지털 실용 웹앱 스토어">
-<meta property="og:description" content="설치 없이 링크 하나로 쓰는 실용 웹앱 18종. 무료로 체험하고, 필요한 앱만 PRO로 업그레이드하세요.">
+<meta property="og:description" content="설치 없이 링크 하나로 쓰는 실용 웹앱 19종. 무료로 체험하고, 필요한 앱만 PRO로 업그레이드하세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dlsjlb1-cloud.github.io/">
 <meta property="og:image" content="https://dlsjlb1-cloud.github.io/store-preview.png">
@@ -354,6 +354,20 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
   @media (hover:hover){
     .card:hover{transform:translateY(-3px); border-color:var(--line-strong); box-shadow:var(--shadow-lg)}
   }
+  .card.featured{
+    grid-column:1 / -1; border:2px solid var(--teal); box-shadow:var(--shadow-lg);
+    background:linear-gradient(135deg,var(--teal-l),var(--paper) 58%);
+  }
+  .card.featured .c-ribbon{
+    position:absolute; top:-11px; left:18px; background:var(--teal); color:#FCF9F0;
+    font-family:var(--fm); font-size:10px; font-weight:700; letter-spacing:.08em;
+    padding:4px 10px; border-radius:999px;
+  }
+  :root[data-theme="dark"] .card.featured .c-ribbon{color:#161A15}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .card.featured .c-ribbon{color:#161A15}
+  }
+  .card.featured .c-desc{max-width:74ch}
   .c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
   .c-ico{
     width:42px;height:42px;border-radius:13px;background:var(--cat-l);display:grid;place-items:center;
@@ -510,7 +524,7 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
       </span>
     </a>
     <nav class="head-nav" aria-label="스토어 바로가기">
-      <a href="#apps">전체 앱 18</a>
+      <a href="#apps">전체 앱 19</a>
       <a href="#pricing">가격표</a>
       <a href="#order">구매 신청</a>
     </nav>
@@ -527,14 +541,14 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
   <section class="hero wrap" aria-label="WINSOME STUDIO 디지털 실용 웹앱 스토어 소개">
     <div class="hero-copy">
       <p class="kicker"><span class="ln" aria-hidden="true"></span>WINSOME STUDIO · DIGITAL TOOLKIT STORE</p>
-      <h1>설치 없이, 링크 하나로<br>바로 쓰는 <em>실용 웹앱</em> 18종</h1>
+      <h1>설치 없이, 링크 하나로<br>바로 쓰는 <em>실용 웹앱</em> 19종</h1>
       <p class="lead">갓생 일기장 | WINSOME STUDIO가 직접 만들어 현장에서 쓰는 디지털 도구 모음입니다. 모든 앱을 먼저 <b>무료로 체험</b>해 보고, 마음에 드는 앱만 <b>PRO</b>로 가볍게 업그레이드하세요.</p>
       <div class="hero-acts">
         <a class="btn primary lg" href="#apps">무료 체험부터 해 보기 <span class="arr" aria-hidden="true">↓</span></a>
         <a class="btn ghost lg" href="#pricing">가격표 보기</a>
       </div>
       <ul class="hero-facts" aria-label="스토어 특징">
-        <li><b>18</b>종 웹앱</li>
+        <li><b>19</b>종 웹앱</li>
         <li>설치·회원가입 없음</li>
         <li>기록은 내 브라우저에만</li>
         <li>1회 결제 · 평생 이용</li>
@@ -543,7 +557,7 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
     <div class="seal" aria-hidden="true">
       <div class="seal-in">
         <span>WINSOME STUDIO</span>
-        <strong>18</strong>
+        <strong>19</strong>
         <span>HANDMADE WEB APPS · 2026</span>
       </div>
     </div>
@@ -560,11 +574,11 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
   <!-- ══════════ APPS ══════════ -->
   <section class="apps wrap" id="apps" aria-labelledby="apps-title">
     <div class="sec-head">
-      <p class="sec-kicker">ALL APPS · 18</p>
-      <h2 id="apps-title">전체 웹앱 18종</h2>
+      <p class="sec-kicker">ALL APPS · 19</p>
+      <h2 id="apps-title">전체 웹앱 19종</h2>
       <p class="sec-desc">네 가지 카테고리로 묶었어요. 무료 버전은 계속 무료이고, 기록은 보는 사람의 브라우저에만 저장됩니다. 카드를 눌러 먼저 체험해 보세요.</p>
       <div class="quicknav" aria-label="카테고리 바로가기">
-        <a class="cat-health" href="#cat-health"><span class="dot" aria-hidden="true"></span>건강·돌봄 <b>5</b></a>
+        <a class="cat-health" href="#cat-health"><span class="dot" aria-hidden="true"></span>건강·돌봄 <b>6</b></a>
         <a class="cat-learn" href="#cat-learn"><span class="dot" aria-hidden="true"></span>교육·환경 <b>6</b></a>
         <a class="cat-work" href="#cat-work"><span class="dot" aria-hidden="true"></span>실무·운송 <b>3</b></a>
         <a class="cat-global" href="#cat-global"><span class="dot" aria-hidden="true"></span>글로벌·수익화 <b>4</b></a>
@@ -577,11 +591,27 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
         <span class="cat-idx">01</span>
         <div>
           <h3 class="cat-title">건강·돌봄 <span class="cat-en">CARE &amp; HEALTH</span></h3>
-          <p class="cat-desc">매일의 몸과 마음을 천천히 돌보는 앱 — 환우·보호자·돌봄 근무자·어르신을 위한 5종</p>
+          <p class="cat-desc">매일의 몸과 마음을 천천히 돌보는 앱 — 환우·보호자·돌봄 근무자·어르신을 위한 6종</p>
         </div>
-        <span class="cat-count">5종</span>
+        <span class="cat-count">6종</span>
       </div>
       <div class="grid">
+
+        <article class="card featured" id="app-seizure-report">
+          <span class="c-ribbon">NEW · 19번째 앱 · 추천</span>
+          <div class="c-top"><span class="c-ico" aria-hidden="true">💊</span><span class="c-code">CARE · 19 · NEW</span></div>
+          <h4 class="c-title">진료실 10초 리포트 — 발작·복약 PDF 요약</h4>
+          <p class="c-desc">평소 1초 터치로 기록한 발작·전조증상·복약 순응도·수면·컨디션·유발 요인을 모아, 외래 진료 당일 의사에게 화면째 보여 주거나 A4 한 장 PDF로 인쇄하는 자가 기록 리포트. 30일/90일 요약, 최장 무발작 기간, 잦은 트리거 TOP 3, 복약 알림 루틴(.ics)까지. 입력한 기록은 서버로 전송되지 않고 내 브라우저에만 저장됩니다.</p>
+          <ul class="c-tags" aria-label="주요 기능"><li>1초 발작 기록</li><li>진료실 10초 요약</li><li>A4 PDF 리포트</li><li>복약·컨디션 데일리</li><li>샘플 1클릭 체험</li></ul>
+          <div class="c-pro">
+            <div class="c-pro-head"><span class="pro-badge">PRO</span><span class="c-price">개인 <b>9,900원</b> · 기관·팀 49,000원~</span></div>
+            <p class="c-pro-note">무제한 기록 · 30일/90일/전체 기간 A4 리포트 인쇄·PDF 저장 · JSON 백업·복원 · 복약 알림 루틴 내보내기 (무료: 최근 7일 · 기록 5건 · 샘플 체험)</p>
+          </div>
+          <div class="c-acts">
+            <a class="btn ghost" href="./seizure-report/">무료 체험</a>
+            <a class="btn primary" href="#order" data-buy data-app="진료실 10초 리포트 — 발작·복약 PDF 요약" data-price="9,900원">구매 신청하기</a>
+          </div>
+        </article>
 
         <article class="card">
           <div class="c-top"><span class="c-ico" aria-hidden="true">🌙</span><span class="c-code">CARE · 01</span></div>
@@ -917,7 +947,7 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
         <p class="p-price"><strong>0</strong><span>원</span></p>
         <p class="p-sub">먼저 써 보고 결정하세요</p>
         <ul class="p-list">
-          <li>18종 앱 무료 버전 전부</li>
+          <li>19종 앱 무료 버전 전부</li>
           <li>설치·회원가입 없음</li>
           <li>기록은 내 브라우저에만 저장</li>
         </ul>
@@ -940,15 +970,15 @@ const BLOG_URL = "https://blog.naver.com/winsome95_";
       <article class="p-card featured">
         <span class="p-ribbon">가장 인기</span>
         <p class="p-kicker">ALL-IN-ONE</p>
-        <h3 class="p-name">올인원 패키지 <span>18종 전체</span></h3>
+        <h3 class="p-name">올인원 패키지 <span>19종 전체</span></h3>
         <p class="p-price"><strong>29,000</strong><span>원</span></p>
-        <p class="p-sub">18종 전체 PRO · 1회 결제</p>
+        <p class="p-sub">19종 전체 PRO · 1회 결제</p>
         <ul class="p-list">
-          <li>18종 웹앱 PRO 전부 개방</li>
+          <li>19종 웹앱 PRO 전부 개방</li>
           <li>신규 앱 평생 업데이트</li>
           <li>개인 1인 라이선스</li>
         </ul>
-        <a class="btn primary full" href="#order" data-buy data-app="올인원 패키지 (18종 전체 PRO)" data-price="29,000원">구매 신청하기</a>
+        <a class="btn primary full" href="#order" data-buy data-app="올인원 패키지 (19종 전체 PRO)" data-price="29,000원">구매 신청하기</a>
       </article>
 
       <article class="p-card">
